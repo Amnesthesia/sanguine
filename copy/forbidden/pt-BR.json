@@ -1,0 +1,86 @@
+{
+  "_note": "Forbidden-word equivalents for copy/pt-BR.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "segur[oa]s?|segurança|seguranças|sem perigo"
+    },
+    {
+      "name": "unsafe",
+      "pattern": "insegur\\p{L}*|não segur[oa]s?|arriscad\\p{L}*|perigos[oa]s?"
+    },
+    {
+      "name": "protected",
+      "pattern": "protegid\\p{L}*|desprotegid\\p{L}*"
+    },
+    {
+      "name": "contraception",
+      "pattern": "contracep\\p{L}*|contracetiv\\p{L}*|contraceptiv\\p{L}*|anticoncep\\p{L}*|anticoncepcion\\p{L}*|controle de natalidade"
+    },
+    {
+      "name": "conceive",
+      "pattern": "conceb\\p{L}*|concep[çc]\\p{L}*|concei\\p{L}*"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "fértil hoje|hoje fértil|fértil neste dia"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "chances? de (?:engravidar|gravidez)|probabilidade de (?:engravidar|gravidez)|possibilidade de (?:engravidar|gravidez)"
+    },
+    {
+      "name": "risk",
+      "pattern": "risc[oa]s?|arrisc\\p{L}*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "diagnóstic\\p{L}*|diagnostic\\p{L}*|diagnostiqu\\p{L}*"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "SOP|SOPC|ovários? policístic\\p{L}*|síndrome dos ovários policísticos"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "endometrios\\p{L}*"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "perimenopaus\\p{L}*|pré-menopaus\\p{L}*"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "anormal\\p{L}*|anômal\\p{L}*"
+    },
+    {
+      "name": "normal",
+      "pattern": "normal\\p{L}*"
+    },
+    {
+      "name": "should",
+      "pattern": "deve|devem|deveria|deveriam|deves|dever[áã]o?|tem que|têm que|tem de|têm de|precisa(?:rá)? obrigatoriamente"
+    },
+    {
+      "name": "girls",
+      "pattern": "menina|meninas|garota|garotas|moça|moças"
+    },
+    {
+      "name": "ladies",
+      "pattern": "senhora|senhoras|damas?"
+    },
+    {
+      "name": "feminine",
+      "pattern": "feminin[oa]s?"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "feminilidade|condição feminina|ser mulher"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}
