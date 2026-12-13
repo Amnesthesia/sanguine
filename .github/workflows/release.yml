@@ -1,6 +1,6 @@
 # Store release (PLAN.md §6.6). Builds run on a version tag; submission is a manual dispatch.
 # Owner-supplied: the EXPO_TOKEN secret, App Store Connect and Play credentials registered with EAS.
-# Over-the-air updates are deliberately absent: engine parameters ship only as versioned builds.
+# Over-the-air updates are published by hand from ota.yml (D-110, D-165), never from here.
 name: release
 on:
   push:
