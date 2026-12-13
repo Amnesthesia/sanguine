@@ -68,6 +68,7 @@ function Shell() {
           <Stack.Screen name="catch-up" options={{ presentation: 'modal' }} />
           <Stack.Screen name="day/[date]" />
           <Stack.Screen name="cycle/[id]" />
+          <Stack.Screen name="year/[year]" />
           <Stack.Screen name="settings/lifestate" />
           <Stack.Screen name="settings/health" />
           <Stack.Screen name="settings/privacy" />

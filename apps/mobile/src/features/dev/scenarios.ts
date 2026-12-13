@@ -3,8 +3,8 @@ import { addDays, diffDays, type ISODate } from '@sanguine/engine';
 import type { NewEvent } from '@/data/events';
 import type { Profile } from '@/data/project';
 
-export type ScenarioName = 'empty' | 'typical' | 'inProgress' | 'irregular' | 'skippedLog' | 'pattern' | 'pregnant' | 'lookback' | 'lunar' | 'shortCycle' | 'energy' | 'dayOne';
-export const SCENARIOS: ScenarioName[] = ['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne'];
+export type ScenarioName = 'empty' | 'typical' | 'inProgress' | 'irregular' | 'skippedLog' | 'pattern' | 'pregnant' | 'lookback' | 'lunar' | 'shortCycle' | 'energy' | 'dayOne' | 'yearReview';
+export const SCENARIOS: ScenarioName[] = ['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne', 'yearReview'];
 
 const period = (start: ISODate, bleed = 4, level: 'light' | 'medium' | 'heavy' = 'medium'): NewEvent[] =>
   Array.from({ length: bleed }, (_, i) => ({ kind: 'flow', payload: { day: addDays(start, i), level, flow_kind: 'period' } }));
@@ -85,6 +85,21 @@ export function scenario(name: ScenarioName, today: ISODate): { profile: Profile
       days.push({ kind: 'energy', payload: { day: d, level: level(diffDays(d, s) + 1) } });
     }
     return { profile, events: [...starts.flatMap((s) => period(s, 4)), ...days] };
+  }
+  if (name === 'yearReview') {
+    // P8-59: sixteen cycles of 27 to 30 days up to today, cramps early and headache late in each, energy rated daily for the last four
+    const lens = [28, 29, 27, 30, 28, 29, 28, 27, 30, 28, 29, 28, 27, 29, 28];
+    const starts = startsFrom(addDays(today, -10), lens);
+    const sym = starts.flatMap((s): NewEvent[] => [
+      { kind: 'symptom', payload: { day: addDays(s, 1), code: 'cramps', intensity: 2 } }, { kind: 'symptom', payload: { day: addDays(s, 2), code: 'cramps', intensity: 1 } },
+      { kind: 'symptom', payload: { day: addDays(s, 24), code: 'headache', intensity: 1 } }]).filter((e) => (e.payload as { day: ISODate }).day <= today);
+    const days: NewEvent[] = [];
+    for (let d = starts[starts.length - 4] as ISODate; d <= today; d = addDays(d, 1)) {
+      const s = [...starts].reverse().find((x) => x <= d) as ISODate;
+      const cd = diffDays(d, s) + 1;
+      days.push({ kind: 'energy', payload: { day: d, level: cd <= 5 ? 2 : cd <= 14 ? 4 : 3 } });
+    }
+    return { profile, events: [...starts.flatMap((s) => period(s, 5)), ...sym, ...days] };
   }
   // typical: day 11 today, cycles of 28 and 29 days (§9.6)
   const starts = startsFrom(addDays(today, -10), [28, 29]);

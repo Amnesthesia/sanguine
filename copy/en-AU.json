@@ -1513,6 +1513,50 @@
     "remove": "Remove: {label}",
     "source": "Source {n}"
   },
+  "year": {
+    "title": "Your {year} in Sanguine",
+    "screenTitle": "Your {year}",
+    "cardBody": "A look back at your year, from your own logs.",
+    "entryBody": "A look back at the year, from your own logs.",
+    "open": "See your {year}",
+    "openA11y": "Open your {year} in Sanguine",
+    "dismiss": "Not now",
+    "dismissA11y": "Hide your {year} in Sanguine from Today",
+    "pagesA11y": "Your {year} in Sanguine, {total} pages. Swipe sideways, or use the page buttons.",
+    "pageOf": "Page {n} of {total}",
+    "prev": "Previous page",
+    "next": "Next page",
+    "empty": "Nothing logged in {year} yet.",
+    "cycles_one": "{n} cycle in {year}",
+    "cycles_other": "{n} cycles in {year}",
+    "cyclesFew": "A fuller look appears once you have logged three cycles in a year.",
+    "length": "Usually {median} days",
+    "lengthRange": "from {min} to {max}",
+    "lengthCaption": "Cycles marked typical, with a start and an end.",
+    "period": "Periods usually lasted {median} days",
+    "periodCaption": "Periods with no end logged are left out.",
+    "accuracyTitle": "How the estimates did",
+    "symptomsTitle": "What you logged most",
+    "symptomsCaption": "From your own logs. It does not change any estimate.",
+    "symptomLine": "{name}: {days} days",
+    "symptomLinePart": "{name}: {days} days, {part}",
+    "part": {
+      "period": "mostly in the days of your period",
+      "first": "mostly in the first half of the cycle, after your period",
+      "second": "mostly in the second half of the cycle"
+    },
+    "partName": {
+      "period": "Days of your period",
+      "first": "First half, after your period",
+      "second": "Second half"
+    },
+    "energyTitle": "Your energy",
+    "energyLine": "{part}: {mean} out of 5 on average",
+    "energyCaption": "From your own ratings. It does not change any estimate.",
+    "lifeTitle": "Changes you set",
+    "lifeSet": "{date}: {state} (set)",
+    "lifeEnded": "{date}: {state} (ended)"
+  },
   "progress": {
     "stage": {
       "deriving": "Deriving your key",

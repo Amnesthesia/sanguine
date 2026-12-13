@@ -45,7 +45,14 @@ describe('dev scenarios', () => {
       expect.objectContaining({ kind: 'highPhase', phase: 'follicular' }),
     ]));
   });
-  it('all names are covered', () => expect(SCENARIOS).toEqual(['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne']));
+  it('all names are covered', () => expect(SCENARIOS).toEqual(['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne', 'yearReview']));
+  it('yearReview: the year in review has its cycle, length, period, symptom and energy pages', async () => {
+    const { history, settings } = await load('yearReview', '2026-12-13');
+    const energy = (await (await import('@/features/logging/actions')).energyDays((await load('yearReview', '2026-12-13')).db)).map((p) => ({ day: p.day, level: p.level }));
+    const { yearModel } = await import('@/features/year/yearModel');
+    const m = yearModel(2026, { cycles: analyzeCycles(history, settings).map((c) => c.record), logs: history.logs, energy, lifeStates: settings.lifeStates }, [], { teen: false });
+    expect(m.pages.map((p) => p.kind)).toEqual(['cycles', 'length', 'period', 'symptoms', 'energy']);
+  });
   it('typical: cycle day 11, cycles of 28 and 29 days, a fair-estimate next period', async () => {
     const { prediction: p, history } = await load('typical');
     expect(p.currentPhase?.dayOfCycle).toBe(11);

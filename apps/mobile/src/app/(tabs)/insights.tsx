@@ -18,6 +18,7 @@ import { accuracyText, cycleLengthSeries, historyRows, phaseBars } from '@/featu
 import { addPastPregnancy } from '@/features/settings/lifeState';
 import { cyclePattern, inPatternState } from '@/features/insights/patternModel';
 import { StackedHistory } from '@/features/insights/StackedHistory';
+import { YearEntry } from '@/features/year/YearCard';
 import { ThisCycle } from '@/features/insights/ThisCycle';
 import { useApp } from '@/state/app';
 import { useTheme } from '@/theme';
@@ -118,6 +119,8 @@ export default function InsightsScreen() {
           )) : null}
         </>)
       ) : null}
+
+      {tab === 'history' ? <YearEntry /> : null}
 
       {tab === 'charts' && pattern ? (
         <Card testID="card-pattern">
