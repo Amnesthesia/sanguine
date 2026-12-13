@@ -1122,6 +1122,8 @@
       "themeDark": "Dark",
       "haptics": "Haptics",
       "hapticsDesc": "A small tap when you choose, save or remove something. Your phone's own setting still applies.",
+      "didYouKnow": "Did you know?",
+      "didYouKnowDesc": "A short, sourced fact on Today and while something loads. English only for now.",
       "motionNote": "Reduced motion follows your phone's setting.",
       "cycleDay": "Cycle day on calendar",
       "cycleDayDesc": "Show the day of your cycle above each date.",
@@ -1562,5 +1564,16 @@
       "building": "Building the PDF",
       "working": "Working"
     }
+  },
+  "tidbits": {
+    "title": "Did you know?",
+    "source": "Source",
+    "sourceA11y": "Show the source of this fact",
+    "hide": "Hide for today",
+    "hideA11y": "Hide this fact for today",
+    "sheetTitle": "Source",
+    "sheetBody": "Where this fact comes from. The evidence label says how strong the research is.",
+    "close": "Close",
+    "address": "Address: {url}"
   }
 }

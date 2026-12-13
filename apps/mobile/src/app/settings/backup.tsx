@@ -21,6 +21,8 @@ import { useTheme } from '@/theme';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { CautionPanel } from '@/ui/CautionPanel';
+import { TidbitFooter } from '@/features/tidbits/TidbitFooter';
+import { haptic } from '@/ui/haptics';
 import { StageProgress } from '@/ui/Progress';
 import { useProgress } from '@/ui/useProgress';
 import { Segmented } from '@/ui/Segmented';
@@ -92,11 +94,11 @@ export default function BackupScreen() {
       const { secret, created } = await getOrCreateDeviceSecret();
       const bytes = await createBackup(db, store, { passphrase: pass, deviceSecret: secret, clock: deviceClock, ...backupCrypto(), onProgress: (f) => setPct(Math.round(f * 100)), onStage: progress.report });
       if (__DEV__) console.log(`[backup] sealed ${bytes.length} bytes in ${Date.now() - started} ms`);
-      const share = async () => { progress.report('sharing'); await shareFile(bytes, `sanguine-backup-${todayLocal()}.sgb`, 'application/octet-stream'); progress.finish(); setMsg(t('settings.privacy.backupReady')); };
+      const share = async () => { progress.report('sharing'); await shareFile(bytes, `sanguine-backup-${todayLocal()}.sgb`, 'application/octet-stream'); progress.finish(); haptic('success'); setMsg(t('settings.privacy.backupReady')); };
       // the code is shown until the person has confirmed they saved it, even if they left this screen the first time
       if (created || !(await getSetting(db, 'recoveryShown', false))) setPending({ words: recoveryCodeFor(secret), next: share });
       else await share();
-    } catch (e) { progress.reset(); setMsg((e as Error).message); } finally { setPct(undefined); setPass(''); setPass2(''); }
+    } catch (e) { progress.reset(); haptic('warn'); setMsg((e as Error).message); } finally { setPct(undefined); setPass(''); setPass2(''); }
   }
   async function restoreWith(getBytes: () => Promise<Uint8Array | null>, fromCloud = false) {
     if (!db || !store) return;
@@ -116,9 +118,11 @@ export default function BackupScreen() {
       const r = await restoreBackup(db, store, bytes, pass, secret, (f) => setPct(Math.round(f * 100)), nativeArgon2() ?? undefined, progress.report);
       await refresh();
       progress.finish();
+      haptic('success');
       setMsg(t('settings.privacy.importDone', { n: r.imported }));
     } catch (e) {
       progress.reset();
+      haptic('warn');
       setMsg(e instanceof BackupError && e.code === 'auth' ? t('settings.privacy.restoreWrongPassphrase') : (e as Error).message);
     } finally { setPct(undefined); setPass(''); setCode(''); }
   }
@@ -198,8 +202,9 @@ export default function BackupScreen() {
       await setSetting(db, 'cloud.lastUploadAt', new Date().toISOString());
       setMsg(t('settings.privacy.cloud.uploaded', { service }));
       progress.finish();
+      haptic('success');
       reloadLast();
-    } catch { progress.reset(); setMsg(t('settings.privacy.cloud.failed', { service })); } finally { setPct(undefined); setPass(''); setPass2(''); }
+    } catch { progress.reset(); haptic('warn'); setMsg(t('settings.privacy.cloud.failed', { service })); } finally { setPct(undefined); setPass(''); setPass2(''); }
   }
 
   if (pending) {
@@ -227,7 +232,7 @@ export default function BackupScreen() {
     <SubScreen testID="screen-backup" title={t('settings.privacy.backup')} below={<Segmented inGlass testIDPrefix="backup-mode" value={mode} onChange={(m) => { setMode(m); setMsg(undefined); }} options={[{ value: 'create', label: t('settings.privacy.backupModeCreate') }, { value: 'restore', label: t('settings.privacy.backupRestore') }]} />}>
       <Text variant="bodySmall" color="textSecondary" style={{ marginHorizontal: 4 }}>{t('settings.privacy.backupNote')}</Text>
       {msg ? <View testID="backup-message" accessibilityLiveRegion="polite"><CautionPanel>{msg}</CautionPanel></View> : null}
-      {pct !== undefined || progress.state ? <Card><StageProgress testID="backup-progress" state={progress.state ?? { stage: 'deriving', ...(pct !== undefined ? { done: pct, total: 100 } : {}) }} complete={progress.complete} /></Card> : null}
+      {pct !== undefined || progress.state ? <Card><StageProgress testID="backup-progress" state={progress.state ?? { stage: 'deriving', ...(pct !== undefined ? { done: pct, total: 100 } : {}) }} complete={progress.complete} footer={<TidbitFooter salt="backup" />} /></Card> : null}
       <TextField testID="backup-pass" label={t('settings.privacy.passphrase')} value={pass} onChangeText={setPass} />
       {mode === 'create' ? <TextField testID="backup-pass2" label={t('settings.privacy.passphraseConfirm')} value={pass2} onChangeText={setPass2} /> : <TextField testID="restore-code" label={t('settings.privacy.restoreCodeLabel')} value={code} onChangeText={setCode} />}
       <Button testID={mode === 'create' ? 'backup-create' : 'backup-restore'} icon={mode === 'create' ? <Shield /> : undefined} label={mode === 'create' ? t('settings.privacy.backupCreate') : t('settings.privacy.restorePick')} disabled={pct !== undefined || pass.length === 0} onPress={() => void (mode === 'create' ? create() : restore())} />

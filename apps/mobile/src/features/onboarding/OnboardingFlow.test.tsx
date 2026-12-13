@@ -15,7 +15,7 @@ vi.mock('@/services/clock', () => ({ deviceClock: { iso: () => '2026-11-02T00:00
 vi.mock('@/services/lockAuth', () => ({ deviceHasLock: () => Promise.resolve(true) }));
 vi.mock('@/services/locale', () => ({ deviceRegion: () => mocks.region }));
 vi.mock('@/data/consent', () => ({ consentRequirement: (r: string | null) => (r === 'DE' ? 'explicit' : 'standard'), recordConsent: vi.fn() }));
-vi.mock('@/state/app', () => ({ useApp: (sel: (s: unknown) => unknown) => sel(mocks.state) }));
+vi.mock('@/state/app', () => ({ useApp: (sel?: (s: unknown) => unknown) => (sel ? sel(mocks.state) : mocks.state) }));
 vi.mock('@/features/import/useImport', () => ({ useImport: () => mocks.imp }));
 import { OnboardingFlow } from './OnboardingFlow';
 
@@ -200,6 +200,7 @@ describe('OnboardingFlow on the glass chrome', () => {
       view.rerender(<OnboardingFlow />);
       expect(screen.getByTestId('from-csv').getAttribute('aria-disabled')).toBe('true');
       expect(screen.getByTestId('from-busy').textContent).toBe('Importing…');
+      expect(await screen.findByTestId('tidbit-onboarding')).toBeTruthy(); // a "Did you know?" line while she waits (P8-55)
       expect(screen.getByTestId('onboarding-continue').getAttribute('aria-disabled')).toBe('true');
     });
     it('after an import: the counts and "Your first estimate is ready", then Finish lands on Today without adding the step 3 answer', async () => {

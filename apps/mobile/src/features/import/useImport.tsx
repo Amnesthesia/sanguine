@@ -7,6 +7,7 @@ import { pickAndImport } from '@/services/exportImport';
 import { useApp } from '@/state/app';
 import { importParts, newSymptoms, type ImportParts } from './importMessage';
 import { usePasswordPrompt } from './PasswordSheet';
+import { haptic } from '@/ui/haptics';
 import { useProgress } from '@/ui/useProgress';
 
 export type ImportOutcome = { kind: 'done'; parts: ImportParts } | { kind: 'failed'; text: string } | { kind: 'cannotOpen' };
@@ -32,8 +33,10 @@ export function useImport() {
       if (on.length > 0) await updatePrefs({ symptoms: [...new Set([...prefs.symptoms, ...on])] });
       setOutcome({ kind: 'done', parts: importParts(t, r, on) });
       progress.finish();
+      haptic('success');
     } catch (e) {
       progress.reset();
+      haptic('warn');
       // the message never carries the password: errors come from the zip reader, which does not include it
       setOutcome(e instanceof ZipUnsupported ? { kind: 'cannotOpen' } : { kind: 'failed', text: `${t('settings.privacy.importFailed')} ${(e as Error).message}` });
     } finally {

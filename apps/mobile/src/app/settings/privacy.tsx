@@ -13,6 +13,8 @@ import { useApp } from '@/state/app';
 import { useTheme } from '@/theme';
 import { Card } from '@/ui/Card';
 import { CautionPanel } from '@/ui/CautionPanel';
+import { TidbitFooter } from '@/features/tidbits/TidbitFooter';
+import { haptic } from '@/ui/haptics';
 import { StageProgress } from '@/ui/Progress';
 import { useProgress } from '@/ui/useProgress';
 import { Group, SettingsRow, SwitchRow } from '@/ui/SettingsRow';
@@ -49,7 +51,7 @@ export default function PrivacyScreen() {
     setMsg(undefined);
     imp.reset();
     exportProgress.reset();
-    try { setMsg(await fn()); exportProgress.finish(); } catch (e) { exportProgress.reset(); setMsg(`${t('settings.privacy.exportFailed')} ${(e as Error).message}`); } finally { setBusy(undefined); }
+    try { setMsg(await fn()); exportProgress.finish(); haptic('success'); } catch (e) { exportProgress.reset(); haptic('warn'); setMsg(`${t('settings.privacy.exportFailed')} ${(e as Error).message}`); } finally { setBusy(undefined); }
   }
   // Saved first: on Android the switch closes the app, so nothing after it is guaranteed to run. Reverted if it fails.
   async function switchIcon(on: boolean) {
@@ -74,7 +76,7 @@ export default function PrivacyScreen() {
         <Glyph name="lock" />
         <Text style={{ flex: 1 }}>{t('settings.privacy.intro')}</Text>
       </Card>
-      {shownProgress ? <Card><StageProgress testID="privacy-progress" state={shownProgress} complete={shownComplete} /></Card> : null}
+      {shownProgress ? <Card><StageProgress testID="privacy-progress" state={shownProgress} complete={shownComplete} footer={<TidbitFooter salt="privacy" />} /></Card> : null}
       {shown ? <View testID="privacy-message" accessibilityLiveRegion="polite"><CautionPanel>{shown}</CautionPanel></View> : null}
       <Group>
         <SettingsRow testID="privacy-export" title={t('settings.privacy.export')} description={busy === 'export' ? t('settings.privacy.exportBusy') : t('settings.privacy.exportDesc')} disabled={busyAny} right={<Glyph name="export" />} onPress={() => db && store && void run('export', async () => { await shareExport(db, store, exportProgress.report); return t('settings.privacy.exportDone'); })} />

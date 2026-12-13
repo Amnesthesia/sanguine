@@ -17,6 +17,7 @@ import { EstimateCard, FlagCard, HeadlineCard, HeroCard, HeroWash, PausedRing, R
 import { thisCycleHref } from '@/features/insights/ThisCycle';
 import { ovulationDrawable, shownFertileDays } from '@/features/today/fertileShown';
 import { useDevScroll } from '@/features/dev/devParams';
+import { TidbitCard } from '@/features/tidbits/TidbitCard';
 import { PeriodCheckCards } from '@/features/today/PeriodCards';
 import { TodayRecap } from '@/features/recap/TodayRecap';
 import { QuickLogRow } from '@/features/today/QuickLogRow';
@@ -202,6 +203,7 @@ export default function TodayScreen() {
           : <RangeCard testID="next-period-card" title={t('today.nextPeriodLikely')} line={formatRange(next.i80.lo, next.i80.hi)} confidence={next.confidence} />
       ) : null}
       {model.estimate ? <View {...anchor('estimates')}><EstimateCard m={model.estimate} /></View> : null}
+      <TidbitCard phase={guide?.phase} teen={eff.teen} />
       {shownFlags.slice(0, 1).map((f) => <FlagCard key={f.code} f={f} onMute={(c) => void muteFlag(c)} />)}
       {guide ? (
         <View style={{ gap: 12 }} {...anchor('guidance')}>
