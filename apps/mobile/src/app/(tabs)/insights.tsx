@@ -17,13 +17,18 @@ import { lengthReading, lengthSummary, phaseReading, tempReading } from '@/featu
 import { accuracyText, cycleLengthSeries, historyRows, phaseBars } from '@/features/insights/insightsModel';
 import { addPastPregnancy } from '@/features/settings/lifeState';
 import { cyclePattern, inPatternState } from '@/features/insights/patternModel';
+import { StackedHistory } from '@/features/insights/StackedHistory';
+import { YearEntry } from '@/features/year/YearCard';
 import { ThisCycle } from '@/features/insights/ThisCycle';
 import { useApp } from '@/state/app';
 import { useTheme } from '@/theme';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
+import { Chips } from '@/ui/Chips';
 import { GlassBar } from '@/ui/GlassBar';
 import { Screen } from '@/ui/Screen';
+import { SegmentContent } from '@/ui/motion';
+import { TidbitFooter } from '@/features/tidbits/TidbitFooter';
 import { Segmented } from '@/ui/Segmented';
 import { formatDay, formatRange } from '@/ui/format';
 import { Text } from '@/ui/Text';
@@ -41,6 +46,7 @@ export default function InsightsScreen() {
   const eff = effectivePrefs(prefs, profile, today);
   const { fertilityTools } = eff;
   const [tab, setTab] = useState<Tab>('history');
+  const [historyView, setHistoryView] = useState<'list' | 'stacked'>('list'); // P8-58: the list, or every cycle as one row
   // dev only (tools/verify-screens): `?tab=history|charts|accuracy|this-cycle` opens a segment from a link
   const devTab = useDevParams().tab;
   useEffect(() => { if (devTab === 'history' || devTab === 'charts' || devTab === 'accuracy' || devTab === 'this-cycle') setTab(devTab); }, [devTab]);
@@ -87,12 +93,15 @@ export default function InsightsScreen() {
       <GlassBar title={tr('insights.title')} below={<Segmented inGlass testIDPrefix="insights-tab" value={tab} onChange={setTab} options={[{ value: 'history', label: tr('insights.segments.history') }, { value: 'charts', label: tr('insights.segments.charts') }, { value: 'accuracy', label: tr('insights.segments.accuracy') }, { value: 'this-cycle', label: tr('insights.segments.thisCycle') }]} />} />
     }>
 
+      <SegmentContent id={tab} style={{ gap: 20 }}>
       {tab === 'history' ? (
         rows.length === 0 || empty ? (
-          <Card testID="insights-empty"><Text color="textSecondary">{tr('insights.needTwo')}</Text></Card>
+          <Card testID="insights-empty"><Text color="textSecondary">{tr('insights.needTwo')}</Text><TidbitFooter salt="insights" /></Card>
         ) : (<>
-          {summary ? <LengthSummaryCard s={summary} /> : null}
-          {rows.map((r) => (
+          <Chips testIDPrefix="history-view" value={historyView} onChange={setHistoryView} options={[{ value: 'list', label: tr('insights.stack.list') }, { value: 'stacked', label: tr('insights.stack.stacked') }]} />
+          {historyView === 'stacked' ? <StackedHistory cycles={cycles} logs={history?.logs ?? []} energy={energyPoints} today={today} /> : null}
+          {summary && historyView === 'list' ? <LengthSummaryCard s={summary} /> : null}
+          {historyView === 'list' ? rows.map((r) => (
             <HistoryRow key={r.id} r={r} estimates={estimates} onOpen={() => router.push({ pathname: '/cycle/[id]', params: { id: r.id } })} onInclude={() => { if (store) void setCycleExcluded(store, r.startISO, false).then(refresh); }} actions={
               r.offerMissedLog && r.midDay ? (
                 <View style={{ gap: 2 }}>
@@ -108,9 +117,11 @@ export default function InsightsScreen() {
                   <Button kind="text" testID="confirm-long" label={tr('insights.confirmLong')} onPress={() => void store?.append({ kind: 'cycle.confirm_long', payload: { cycle_start: r.startISO, reason: 'user_confirmed' } }).then(refresh)} />
                 </View>
               ) : null} />
-          ))}
+          )) : null}
         </>)
       ) : null}
+
+      {tab === 'history' ? <YearEntry /> : null}
 
       {tab === 'charts' && pattern ? (
         <Card testID="card-pattern">
@@ -130,7 +141,7 @@ export default function InsightsScreen() {
 
       {tab === 'charts' ? (
         empty ? (
-          <Card testID="insights-empty"><Text color="textSecondary">{tr('insights.needTwo')}</Text></Card>
+          <Card testID="insights-empty"><Text color="textSecondary">{tr('insights.needTwo')}</Text><TidbitFooter salt="insights" /></Card>
         ) : (<>
           <Card testID="card-length" style={{ gap: 12 }}>
             <Text variant="heading" accessibilityRole="header">{tr('insights.charts.cycleLength')}</Text>
@@ -237,6 +248,7 @@ export default function InsightsScreen() {
       ) : null}
 
       {tab === 'this-cycle' ? <ThisCycle /> : null}
+      </SegmentContent>
     </Screen>
   );
 }

@@ -23,6 +23,13 @@ async function load(name: Parameters<typeof scenario>[0], today = '2026-10-10') 
 }
 
 describe('dev scenarios', () => {
+  it('dayOne: a period logged on its first day only, unconfirmed, with the check-in and the catch-up both due (P8-46)', async () => {
+    const today = '2026-10-10';
+    const { history, prediction } = await load('dayOne', today);
+    const last = history.cycles.at(-1);
+    expect(last).toMatchObject({ start: '2026-10-07', end: '2026-10-07', endUnknown: true });
+    expect(prediction.currentBleed).toBeDefined();
+  });
   it('energy: chart data and real phase placement find premenstrual low and follicular high (P8-19)', async () => {
     const today = '2026-10-14';
     const { prediction, history, settings, db } = await load('energy', today);
@@ -38,7 +45,25 @@ describe('dev scenarios', () => {
       expect.objectContaining({ kind: 'highPhase', phase: 'follicular' }),
     ]));
   });
-  it('all names are covered', () => expect(SCENARIOS).toEqual(['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy']));
+  it('recap: the cycle that just closed has a length, bleed days, bleed days (P8-49)', async () => {
+    const today = '2026-10-10';
+    const { history, settings } = await load('recap', today);
+    const closed = analyzeCycles(history, settings).map((c) => c.record).filter((c) => c.nextStart !== undefined);
+    expect(closed.at(-1)).toMatchObject({ start: '2026-09-07', nextStart: '2026-10-08', length: 31, bleedDays: 5 });
+  });
+  it('learning: one closed cycle, so the stage reads 1 of 2 (P8-50), and the period is late (P8-47)', async () => {
+    const { prediction: p, history } = await load('learning', '2026-10-10');
+    expect(history.cycles).toHaveLength(2);
+    expect(p.cycleLength.nCyclesUsed).toBe(1);
+  });
+  it('yearReview: the year in review has its cycle, length, period, symptom and energy pages', async () => {
+    const { history, settings } = await load('yearReview', '2026-12-13');
+    const energy = (await (await import('@/features/logging/actions')).energyDays((await load('yearReview', '2026-12-13')).db)).map((p) => ({ day: p.day, level: p.level }));
+    const { yearModel } = await import('@/features/year/yearModel');
+    const m = yearModel(2026, { cycles: analyzeCycles(history, settings).map((c) => c.record), logs: history.logs, energy, lifeStates: settings.lifeStates }, [], { teen: false });
+    expect(m.pages.map((p) => p.kind)).toEqual(['cycles', 'length', 'period', 'symptoms', 'energy']);
+  });
+  it('all names are covered', () => expect(SCENARIOS).toEqual(['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne', 'recap', 'learning', 'yearReview']));
   it('typical: cycle day 11, cycles of 28 and 29 days, a fair-estimate next period', async () => {
     const { prediction: p, history } = await load('typical');
     expect(p.currentPhase?.dayOfCycle).toBe(11);

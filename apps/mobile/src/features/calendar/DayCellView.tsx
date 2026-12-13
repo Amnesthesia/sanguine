@@ -1,6 +1,11 @@
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View } from 'react-native';
+import { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { type Theme, useTheme } from '@/theme';
 import { fertileAlpha } from '@/ui/fertileAlpha';
+import { formatLong } from '@/ui/format';
+import { AnimatedView, duration, easeOut } from '@/ui/motion';
 import { Text } from '@/ui/Text';
 import { type DayCell, showCycleDay } from './calendarModel';
 import { MoonGlyph } from './MoonGlyph';
@@ -20,37 +25,79 @@ export function ovulationGlow(t: Theme, glow: string): { backgroundColor: string
     : { backgroundColor: t.c.bg, shadows: [`0 0 0 1.5px ${t.c.ovulation}47`, `0 0 ${glow} ${t.c.ovulation}6B`] };
 }
 
+/** A half-filled day that has just been logged grows to the solid disc (P8-46 leftover, D-174, D-166): the page-coloured upper half shrinks away over the
+ *  filled disc (Reduce Motion: it fades). `growing` stays true for the length of the motion so the number keeps its page-colour ink until the fill reaches it. */
+function useFillIn(filled: boolean, half: boolean, reduce: boolean): boolean {
+  const wasHalf = useRef(false);
+  const [growing, setGrowing] = useState(false);
+  const just = filled && wasHalf.current;
+  useEffect(() => {
+    if (just) { wasHalf.current = false; setGrowing(true); } else wasHalf.current = half && !filled;
+  }, [just, half, filled]);
+  useEffect(() => {
+    if (!growing) return;
+    const id = setTimeout(() => setGrowing(false), reduce ? duration.fast : duration.base);
+    return () => clearTimeout(id);
+  }, [growing, reduce]);
+  return just || growing;
+}
+
+function FillCover({ size, reduce, color }: { size: number; reduce: boolean; color: string }) {
+  const p = useSharedValue(1);
+  useEffect(() => { p.value = withTiming(0, { duration: reduce ? duration.fast : duration.base, easing: easeOut }); }, [p, reduce]);
+  const style = useAnimatedStyle(() => (reduce ? { height: size / 2, opacity: p.value } : { height: (size / 2) * p.value, opacity: 1 }));
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: size / 2, overflow: 'hidden' }}>
+      <AnimatedView testID="disc-fill-cover" style={[{ backgroundColor: color }, style]} />
+    </View>
+  );
+}
+
 /** The day as a circle (P8-22, D-118). One rule: solid means logged, dashed or dotted or soft means estimate. Used by the grid cell and the day bar's disc.
  *  Period: filled period red. Period estimate (the 80% range and the rest of a period in progress): a 2 pt dashed period-red ring; the 95% edge
  *  (and the unlikely end of a period in progress): a 1 pt dotted one (calendar spec part 2; P8-23: a `periodPredicted` ring read as no circle).
+ *  The unlogged rest of a period in progress (P8-46): `half`, "probably still bleeding", is the lower half filled period red under the page colour with a 1 pt
+ *  period-red outline, the number kept in the upper half so it stays on the page colour (the number cannot be read across both); `ring`, from the likely last
+ *  day to the end of the 80% range, is the 1 pt dotted ring. Both are drawn over the next period's ring where they overlap, and neither is ever solid.
  *  Ovulation point: a soft disc with a blue glow. Today: a 2 pt accent ring outside the disc. Selected: accentSoft fill (a ring on a filled disc).
  *  `faded`: a day outside the month; its date and a logged fill fade, an estimate ring does not, so an 80% day never looks weaker than a 95% day. */
 export function DayDisc({ cell, selected, size = DISC, text, faded = false, testID }: { cell: DayCell; selected: boolean; size?: number; text?: string; faded?: boolean; testID?: string }) {
   const t = useTheme();
+  const reduce = useReducedMotion();
   const filled = cell.period;
+  const filling = useFillIn(filled, cell.periodRest === 'half', reduce);
   const point = cell.ovulation === 'point' && !filled;
   const ov = point ? ovulationGlow(t, '12px 3px') : undefined;
   const rings: string[] = [];
   if (cell.isToday) rings.push(`0 0 0 2px ${t.c.bg}`, `0 0 0 4px ${t.c.accent}`);
   else if (selected && (filled || point)) rings.push(`0 0 0 2px ${t.c.bg}`, `0 0 0 3.5px ${t.c.textPrimary}`);
   if (ov) rings.push(...ov.shadows);
-  const estimate = !filled && cell.periodEstimate !== undefined;
+  const rest = filled ? undefined : cell.periodRest;
+  const estimate = !filled && (cell.periodEstimate !== undefined || rest !== undefined);
+  // dashed 2 pt: the next period's 80% range; dotted 1 pt: its wider range and the tail of this period; solid 1 pt: the half-filled day
+  const border = (rest === 'half' ? { borderWidth: 1, borderStyle: 'solid' } : rest === 'ring' ? { borderWidth: 1, borderStyle: 'dotted' } : cell.periodEstimate === 'core' ? { borderWidth: 2, borderStyle: 'dashed' } : { borderWidth: 1, borderStyle: 'dotted' }) as { borderWidth: number; borderStyle: 'solid' | 'dotted' | 'dashed' };
   // white on the light red, near-black on the lighter dark-theme red (both >= 4.5:1)
-  const color = filled ? (t.scheme === 'dark' ? t.c.bg : t.c.surface) : point ? t.c.ovulation : t.c.textPrimary;
+  const color = filled && !filling ? (t.scheme === 'dark' ? t.c.bg : t.c.surface) : point ? t.c.ovulation : t.c.textPrimary;
   return (
     <View
       testID={testID}
       style={{
         width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center',
         backgroundColor: filled ? t.c.period : ov ? ov.backgroundColor : selected ? t.c.accentSoft : estimate ? t.c.bg : 'transparent',
-        ...(estimate ? (cell.periodEstimate === 'core' ? { borderWidth: 2, borderStyle: 'dashed' } : { borderWidth: 1, borderStyle: 'dotted' }) : null),
+        ...(estimate ? border : null),
         ...(estimate ? { borderColor: t.c.period } : null),
         ...(rings.length ? { boxShadow: rings.join(', ') } : null),
         ...(faded && filled ? { opacity: OUT_OF_MONTH } : null),
       }}>
+      {rest === 'half' ? (
+        <View testID={testID ? `${testID}-rest` : undefined} pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: size / 2, overflow: 'hidden', justifyContent: 'flex-end' }}>
+          <View style={{ height: '50%', backgroundColor: t.c.period }} />
+        </View>
+      ) : null}
+      {filling ? <FillCover size={size} reduce={reduce} color={t.c.bg} /> : null}
       <Text
         testID={testID ? `${testID}-text` : undefined} variant="bodySmall" tabular maxFontSizeMultiplier={1.3}
-        style={{ color, fontSize: size > DISC ? 17 : 15, lineHeight: size > DISC ? 22 : 20, fontWeight: cell.isToday ? '700' : point ? '600' : '400', ...(faded && !filled ? { opacity: OUT_OF_MONTH } : null) }}>
+        style={{ color, fontSize: size > DISC ? 17 : 15, lineHeight: size > DISC ? 22 : 20, fontWeight: cell.isToday ? '700' : point ? '600' : '400', ...(rest === 'half' || filling ? { marginTop: -size * 0.28 } : null), ...(faded && !filled ? { opacity: OUT_OF_MONTH } : null) }}>
         {text ?? cell.day}
       </Text>
     </View>
@@ -65,14 +112,18 @@ function DottedLine({ color, testID }: { color: string; testID: string }) {
 /** One day of the grid (P8-22, D-118): the cycle day as a small number above a 36 pt circle, with one row of small marks below it.
  *  Meaning is never colour alone: period is filled, estimates are dashed, ovulation is a glowing disc, the fertile window is a band with a solid lower edge (§8.9).
  *  `bandStart` / `bandEnd` round the fertile band where it begins or ends (also at the week's edges). */
-export function DayCellView({ cell, selected, onPress, southern = false, cycleDays = true, bandStart = true, bandEnd = true }: { cell: DayCell; selected: boolean; onPress: () => void; southern?: boolean; cycleDays?: boolean; bandStart?: boolean; bandEnd?: boolean }) {
+export function DayCellView({ cell, selected, onPress, southern = false, cycleDays = true, bandStart = true, bandEnd = true, edit }: { cell: DayCell; selected: boolean; onPress: () => void; southern?: boolean; cycleDays?: boolean; bandStart?: boolean; bandEnd?: boolean; edit?: { future: boolean } }) {
   const t = useTheme();
+  const { t: tr } = useTranslation();
   const { fontScale } = useWindowDimensions();
   const number = cycleDays && showCycleDay(cell);
   const r = DISC / 2 + 1;
   return (
     <Pressable
-      testID={`day-${cell.date}`} accessibilityRole="button" accessibilityLabel={cell.label} aria-selected={selected} onPress={onPress}
+      testID={`day-${cell.date}`} aria-selected={selected} onPress={onPress}
+      // Edit period (P8-52): each day is a checkbox that says whether it is a period day; a future day cannot be edited
+      accessibilityRole="button" accessibilityLabel={cell.label}
+      {...(edit ? { accessibilityRole: 'checkbox' as const, accessibilityLabel: tr(edit.future ? 'calendar.editPeriod.dayFuture' : cell.period ? 'calendar.editPeriod.dayOn' : 'calendar.editPeriod.dayOff', { date: formatLong(cell.date) }), accessibilityState: { checked: cell.period, disabled: edit.future }, 'aria-checked': cell.period, 'aria-disabled': edit.future, disabled: edit.future } : null)}
       style={{ width: `${100 / 7}%`, minHeight: 56, paddingVertical: 2, alignItems: 'center' }}>
       {/* textSecondary reaches 4.5:1 on the page in both themes; past days and today read semibold, future ones regular */}
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height: 13, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}>

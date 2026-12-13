@@ -704,7 +704,7 @@ Sanguine has four tabs (Today, Calendar, Insights, Settings) and one logging she
 
 ### 8.1 Design principles
 
-1. Calm by default: one primary fact per screen, generous whitespace, no streaks, badges, articles or prompts to "engage".
+1. Calm by default: one primary fact per screen, generous whitespace, no streaks, badges, articles or prompts to "engage". One exception, for short sourced facts only (owner-approved plan, issue #11, D-177): a quiet "Did you know?" card on Today, at most once a day, and a line under waits and on empty screens; each is one fact of 140 characters or less with its evidence grade and source, can be hidden for the day, and is switched off in Settings > Appearance. Nothing else in this rule relaxes: no streaks, badges, article feed or engagement prompts.
 2. Ranges, not points: every predicted date is shown with its 80% range and a confidence word; the point date is secondary.
 3. Evidence-based, neutral tone: short sentences, no emoji in copy, no "your body is telling you"; the Clue register.
 4. Audience wording: the app addresses women (client decision, D-050), alongside "period" and "bleeding"; no "ladies", "girls", "feminine" or "womanhood" (§8.7); the brand (splash, icon, About band) is soft and feminine by the client's direction (blush splash field, the single-line uterus emblem) while the interface inside the app stays neutral (§9.2, D-051); sexual activity logging is optional and off by default.
@@ -786,7 +786,7 @@ A glossary file (`copy/glossary.en-AU.json`) fixes terms: period, bleeding, spot
 - Contrast ≥ 4.5:1 for text and 3:1 for the fertile band against the day cell in both themes; all tokens checked in CI.
 - Dynamic Type / font scaling up to 200% without clipping; the ring collapses to a text header above 150%.
 - Every interactive element has an accessibility label and role; the calendar announces "Wednesday 14 October, predicted period, 80% range" style strings; the fertile band is announced as a probability word, not an opacity.
-- Reduced motion: all transitions degrade to cross-fades; the ring does not animate.
+- Reduced motion: all transitions degrade to cross-fades when the system Reduce Motion setting (Android: animation scale 0) is on. Animation is otherwise welcome throughout the app (owner, D-166).
 - Target size ≥ 44×44 pt; focus order follows reading order; no colour-only meaning (period days also carry a solid-fill pattern).
 - Haptics are optional and never the only feedback.
 
@@ -804,7 +804,7 @@ Sanguine has one content language and two native chrome languages: on iOS the na
 
 **Android: Material 3 Expressive.** The app is wrapped in `MaterialExpressiveTheme` through `@expo/ui/jetpack-compose` with `MotionScheme.expressive()`, which means spring physics rather than tweens, shape morphing on press and selection, emphasised typography and a tonal colour scheme. Sanguine uses: the M3 navigation bar with pill indicators; one filled primary Log today button (D-097); the expressive loading indicator (morphing polygon) in place of a spinner; large-radius containers (28 dp for cards, 24 dp for the sheet); Roboto Flex with an emphasised Display for the cycle-day numeral; 8 dp spacing grid and 48 × 48 dp targets. Colour comes from a seed-derived tonal palette (seed `#BC4560`), with Material You dynamic colour available as a Settings toggle (off by default so period, fertile and ovulation colours stay stable and meaningful). Reduced motion follows the system animation scale: at 0 the springs become instant transitions.
 
-**Shared rule for both.** Spend the expressiveness in one place: the cycle dial (D-121, replaces the PhaseRing). On iOS the glass quick-log pill floats above the tab bar, within thumb reach (D-099); on Android the ring's phase change is a shape morph with a single expressive spring. Everything else is quiet.
+**Shared rule for both.** The cycle dial (D-121, replaces the PhaseRing) carries the most expressive motion; motion elsewhere (cards, presses, lists, sheets, toasts, progress) is welcome too and follows the system Reduce Motion setting (owner, D-166, which replaced "spend the expressiveness in one place; everything else is quiet").
 
 ### 9.2 Colour tokens
 

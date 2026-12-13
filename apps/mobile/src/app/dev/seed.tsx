@@ -10,7 +10,7 @@ import { deleteDeviceSecret, deleteNoteKey } from '@/services/secrets';
 import { useApp } from '@/state/app';
 
 export default function Seed() {
-  const params = useLocalSearchParams<{ scenario?: string; theme?: string; resetSecrets?: string; lock?: string; protect?: string; wipeData?: string; teen?: string }>();
+  const params = useLocalSearchParams<{ scenario?: string; theme?: string; resetSecrets?: string; lock?: string; protect?: string; wipeData?: string; teen?: string; yearReview?: string }>();
   const router = useRouter();
   const status = useApp((s) => s.status);
   useEffect(() => {
@@ -29,12 +29,13 @@ export default function Seed() {
       if (s.events.length) await store.appendMany(s.events);
       // screen protection blocks the screenshots the tests take, so the seed turns it off unless `protect=1`
       await updatePrefs({ tempUnit: 'C', appLock: params.lock === '1', screenProtection: params.protect === '1', widgetDetails: false, discreetIcon: false, ...(params.theme === 'dark' || params.theme === 'light' ? { theme: params.theme } : {}) });
+      await setSetting(db, 'yearReviewForce', params.yearReview === '1'); // P8-59: shows the Today card outside December and January
       await setSetting(db, 'onboarded', true);
       await completeOnboarding();
       await refresh();
       router.replace('/today');
     })();
-  }, [status, params.scenario, params.theme, params.resetSecrets, params.lock, params.protect, params.wipeData, params.teen, router]);
+  }, [status, params.scenario, params.theme, params.resetSecrets, params.lock, params.protect, params.wipeData, params.teen, params.yearReview, router]);
   if (!__DEV__) return <Redirect href="/" />;
   return <Text>Loading sample data…</Text>;
 }

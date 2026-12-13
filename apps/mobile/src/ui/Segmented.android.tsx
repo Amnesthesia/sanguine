@@ -4,6 +4,7 @@ import { Host, SegmentedButton, SingleChoiceSegmentedButtonRow, Text as M3Text }
 import { fillMaxWidth, testID } from '@expo/ui/jetpack-compose/modifiers';
 import { m3 } from '@sanguine/ui-tokens';
 import { useTheme } from '@/theme';
+import { haptic } from './haptics';
 
 export function Segmented<T extends string>({ options, value, onChange, testIDPrefix }: { inGlass?: boolean; options: Array<{ value: T; label: string }>; value: T; onChange: (v: T) => void; testIDPrefix?: string }) {
   const t = useTheme();
@@ -13,7 +14,7 @@ export function Segmented<T extends string>({ options, value, onChange, testIDPr
       <SingleChoiceSegmentedButtonRow modifiers={[fillMaxWidth()]}>
         {options.map((o) => (
           <SegmentedButton
-            key={o.value} selected={o.value === value} onClick={() => onChange(o.value)}
+            key={o.value} selected={o.value === value} onClick={() => { haptic('select'); onChange(o.value); }}
             colors={{ activeContainerColor: m.primaryContainer, inactiveContainerColor: m.surfaceContainer, activeBorderColor: m.outlineVariant, inactiveBorderColor: m.outlineVariant }}
             modifiers={testIDPrefix ? [testID(`${testIDPrefix}-${o.value}`)] : undefined}>
             <SegmentedButton.Label><M3Text>{o.label}</M3Text></SegmentedButton.Label>

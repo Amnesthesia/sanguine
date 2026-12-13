@@ -163,7 +163,8 @@ it('the toast sits just under the active toolbar', () => {
   useChromeBottom.setState({ bottom: 150 });
   render(<ToastHost />);
   act(() => showToast('Saved'));
-  const wrapper = screen.getByTestId('toast').parentElement!.parentElement!.parentElement!.parentElement!.parentElement!;
+  let wrapper: HTMLElement = screen.getByTestId('toast');
+  for (let i = 0; i < 6; i++) wrapper = wrapper.parentElement as HTMLElement; // six levels up, the last being the toast's own entering view
   expect(getComputedStyle(wrapper).top).toBe('158px');
 });
 

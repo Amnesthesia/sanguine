@@ -2,10 +2,12 @@
 import { analyzeCycles, type EngineSettings, type FlagCode, type History, type ISODate, type Prediction, predict } from '@sanguine/engine';
 import { create } from 'zustand';
 import type { Database } from '@/data/database';
+import { type ProgressState, toState } from '@/data/progress';
 import { flagContext, loadFlagState, muteFlag, recordRaised } from '@/data/flagState';
 import { wipeAll } from '@/data/wipe';
 import { deleteDeviceSecret, deleteNoteKey } from '@/services/secrets';
 import { removeAllTempFiles } from '@/services/tempFiles';
+import { setHapticsEnabled } from '@/ui/haptics';
 import { effectivePrefs, loadPrefs, type Prefs, DEFAULT_PREFS, savePrefs } from '@/data/prefs';
 import { sqliteLinks } from '@/data/healthLinks';
 import { SyncGate } from '@/data/syncGate';
@@ -24,6 +26,8 @@ import { AppState as RNAppState, Platform } from 'react-native';
 import type { Profile } from '@/data/project';
 import { getSetting, setSetting } from '@/data/settings';
 import type { EventStore } from '@/data/store';
+import { noteEstimateChange } from '@/features/estimate/changeNote';
+import { snapshotOf } from '@/features/estimate/explainChange';
 import { planReminders } from '@/features/notifications/plan';
 import { SHOW_OVULATION_ESTIMATE } from '@/features/today/todayModel';
 import { appData, startFreshDatabase } from '@/services/appData';
@@ -35,7 +39,7 @@ import { syncWidget, widgetSnapshot } from '@/services/widgets';
 import { todayLocal } from '@/services/clock';
 
 export type HealthAsk = SyncReport['asks'][number] & { platform: 'healthkit' | 'healthconnect' };
-export interface HealthState { running: boolean; lastAt?: string; last?: SyncReport; asks: HealthAsk[] }
+export interface HealthState { running: boolean; lastAt?: string; last?: SyncReport; asks: HealthAsk[]; /** Where the running pass is (P8-56); gone when it ends. */ progress?: ProgressState }
 const HEALTH_MIN_GAP_MS = 60_000;
 const healthGate = new SyncGate();
 let healthTimer: ReturnType<typeof setTimeout> | undefined;
@@ -145,7 +149,10 @@ export const useApp = create<AppState>((set, get) => ({
     const history: History = { ...inputs.history, ...flagContext(flagState) };
     const prediction = predict(history, inputs.settings, today);
     await recordRaised(db, prediction.flags, flagState);
+    const was = snapshotOf(get().prediction, get().history, get().settings);
     set((s) => ({ today, history, settings: inputs.settings, profile, prediction, version: s.version + 1 }));
+    // P8-47: say what moved and why (a toast for her own write, a line on Today otherwise)
+    await noteEstimateChange({ db, store, before: was, after: snapshotOf(prediction, history, inputs.settings), today, refresh: get().refresh, showOvulation: SHOW_OVULATION_ESTIMATE && effectivePrefs(get().prefs, profile, today).showOvulationEstimate });
     void get().syncReminders();
     void get().syncWidgets();
     void get().syncHealth();
@@ -166,7 +173,7 @@ export const useApp = create<AppState>((set, get) => ({
       set({ health: { ...get().health, running: true } });
       let report: SyncReport | null = null;
       try {
-        report = await syncHealthOnce(db, store, prefs);
+        report = await syncHealthOnce(db, store, prefs, undefined, toState((progress) => set({ health: { ...get().health, progress } })));
       } catch (e) {
         report = { ...mergeReports([]), failed: [{ op: 'read', error: (e as Error).message }] };
       }
@@ -277,3 +284,6 @@ export const useApp = create<AppState>((set, get) => ({
     if (get().prefs.notifications.enabled) void ensurePermission().then(() => get().syncReminders()).catch(() => undefined);
   },
 }));
+
+// the haptic events read this switch (ui/haptics.ts), so it follows the pref through load, change and deleteEverything
+useApp.subscribe((s) => setHapticsEnabled(s.prefs.haptics));

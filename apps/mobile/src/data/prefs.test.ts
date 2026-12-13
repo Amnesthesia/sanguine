@@ -17,9 +17,36 @@ describe('settings', () => {
 });
 
 describe('prefs', () => {
+  it('orders symptoms by use unless she chooses fixed (P8-57), and an older save gets the default', async () => {
+    const db = openTestDb();
+    await migrate(db);
+    expect(DEFAULT_PREFS.symptomOrder).toBe('used');
+    await setSetting(db, 'prefs', { theme: 'dark' });
+    expect((await loadPrefs(db)).symptomOrder).toBe('used');
+    await savePrefs(db, { ...DEFAULT_PREFS, symptomOrder: 'fixed' });
+    expect((await loadPrefs(db)).symptomOrder).toBe('fixed');
+  });
+  it('turns "Did you know?" on by default, and an older save gets it on (P8-55)', async () => {
+    const db = openTestDb();
+    await migrate(db);
+    expect(DEFAULT_PREFS.didYouKnow).toBe(true);
+    await setSetting(db, 'prefs', { theme: 'dark' });
+    expect((await loadPrefs(db)).didYouKnow).toBe(true);
+    await savePrefs(db, { ...DEFAULT_PREFS, didYouKnow: false });
+    expect((await loadPrefs(db)).didYouKnow).toBe(false);
+  });
   it('defaults to cycle-day numbers on and uncertain estimates off', () => {
     expect(DEFAULT_PREFS.calendarCycleDay).toBe(true);
     expect(DEFAULT_PREFS.showUncertainEstimates).toBe(false);
+  });
+  it('haptics are on by default, an old save gains the default and an explicit off is kept', async () => {
+    expect(DEFAULT_PREFS.haptics).toBe(true);
+    const db = openTestDb();
+    await migrate(db);
+    await setSetting(db, 'prefs', { theme: 'dark' });
+    expect((await loadPrefs(db)).haptics).toBe(true);
+    await savePrefs(db, { ...DEFAULT_PREFS, haptics: false });
+    expect((await loadPrefs(db)).haptics).toBe(false);
   });
   it('adds new defaults to old saved prefs and preserves explicit choices', async () => {
     const db = openTestDb();

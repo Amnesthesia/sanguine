@@ -54,10 +54,6 @@ name: Onboarding, five steps (adult, with last period and life state)
 - assertVisible:
     id: finish-hint
 - tapOn:
-    id: health-offer
-- assertVisible:
-    id: health-note
-- tapOn:
     id: consent
 - runFlow:
     when:
@@ -66,6 +62,14 @@ name: Onboarding, five steps (adult, with last period and life state)
     commands:
       - tapOn:
           id: consent-explicit
+# the import rows appear only after the acknowledgement (P8-51)
+- scrollUntilVisible:
+    element:
+      id: health-offer
+- tapOn:
+    id: health-offer
+- assertVisible:
+    id: health-note
 - assertNotVisible:
     id: finish-hint
 - tapOn:

@@ -15,7 +15,10 @@ import { CautionPanel } from '@/ui/CautionPanel';
 import { Chips } from '@/ui/Chips';
 import { Group, SwitchRow } from '@/ui/SettingsRow';
 import { SubScreen } from '@/ui/SubScreen';
+import { TidbitFooter } from '@/features/tidbits/TidbitFooter';
+import { StageProgress } from '@/ui/Progress';
 import { Text } from '@/ui/Text';
+import { useProgress } from '@/ui/useProgress';
 import { formatDayYear } from '@/ui/format';
 
 const COUNTS = ['3', '6', '12', 'all'] as const;
@@ -28,6 +31,7 @@ export default function ReportScreen() {
   const [count, setCount] = useState<(typeof COUNTS)[number]>('6');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string>();
+  const progress = useProgress();
   const set = (patch: Partial<ReportOptions>) => setO({ ...o, ...patch });
   const state = settings?.lifeStates.find((s) => s.kind !== 'none' && (s.until === undefined || s.until >= today));
   const age = profile.birthDate ? ageOn(profile.birthDate, today) : profile.birthYear ? Number(today.slice(0, 4)) - profile.birthYear : undefined;
@@ -39,14 +43,17 @@ export default function ReportScreen() {
     if (!history || !settings) return;
     setBusy(true);
     setMsg(undefined);
+    progress.reset();
     try {
+      progress.report('building');
       const html = buildReport({
         history, settings, flags: prediction?.flags ?? [], today,
         age, lifeStateKey: state && CHOICE_OF[state.kind] ? `settings.lifeState.options.${CHOICE_OF[state.kind]}` : undefined,
         engine: { version: ENGINE_VERSION, hash: ENGINE_BUILD_HASH.slice(0, 12) }, fertilityTools,
       }, { ...o, cycles: count === 'all' ? Number.MAX_SAFE_INTEGER : Number(count) }, (k, p) => String(t(k, p as never)));
-      await shareReportPdf(html);
-    } catch (e) { setMsg(`${t('report.failed')} ${(e as Error).message}`); } finally { setBusy(false); }
+      await shareReportPdf(html, progress.report);
+      progress.finish();
+    } catch (e) { progress.reset(); setMsg(`${t('report.failed')} ${(e as Error).message}`); } finally { setBusy(false); }
   }
   const heading = { variant: 'caption', color: 'textSecondary', accessibilityRole: 'header', style: { marginHorizontal: 4, fontWeight: '600' } } as const;
   return (
@@ -69,6 +76,7 @@ export default function ReportScreen() {
         </Group>
       </View>
       <Text variant="bodySmall" color="textSecondary" style={{ marginHorizontal: 4 }}>{t('report.alwaysIncluded')}</Text>
+      {progress.state ? <Card><StageProgress testID="report-progress" state={progress.state} complete={progress.complete} footer={<TidbitFooter salt="report" />} /></Card> : null}
       {msg ? <View testID="report-message" accessibilityLiveRegion="polite"><CautionPanel>{msg}</CautionPanel></View> : null}
       <Button testID="report-share" label={t('report.share')} disabled={busy || !history || !settings} onPress={() => void share()} />
     </SubScreen>

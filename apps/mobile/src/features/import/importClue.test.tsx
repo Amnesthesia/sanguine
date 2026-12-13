@@ -7,7 +7,9 @@ import { DEFAULT_PREFS } from '@/data/prefs';
 
 const app = vi.hoisted(() => ({ updatePrefs: vi.fn(), refresh: vi.fn() }));
 const pick = vi.hoisted(() => vi.fn());
-vi.mock('@/state/app', () => ({ useApp: () => ({ db: {}, store: {}, prefs: DEFAULT_PREFS, updatePrefs: app.updatePrefs, refresh: app.refresh }) }));
+// one object, as the real store keeps `db` stable across renders (a new `db` each render would rerun every effect that depends on it)
+const appState = vi.hoisted(() => ({ value: undefined as unknown }));
+vi.mock('@/state/app', () => ({ useApp: () => (appState.value ??= { db: {}, store: {}, prefs: DEFAULT_PREFS, updatePrefs: app.updatePrefs, refresh: app.refresh }) }));
 vi.mock('@/ui/SubScreen', () => ({ SubScreen: ({ children, testID }: { children: ReactNode; testID: string }) => <div data-testid={testID}>{children}</div> }));
 vi.mock('@/services/exportImport', () => ({ pickAndImport: (...a: unknown[]) => pick(...a) }));
 vi.mock('react-native-svg', () => ({ default: ({ children }: { children?: ReactNode }) => <svg role="presentation">{children}</svg>, Path: () => null, Circle: () => null, Rect: () => null }));

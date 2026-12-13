@@ -1,6 +1,7 @@
 // App-side driver of the health-adapter (PLAN.md §7.2): runs one sync pass per enabled type against the local database.
 import { emptyReport, type HealthType, type PlatformDriver, type SyncOptions, type SyncReport, syncType } from '@sanguine/health-adapter';
 import type { Database } from './database';
+import type { ProgressFn } from './progress';
 import { sqliteLinks } from './healthLinks';
 import { getSetting, setSetting } from './settings';
 import { storeSink } from './healthSink';
@@ -26,10 +27,10 @@ const WINDOW_KEY = 'health.syncedWindow';
  *  before the widening still arrive through the incremental feed. The widest window done is stored only when no read failed, so a failed backfill
  *  retries on the next pass. Nothing stored (an install from before this) counts as the narrowest window: one bounded, de-duplicated re-read.
  *  Returns null when the window is not wider than the stored one. */
-export async function backfillWidened(db: Database, store: EventStore, driver: PlatformDriver, types: HealthType[], window: HealthWindow, o: SyncOptions): Promise<SyncReport | null> {
+export async function backfillWidened(db: Database, store: EventStore, driver: PlatformDriver, types: HealthType[], window: HealthWindow, o: SyncOptions, onProgress?: ProgressFn): Promise<SyncReport | null> {
   const done = await getSetting<HealthWindow>(db, WINDOW_KEY, '30d');
   if (!isWider(window, done)) return null;
-  const report = await runHealthSync(db, store, driver, types, { ...o, backfill: true });
+  const report = await runHealthSync(db, store, driver, types, { ...o, backfill: true }, onProgress);
   if (!report.failed.some((f) => f.op === 'read')) await setSetting(db, WINDOW_KEY, window);
   return report;
 }
@@ -56,10 +57,14 @@ export function mergeReports(rs: SyncReport[]): SyncReport {
 export const activeHealthTypes = (p: { healthTypes: HealthType[]; sexLogging: boolean }): HealthType[] => p.healthTypes.filter((t) => t !== 'sex' || p.sexLogging);
 
 /** One pass over the enabled types. Appends go through one projection rebuild at the end. Never throws for a platform error: it is in `failed`. */
-export async function runHealthSync(db: Database, store: EventStore, driver: PlatformDriver, types: HealthType[], o: SyncOptions): Promise<SyncReport> {
+export async function runHealthSync(db: Database, store: EventStore, driver: PlatformDriver, types: HealthType[], o: SyncOptions, onProgress?: ProgressFn): Promise<SyncReport> {
   const links = sqliteLinks(db);
   const sink = storeSink(store);
   const reports: SyncReport[] = [];
-  await store.batch(async () => { for (const t of types) reports.push(await syncType(driver, links, sink, t, o)); });
+  await store.batch(async () => {
+    let done = 0;
+    for (const t of types) { onProgress?.('types', done++, types.length); reports.push(await syncType(driver, links, sink, t, o)); }
+    onProgress?.('estimates', types.length, types.length);
+  });
   return mergeReports(reports);
 }

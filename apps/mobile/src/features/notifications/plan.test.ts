@@ -1,7 +1,7 @@
 import { addDays, analyzeCycles, type DailyLog, diffDays, type EngineSettings, type History, type ISODate, predict } from '@sanguine/engine';
 import { describe, expect, it } from 'vitest';
 import { phaseOn } from '@/features/guidance/guidance';
-import { cleanText, DEFAULT_RULES, eventRange, isCheckInEvent, MAX_TEXT, planReminders, REMINDER_HOUR, reminderBody, type ReminderRule, reminderText } from './plan';
+import { cleanText, DEFAULT_RULES, eventRange, isCheckInEvent, MAX_TEXT, planReminders, REMINDER_CATEGORY, REMINDER_HOUR, reminderActionRoute, reminderActions, reminderBody, reminderCategory, type ReminderRule, reminderText } from './plan';
 
 const S: EngineSettings = { lifeStates: [], recencyLambda: 1, window: 12 };
 function hist(): History {
@@ -216,5 +216,38 @@ describe('usual-symptoms reminder (D-164)', () => {
     expect(reminderBody({ ...base, descriptive: false }, t)).toBe('notifications.discreetBody.phase');
     expect(isCheckInEvent('symptoms')).toBe(true);
     expect(isCheckInEvent('period')).toBe(false);
+  });
+});
+
+describe('period-start actions on the reminder (P8-48)', () => {
+  const plans = (descriptive: boolean) => planReminders(p, DEFAULT_RULES, { ...on, late: true, descriptive });
+  const period = (descriptive: boolean) => plans(descriptive).filter((x) => x.event === 'period');
+  it('only the reminder for the most likely day and the late reminder carry actions: "started today" is wrong a day or two before', () => {
+    expect(period(true).map((x) => [x.lo, reminderCategory(x) !== undefined])).toEqual([[3, false], [1, false], [0, true]]);
+    expect(reminderCategory(plans(true).find((x) => x.event === 'late') as never)).toBe(REMINDER_CATEGORY.descriptive);
+    expect(plans(true).filter((x) => x.event !== 'period' && x.event !== 'late').every((x) => reminderCategory(x) === undefined)).toBe(true);
+  });
+  it('details on: Started today and Not yet; details off (the default): one neutral Open that names no period', () => {
+    const t = (k: string) => ({ 'notifications.actions.startedToday': 'Started today', 'notifications.actions.notYet': 'Not yet', 'notifications.actions.open': 'Open' })[k] ?? k;
+    const on = reminderActions(true, t);
+    expect(on.map((a) => [a.identifier, a.buttonTitle, a.options.opensAppToForeground])).toEqual([['startedToday', 'Started today', true], ['notYet', 'Not yet', false]]);
+    const off = reminderActions(false, t);
+    expect(off.map((a) => [a.identifier, a.buttonTitle, a.options.opensAppToForeground])).toEqual([['open', 'Open', true]]);
+    expect(off).toHaveLength(1);
+    expect(reminderCategory(period(false).at(-1) as never)).toBe(REMINDER_CATEGORY.discreet);
+    expect(reminderCategory(period(true).at(-1) as never)).toBe(REMINDER_CATEGORY.descriptive);
+  });
+  it('category ids avoid the characters expo-notifications warns about', () => {
+    for (const id of Object.values(REMINDER_CATEGORY)) expect(id).not.toMatch(/[:-]/);
+  });
+  it('a response maps to a route: Started today opens Today, never logs; Open and a plain tap open the log sheet; Not yet does nothing', () => {
+    const DEFAULT = 'expo.modules.notifications.actions.DEFAULT';
+    expect(reminderActionRoute('startedToday', '/log')).toEqual({ pathname: '/today', params: { start: 'today' } });
+    expect(reminderActionRoute('open', '/log')).toEqual({ pathname: '/log' });
+    expect(reminderActionRoute(DEFAULT, '/log')).toEqual({ pathname: '/log' });
+    expect(reminderActionRoute('notYet', '/log')).toBeUndefined();
+    expect(reminderActionRoute(DEFAULT, '/elsewhere')).toBeUndefined(); // only the one known route is followed, whatever the data says
+    expect(reminderActionRoute('startedToday', undefined)).toBeUndefined();
+    expect(reminderActionRoute('somethingElse', '/log')).toBeUndefined();
   });
 });

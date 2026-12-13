@@ -1,0 +1,52 @@
+appId: ${APP_ID}
+name: Edit period - paint a whole period on the calendar in one drag, Done with one Undo, Cancel (P8-52). Written on a machine without a simulator; not run yet.
+---
+- runFlow:
+    file: _open.yaml
+    env:
+      LINK: ${LINKBASE}dev/seed?scenario=typical
+- extendedWaitUntil:
+    visible:
+      id: screen-today
+    timeout: 90000
+- tapOn: Calendar
+- extendedWaitUntil:
+    visible:
+      id: cal-edit-period
+    timeout: 10000
+# a month two back is wholly in the past, so no day of its grid is a future day
+- tapOn:
+    id: cal-prev
+- tapOn:
+    id: cal-prev
+- tapOn:
+    id: cal-edit-period
+- assertVisible:
+    id: cal-edit-bar
+- assertVisible: "Tap or drag across days to mark your period."
+- takeScreenshot: edit-period-mode
+# one drag along a week row paints every day it crosses (a row of the grid sits about 45% down the screen)
+- swipe:
+    start: 12%, 45%
+    end: 88%, 45%
+    duration: 700
+- takeScreenshot: edit-period-painted
+- tapOn:
+    id: cal-edit-cancel
+- assertNotVisible:
+    id: cal-edit-bar
+# the same drag again, kept this time: Done, the toast and its one Undo
+- tapOn:
+    id: cal-edit-period
+- swipe:
+    start: 12%, 45%
+    end: 88%, 45%
+    duration: 700
+- tapOn:
+    id: cal-edit-done
+- extendedWaitUntil:
+    visible: "Period updated"
+    timeout: 10000
+- takeScreenshot: edit-period-done
+- tapOn: Undo
+- assertNotVisible: "Period updated"

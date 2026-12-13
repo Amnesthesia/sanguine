@@ -13,6 +13,10 @@ import { useApp } from '@/state/app';
 import { useTheme } from '@/theme';
 import { Card } from '@/ui/Card';
 import { CautionPanel } from '@/ui/CautionPanel';
+import { TidbitFooter } from '@/features/tidbits/TidbitFooter';
+import { haptic } from '@/ui/haptics';
+import { StageProgress } from '@/ui/Progress';
+import { useProgress } from '@/ui/useProgress';
 import { Group, SettingsRow, SwitchRow } from '@/ui/SettingsRow';
 import { SubScreen } from '@/ui/SubScreen';
 import { Text } from '@/ui/Text';
@@ -32,6 +36,7 @@ export default function PrivacyScreen() {
   const router = useRouter();
   const { db, store, prefs, updatePrefs, deleteEverything } = useApp();
   const imp = useImport();
+  const exportProgress = useProgress();
   /** What the last export left to say: ready or an error. The import's own result is `imp.outcome`; either stays until the next action (a panel, not a toast). */
   const [msg, setMsg] = useState<string | undefined>();
   /** The refusal from the App lock switch, shown right under the switches she tapped (the panel above may be off-screen). */
@@ -45,7 +50,8 @@ export default function PrivacyScreen() {
     setBusy(what);
     setMsg(undefined);
     imp.reset();
-    try { setMsg(await fn()); } catch (e) { setMsg(`${t('settings.privacy.exportFailed')} ${(e as Error).message}`); } finally { setBusy(undefined); }
+    exportProgress.reset();
+    try { setMsg(await fn()); exportProgress.finish(); haptic('success'); } catch (e) { exportProgress.reset(); haptic('warn'); setMsg(`${t('settings.privacy.exportFailed')} ${(e as Error).message}`); } finally { setBusy(undefined); }
   }
   // Saved first: on Android the switch closes the app, so nothing after it is guaranteed to run. Reverted if it fails.
   async function switchIcon(on: boolean) {
@@ -57,19 +63,23 @@ export default function PrivacyScreen() {
     { text: t('common.cancel'), style: 'cancel' },
     { text: t('settings.privacy.deleteConfirmAction'), style: 'destructive', onPress: () => void deleteEverything().then(() => router.replace('/')) },
   ]);
-  const startImport = () => { setMsg(undefined); void imp.start(); };
+  const startImport = () => { setMsg(undefined); exportProgress.reset(); void imp.start(); };
   const o = imp.outcome;
   const shown = msg ?? (o?.kind === 'done' ? importText(t, o.parts) : o?.kind === 'failed' ? o.text : o?.kind === 'cannotOpen' ? `${t('settings.importClue.cannotOpen.title')}. ${t('settings.importClue.cannotOpen.body')}` : undefined);
   const busyAny = busy !== undefined || imp.busy;
+  // the wait she started, with its stage: an export or an import (P8-56)
+  const shownProgress = imp.progress ?? exportProgress.state;
+  const shownComplete = imp.progress ? imp.complete : exportProgress.complete;
   return (
     <SubScreen testID="screen-privacy" title={t('settings.privacy.title')}>
       <Card style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
         <Glyph name="lock" />
         <Text style={{ flex: 1 }}>{t('settings.privacy.intro')}</Text>
       </Card>
+      {shownProgress ? <Card><StageProgress testID="privacy-progress" state={shownProgress} complete={shownComplete} footer={<TidbitFooter salt="privacy" />} /></Card> : null}
       {shown ? <View testID="privacy-message" accessibilityLiveRegion="polite"><CautionPanel>{shown}</CautionPanel></View> : null}
       <Group>
-        <SettingsRow testID="privacy-export" title={t('settings.privacy.export')} description={busy === 'export' ? t('settings.privacy.exportBusy') : t('settings.privacy.exportDesc')} disabled={busyAny} right={<Glyph name="export" />} onPress={() => db && store && void run('export', async () => { await shareExport(db, store); return t('settings.privacy.exportDone'); })} />
+        <SettingsRow testID="privacy-export" title={t('settings.privacy.export')} description={busy === 'export' ? t('settings.privacy.exportBusy') : t('settings.privacy.exportDesc')} disabled={busyAny} right={<Glyph name="export" />} onPress={() => db && store && void run('export', async () => { await shareExport(db, store, exportProgress.report); return t('settings.privacy.exportDone'); })} />
         <SettingsRow testID="privacy-import" title={t('settings.privacy.import')} description={t('settings.privacy.importDesc')} disabled={busyAny} right={<Glyph name="import" />} onPress={startImport} />
         <SettingsRow testID="privacy-import-clue" title={t('settings.importClue.row')} description={t('settings.importClue.rowDesc')} onPress={() => router.push('/settings/import-clue' as never)} last />
       </Group>

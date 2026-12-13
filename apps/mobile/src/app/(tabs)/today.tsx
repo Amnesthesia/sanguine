@@ -1,3 +1,5 @@
+import { ChangedLine } from '@/features/estimate/ChangedLine';
+import { LearningStage } from '@/features/estimate/LearningStage';
 import { dayEvents, type DayEvent, energyDays } from '@/features/logging/actions';
 import { LoggedEntries } from '@/features/logging/LoggedEntries';
 import { visibleEntries } from '@/features/logging/removeEntry';
@@ -17,6 +19,10 @@ import { EstimateCard, FlagCard, HeadlineCard, HeroCard, HeroWash, PausedRing, R
 import { thisCycleHref } from '@/features/insights/ThisCycle';
 import { ovulationDrawable, shownFertileDays } from '@/features/today/fertileShown';
 import { useDevScroll } from '@/features/dev/devParams';
+import { TidbitCard } from '@/features/tidbits/TidbitCard';
+import { PeriodCheckCards } from '@/features/today/PeriodCards';
+import { TodayRecap } from '@/features/recap/TodayRecap';
+import { YearCard } from '@/features/year/YearCard';
 import { QuickLogRow } from '@/features/today/QuickLogRow';
 import { buildToday, SHOW_OVULATION_ESTIMATE } from '@/features/today/todayModel';
 import { dueRangeText, pregnancyModel } from '@/features/today/pregnancyModel';
@@ -154,12 +160,16 @@ export default function TodayScreen() {
       <Text variant="caption" color="textOnGlass" style={{ marginTop: -16 }} testID="today-date" accessibilityElementsHidden importantForAccessibility="no">{shortDate}</Text>{/* hidden from screen readers: the quick-log pill carries the same date */}
       {paused ? <PausedRing /> : <CycleDial model={dial} centre={centre} />}
       {dial.arcs.some((a) => a.kind === 'fertile') ? <Text variant="caption" color="textOnGlass" style={{ textAlign: 'center', marginTop: -8 }} testID="today-legend">{t('today.legend')}</Text> : null}
+      {paused ? null : <LearningStage prediction={prediction} hasCycles={(history?.cycles.length ?? 0) > 0} />}
       {nextAsHero ? null : <HeadlineCard headline={msg(model.headline)} {...(model.subtitle ? { subtitle: msg(model.subtitle) } : {})} />}
+      <TodayRecap records={records} />
       {entries.length ? (
         <View testID="today-logs" accessibilityRole="list" accessibilityLabel={t('today.logsToday')}>
           <LoggedEntries entries={entries} onChanged={saved} />
         </View>
       ) : null}
+      <PeriodCheckCards prediction={prediction} history={history} settings={settings} records={records} today={today} todayFlow={todayFlow} onSaved={saved} />
+      <YearCard />
       {pregnantSince ? (
         <HeroCard testID="pregnancy-card">
           {pregnancy ? (<>
@@ -197,7 +207,9 @@ export default function TodayScreen() {
           ? <RangeCard testID="next-period-card" title={msg(model.headline)} {...(model.subtitle ? { line: msg(model.subtitle) } : {})} confidence={next.confidence} />
           : <RangeCard testID="next-period-card" title={t('today.nextPeriodLikely')} line={formatRange(next.i80.lo, next.i80.hi)} confidence={next.confidence} />
       ) : null}
+      {!paused && next ? <ChangedLine showOvulation={showEstimate} /> : null}
       {model.estimate ? <View {...anchor('estimates')}><EstimateCard m={model.estimate} /></View> : null}
+      <TidbitCard phase={guide?.phase} teen={eff.teen} />
       {shownFlags.slice(0, 1).map((f) => <FlagCard key={f.code} f={f} onMute={(c) => void muteFlag(c)} />)}
       {guide ? (
         <View style={{ gap: 12 }} {...anchor('guidance')}>

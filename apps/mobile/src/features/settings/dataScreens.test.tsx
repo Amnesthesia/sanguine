@@ -11,6 +11,7 @@ import { project } from '@/data/project';
 
 const app = vi.hoisted(() => ({ state: {} as Record<string, unknown> }));
 const toast = vi.hoisted(() => vi.fn());
+const hap = vi.hoisted(() => vi.fn());
 const svc = vi.hoisted(() => ({
   health: { driver: {} as object | null, request: vi.fn() },
   io: { share: vi.fn(), pick: vi.fn() },
@@ -22,6 +23,7 @@ vi.mock('@/state/app', () => ({ useApp: () => app.state }));
 vi.mock('expo-router', () => ({ useRouter: () => ({ push: vi.fn(), back: vi.fn(), replace: vi.fn() }), useLocalSearchParams: () => ({}) }));
 vi.mock('@/ui/SubScreen', () => ({ SubScreen: ({ children, testID, below }: { children: ReactNode; testID: string; below?: ReactNode }) => <div data-testid={testID}>{below}{children}</div> }));
 vi.mock('@/ui/Toast', () => ({ showToast: toast }));
+vi.mock('@/ui/haptics', () => ({ haptic: hap, setHapticsEnabled: vi.fn() }));
 vi.mock('@/ui/Segmented', () => ({ Segmented: ({ options, onChange }: { options: Array<{ value: string; label: string }>; onChange: (v: string) => void }) => <div>{options.map((o) => <button key={o.value} type="button" onClick={() => onChange(o.value)}>{o.label}</button>)}</div> }));
 vi.mock('react-native-svg', () => ({ default: ({ children }: { children?: ReactNode }) => <svg role="presentation"><title>icon</title>{children}</svg>, Path: ({ d }: { d?: string }) => <path d={d} />, Circle: () => null, Rect: () => null }));
 vi.mock('@/services/health', () => ({ getHealthDriver: async () => svc.health.driver, healthPlatformName: () => 'Apple Health', requestHealthAccess: (...a: unknown[]) => svc.health.request(...a) }));
@@ -77,7 +79,7 @@ const setup = (prefs: Partial<Prefs> = {}, extra: Record<string, unknown> = {}, 
 /** react-native-web draws a Switch as a role=switch wrapper around the input: take the first match. */
 const switchNamed = (name: string) => { const el = screen.queryAllByRole('switch', { name })[0]; return el?.querySelector('input') ?? el; };
 const hasCaution = (testID: string) => within(screen.getByTestId(testID)).queryByText('ⓘ') !== null;
-beforeEach(() => { update.mockClear(); toast.mockClear(); svc.health.driver = {}; svc.cloud.store = null; svc.consent.at = '2026-09-05T01:00:00Z'; setup(); });
+beforeEach(() => { update.mockClear(); toast.mockClear(); hap.mockClear(); svc.health.driver = {}; svc.cloud.store = null; svc.consent.at = '2026-09-05T01:00:00Z'; setup(); });
 afterEach(cleanup);
 
 describe('health sync', () => {
@@ -171,6 +173,7 @@ describe('privacy and data', () => {
     fireEvent.click(screen.getByTestId('privacy-export'));
     await waitFor(() => expect(screen.getByTestId('privacy-message').textContent).toContain('The export could not be made. disk full'));
     expect(hasCaution('privacy-message')).toBe(true);
+    expect(hap).toHaveBeenCalledWith('warn');
   });
   it('shows "Preparing…" and disables the export row while it runs', async () => {
     let done: () => void = () => {};
@@ -192,6 +195,15 @@ describe('privacy and data', () => {
     expect(text).toContain('Not everything could be imported: row 3: bad date');
     expect(hasCaution('privacy-message')).toBe(true);
     expect(toast).not.toHaveBeenCalled();
+    expect(hap).toHaveBeenCalledWith('success');
+    expect(hap).not.toHaveBeenCalledWith('warn');
+  });
+  it('ticks a warning when an import fails (P8-55, D-171)', async () => {
+    svc.io.pick.mockRejectedValueOnce(new Error('bad file'));
+    render(<PrivacyScreen />);
+    fireEvent.click(screen.getByTestId('privacy-import'));
+    await waitFor(() => expect(hap).toHaveBeenCalledWith('warn'));
+    expect(hap).not.toHaveBeenCalledWith('success');
   });
   it('refuses the app lock without a screen lock and says why in a panel under the switches, not at the top of the screen', async () => {
     svc.lock.has.mockResolvedValueOnce(false);
@@ -267,15 +279,16 @@ describe('encrypted backup', () => {
   });
   const typePass = (v = 'correct horse') => fireEvent.change(screen.getByTestId('backup-pass'), { target: { value: v } });
   const restoreTab = () => fireEvent.click(screen.getByText('Restore'));
-  it('shows "Encrypting… n%" in a panel while the backup is made', async () => {
+  it('shows a progress bar with the stage and its value while the backup is made (P8-56)', async () => {
     vi.mocked(getOrCreateDeviceSecret).mockResolvedValue({ secret: new Uint8Array(32), created: false } as never);
-    vi.mocked(createBackup).mockImplementationOnce((async (_d: unknown, _s: unknown, o: { onProgress: (f: number) => void }) => { o.onProgress(0.5); return new Promise(() => {}); }) as never);
+    vi.mocked(createBackup).mockImplementationOnce((async (_d: unknown, _s: unknown, o: { onProgress: (f: number) => void; onStage: (s: string, d?: number, t?: number) => void }) => { o.onProgress(0.5); o.onStage('deriving', 50, 100); return new Promise(() => {}); }) as never);
     render(<BackupScreen />);
     typePass();
     fireEvent.change(screen.getByTestId('backup-pass2'), { target: { value: 'correct horse' } });
     fireEvent.click(screen.getByTestId('backup-create'));
-    await waitFor(() => expect(screen.getByTestId('backup-progress').textContent).toContain('Encrypting… 50%'));
-    expect(hasCaution('backup-progress')).toBe(true);
+    await waitFor(() => expect(screen.getByTestId('backup-progress-label').textContent).toBe('Deriving your key'));
+    await waitFor(() => expect(screen.getByTestId('tidbit-backup')).toBeTruthy()); // a "Did you know?" line under the bar (P8-55)
+    expect(screen.getByRole('progressbar', { name: 'Deriving your key' }).getAttribute('aria-valuenow')).toBe('50');
   });
   it('keeps "Imported n records." after a restore in a panel that stays, not a toast', async () => {
     vi.mocked(getDeviceSecret).mockResolvedValue(new Uint8Array(32));
@@ -287,6 +300,7 @@ describe('encrypted backup', () => {
     fireEvent.click(screen.getByTestId('backup-restore'));
     await waitFor(() => expect(screen.getByTestId('backup-message').textContent).toContain('Imported 3 records.'));
     expect(toast).not.toHaveBeenCalled();
+    expect(hap).toHaveBeenCalledWith('success');
   });
   it('explains a bad recovery code, a missing key and a wrong passphrase in the panel', async () => {
     vi.mocked(pickBackupBytes).mockResolvedValue(new Uint8Array(1));
@@ -336,6 +350,7 @@ describe('encrypted backup', () => {
     fireEvent.click(screen.getByTestId('cloud-upload-now'));
     await waitFor(() => expect(screen.getByTestId('backup-message').textContent).toContain('Could not reach iCloud Drive.'));
     expect(hasCaution('backup-message')).toBe(true);
+    expect(hap).toHaveBeenCalledWith('warn');
   });
   it('asks for the passphrase before restoring from the cloud copy', async () => {
     svc.cloud.store = { get: vi.fn() };

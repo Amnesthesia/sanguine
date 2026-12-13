@@ -10,6 +10,8 @@ import { useTheme } from '@/theme';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { SubScreen } from '@/ui/SubScreen';
+import { TidbitFooter } from '@/features/tidbits/TidbitFooter';
+import { StageProgress } from '@/ui/Progress';
 import { Text } from '@/ui/Text';
 
 const hidden = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
@@ -121,6 +123,7 @@ export default function ImportClueScreen() {
       </Step>
       <Step n={4} title={t('settings.importClue.step4.title')}>
         <Text>{t('settings.importClue.step4.body')}</Text>
+        {imp.progress ? <StageProgress testID="import-clue-progress" state={imp.progress} complete={imp.complete} footer={<TidbitFooter salt="import-clue" />} /> : null}
         <Button testID="import-clue-choose" label={t('settings.importClue.step4.button')} disabled={imp.busy || !imp.ready} onPress={choose} />
         <Text variant="bodySmall" color="textSecondary">{t('settings.importClue.step4.ownEntries')}</Text>
       </Step>

@@ -12,6 +12,8 @@ export default defineConfig({
       ...['engine', 'crypto', 'ui-tokens', 'health-adapter'].map((n) => ({ find: new RegExp(`^@sanguine/${n}$`), replacement: pkg(n) })),
       // component tests render React Native primitives through react-native-web in jsdom
       { find: /^react-native$/, replacement: 'react-native-web' },
+      // reanimated needs the native runtime; component tests use a stand-in whose animations finish at once (src/test/reanimated.tsx)
+      { find: /^react-native-reanimated$/, replacement: fileURLToPath(new URL('./apps/mobile/src/test/reanimated.tsx', import.meta.url)) },
     ],
   },
   esbuild: { jsx: 'automatic' },

@@ -9,7 +9,7 @@ import { swipeMonthDelta } from './calendarModel';
  * out and the new month slides in from the other side (a cross-fade under Reduce Motion). The pan only claims
  * mostly-horizontal drags, so the screen still scrolls vertically and a tap still selects a day.
  */
-export function SwipeMonth({ month, onSwipe, children }: { month: string; onSwipe: (delta: -1 | 1) => void; children: ReactNode }) {
+export function SwipeMonth({ month, onSwipe, disabled = false, children }: { month: string; onSwipe: (delta: -1 | 1) => void; /** Edit period (P8-52): a horizontal drag paints days, so the swipe is off. */ disabled?: boolean; children: ReactNode }) {
   const reduce = useReducedMotion();
   const width = useSharedValue(0);
   const x = useSharedValue(0);
@@ -32,6 +32,7 @@ export function SwipeMonth({ month, onSwipe, children }: { month: string; onSwip
   }, [month, reduce, x, opacity, width]);
 
   const pan = Gesture.Pan()
+    .enabled(!disabled)
     .activeOffsetX([-15, 15])
     .failOffsetY([-12, 12])
     .onUpdate((e) => {

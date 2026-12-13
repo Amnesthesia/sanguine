@@ -1,0 +1,77 @@
+appId: ${APP_ID}
+name: Year in review - Today card, the pages, Not now, the Insights entry (P8-59). Written on a machine without a simulator; not run yet.
+---
+# the seed forces the card outside December and January (yearReview=1, dev only)
+- runFlow:
+    file: _open.yaml
+    env:
+      LINK: ${LINKBASE}dev/seed?scenario=yearReview&yearReview=1
+- extendedWaitUntil:
+    visible:
+      id: screen-today
+    timeout: 90000
+- extendedWaitUntil:
+    visible:
+      id: year-card
+    timeout: 15000
+- takeScreenshot: year-today-card
+- tapOn:
+    id: year-open
+- extendedWaitUntil:
+    visible:
+      id: screen-year
+    timeout: 10000
+# page 1: the number of cycles; then length, period length, estimates, symptoms by the page button
+- assertVisible:
+    id: year-page-cycles
+- takeScreenshot: year-page-cycles
+- tapOn:
+    id: year-next
+- assertVisible:
+    id: year-page-length
+- takeScreenshot: year-page-length
+- tapOn:
+    id: year-next
+- assertVisible:
+    id: year-page-period
+- tapOn:
+    id: year-next
+- assertVisible:
+    id: year-page-accuracy
+- tapOn:
+    id: year-next
+- assertVisible:
+    id: year-page-symptoms
+- assertVisible: "Cramps.*"
+- takeScreenshot: year-page-symptoms
+- tapOn:
+    id: year-next
+- assertVisible:
+    id: year-page-energy
+- takeScreenshot: year-page-energy
+# the last page: Next is disabled; Previous goes back
+- tapOn:
+    id: year-prev
+- assertVisible:
+    id: year-page-symptoms
+- tapOn:
+    id: year-back
+- extendedWaitUntil:
+    visible:
+      id: year-card
+    timeout: 10000
+# Not now hides the card for the year
+- tapOn:
+    id: year-dismiss
+- assertNotVisible:
+    id: year-card
+# the permanent entry in Insights opens the same pages
+- tapOn: Insights
+- extendedWaitUntil:
+    visible:
+      id: year-entry
+    timeout: 10000
+- tapOn:
+    id: year-entry-open
+- assertVisible:
+    id: year-page-cycles

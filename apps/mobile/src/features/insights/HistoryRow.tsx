@@ -32,7 +32,9 @@ export function HistoryRow({ r, estimates, onOpen, onInclude, actions }: { r: Ro
   const { t: tr } = useTranslation();
   const title = [r.start, r.lengthDays ? tr('insights.lengthDays', { n: r.lengthDays }) : tr('insights.dayN', { day: r.dayOfCycle })].join(' · ');
   const ov = ovulationWords(r.ovulation, estimates, tr);
-  const detail = [r.bleedDays ? tr('insights.bleedDays', { n: r.bleedDays }) : null, ov?.line, ov?.basis].filter(Boolean).join(' · ');
+  // D-167: a closed period logged on its first day only says so instead of "1 bleed days"
+  const bleed = r.bleedDays ? tr('insights.bleedDays', { n: r.bleedDays }) : r.bleedEndUnknown && !r.current ? tr('insights.bleedEndUnknown') : null;
+  const detail = [bleed, ov?.line, ov?.basis].filter(Boolean).join(' · ');
   const status = r.current ? tr('insights.current') : tr(`insights.quality.${r.quality}`);
   const muted = r.current || r.quality === 'valid';
   return (

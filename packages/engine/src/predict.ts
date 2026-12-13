@@ -22,7 +22,10 @@ const DEFAULT_BLEED_DAYS = 5;
 const OVULATORY_HALF_WINDOW_DAYS = 1;
 const RANK: Record<Confidence, number> = { none: 0, low: 1, medium: 2, high: 3 };
 // next-period confidence (D-020)
-const NEXT_HIGH_MIN_CYCLES = 6;
+/** Valid cycles needed before the next-period confidence can rise above low (D-020); the UI's "learning" stage reads it (P8-50). */
+export const NEXT_MEDIUM_MIN_CYCLES = 2;
+/** Valid cycles needed before it can reach high; the UI's "getting sharper" stage ends here (P8-50). */
+export const NEXT_HIGH_MIN_CYCLES = 6;
 const NEXT_HIGH_MAX_HALFWIDTH = 3;
 const NEXT_MEDIUM_MAX_HALFWIDTH = 5;
 
@@ -109,7 +112,7 @@ export function predict(history: History, settings: EngineSettings, today: ISODa
   const on = (d: number): ISODate => addDays(start, d);
   const halfWidth = (hi80 - lo80) / 2;
   const nextConfidence: Confidence =
-    n < 2 || halfWidth > NEXT_MEDIUM_MAX_HALFWIDTH ? 'low'
+    n < NEXT_MEDIUM_MIN_CYCLES || halfWidth > NEXT_MEDIUM_MAX_HALFWIDTH ? 'low'
       : n >= NEXT_HIGH_MIN_CYCLES && halfWidth <= NEXT_HIGH_MAX_HALFWIDTH ? 'high' : 'medium';
   const nextPeriod: NonNullable<Prediction['nextPeriod']> = {
     point: on(post.m), i80: { lo: on(lo80), hi: on(hi80) }, i95: { lo: on(lo95), hi: on(hi95) },

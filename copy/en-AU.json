@@ -101,7 +101,22 @@
       "consentExplicit": "I agree that Sanguine stores my health information on this phone, as described above.",
       "backupHint": "You can set up an encrypted backup in Settings, under Privacy and data.",
       "finishHint": "Tick the box above to finish.",
-      "finishHintBoth": "Tick both boxes above to finish."
+      "finishHintBoth": "Tick both boxes above to finish.",
+      "fromApp": {
+        "title": "Coming from another app?",
+        "body": "Bring your history across and your first estimate is ready straight away. Nothing is read until you choose a file.",
+        "clue": { "title": "Clue", "desc": "A four-step guide to bring your history across." },
+        "naturalCycles": { "title": "Natural Cycles", "desc": "Choose its daily-entries export (.xlsx or .csv)." },
+        "drip": { "title": "drip", "desc": "Choose its CSV export." },
+        "sanguine": { "title": "A Sanguine backup or export", "desc": "Choose a .zip made by Sanguine." },
+        "csv": { "title": "A list of period start dates", "desc": "A CSV file with one date on each row." },
+        "clueNote": "The Clue guide opens when you finish.",
+        "busy": "Importing…",
+        "ready": "Your first estimate is ready",
+        "readyBody": "It will get closer as you log more. You can finish setup now.",
+        "noPeriods": "No period dates came in",
+        "noPeriodsBody": "Your answer about your last period is kept. You can try another file, or finish setup now."
+      }
     },
     "teenNote": "Some features are hidden by default for under 18s. You can change this in Settings."
   },
@@ -129,6 +144,45 @@
       "lineBefore": "In {hits} of your last {cycles} cycles you logged {name} about {days} days before your period.",
       "upcoming": "Coming up from {date}: around then in past cycles you often logged {names}.",
       "caption": "From your own logs, counting the cycles in which you logged symptoms. It does not change any estimate."
+    },
+    "checkIn": {
+      "title": "Day {day} of your period. Still bleeding?",
+      "usual": "usual",
+      "usualA11y": "{flow}, your usual flow on this day",
+      "stopped": "Stopped",
+      "stoppedA11y": "Stopped, no bleeding today",
+      "yesterday": "And yesterday?",
+      "yesterdayA11y": "Fill in yesterday and any days since your last log",
+      "logged": "Logged {flow} flow for today",
+      "loggedStopped": "Marked as stopped today"
+    },
+    "periodStart": {
+      "title": "Has your period started?",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "notYet": "Not yet",
+      "flowToday": "How is your flow today?",
+      "flowYesterday": "How was your flow yesterday?",
+      "logged": "Period start logged for {date}"
+    },
+    "catchUp": {
+      "title": "Fill in the rest of your period?",
+      "body": "Your period usually lasts {n} days. Fill in {range}?",
+      "bodyFew_one": "{n} day of this period is logged. Fill in {range}?",
+      "bodyFew_other": "{n} days of this period are logged. Fill in {range}?",
+      "review": "Review the days",
+      "notNow": "Not now",
+      "sheetTitle": "Fill in your period",
+      "sheetIntro": "Switch off the days without bleeding. Nothing is saved until you tap Save.",
+      "include": "Include {date}",
+      "preview": "What your calendar will show",
+      "save": "Save these days",
+      "saveA11y": "Save {n} days, with the flow shown for each",
+      "justN_one": "It was just {n} day",
+      "justN_other": "It was just {n} days",
+      "saved": "Filled in {range}",
+      "justSaved": "Marked as ending on {date}",
+      "none": "There are no days left to fill in."
     },
     "periodEndsLikely": "Period likely ends",
     "nextPeriodLikely": "Next period likely",
@@ -352,10 +406,19 @@
     "nextMonth": "Next month",
     "today": "Today",
     "goToday": "Go to today",
+    "editPeriod": {
+      "button": "Edit period",
+      "hint": "Tap or drag across days to mark your period.",
+      "dayOn": "{date}, period day",
+      "dayOff": "{date}, not a period day",
+      "dayFuture": "{date}, a future day, cannot be edited",
+      "saved": "Period updated"
+    },
     "moonNote": "Moon phases are shown because your recent cycles have been close to a lunar month (29.5 days). The moon does not change any estimate.",
     "legend": {
       "cycleDay": "Day of cycle",
       "period": "Period",
+      "periodRest": "Probably still bleeding · estimate",
       "predicted": "Period, estimate",
       "predicted95": "Period, wider range",
       "fertile": "Fertile window, estimate",
@@ -364,7 +427,7 @@
       "other": "Other log",
       "moon": "Moon phase"
     },
-    "legendRule": "Solid is logged. Dashed, dotted or glowing is an estimate.",
+    "legendRule": "Solid is logged. Half-filled, dashed, dotted or glowing is an estimate.",
     "sheet": {
       "open": "Open the day sheet",
       "showDetails": "More",
@@ -372,6 +435,8 @@
       "hideDetailsA11y": "Hide the details",
       "closeA11y": "Close the day sheet",
       "logRound": "Log",
+      "fillIn": "Fill in to here",
+      "fillInA11y": "Fill in the days from your last logged day to {date}",
       "openDay": "Open day",
       "openDayA11y": "Open the full day screen"
     },
@@ -387,7 +452,7 @@
       "ovulation": "ovulation estimate",
       "logged": "something logged",
       "symptoms": "symptoms logged",
-      "periodEstimate": "estimated period day",
+      "periodRest": "probably still your period, estimate",
       "periodEstimateEdge": "possible period day, estimate",
       "titleHint": "Swipe up or down to change the month. Double-tap to go to today."
     },
@@ -440,6 +505,7 @@
     "colStart": "Start",
     "colLength": "Length (days)",
     "colBleed": "Bleeding days",
+    "endUnknown": "End not logged",
     "colHeaviest": "Heaviest flow",
     "colTemps": "Temperatures logged",
     "colOvulation": "Ovulation estimate",
@@ -473,6 +539,38 @@
     "alwaysIncluded": "Always in the PDF: the cycle table and chart, your age, the life state you set, and the estimate engine version.",
     "share": "Make and share the PDF",
     "failed": "The PDF could not be made."
+  },
+  "recap": {
+    "title": "How your last cycle went",
+    "span": "{from} to {to}",
+    "lengthWithin": "{n} days, within your usual {lo}\u2013{hi}.",
+    "lengthLonger": "{n} days, longer than your usual {lo}\u2013{hi}.",
+    "lengthShorter": "{n} days, shorter than your usual {lo}\u2013{hi}.",
+    "lengthPlain": "{n} days.",
+    "setAside": "This cycle is left out of your estimates ({quality}).",
+    "accuracyInside": "Your period started inside the range Sanguine showed ({range}).",
+    "accuracyAfter_one": "Your period started {n} day after the range Sanguine showed ({range}).",
+    "accuracyAfter_other": "Your period started {n} days after the range Sanguine showed ({range}).",
+    "accuracyBefore_one": "Your period started {n} day before the range Sanguine showed ({range}).",
+    "accuracyBefore_other": "Your period started {n} days before the range Sanguine showed ({range}).",
+    "bleedLabel": "Period",
+    "bleedDays_one": "{n} day",
+    "bleedDays_other": "{n} days",
+    "bleedUnknown": "End not logged",
+    "symptomsTitle": "What you logged most",
+    "symptomSpread": "{name}: logged on {n} days, mostly on days {from} to {to}",
+    "symptomOne": "{name}: logged on day {from}",
+    "symptomsNote": "From your own logs. It does not change any estimate.",
+    "energyTitle": "Your energy",
+    "energyA11y": "Energy you logged on {n} days, between {lo} and {hi} out of 5",
+    "energyAxis": "Cycle days 1 to {n}",
+    "rangeDown": "Your next range is {now} days wide, down from {before}.",
+    "rangeUp": "Your next range is {now} days wide, up from {before}.",
+    "rangeSame": "Your next range is {now} days wide, the same as before.",
+    "dismiss": "Dismiss",
+    "dismissA11y": "Dismiss the cycle recap",
+    "open": "See this cycle",
+    "openA11y": "Open the cycle from {date}"
   },
   "insights": {
     "energy": {
@@ -522,6 +620,7 @@
     "row": "{start} · {length} days · {bleed} bleed days",
     "lengthDays": "{n} days",
     "bleedDays": "{n} bleed days",
+    "bleedEndUnknown": "Period end not logged",
     "ovulation": {
       "uncertain": "Ovulation estimate uncertain",
       "pastUncertain": "Ovulation estimate uncertain: could have fallen {range}"
@@ -570,6 +669,30 @@
     "needTwo": "Insights appear after two complete cycles.",
     "excludedByYou": "excluded by you",
     "includeLabel": "Include the cycle starting {date} in your estimates",
+    "stack": {
+      "list": "List",
+      "stacked": "Stacked",
+      "viewLabel": "History view",
+      "alignLabel": "Line the cycles up",
+      "alignStart": "Align by start",
+      "alignNext": "Align by next period",
+      "symptomsLabel": "Symptoms to show (up to three)",
+      "noSymptoms": "Symptoms you log will show here.",
+      "axisStart": "Cycle day",
+      "axisNext": "Days before the next period",
+      "legendPeriod": "Period day",
+      "legendSpotting": "Spotting",
+      "legendEnergy": "Energy",
+      "more": "+{n}",
+      "chartLabel": "Your cycles, one row each, newest first",
+      "openNote": "The cycle you are in has no next period yet, so it is not shown here.",
+      "rowCycle": "Cycle starting {date}, {n} days",
+      "rowOpen": "Cycle starting {date}, day {n} so far",
+      "rowHidden": "{n} days past the edge of the chart",
+      "rowSymptom": "{name} on days {days}",
+      "rowSetAside": "left out of estimates: {quality}",
+      "rowEnergy": "energy logged on {n} days"
+    },
     "lengthSummary": {
       "range": "{min}\u2013{max} days",
       "lengths": "{list} days \u00b7 {spread}-day spread.",
@@ -599,6 +722,7 @@
       "title": "Cycle",
       "length": "Length",
       "bleed": "Bleeding",
+      "endUnknown": "end not logged",
       "started": "Started {date}",
       "ended": "Last bleeding day {date}",
       "quality": "Status",
@@ -1004,6 +1128,10 @@
       "themeSystem": "Match system",
       "themeLight": "Light",
       "themeDark": "Dark",
+      "haptics": "Haptics",
+      "hapticsDesc": "A small tap when you choose, save or remove something. Your phone's own setting still applies.",
+      "didYouKnow": "Did you know?",
+      "didYouKnowDesc": "A short, sourced fact on Today and while something loads. English only for now.",
       "motionNote": "Reduced motion follows your phone's setting.",
       "cycleDay": "Cycle day on calendar",
       "cycleDayDesc": "Show the day of your cycle above each date.",
@@ -1026,7 +1154,11 @@
       "ovulationEstimateDesc": "Turn off to hide ovulation and fertile window estimates.",
       "teenLocked": "Hidden by default for under 18s. You can turn it on here.",
       "uncertainEstimates": "Show uncertain estimates",
-      "uncertainEstimatesDesc": "Draw ovulation and fertile estimates even when your data is too irregular for a confident range. They are marked uncertain."
+      "uncertainEstimatesDesc": "Draw ovulation and fertile estimates even when your data is too irregular for a confident range. They are marked uncertain.",
+      "symptomOrder": "Order of symptoms",
+      "symptomOrderUsed": "Most used first",
+      "symptomOrderFixed": "Fixed",
+      "symptomOrderDesc": "Most used first puts the symptoms you logged most in the last 90 days at the top when the log opens. It is worked out once when the log opens, so nothing moves while you use it."
     },
     "about": {
       "title": "About",
@@ -1057,6 +1189,7 @@
     "channel": "Reminders",
     "defaultTitle": "Sanguine",
     "defaultBody": "A reminder",
+    "actions": { "startedToday": "Started today", "notYet": "Not yet", "open": "Open" },
     "discreetBody": { "phase": "How are you feeling today?" },
     "periodTitle": "Sanguine",
     "periodBody": "Period likely in {lo}–{hi} days",
@@ -1421,5 +1554,104 @@
     "estimate": "ESTIMATE",
     "remove": "Remove: {label}",
     "source": "Source {n}"
+  },
+  "estimateChange": {
+    "what": {
+      "next": "Next period now {after} (was {before}).",
+      "end": "This period now likely ends {after} (was {before}).",
+      "ovulation": "Ovulation estimate now {after} (was {before})."
+    },
+    "reason": {
+      "cycleClosed": "a cycle closed at {days} days",
+      "narrowed": "your range narrowed from {from} to {to} days",
+      "setAside": "a cycle was set aside as {quality}",
+      "lifeState": "your life state changed",
+      "ovulation_bbt": "your temperature readings now place ovulation",
+      "ovulation_lh": "your LH tests now place ovulation",
+      "ovulation_other": "your logs now place ovulation",
+      "imported_one": "{count} cycle was imported",
+      "imported_other": "{count} cycles were imported",
+      "fallback": "your recent logs changed the estimate"
+    },
+    "line": "Changed {date}: {reason}.",
+    "lineA11y": "{what} Changed {date}: {reason}."
+  },
+  "learning": {
+    "learning": "Learning your cycle · {n} of {of} cycles",
+    "sharper": "Getting sharper · {n} of {of} cycles",
+    "hint": "Estimates get sharper as you log."
+  },
+  "year": {
+    "title": "Your {year} in Sanguine",
+    "screenTitle": "Your {year}",
+    "cardBody": "A look back at your year, from your own logs.",
+    "entryBody": "A look back at the year, from your own logs.",
+    "open": "See your {year}",
+    "openA11y": "Open your {year} in Sanguine",
+    "dismiss": "Not now",
+    "dismissA11y": "Hide your {year} in Sanguine from Today",
+    "pagesA11y": "Your {year} in Sanguine, {total} pages. Swipe sideways, or use the page buttons.",
+    "pageOf": "Page {n} of {total}",
+    "prev": "Previous page",
+    "next": "Next page",
+    "empty": "Nothing logged in {year} yet.",
+    "cycles_one": "{n} cycle in {year}",
+    "cycles_other": "{n} cycles in {year}",
+    "cyclesFew": "A fuller look appears once you have logged three cycles in a year.",
+    "length": "Usually {median} days",
+    "lengthRange": "from {min} to {max}",
+    "lengthCaption": "Cycles marked typical, with a start and an end.",
+    "period": "Periods usually lasted {median} days",
+    "periodCaption": "Periods with no end logged are left out.",
+    "accuracyTitle": "How the estimates did",
+    "symptomsTitle": "What you logged most",
+    "symptomsCaption": "From your own logs. It does not change any estimate.",
+    "symptomLine": "{name}: {days} days",
+    "symptomLinePart": "{name}: {days} days, {part}",
+    "part": {
+      "period": "mostly in the days of your period",
+      "first": "mostly in the first half of the cycle, after your period",
+      "second": "mostly in the second half of the cycle"
+    },
+    "partName": {
+      "period": "Days of your period",
+      "first": "First half, after your period",
+      "second": "Second half"
+    },
+    "energyTitle": "Your energy",
+    "energyLine": "{part}: {mean} out of 5 on average",
+    "energyCaption": "From your own ratings. It does not change any estimate.",
+    "lifeTitle": "Changes you set",
+    "lifeSet": "{date}: {state} (set)",
+    "lifeEnded": "{date}: {state} (ended)"
+  },
+  "progress": {
+    "stage": {
+      "deriving": "Deriving your key",
+      "encrypting": "Encrypting",
+      "uploading": "Uploading",
+      "sharing": "Opening the share sheet",
+      "done": "Done",
+      "reading": "Reading the file",
+      "days": "Day {done} of {total}",
+      "events": "Record {done} of {total}",
+      "estimates": "Working out estimates",
+      "types": "{done} of {total} types",
+      "collecting": "Gathering your entries",
+      "packing": "Packing the file",
+      "building": "Building the PDF",
+      "working": "Working"
+    }
+  },
+  "tidbits": {
+    "title": "Did you know?",
+    "source": "Source",
+    "sourceA11y": "Show the source of this fact",
+    "hide": "Hide for today",
+    "hideA11y": "Hide this fact for today",
+    "sheetTitle": "Source",
+    "sheetBody": "Where this fact comes from. The evidence label says how strong the research is.",
+    "close": "Close",
+    "address": "Address: {url}"
   }
 }
