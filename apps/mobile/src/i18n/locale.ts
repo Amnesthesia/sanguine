@@ -27,16 +27,3 @@ export const weekStartFrom = (firstWeekday: number | null | undefined): WeekStar
 export function weekdayLabels(mondayFirst: readonly string[], start: WeekStart): string[] {
   return start === 'sun' ? [mondayFirst[6] as string, ...mondayFirst.slice(0, 6)] : [...mondayFirst];
 }
-
-/** A translated language for the device, or null (then the English copy is used): an exact tag such as `pt-BR` first, then the bare language. */
-export function pickTranslated(tags: readonly string[], available: readonly string[]): string | null {
-  for (const raw of tags) {
-    const tag = raw.replace('_', '-');
-    const exact = available.find((a) => a.toLowerCase() === tag.toLowerCase());
-    if (exact) return exact;
-    const lang = tag.split('-')[0]?.toLowerCase();
-    const bare = available.find((a) => a.toLowerCase() === lang);
-    if (bare) return bare;
-  }
-  return null;
-}

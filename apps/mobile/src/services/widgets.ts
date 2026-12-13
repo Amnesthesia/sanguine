@@ -25,7 +25,8 @@ export function widgetSnapshot(i: { prediction: Prediction | undefined; hasCycle
   const model = buildToday({ prediction: i.prediction, hasCycles: i.hasCycles, today: i.today, showEstimate: false, todayFlow: undefined });
   const day = model.dayOfCycle ?? 0;
   const progress = ringProgress(i.prediction, i.hasCycles, i.today);
-  const base: TodayWidgetProps = { day, progress, appName: i.appName, details: i.descriptive };
+  const dayText = day > 0 ? i18n.t('widget.day', { n: day }) : i18n.t('widget.noCycle');
+  const base: TodayWidgetProps = { day, progress, appName: i.appName, details: i.descriptive, dayText };
   if (!i.descriptive) return base;
   const headline = i18n.t(model.headline.key, model.headline.params);
   const detail = model.subtitle ? i18n.t(model.subtitle.key, model.subtitle.params) : undefined;

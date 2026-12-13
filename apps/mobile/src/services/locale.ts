@@ -2,6 +2,8 @@
 import { getCalendars, getLocales } from 'expo-localization';
 import { type Locale, pickLocale, type WeekStart, weekStartFrom } from '@/i18n/locale';
 
-export const deviceLocale = (): Locale => pickLocale(getLocales().map((l) => l.languageTag));
+/** The phone's preferred languages, most preferred first (BCP 47). */
+export const deviceLanguageTags = (): string[] => getLocales().map((l) => l.languageTag);
+export const deviceLocale = (): Locale => pickLocale(deviceLanguageTags());
 export const deviceWeekStart = (): WeekStart => weekStartFrom(getCalendars()[0]?.firstWeekday);
 export const deviceRegion = (): string | null => getLocales()[0]?.regionCode ?? null;

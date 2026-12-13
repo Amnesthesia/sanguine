@@ -57,8 +57,8 @@ export default function CycleDetail() {
   return (
     <SubScreen testID="screen-cycle" backTestID="cycle-back" title={formatDayYear(c.start)} bottomInset={32}>
       <Card style={{ gap: 12 }}>
-        <Text>{c.length ? `${tr('insights.cycleDetail.length')}: ${c.length} days` : `${tr('insights.cycleDetail.length')}: ${tr('insights.dayN', { day: diffDays(today, c.start) + 1 })}`}</Text>
-        {c.bleedDays ? <Text>{`${tr('insights.cycleDetail.bleed')}: ${c.bleedDays} days`}</Text> : null}
+        <Text>{c.length ? `${tr('insights.cycleDetail.length')}: ${tr('insights.lengthDays', { count: c.length, n: c.length })}` : `${tr('insights.cycleDetail.length')}: ${tr('insights.dayN', { day: diffDays(today, c.start) + 1 })}`}</Text>
+        {c.bleedDays ? <Text>{`${tr('insights.cycleDetail.bleed')}: ${tr('insights.lengthDays', { count: c.bleedDays, n: c.bleedDays })}`}</Text> : null}
         <Text>{`${tr('insights.cycleDetail.quality')}: ${tr(`insights.quality.${c.quality}`)}`}</Text>
         {entry?.reason ? <Text variant="bodySmall" color="textSecondary">{entry.reason}</Text> : null}
       </Card>
@@ -71,7 +71,7 @@ export default function CycleDetail() {
         <EstimateTag />
         <Text>{ov.line}</Text>
         <Text variant="bodySmall" color="textSecondary">{ov.basis ? tr('insights.cycleDetail.ovulationBasis', { basis: ov.basis }) : tr('insights.cycleDetail.ovulationNone')}</Text>
-        {ov.basis && luteal !== undefined ? <Text variant="bodySmall" color="textSecondary">{tr('insights.cycleDetail.luteal', { days: luteal })}</Text> : null}
+        {ov.basis && luteal !== undefined ? <Text variant="bodySmall" color="textSecondary">{tr('insights.cycleDetail.luteal', { days: luteal, count: luteal })}</Text> : null}
         {conflict ? <Text variant="bodySmall" testID="cycle-conflict">{tr('insights.cycleDetail.conflict')}</Text> : null}
       </Card> : null}
       {c.quality === 'user_excluded' ? <Text variant="bodySmall" color="textSecondary">{tr('insights.cycleDetail.excluded')}</Text> : null}

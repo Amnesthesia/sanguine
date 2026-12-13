@@ -40,7 +40,7 @@ export default function TrackingScreen() {
       <Card style={{ gap: 12 }}>
         <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
           <Text variant="heading" accessibilityRole="header" style={{ flex: 1 }}>{t('settings.tracking.symptoms')}</Text>
-          <Text variant="bodySmall" color="textSecondary">{t('settings.summary.symptomsN', { n: prefs.symptoms.length })}</Text>
+          <Text variant="bodySmall" color="textSecondary">{t('settings.summary.symptomsN', { count: prefs.symptoms.length, n: prefs.symptoms.length })}</Text>
         </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {symptomCatalog.symptoms.map((s) => (

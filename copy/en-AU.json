@@ -108,7 +108,7 @@
   "today": {
     "shortCycle": {
       "title": "Was this a period?",
-      "body": "Bleeding started {date}, {days} days after your last period. Your cycles are usually much longer. Bleeding between periods can look like a period, and counting it as one would move your estimates.",
+      "body_one": "Bleeding started {date}, {days} day after your last period. Your cycles are usually much longer. Bleeding between periods can look like a period, and counting it as one would move your estimates.", "body_other": "Bleeding started {date}, {days} days after your last period. Your cycles are usually much longer. Bleeding between periods can look like a period, and counting it as one would move your estimates.",
       "yes": "Yes, it was a period",
       "no": "No, it was bleeding between periods"
     },
@@ -124,7 +124,7 @@
       "none": "Enter a due date in Settings, Life state, to see the week count."
     },
     "symptomNote": {
-      "line": "In {hits} of your last {cycles} cycles you logged {name} around this day.",
+      "line_one": "In {hits} of your last {cycles} cycle you logged {name} around this day.", "line_other": "In {hits} of your last {cycles} cycles you logged {name} around this day.",
       "caption": "From your own logs. It does not change any estimate."
     },
     "periodEndsLikely": "Period likely ends",
@@ -475,14 +475,14 @@
       "few": "Log your energy on {n} more days to see a chart.",
       "none": "Log your energy in the log sheet to see it here over time.",
       "chartCaption": "Last 12 weeks. Dashed lines mark the start of each period.",
-      "chartA11y": "Energy chart: {n} days logged in the last 12 weeks, average {mean} out of 5.",
+      "chartA11y_one": "Energy chart: {n} day logged in the last 12 weeks, average {mean} out of 5.", "chartA11y_other": "Energy chart: {n} days logged in the last 12 weeks, average {mean} out of 5.",
       "byPhaseTitle": "Average by part of the cycle",
-      "meanLine": "{mean} of 5 · {n} days",
+      "meanLine_one": "{mean} of 5 · {n} day", "meanLine_other": "{mean} of 5 · {n} days",
       "suggestionsTitle": "What your logs show",
-      "lowPhase": "Your energy was lowest {phaseIn}: {mean} out of 5 on average, against {overall} overall, over {n} days you logged.",
+      "lowPhase_one": "Your energy was lowest {phaseIn}: {mean} out of 5 on average, against {overall} overall, over {n} day you logged.", "lowPhase_other": "Your energy was lowest {phaseIn}: {mean} out of 5 on average, against {overall} overall, over {n} days you logged.",
       "lowPhaseTip": "Exercise lifts mood and energy for most people, and even one session helps on average. On those days, a walk, yoga or a lighter session still counts.",
       "highPhase": "Your energy was highest {phaseIn}: {mean} out of 5 on average. If you enjoy harder sessions, this is when you have tended to feel up to them.",
-      "lowOverall": "Your energy was low on most days you logged in the last 4 weeks: {mean} out of 5 on average over {n} days. Tiredness that lasts for weeks has many possible causes. A doctor can help you check what is going on.",
+      "lowOverall_one": "Your energy was low on most days you logged in the last 4 weeks: {mean} out of 5 on average over {n} day. Tiredness that lasts for weeks has many possible causes. A doctor can help you check what is going on.", "lowOverall_other": "Your energy was low on most days you logged in the last 4 weeks: {mean} out of 5 on average over {n} days. Tiredness that lasts for weeks has many possible causes. A doctor can help you check what is going on.",
       "caption": "From your own logs. Energy does not change any estimate.",
       "reading": "Energy averaged {mean} out of 5 across {n} logged days.",
       "axis": "Energy \u00b7 1\u20135"
@@ -493,7 +493,7 @@
       "spread": "Your last {n} cycles were {min} to {max} days long.",
       "changes": "Consecutive cycles that differed by 7 days or more: {n}.",
       "long": "Cycles of 60 days or more: {n}.",
-      "since": "{n} days since your last period started.",
+      "since_one": "{n} day since your last period started.", "since_other": "{n} days since your last period started.",
       "symptomsTitle": "Days logged",
       "symptomLine": "{name}: {w4} in the last 4 weeks, {w12} in the last 12.",
       "symptomsNote": "Symptoms never change an estimate.",
@@ -515,7 +515,7 @@
     },
     "empty": "Insights appear after two complete cycles.",
     "row": "{start} · {length} days · {bleed} bleed days",
-    "lengthDays": "{n} days",
+    "lengthDays_one": "{n} day", "lengthDays_other": "{n} days",
     "bleedDays": "{n} bleed days",
     "ovulation": {
       "uncertain": "Ovulation estimate uncertain",
@@ -550,13 +550,13 @@
       "late": "Late"
     },
     "accuracy": {
-      "summary": "Your 80% period ranges have contained the actual start date {hits} of {total} times.",
+      "summary_one": "Your 80% period ranges have contained the actual start date {hits} of {total} time.", "summary_other": "Your 80% period ranges have contained the actual start date {hits} of {total} times.",
       "averageMiss": "Average miss: {days} days",
       "explain": "A range is right about 8 times in 10. A few misses are expected.",
       "none": "Your accuracy appears after your first completed cycle with an estimate.",
       "rowActual": "Period came {date}",
       "rowIn": "in range",
-      "rowOff": "{n} days off"
+      "rowOff_one": "{n} day off", "rowOff_other": "{n} days off"
     },
     "current": "current",
     "dayN": "day {day} so far",
@@ -574,8 +574,8 @@
       "yAxis": "days",
       "dayLabel": "Day {n}",
       "lengthA11y": "Cycle length chart: {list} days.",
-      "tempA11y": "Temperature chart, {n} readings.",
-      "tempA11yCoverline": "Temperature chart, {n} readings, coverline {value} {unit}.",
+      "tempA11y_one": "Temperature chart, {n} reading.", "tempA11y_other": "Temperature chart, {n} readings.",
+      "tempA11yCoverline_one": "Temperature chart, {n} reading, coverline {value} {unit}.", "tempA11yCoverline_other": "Temperature chart, {n} readings, coverline {value} {unit}.",
       "readLengthSame": "Your last {n} typical cycles were {len} days long.",
       "readLengthRange": "Your last {n} typical cycles were {min} to {max} days long.",
       "readTempAbove": "The last three readings sit above the coverline.",
@@ -600,7 +600,7 @@
       "ovulation": "Ovulation",
       "ovulationNone": "Estimated from cycle lengths only.",
       "ovulationBasis": "Worked out {basis}.",
-      "luteal": "Second half: {days} days",
+      "luteal_one": "Second half: {days} day", "luteal_other": "Second half: {days} days",
       "exclude": "Leave out of estimates",
       "include": "Include in estimates",
       "excluded": "This cycle is left out of your estimates.",
@@ -614,17 +614,19 @@
       "missing": "This cycle is no longer in your history."
     }
   },
+  "share": { "calendar": "Calendar", "report": "Report", "export": "Sanguine export", "backup": "Sanguine encrypted backup" },
+  "widget": { "day": "Day {n}", "noCycle": "No cycle yet" },
   "settings": {
     "title": "Settings",
     "summary": {
-      "healthN": "{n} types",
+      "healthN_one": "{n} type", "healthN_other": "{n} types",
       "lockOn": "Lock on",
       "lockOff": "Lock off",
       "backupOn": "Backup on",
       "backupOff": "Backup off",
       "reminderOn": "Reminders on",
       "reminderOff": "Reminders off",
-      "symptomsN": "{n} symptoms"
+      "symptomsN_one": "{n} symptom", "symptomsN_other": "{n} symptoms"
     },
     "lifeState": {
       "title": "Life state",
@@ -890,8 +892,8 @@
       "deleted": "Everything was deleted.",
       "exportDone": "Export ready.",
       "exportFailed": "The export could not be made.",
-      "importDone": "Imported {n} records.",
-      "importNotesDropped": "{n} notes were skipped because the file has no notes column.",
+      "importDone_one": "Imported {n} record.", "importDone_other": "Imported {n} records.",
+      "importNotesDropped_one": "{n} note was skipped because the file has no notes column.", "importNotesDropped_other": "{n} notes were skipped because the file has no notes column.",
       "importSkipped": "Not everything could be imported:",
       "importMore": "and {n} more.",
       "importFailed": "That file could not be read.",
@@ -953,8 +955,7 @@
       "lateDesc": "One reminder the morning after the likely range ends, if no period has been logged.",
       "yourReminders": "Your reminders",
       "noRules": "No reminders yet. Add one below.",
-      "ruleBefore": "{n} days before the {event}",
-      "ruleBefore1": "1 day before the {event}",
+      "ruleBefore_one": "{n} day before the {event}", "ruleBefore_other": "{n} days before the {event}",
       "ruleOnDay": "On the day the {event} range starts",
       "event": { "period": "period", "ovulation": "ovulation estimate", "fertile": "fertile window estimate", "follicularEarly": "early follicular phase", "follicularLate": "late follicular phase", "lutealEarly": "early luteal phase", "lutealLate": "late luteal phase" },
       "eventLabel": { "period": "Period", "ovulation": "Ovulation", "fertile": "Fertile window", "follicularEarly": "Early follicular", "follicularLate": "Late follicular", "lutealEarly": "Early luteal", "lutealLate": "Late luteal" },
@@ -966,13 +967,12 @@
       "ownTextOn": "Your words: {text}",
       "notifyMe": "Notify me",
       "onTheDay": "On the day",
-      "days1": "1 day",
-      "daysN": "{n} days",
+      "daysN_one": "{n} day", "daysN_other": "{n} days",
       "beforeThe": "before the likely start of",
       "add": "Add notification",
       "remove": "Remove",
       "duplicate": "That reminder is already in the list.",
-      "maxRules": "Up to {n} reminders.",
+      "maxRules_one": "Up to {n} reminder.", "maxRules_other": "Up to {n} reminders.",
       "descriptive": "Show details in notifications",
       "descriptiveDesc": "Notifications will read \u201c{text}\u201d.",
       "defaultText": "Sanguine: a reminder",
@@ -991,6 +991,13 @@
       "denied": "Notifications are turned off for Sanguine in your phone's settings.",
       "permissionTitle": "Sanguine reminder",
       "androidLater": "Reminders on Android arrive in a later update."
+    },
+    "language": {
+      "title": "Language",
+      "phone": "Phone language",
+      "phoneDesc": "Follows your phone: {name}",
+      "draft": "Draft translation",
+      "draftNote": "A draft translation has not been checked yet. Health notices and the fixed safety wording stay in English until it is."
     },
     "appearance": {
       "title": "Appearance",
@@ -1383,10 +1390,9 @@
         "medium": "Fair estimate",
         "low": "Rough estimate"
       },
-      "days": "{n} days",
+      "days_one": "{n} day", "days_other": "{n} days",
       "and": "and",
-      "periodEndLengths": "Your last {count} periods lasted {list}.",
-      "periodEndOne": "Your last period lasted {list}.",
+      "periodEndLengths_one": "Your last period lasted {list}.", "periodEndLengths_other": "Your last {count} periods lasted {list}.",
       "periodEndNone": "There are no earlier periods to go on yet, so a typical length is used and the range is wide. It narrows as you log more.",
       "periodEndFew": "A few periods are not much to go on, so the range is wide. It narrows as you log more.",
       "periodEndPicture": "Typical period length is up to 8 days. Yours: {list}.",

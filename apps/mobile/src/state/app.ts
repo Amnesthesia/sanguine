@@ -11,10 +11,8 @@ import { sqliteLinks } from '@/data/healthLinks';
 import { SyncGate } from '@/data/syncGate';
 import { mergeReports } from '@/data/healthSync';
 import { clearCloudSecrets, uploadCloudIfDue } from '@/services/cloud';
-import i18next from 'i18next';
-import { TRANSLATIONS } from '@/i18n/translations';
-import { getLocales } from 'expo-localization';
-import { defaultTempUnit, pickTranslated } from '@/i18n/locale';
+import { defaultTempUnit } from '@/i18n/locale';
+import { applyLanguage } from '@/services/language';
 import { deviceLocale } from '@/services/locale';
 import { setFormatLocale } from '@/ui/format';
 import { syncHealthOnce, watchHealth } from '@/services/health';
@@ -102,10 +100,9 @@ export const useApp = create<AppState>((set, get) => ({
       const [loaded, onboarded, launches, savedPrefs] = await Promise.all([loadPrefs(db), getSetting(db, 'onboarded', false), getSetting(db, 'launchCount', 0), getSetting<unknown>(db, 'prefs', null)]);
       const locale = deviceLocale();
       setFormatLocale(locale);
-      const translated = pickTranslated(getLocales().map((l) => l.languageTag), Object.keys(TRANSLATIONS));
-      if (translated) await i18next.changeLanguage(translated);
       // first run: the temperature unit follows the device region (°F for en-US); the Tracking setting wins afterwards
       const prefs = savedPrefs === null ? { ...loaded, tempUnit: defaultTempUnit(locale) } : loaded;
+      await applyLanguage(prefs.language);
       if (savedPrefs === null && prefs.tempUnit !== loaded.tempUnit) await savePrefs(db, prefs);
       const launchCount = launches + 1;
       await setSetting(db, 'launchCount', launchCount);
@@ -224,9 +221,12 @@ export const useApp = create<AppState>((set, get) => ({
     const next = { ...prefs, ...patch };
     await savePrefs(db, next);
     set({ prefs: next });
-    // the estimate switches decide which reminders exist and where the phase halves fall (D-152), so they reschedule too
-    if (patch.notifications || patch.discreetIcon !== undefined || patch.showOvulationEstimate !== undefined || patch.teenUnlockEstimate !== undefined) void get().syncReminders();
-    if (patch.widgetDetails !== undefined || patch.discreetIcon !== undefined) void get().syncWidgets();
+    // screens that cache formatted text re-read on `version`, which refresh bumps
+    if (patch.language !== undefined) { await applyLanguage(next.language); await get().refresh(); }
+    // the estimate switches decide which reminders exist and where the phase halves fall (D-152), so they reschedule too;
+    // reminders and widgets carry text in the language showing when they were made, so a language change redoes both
+    if (patch.language !== undefined || patch.notifications || patch.discreetIcon !== undefined || patch.showOvulationEstimate !== undefined || patch.teenUnlockEstimate !== undefined) void get().syncReminders();
+    if (patch.language !== undefined || patch.widgetDetails !== undefined || patch.discreetIcon !== undefined) void get().syncWidgets();
     if (patch.healthTypes) rewatch(next.healthTypes, () => void get().syncHealth({ force: true }));
     if (patch.healthTypes || patch.cloudBackup !== undefined) void setHealthBackground(next.healthTypes.length > 0 || next.cloudBackup);
   }),
@@ -262,6 +262,7 @@ export const useApp = create<AppState>((set, get) => ({
       // the widget and the home-screen icon hold nothing of the deleted data: reset the icon and blank the widget
       void setDiscreetIcon(false).catch(() => {});
       set({ prefs: DEFAULT_PREFS, health: { running: false, asks: [] }, profile: {}, onboarded: false, history: undefined, settings: undefined, prediction: undefined, version: get().version + 1 });
+      await applyLanguage(DEFAULT_PREFS.language);
     } finally {
       healthGate.open();
     }

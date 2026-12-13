@@ -207,7 +207,7 @@ export default function HowScreen() {
   const { fertilityTools } = effectivePrefs(prefs, profile, today);
   const signals: string[] = fertilityTools ? ['period', 'temperature', 'ovulationTest', 'mucus', 'position'] : ['period'];
   // the sources this page cites are flagged in copy/about.en-AU.json; the one about ovulation tests only when the fertility tools show
-  const sources = about.sources.filter((s) => ('how' in s && s.how === 'always') || ('how' in s && s.how === 'fertility' && fertilityTools));
+  const sources = about.sources.map((x, i) => ({ ...x, use: t(`aboutPage.sourceUse.${i}`) })).filter((s) => ('how' in s && s.how === 'always') || ('how' in s && s.how === 'fertility' && fertilityTools));
   const numberOf = (cite: string) => sources.findIndex((x) => x.cite.startsWith(cite)) + 1;
   return (
     <SubScreen testID="screen-how" title={t('settings.how.title')}>

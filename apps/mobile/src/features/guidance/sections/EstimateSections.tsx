@@ -64,7 +64,7 @@ function LengthsPicture({ lengths, label }: { lengths: number[]; label: string }
         <Circle key={i} cx={x(Math.min(d, 10))} cy={cy} r={7} fill={t.c.period} stroke={t.cardBg} strokeWidth={2} />
       ))}
       <SvgText x={x(0)} y={base} fontSize={f} fill={t.c.textSecondary}>0</SvgText>
-      <SvgText x={x(8)} y={base} fontSize={f} textAnchor="middle" fill={t.c.textSecondary}>{tr('estimates.how.days', { n: 8 })}</SvgText>
+      <SvgText x={x(8)} y={base} fontSize={f} textAnchor="middle" fill={t.c.textSecondary}>{tr('estimates.how.days', { count: 8, n: 8 })}</SvgText>
       <SvgText x={x(10)} y={base} fontSize={f} textAnchor="end" fill={t.c.textSecondary}>10</SvgText>
       <SvgText x={fit(x(Math.min(lengths[0] ?? 0, 10)), yours, f)} y={f * 0.75} fontSize={f} fontWeight="600" textAnchor="middle" fill={t.c.textPrimary}>{yours}</SvgText>
     </Picture>
@@ -110,9 +110,9 @@ function PeriodEndCard({ p, day, periodLengths, periodDays }: { p: Prediction; d
   if (!bleed) return null;
   const start = p.currentPhase ? addDays(p.asOf, -(p.currentPhase.dayOfCycle - 1)) : undefined;
   const line = bleed.i80.lo === bleed.i80.hi ? t('estimates.periodEnd.lineOne', { point: formatDay(bleed.point) }) : t('estimates.periodEnd.line', { range: formatRange(bleed.i80.lo, bleed.i80.hi), point: formatDay(bleed.point) });
-  const words = periodLengths.map((n) => t('estimates.how.days', { n }));
+  const words = periodLengths.map((n) => t('estimates.how.days', { count: n, n }));
   const shown = list(words, t('estimates.how.and'));
-  const recent = periodLengths.length > 1 ? t('estimates.how.periodEndLengths', { count: periodLengths.length, list: shown }) : periodLengths.length === 1 ? t('estimates.how.periodEndOne', { list: shown }) : t('estimates.how.periodEndNone');
+  const recent = periodLengths.length > 0 ? t('estimates.how.periodEndLengths', { count: periodLengths.length, list: shown }) : t('estimates.how.periodEndNone');
   return (
     <Card testID="estimate-period-end" style={{ gap: 12 }}>
       <CardHead title={t('estimates.periodEnd.title')} confidence={bleed.confidence} />

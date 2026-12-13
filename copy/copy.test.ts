@@ -15,11 +15,20 @@ const FORBIDDEN: Array<[string, RegExp]> = [
   ['ladies', /\bladies\b/i], ['girls', /\bgirls?\b/i], ['feminine', /\bfeminine\b/i], ['womanhood', /\bwomanhood\b/i],
   ['should', /\bshould\b/i], ['normal', /\bnormal\b/i],
 ];
+/** The same list in Swedish for copy/sv.json (D-164), as whole words: "säkerhetskopia" (backup) and "Börja" are fine, "säker" and "bör" are not. */
+const word = (w: string) => new RegExp(`(?<!\\p{L})(?:${w})(?!\\p{L})`, 'iu');
+const FORBIDDEN_SV: Array<[string, RegExp]> = [
+  ['säker', word('o?säker|o?säkra|o?säkert|säkerhet')], ['trygg', word('o?trygg|o?trygga|o?tryggt')], ['skyddad', word('o?skyddad|o?skyddade|o?skyddat')],
+  ['preventivmedel', word('preventiv\\p{L}*')], ['bli gravid', word('bli gravid')], ['befruktning', word('befrukt\\p{L}*')],
+  ['risk', word('risk\\p{L}*')], ['diagnos', word('diagnos\\p{L}*')], ['PCOS', word('PCOS')], ['endometrios', word('endometrios\\p{L}*')],
+  ['perimenopaus', word('perimenopaus\\p{L}*')], ['normal', word('o?normal\\p{L}*')],
+  ['bör', word('bör|borde')], ['tjejer', word('tjej\\p{L}*')], ['flickor', word('flick\\p{L}*')], ['damer', word('damer|damerna')], ['feminin', word('feminin\\p{L}*|kvinnlighet')],
+];
+const FORBIDDEN_BY_FILE: Record<string, Array<[string, RegExp]>> = { 'sv.json': FORBIDDEN_SV };
 /** Category labels the user picks for themselves (life-state options) may name the state. Nothing else may. */
-const ALLOWED: Record<string, string[]> = {
-  'en-AU.json': ['onboarding.s4.options.', 'settings.lifeState.options.'],
-};
-const ALLOWED_WORDS = ['contraception', 'perimenopause'];
+const OPTION_LABELS = ['onboarding.s4.options.', 'settings.lifeState.options.'];
+const ALLOWED: Record<string, string[]> = { 'en-AU.json': OPTION_LABELS, 'sv.json': OPTION_LABELS };
+const ALLOWED_WORDS = ['contraception', 'perimenopause', 'preventivmedel', 'perimenopaus'];
 
 function strings(node: unknown, path = ''): Array<[string, string]> {
   if (typeof node === 'string') return [[path, node]];
@@ -33,7 +42,7 @@ function violations(file: string, json: unknown): string[] {
   const out: string[] = [];
   for (const [path, text] of strings(json)) {
     const exempt = (ALLOWED[file] ?? []).some((p) => path.startsWith(p));
-    for (const [name, re] of FORBIDDEN) {
+    for (const [name, re] of [...FORBIDDEN, ...(FORBIDDEN_BY_FILE[file] ?? [])]) {
       if (re.test(text) && !(exempt && ALLOWED_WORDS.includes(name))) out.push(`${file}:${path} contains "${name}"`);
     }
   }
@@ -49,6 +58,14 @@ describe('forbidden-word list (PLAN.md §2.3, §8.7)', () => {
     expect(violations('x.json', { a: 'You should rest' })).toHaveLength(1);
     expect(violations('en-AU.json', { onboarding: { s4: { options: { h: 'Hormonal contraception' } } } })).toEqual([]);
     expect(violations('en-AU.json', { elsewhere: 'Hormonal contraception' })).toHaveLength(1);
+  });
+  it('the Swedish list matches whole words only', () => {
+    expect(violations('sv.json', { a: 'Det här är säkert.' })).toHaveLength(1);
+    expect(violations('sv.json', { a: 'Du bör vila.' })).toHaveLength(1);
+    expect(violations('sv.json', { a: 'Det finns risker.' })).toHaveLength(1);
+    expect(violations('sv.json', { a: 'Spara en säkerhetskopia. Börja om.' })).toEqual([]);
+    expect(violations('sv.json', { onboarding: { s4: { options: { h: 'Hormonellt preventivmedel' } } } })).toEqual([]);
+    expect(violations('sv.json', { elsewhere: 'Hormonellt preventivmedel' })).toHaveLength(1);
   });
   it('life-state exemption does not cover any other forbidden word', () => {
     expect(violations('en-AU.json', { onboarding: { s4: { options: { h: 'safe days' } } } })).toHaveLength(1);

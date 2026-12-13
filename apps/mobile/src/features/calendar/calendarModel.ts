@@ -4,7 +4,7 @@ import type { MoonPhase } from './moon';
 import { FERTILE_MIN_P, ovulationDrawable, ovulationUncertain, shownFertileDays, UNCERTAIN_ARM_DAYS } from '@/features/today/fertileShown';
 import i18n from '@/i18n';
 import type { WeekStart } from '@/i18n/locale';
-import { formatLong, formatMonthYear, formatRange } from '@/ui/format';
+import { formatLong, formatMonthName, formatMonthYear, formatRange } from '@/ui/format';
 
 export interface DayCell {
   date: ISODate;
@@ -73,8 +73,6 @@ export const showCycleDay = (c: DayCell): boolean => c.inMonth && c.cycleDay !==
 export const countedStarts = (i: { prediction?: Prediction | undefined; cycleStarts?: readonly ISODate[] | undefined }): readonly ISODate[] => (i.prediction?.suspended ? [] : (i.cycleStarts ?? []));
 
 const t = (k: string, p?: Record<string, string>) => i18n.t(k, p);
-// ponytail: a month-only formatter belongs in ui/format.ts (UI kit lane); every English variant writes the month the same
-const MONTH_NAME = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' });
 const between = (d: ISODate, lo: ISODate, hi: ISODate) => d >= lo && d <= hi;
 const wide = (r: PastOvulation) => diffDays(r.i80.hi, r.i80.lo) > 2 * UNCERTAIN_ARM_DAYS;
 
@@ -194,7 +192,7 @@ export function buildMonth(i: EstimateInput & { month: string; today: ISODate; p
       fertile: f, ovulation: ovMark, logged, symptoms, moon, label: parts.join(', '),
     };
   });
-  return { month: i.month, title: formatMonthYear(first), monthName: MONTH_NAME.format(new Date(`${first}T00:00:00Z`)), cells, ovulationUncertain: uncertain, ovulationHidden: uncertain && !i.includeUncertain };
+  return { month: i.month, title: formatMonthYear(first), monthName: formatMonthName(first), cells, ovulationUncertain: uncertain, ovulationHidden: uncertain && !i.includeUncertain };
 }
 
 // ---- month list ----

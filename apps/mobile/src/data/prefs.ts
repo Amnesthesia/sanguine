@@ -6,11 +6,14 @@ import type { Database } from './database';
 import type { HealthWindow } from './healthSync';
 import { DEFAULT_RULES, type ReminderRule } from '@/features/notifications/plan';
 import { getSetting, setSetting } from './settings';
+import type { LanguagePref } from '@/i18n/languages';
 
 export type ThemePref = 'system' | 'light' | 'dark';
 
 export interface Prefs {
   theme: ThemePref;
+  /** The copy's language: follow the phone, or a tag from i18n/languages.ts (D-164). */
+  language: LanguagePref;
   /** Symptom codes shown in the log sheet, in order (default: the 8 default-visible codes). */
   symptoms: string[];
   tempUnit: 'C' | 'F';
@@ -47,6 +50,7 @@ export const DEFAULT_SYMPTOMS: string[] = symptomCatalog.symptoms.filter((s) => 
 
 export const DEFAULT_PREFS: Prefs = {
   theme: 'system',
+  language: 'system',
   symptoms: DEFAULT_SYMPTOMS,
   tempUnit: 'C',
   tempSource: 'oral',

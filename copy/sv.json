@@ -1,0 +1,1619 @@
+{
+  "settings": {
+    "title": "Inställningar",
+    "summary": {
+      "healthN_one": "{n} typ",
+      "healthN_other": "{n} typer",
+      "lockOn": "Lås på",
+      "lockOff": "Lås av",
+      "backupOn": "Säkerhetskopia på",
+      "backupOff": "Säkerhetskopia av",
+      "reminderOn": "Påminnelser på",
+      "reminderOff": "Påminnelser av",
+      "symptomsN_one": "{n} symtom",
+      "symptomsN_other": "{n} symtom"
+    },
+    "lifeState": {
+      "title": "Livssituation",
+      "current": "Nuvarande",
+      "sinceLabel": "Sedan",
+      "history": "Tidigare situationer",
+      "options": {
+        "none": "Inget (inklusive kopparspiral)",
+        "hormonal": "Hormonellt preventivmedel",
+        "postHormonal": "Har nyligen slutat med preventivmedel",
+        "pregnant": "Gravid",
+        "postpartum": "Har nyligen fött barn",
+        "afterLoss": "Efter en graviditetsförlust",
+        "perimenopause": "Perimenopaus",
+        "irregular": "Oregelbundna cykler"
+      },
+      "methods": {
+        "combined_pill": "Kombinerat p-piller",
+        "pop": "Minipiller (endast gestagen)",
+        "implant": "P-stav",
+        "injection": "P-spruta",
+        "hormonal_iud": "Hormonspiral",
+        "ring": "P-ring",
+        "patch": "P-plåster"
+      },
+      "knowDue": "Jag vet beräknad förlossning",
+      "dueDate": "Beräknad förlossning {date}",
+      "patternSymptoms": "Värmevallningar, nattliga svettningar och sömnproblem läggs till i din loggningsvy.",
+      "breastfeeding": "Ammar",
+      "pregnancyEnded": "Om graviditeten är över, välj \"Har nyligen fött barn\" eller \"Efter en graviditetsförlust\".",
+      "effect": {
+        "paused": "Uppskattningarna är pausade medan detta är valt. Det du har loggat sparas.",
+        "iud": "Uppskattningarna fortsätter utifrån den mens du loggar, som för vilken cykel som helst, inklusive uppskattningen av ägglossning. En hormonspiral kan ändra eller stoppa blödningen, så meddelanden om cykelmönster är pausade.",
+        "warmup": "Uppskattningarna använder allmänna startspann under dina tre första cykler.",
+        "wider": "Spannen är bredare medan detta är valt."
+      }
+    },
+    "health": {
+      "title": "Hälsosynk",
+      "unavailable": "Hälsosynk finns inte på den här telefonen.",
+      "intro": "Välj vad du vill dela med {platform}. Inget slås på förrän du ber om det, och varje typ är ett eget val.",
+      "shared": "Allt som skrivs till {platform} omfattas av dess integritetsregler och syns för andra appar som du har gett åtkomst.",
+      "readWrite": "Läsa och skriva",
+      "readOnly": "Endast läsa",
+      "types": {
+        "period_flow": {
+          "title": "Mensflöde",
+          "body": "Sanguine importerar mens som du har loggat i {platform} och skriver den du loggar här, så att båda stämmer överens."
+        },
+        "intermenstrual": {
+          "title": "Stänkblödning mellan mens",
+          "body": "Blödning mellan mens importeras och skrivs på samma sätt."
+        },
+        "bbt": {
+          "title": "Basaltemperatur",
+          "body": "Morgontemperaturer importeras och skrivs i °C."
+        },
+        "skin_temp": {
+          "title": "Handledstemperatur",
+          "body": "Handledstemperatur från natten läses in för att i efterhand hjälpa till att uppskatta ägglossningen. Den skrivs aldrig tillbaka.",
+          "bodyTeen": "Handledstemperatur från natten läses in för att förbättra dina cykeluppskattningar. Den skrivs aldrig tillbaka."
+        },
+        "lh": {
+          "title": "Ägglossningstester",
+          "body": "Testresultat importeras och skrivs."
+        },
+        "mucus": {
+          "title": "Livmoderhalssekret",
+          "body": "Observationer importeras och skrivs."
+        },
+        "sex": {
+          "title": "Sexuell aktivitet",
+          "body": "Importeras och skrivs med uppgift om huruvida skydd användes. Registreringar utan den uppgiften importeras inte."
+        }
+      },
+      "since": "Importera från",
+      "window": {
+        "30d": "30 dagar",
+        "1y": "1 år",
+        "2y": "2 år",
+        "all": "All historik"
+      },
+      "otherApps": "Kommer du från Flo eller Natural Cycles? Båda kan dela sina data med {platform}. Välj All historik så följer de med därifrån.",
+      "windowNote": "Gäller nästa gång du slår på en typ.",
+      "offNote": "Om du slår av en typ stoppas synkningen. Registreringar som redan har importerats finns kvar i Sanguine.",
+      "syncNow": "Synka nu",
+      "syncing": "Synkar…",
+      "lastSync": "Senaste synk {when}",
+      "never": "Inte synkad än",
+      "result": "Lade till {imported}, matchade {duplicates} som du redan hade, tog bort {retracted}, skrev {written}.",
+      "failed": "{n} kunde inte synkas.",
+      "emptyHint": "Inget kom tillbaka. Om du väntade dig data, kontrollera Sanguines åtkomst i Hälsa-inställningarna.",
+      "openSettings": "Öppna Hälsa-inställningarna",
+      "denied": "Sanguine kunde inte be om åtkomst.",
+      "ask": {
+        "title": "Borttagen i {platform}",
+        "body": "{platform} raderade en registrering som du själv loggade den {day}. Vill du ta bort den här också?",
+        "remove": "Ta bort här också",
+        "keep": "Behåll den"
+      }
+    },
+    "how": {
+      "title": "Så uppskattar Sanguine",
+      "rowDesc": "Hur spannen räknas fram, vad orden för tillförlitlighet betyder och vad som ändrar dem.",
+      "rangeTitle": "Var spannet för mens kommer ifrån",
+      "rangeBody": "Sanguine tittar på längden på dina senaste 36 cykler. Innan du har loggat några utgår den från publicerade genomsnitt för din åldersgrupp (Bull et al. 2019) och närmar sig ditt eget mönster allt eftersom cykler läggs till. I de flesta livssituationer räknas nya och äldre cykler lika. En cykel som ser ut som en missad loggning, eller som infaller under en livsförändring du har valt (till exempel graviditet, eller månaderna efter att du slutat med en hormonell metod), utelämnas eller räknas mindre. Resultatet är det spann av dagar som med 80% sannolikhet innehåller din nästa mensstart; kalendern visar också det bredare 95%-spannet.",
+      "confidenceTitle": "Vad orden för tillförlitlighet betyder",
+      "confidence": {
+        "high": {
+          "word": "Stark uppskattning",
+          "rule": "Minst sex cykler och ett spann för mens som inte är bredare än ungefär en vecka."
+        },
+        "medium": {
+          "word": "Rimlig uppskattning",
+          "rule": "Minst två cykler och ett spann för mens på upp till ungefär 11 dagar."
+        },
+        "low": {
+          "word": "Grov uppskattning",
+          "rule": "Färre än två cykler, eller cykler som varierar så mycket att spannet är bredare än ungefär 11 dagar. Spannet är brett med avsikt."
+        },
+        "none": {
+          "word": "Ingen uppskattning",
+          "rule": "Inte tillräckligt med data än, eller så pausar en livsförändring du har valt uppskattningarna."
+        }
+      },
+      "narrowTitle": "Vad som gör spannet smalare",
+      "narrowBody": "Det viktigaste är att logga varje mensstart, inklusive första dagen. Morgontemperatur, ägglossningstester, livmoderhalssekret och livmoderhalsens läge kan datera ägglossningen i en cykel efter att den har skett, vilket skärper uppskattningen av nästa mens och av det fertila fönstret.",
+      "narrowBodyTeen": "Det viktigaste är att logga varje mensstart, inklusive första dagen. Ju fler cykler du loggar, desto smalare blir spannet.",
+      "symptomsTitle": "Vad som inte ändrar uppskattningarna",
+      "symptomsBody": "Symtom, humör och anteckningar ändrar aldrig en uppskattning. De visas i Insikter så att du kan se dina egna mönster, men det finns inga publicerade belägg för att de förutsäger när mensen startar.",
+      "signals": {
+        "period": "Varje mensstart",
+        "temperature": "Morgontemperatur",
+        "ovulationTest": "Ägglossningstester",
+        "mucus": "Livmoderhalssekret",
+        "position": "Livmoderhalsens läge"
+      },
+      "notChange": {
+        "symptoms": "Symtom",
+        "mood": "Humör",
+        "notes": "Anteckningar"
+      },
+      "accuracyTitle": "Hur bra det har gått för dig",
+      "accuracyBody": "När en cykel tar slut kontrollerar Sanguine om spannet den gav i början av cykeln, utifrån bara det du hade loggat då, innehöll det verkliga startdatumet. När en uppdatering ändrar hur uppskattningarna räknas fram kontrolleras tidigare cykler igen på samma sätt. Insikter, Din precision, visar antalet.",
+      "draw": {
+        "blendLabel": "Med två loggade cykler lutar uppskattningen fortfarande mot publicerade genomsnitt; den närmar sig ditt eget mönster allt eftersom cykler läggs till, upp till dina senaste 36.",
+        "blendLeft": "Publicerade genomsnitt",
+        "blendRight": "Ditt eget mönster",
+        "blendZero": "0 cykler",
+        "blendYou": "du: 2",
+        "blendMax": "12",
+        "rangeHeading": "Din nästa mens, som ett spann",
+        "rangeLabel": "80% sannolikhet att nästa mens startar mellan 26 och 30 november; det bredare 95%-spannet är 24 november till 2 december.",
+        "rangeFrom95": "24 nov",
+        "rangeFrom80": "26",
+        "rangeTo80": "30",
+        "rangeTo95": "2 dec",
+        "range80": "80%-spann",
+        "range95": "95%-spann",
+        "accuracyLabel": "Bild: tre tidigare cykler. För varje cykel, spannet som gavs i början av cykeln och det verkliga startdatumet: inom spannet två gånger, strax utanför en gång.",
+        "narrowLabel": "Att logga varje mensstart, och sedan morgontemperatur, ägglossningstester, livmoderhalssekret och livmoderhalsens läge, gör ett brett spann smalare.",
+        "narrowLabelTeen": "Att logga varje mensstart gör ett brett spann smalare.",
+        "notChangeLabel": "Symtom, humör och anteckningar hamnar i Insikter, aldrig i uppskattningarna.",
+        "notChangeInsights": "Insikter",
+        "notChangeEstimates": "Uppskattningar",
+        "sampleNote": "Ritat för att förklara, inte dina egna data."
+      }
+    },
+    "calendar": {
+      "title": "Lägg till i någons kalender",
+      "rowDesc": "Skicka ditt uppskattade spann för mens som en kalenderfil.",
+      "intro": "Det här skapar en kalenderfil med din uppskattade mens som ett spann av dagar. Du skickar den via delningsmenyn, till exempel till en partner, som lägger till den i sin kalender. Inget skickas om du inte skickar det.",
+      "period": "Mens troligen {range}",
+      "fertile": "Uppskattning av fertilt fönster {range}",
+      "none": "Det finns ingen uppskattning av mens än. Logga en mens för att få en.",
+      "eventTitle": "Händelsens titel",
+      "eventTitleHelp": "Det som visas i den andra kalendern. En enda bokstav håller det privat.",
+      "includeFertile": "Ta med uppskattningen av fertilt fönster",
+      "includeFertileDesc": "Läggs till som ett spann av dagar, aldrig en enskild dag. Det är bara en uppskattning.",
+      "fertileTitle": "Titel för händelsen fertilt fönster",
+      "share": "Dela kalenderfil",
+      "resend": "Skicka en ny fil för att uppdatera datumen senare. Kalendrar som känner igen händelsen ersätter den; i andra, radera den tidigare händelsen först.",
+      "failed": "Kalenderfilen kunde inte delas."
+    },
+    "importClue": {
+      "row": "Importera från Clue",
+      "rowDesc": "En steg-för-steg-guide för att flytta över din historik från Clue.",
+      "title": "Importera från Clue",
+      "intro": "Flytta in din Clue-historik i Sanguine i fyra steg. Steg 1 till 3 görs i Clue och i din e-post; steg 4 görs här.",
+      "stepA11y": "Steg {n}:",
+      "crumbsA11y": "Var du trycker: {path}",
+      "crumbsJoin": ", sedan",
+      "step1": {
+        "title": "Be Clue om dina data",
+        "body": "I Clue, öppna Mer, sedan Inställningar, sedan Ladda ned mina data.",
+        "crumbs": {
+          "more": "Mer",
+          "settings": "Inställningar",
+          "download": "Ladda ned mina data"
+        }
+      },
+      "step2": {
+        "title": "Anteckna lösenordet",
+        "body": "Clue visar ett lösenord. Skriv ner det eller låt den skärmen vara öppen: du skriver in det i steg 4. Om Clue säger att dina data redan har skickats finns samma lösenord kvar på den skärmen.",
+        "drawing": "Clues lösenord, för steg 4"
+      },
+      "step3": {
+        "title": "Spara filen från Clues e-post",
+        "body": "Clue mejlar dig en länk. Öppna den på den här telefonen inom 72 timmar och spara filen i Filer.",
+        "bodyAndroid": "Clue mejlar dig en länk. Öppna den på den här telefonen inom 72 timmar och spara filen i Nedladdningar.",
+        "crumbs": {
+          "email": "E-post från Clue",
+          "link": "Öppna länken",
+          "save": "Spara i Filer",
+          "saveAndroid": "Spara i Nedladdningar"
+        },
+        "fileLabel": "Filnamnet startar med",
+        "fileName": "ClueDataDownload"
+      },
+      "step4": {
+        "title": "Välj filen här",
+        "body": "Sanguine ber om lösenordet och visar sedan vad som kom med.",
+        "button": "Välj Clue-filen",
+        "ownEntries": "Dagar som du redan har loggat i Sanguine behåller din egen registrering."
+      },
+      "unzipped": "Har du packat upp den på en dator? Välj i stället measurements.json i mappen. Den behöver inget lösenord.",
+      "privacy": "Filen läses på den här telefonen. Inget skickas någonstans, och lösenordet sparas inte.",
+      "sheet": {
+        "title": "Skriv in Clues lösenord",
+        "body": "Det som Clue visade på skärmen Ladda ned mina data. Du kan klistra in det.",
+        "label": "Lösenord",
+        "a11yLabel": "Clues lösenord",
+        "placeholder": "Klistra in eller skriv lösenordet",
+        "show": "Visa lösenord",
+        "hide": "Dölj lösenord",
+        "wrong": "Det lösenordet öppnar inte den här filen. Jämför det med lösenordet på Clues skärm Ladda ned mina data; stora och små bokstäver spelar roll.",
+        "open": "Öppna"
+      },
+      "result": {
+        "notImported": "Inte importerat",
+        "notImportedNote": "Dessa finns kvar i din Clue-fil."
+      },
+      "cannotOpen": {
+        "title": "Sanguine kan inte öppna den här zip-filen",
+        "body": "Clue låste den med en typ av kryptering som den här appen inte kan läsa. Packa upp den med lösenordet på en dator, flytta filen measurements.json till den här telefonen (till exempel via e-post) och välj den här.",
+        "button": "Välj measurements.json"
+      }
+    },
+    "privacy": {
+      "title": "Integritet och data",
+      "intro": "Dina data lagras bara på den här telefonen, i en krypterad databas. Sanguine har inget konto och ingen server.",
+      "export": "Exportera mina data",
+      "exportDesc": "En zip-fil med JSON- och CSV-filer.",
+      "import": "Importera",
+      "importDesc": "Export från Clue, Natural Cycles eller drip, en Sanguine-export eller en CSV med datum för mensstart.",
+      "backup": "Krypterad säkerhetskopia",
+      "backupDesc": "Sparar en krypterad fil som du kan förvara var du vill.",
+      "backupOff": "Säkerhetskopian är av",
+      "backedUp": "Säkerhetskopia gjord {date}",
+      "appLock": "Applås",
+      "appLockDesc": "Använd Face ID, fingeravtryck eller din lösenkod för att öppna Sanguine.",
+      "discreetIcon": "Diskret appikon",
+      "discreetIconDesc": "Visar en lövikon på hemskärmen. Påminnelser och widgetar säger Anteckningar.",
+      "discreetIconDescAndroid": "Visar appen som Anteckningar, med en lövikon, på hemskärmen. Appen stängs när detta ändras; öppna den igen från hemskärmen.",
+      "discreetIconUnavailable": "Inte tillgängligt på den här telefonen.",
+      "screenProtection": "Dölj appen i skärmbilder och senaste appar",
+      "screenProtectionDesc": "På: skärmbilder och bilden i senaste appar blockeras. Skärmen med återställningskoden blockerar dem alltid.",
+      "consentTitle": "Ditt samtycke",
+      "consentGiven": "Lämnat den {date}. Radera dina data för att återkalla det.",
+      "consentNone": "Inget samtycke finns registrerat på den här telefonen.",
+      "deleteAll": "Radera allt",
+      "deleteConfirmTitle": "Radera allt?",
+      "deleteConfirmBody": "Detta tar bort alla registreringar, inställningar och nycklar för säkerhetskopior från den här telefonen. Det går inte att ångra. Säkerhetskopior som du har sparat i iCloud Drive, Google Drive eller Filer, och registreringar som har skrivits till Apple Hälsa eller Health Connect, finns kvar där tills du raderar dem där.",
+      "deleteConfirmAction": "Radera alla mina data",
+      "deleted": "Allt har raderats.",
+      "exportDone": "Exporten är klar.",
+      "exportFailed": "Exporten kunde inte skapas.",
+      "importDone_one": "Importerade {n} registrering.",
+      "importDone_other": "Importerade {n} registreringar.",
+      "importNotesDropped_one": "{n} anteckning hoppades över eftersom filen saknar en kolumn för anteckningar.",
+      "importNotesDropped_other": "{n} anteckningar hoppades över eftersom filen saknar en kolumn för anteckningar.",
+      "importSkipped": "Allt kunde inte importeras:",
+      "importMore": "och {n} till.",
+      "importFailed": "Den filen kunde inte läsas.",
+      "importKept_one": "Behöll din egen registrering för {n} dag där filen hade något annat.",
+      "importKept_other": "Behöll din egen registrering för {n} dagar där filen hade något annat.",
+      "importSymptomsOn": "Påslagna under Spårningsalternativ, så att de visas när du loggar: {list}.",
+      "recoveryCode": {
+        "title": "Återställningskod",
+        "body": "Skriv ner den. Utan den och den här telefonen kan din säkerhetskopia inte öppnas, och det är avsiktligt.",
+        "saved": "Jag har sparat den",
+        "words": "Dina 24 återställningsord"
+      },
+      "passphrase": "Lösenfras för säkerhetskopian",
+      "passphraseConfirm": "Upprepa lösenfrasen",
+      "passphraseMismatch": "Lösenfraserna stämmer inte överens.",
+      "backupCreate": "Skapa krypterad säkerhetskopia",
+      "backupModeCreate": "Säkerhetskopiera",
+      "backupRestore": "Återställ",
+      "backupWorking": "Krypterar… {pct}%",
+      "backupReady": "Säkerhetskopian är klar. Välj var du vill förvara den.",
+      "restoreTitle": "Återställ",
+      "restorePick": "Välj fil med säkerhetskopia",
+      "restoreCodeLabel": "Återställningskod (behövs på en ny telefon)",
+      "restoreWrongPassphrase": "Den lösenfrasen eller återställningskoden öppnar inte den här säkerhetskopian.",
+      "restoreNeedCode": "Den här telefonen har ingen återställningsnyckel. Ange din återställningskod.",
+      "restoreBadCode": "Den återställningskoden är inte giltig. Kontrollera varje ord.",
+      "passphraseTooShort": "Använd minst 8 tecken.",
+      "cloud": {
+        "otherPhone": "{service} har redan en kopia från en annan telefon, gjord med en annan återställningskod eller lösenfras. Inget ersattes. För att hålla båda telefonerna i takt, ange den telefonens återställningskod och lösenfras och slå sedan på detta igen.",
+        "linkFailed": "Den återställningskoden och lösenfrasen öppnar inte kopian i {service}. Inget ändrades.",
+        "linkCode": "Återställningskod från din andra telefon",
+        "linkHelp": "Den här telefonen använder då samma kod, och båda telefonerna slår ihop sina registreringar via kopian.",
+        "title": "Molnkopia",
+        "switch": "Ha en kopia i {service}",
+        "switchDesc": "Laddar upp en krypterad kopia efter ändringar, via Wi-Fi, högst en gång i timmen. När du slår på detta sparas en nyckel som skapas från din lösenfras i telefonens krypterade nyckellagring. På fler än en telefon slår varje telefon först ihop de andras registreringar från kopian.",
+        "needPass": "Skriv in lösenfrasen för säkerhetskopian ovan först.",
+        "working": "Ställer in…",
+        "uploadNow": "Ladda upp nu",
+        "uploaded": "Uppladdad till {service}.",
+        "waitingWifi": "Sparat. Den första uppladdningen sker när telefonen är ansluten till Wi-Fi.",
+        "lastUpload": "Senaste uppladdning {when}",
+        "failed": "Kunde inte nå {service}. Sanguine försöker igen.",
+        "unavailable": "{service} är inte tillgängligt på den här telefonen.",
+        "restore": "Återställ från {service}",
+        "none": "Det finns ingen säkerhetskopia i {service} än.",
+        "off": "Molnkopian är av. Nyckeln togs bort från den här telefonen; filen i {service} finns kvar tills du raderar den där."
+      },
+      "backupNote": "Förvara lösenfrasen och återställningskoden på ett privat ställe. Utan dem kan säkerhetskopian inte öppnas, och det är avsiktligt.",
+      "discreetSoon": "Kommer i en senare uppdatering.",
+      "appLockOnly": "Slå på ett skärmlås på den här telefonen först.",
+      "deleteDone": "Allt har raderats.",
+      "exportBusy": "Förbereder…"
+    },
+    "notifications": {
+      "title": "Aviseringar och widgetar",
+      "reminders": "Påminnelser",
+      "remindersDesc": "Lokala påminnelser på den här telefonen kl. 9:00. Inget skickas någonstans.",
+      "late": "När mensen är senare än troligt",
+      "lateDesc": "En påminnelse morgonen efter att det troliga spannet tar slut, om ingen mens har loggats.",
+      "yourReminders": "Dina påminnelser",
+      "noRules": "Inga påminnelser än. Lägg till en nedan.",
+      "ruleBefore_one": "{n} dag före {event}",
+      "ruleBefore_other": "{n} dagar före {event}",
+      "ruleOnDay": "Samma dag som spannet för {event} startar",
+      "event": {
+        "period": "mensen",
+        "ovulation": "den uppskattade ägglossningen",
+        "fertile": "det uppskattade fertila fönstret",
+        "follicularEarly": "den tidiga follikelfasen",
+        "follicularLate": "den sena follikelfasen",
+        "lutealEarly": "den tidiga lutealfasen",
+        "lutealLate": "den sena lutealfasen"
+      },
+      "eventLabel": {
+        "period": "Mens",
+        "ovulation": "Ägglossning",
+        "fertile": "Fertilt fönster",
+        "follicularEarly": "Tidig follikelfas",
+        "follicularLate": "Sen follikelfas",
+        "lutealEarly": "Tidig lutealfas",
+        "lutealLate": "Sen lutealfas"
+      },
+      "ownText": "Dina egna ord (valfritt)",
+      "ownTextHelper": "Lämna tomt för att skicka texten som visas. Dina egna ord visas exakt som du skrev dem, även på låsskärmen, även när detaljer är avstängda.",
+      "editText": "Ändra text",
+      "saveText": "Spara",
+      "clearText": "Använd inbyggd text",
+      "ownTextOn": "Dina ord: {text}",
+      "notifyMe": "Meddela mig",
+      "onTheDay": "Samma dag",
+      "daysN_one": "{n} dag",
+      "daysN_other": "{n} dagar",
+      "beforeThe": "före den troliga starten av",
+      "add": "Lägg till avisering",
+      "remove": "Ta bort",
+      "duplicate": "Den påminnelsen finns redan i listan.",
+      "maxRules_one": "Upp till {n} påminnelse.",
+      "maxRules_other": "Upp till {n} påminnelser.",
+      "descriptive": "Visa detaljer i aviseringar",
+      "descriptiveDesc": "Aviseringarna kommer att lyda ”{text}”.",
+      "defaultText": "Sanguine: en påminnelse",
+      "widgets": "Widgetar",
+      "widgetsDesc": "Widgetar finns på iPhone än så länge.",
+      "quickActions": "Genvägar på hemskärmen",
+      "quickActionsDesc": "Håll in appikonen för Logga mens och Logga temperatur. Titlarna visas under ikonen.",
+      "quickActionsDiscreet": "Av medan den diskreta ikonen är på: titlarna skulle visas under den.",
+      "quickPeriod": "Logga mens",
+      "quickTemperature": "Logga temperatur",
+      "widgetDetails": "Visa detaljer i widgetar",
+      "widgetDetailsDesc": "Av: widgetar visar bara vilken dag i cykeln du är på.",
+      "next": "Nästa påminnelse: {date}",
+      "pairLabel": "{setting}. Av visar: {off}. På visar: {on}.",
+      "none": "Ingen påminnelse är aktuell än. Påminnelserna följer dina uppskattningar när du har loggat en mens.",
+      "denied": "Aviseringar är avstängda för Sanguine i telefonens inställningar.",
+      "permissionTitle": "Påminnelse från Sanguine",
+      "androidLater": "Påminnelser på Android kommer i en senare uppdatering."
+    },
+    "language": {
+      "title": "Språk",
+      "phone": "Telefonens språk",
+      "phoneDesc": "Följer telefonen: {name}",
+      "draft": "Utkast till översättning",
+      "draftNote": "Ett utkast till översättning har inte granskats än. Hälsomeddelanden och de fasta varningstexterna visas på engelska tills det är gjort."
+    },
+    "appearance": {
+      "title": "Utseende",
+      "theme": "Tema",
+      "themeSystem": "Följ systemet",
+      "themeLight": "Ljust",
+      "themeDark": "Mörkt",
+      "motionNote": "Reducerad rörelse följer telefonens inställning.",
+      "cycleDay": "Cykeldag i kalendern",
+      "cycleDayDesc": "Visa vilken dag i cykeln det är ovanför varje datum.",
+      "cycleDayPreview": "Förhandsvisning: 1, 2 och 3 november, med cykeldag 2, 3 och 4 ovanför datumen"
+    },
+    "tracking": {
+      "title": "Spårningsalternativ",
+      "symptoms": "Symtom som visas i loggen",
+      "temperatureUnit": "Temperaturenhet",
+      "celsius": "°C",
+      "fahrenheit": "°F",
+      "temperatureSource": "Vanlig temperaturkälla",
+      "sexLogging": "Logga sexuell aktivitet",
+      "sexLoggingDesc": "Valfritt och avstängt som standard.",
+      "symptomNote": "Visa vad du loggade kring den här dagen",
+      "symptomNoteDesc": "På Idag, en anteckning om symtom som du loggade kring samma dag i tidigare cykler.",
+      "guidance": "Visa anteckningar om mat och rörelse",
+      "guidanceDesc": "På Idag och dagsskärmen, anteckningar om mat, träning och kosttillskott för varje del av cykeln, med forskningen bakom dem och hur stark den är.",
+      "ovulationEstimate": "Visa uppskattad ägglossning",
+      "ovulationEstimateDesc": "Slå av för att dölja uppskattningar av ägglossning och fertilt fönster.",
+      "teenLocked": "Dolt som standard för dig under 18. Du kan slå på det här.",
+      "uncertainEstimates": "Visa ovissa uppskattningar",
+      "uncertainEstimatesDesc": "Rita ut uppskattningar av ägglossning och fertilt fönster även när dina data är för oregelbundna för ett tillförlitligt spann. De markeras som ovissa."
+    },
+    "about": {
+      "title": "Om",
+      "version": "Version {v}",
+      "builtIn": "Som installerad från butiken",
+      "devBuild": "Utvecklingsversion",
+      "updated": "Uppdaterad {d}",
+      "checkHint": "Tryck för att söka efter uppdateringar",
+      "checkAction": "Sök efter uppdateringar",
+      "checking": "Söker efter uppdateringar…",
+      "check": {
+        "off": "Uppdateringar är avstängda i den här versionen.",
+        "latest": "Sanguine är uppdaterad.",
+        "failed": "Kunde inte söka efter uppdateringar. Försök igen när du är online."
+      },
+      "justUpdated": "Sanguine har uppdaterats.",
+      "engine": "Uppskattningsmotor {v}",
+      "engineHash": "Motorns hash {h}",
+      "privacyPolicy": "Integritetspolicy",
+      "consumerHealthPolicy": "Policy för konsumenters hälsodata",
+      "sources": "Källor",
+      "sourcesDesc": "De publicerade studier som uppskattningarna bygger på.",
+      "licences": "Licenser",
+      "wording": "Så läser du uppskattningarna"
+    }
+  },
+  "guidance": {
+    "title": "Din cykel",
+    "phaseLine": "{phase} · uppskattning",
+    "phaseExpected": "{phase} · förväntad",
+    "foodLabel": "Mat",
+    "moveLabel": "Rörelse",
+    "bodyLabel": "Vad som förändras",
+    "sourcesLabel": "Källor",
+    "suppLabel": "Kosttillskott med visst forskningsstöd",
+    "suppCaveat": "Kosttillskott testas inte som läkemedel och kan samverka med dem. En farmaceut eller läkare kan gå igenom ett tillskott med dig innan du tar det, särskilt om du tar andra läkemedel.",
+    "moreA11y": "Läs skälen, forskningsstödet och källorna bakom de här texterna",
+    "readMore": "Läs mer",
+    "summary": {
+      "menstrual": {
+        "food": "Järnrik mat med C-vitamin, till exempel linsdahl med en skvätt citron.",
+        "move": "All rörelse som känns bra kan lyfta humöret och energin. Vila går också bra."
+      },
+      "follicular": {
+        "food": "C-vitamin, B-vitaminer och zink, till exempel müsli med kiwi och yoghurt.",
+        "move": "Träning lyfter humör och energi. Prova tuffare pass om du känner för det."
+      },
+      "ovulatory": {
+        "food": "Fiberrik mat, till exempel kylskåpsgröt med bär.",
+        "move": "Träna som vanligt och värm upp ordentligt före hopp och snabba vändningar."
+      },
+      "luteal": {
+        "food": "Protein, magnesium och B12, till exempel ägg på rostat bröd eller en näve mandlar.",
+        "move": "Fortsätt röra på dig: träning lyfter humöret. Drick regelbundet när det är varmt."
+      },
+      "premenstrual": {
+        "food": "Kalciumrik mat, till exempel yoghurt med frukt eller en smörgås med ost och sallad.",
+        "move": "En promenad, simning eller yoga kan lyfta lågt humör eller låg energi."
+      },
+      "general": {
+        "food": "Järn och kalcium: en linssallad eller yoghurt med frukt.",
+        "move": "Regelbunden aktivitet lyfter humör och energi. Även en kort promenad hjälper."
+      }
+    },
+    "energyLow": "I dina egna registreringar var din energi lägst i den här delen av cykeln. Rörelse lyfter energin för de flesta, även en kort promenad.",
+    "caveat": "Forskningen om att äta och träna efter cykelfas är ung, och hur du mår är en bättre vägledning än kalendern. Det här är allmän information, inte medicinsk rådgivning.",
+    "phase": {
+      "menstrual": "Mens",
+      "follicular": "Follikelfas",
+      "ovulatory": "Runt ägglossning",
+      "luteal": "Lutealfas",
+      "premenstrual": "Dagarna före mens",
+      "general": "Vilken dag som helst i cykeln"
+    },
+    "phaseIn": {
+      "menstrual": "under mensen",
+      "follicular": "i follikelfasen",
+      "ovulatory": "runt ägglossningen",
+      "luteal": "i lutealfasen",
+      "premenstrual": "under dagarna före mensen",
+      "general": "under dagar som Sanguine inte kunde placera"
+    },
+    "evidence": {
+      "strong": "Starkt forskningsstöd",
+      "some": "Visst forskningsstöd",
+      "early": "Tidigt forskningsstöd",
+      "general": "Allmänna råd, inte specifika för den här fasen"
+    },
+    "evidenceKey": {
+      "title": "Så läser du staplarna för forskningsstöd",
+      "strong": {
+        "word": "Starkt",
+        "def": "stora översikter eller nationella riktlinjer är eniga."
+      },
+      "some": {
+        "word": "Visst",
+        "def": "flera små studier pekar åt samma håll, resultaten varierar."
+      },
+      "early": {
+        "word": "Tidigt",
+        "def": "en studie, laboratorieförsök eller ett rimligt samband som inte testats på människor."
+      },
+      "general": {
+        "word": "Allmänt",
+        "def": "goda råd vilken dag som helst, inte specifika för den här fasen."
+      },
+      "note": "Uppskattningar använder samma staplar för hur stark uppskattningen är: hur väl appen kan bedöma ett datum utifrån dina egna data."
+    },
+    "curve": {
+      "label": "Illustration av en typisk cykel: östrogen stiger under första halvan och igen lite efter mitten; progesteron stiger under andra halvan; båda sjunker före nästa mens.",
+      "labelHere": "Du är i den här delen av cykeln: {phase}.",
+      "labelExpected": "Förväntat: {phase}.",
+      "caption": "En typisk cykel, ritad för att förklara. Inte dina egna hormonnivåer.",
+      "period": "mens",
+      "estrogen": "Östrogen",
+      "progesterone": "Progesteron",
+      "here": "du är här",
+      "hereExpected": "förväntat här",
+      "day1": "Dag 1",
+      "day28": "Dag 28",
+      "dayN": "Dag {n}",
+      "captionOwn": "Ritad för att förklara, på datumen i din cykel. Ett typiskt mönster, inte dina egna hormonnivåer."
+    },
+    "foodName": {
+      "iron": "Järn, med C-vitamin",
+      "omega3": "Omega-3 från mat",
+      "vitaminC": "C-vitamin",
+      "bVitamins": "B-vitaminer",
+      "zinc": "Zink",
+      "fibre": "Fiber",
+      "vitaminDB6": "D-vitamin och B6",
+      "protein": "Protein",
+      "magnesium": "Magnesium",
+      "b12": "Vitamin B12",
+      "calcium": "Kalcium",
+      "carbs": "Kolhydrater"
+    },
+    "menstrual": {
+      "body": "Östrogen och progesteron är som lägst, och blödningen för ut järn ur kroppen. I en studie som följde 397 ämnen i blod och urin hos 34 kvinnor genom cykeln var aminosyror och D-vitamin högre under mensen än under cykelns andra halva.",
+      "move": {
+        "tip": "All rörelse som känns bra, till exempel en promenad, simning, yoga eller din vanliga träning, kan lyfta humöret och energin. Vila går också bra.",
+        "why": "Översikter av mer än 1 000 studier visar att träning förbättrar humör och energi, och att ett enda pass i genomsnitt lyfter humöret. I mindre studier lindrade regelbunden träning också mensvärk."
+      },
+      "sources": "NHMRC Nutrient Reference Values: järn. Singh m.fl. 2023, British Journal of Sports Medicine. Weinstein m.fl. 2024, Psychosomatic Medicine. Armour m.fl. 2019, Cochrane-översikt om träning vid mensvärk. Daily m.fl. 2015, Pain Medicine (ingefära). Översikter från 2024 om ingefära och om omega-3 vid mensvärk. Hsu m.fl. 2024, Nutrients (zink). Draper m.fl. 2018, Scientific Reports."
+    },
+    "follicular": {
+      "body": "Efter mensen stiger östrogenet medan en follikel växer i äggstocken. I samma studie var aminosyror och fetter i blodet högre i den här fasen än under cykelns andra halva.",
+      "move": {
+        "tip": "Träning lyfter humör och energi. Om du känner dig pigg kan det här vara ett bra tillfälle att prova tuffare pass.",
+        "why": "Översikter av mer än 1 000 studier visar att träning förbättrar humör och energi. Prestationen i sig skiljer sig lite mellan faserna, så låt hur du mår avgöra hur hårt du tränar."
+      },
+      "sources": "NHMRC Nutrient Reference Values (järn, zink). Chocano-Bedoya m.fl. 2011, American Journal of Clinical Nutrition (B-vitaminer). Hsu m.fl. 2024, Nutrients (zink). Singh m.fl. 2023, British Journal of Sports Medicine. Wender m.fl. 2022, Frontiers in Psychology. McNulty m.fl. 2020, Sports Medicine. Draper m.fl. 2018, Scientific Reports."
+    },
+    "ovulatory": {
+      "body": "Östrogenet når sin topp och en kraftig ökning av luteiniserande hormon utlöser ägglossningen. I samma studie var D-vitamin och en markör för B6-vitamin lägre runt ägglossningen än under mensen.",
+      "move": {
+        "tip": "Träna som vanligt och värm upp ordentligt före idrotter med hopp, landningar och snabba riktningsändringar.",
+        "why": "Knäts ledband blir något slappare runt den här tiden i vissa studier, men översikter hittar ingen fas med tydligt fler knäskador. Uppvärmningsprogram halverar knäledbandsskador oavsett när i cykeln."
+      },
+      "sources": "Draper m.fl. 2018, Scientific Reports. Gaskins m.fl. 2009, American Journal of Clinical Nutrition (fiber). Systematisk översikt om cykelfas och mått på knäskador, 2022. Webster och Hewett 2018, Journal of Orthopaedic Research."
+    },
+    "luteal": {
+      "body": "Progesteronet stiger och kroppstemperaturen går upp några tiondels grader. I samma studie var 39 aminosyror och 18 fetter i blodet lägre i den här fasen, och det var även serotonin, en signalsubstans kopplad till humöret. Forskarna menar att kroppen använder aminosyrorna och fetterna för att bygga vävnad, bland annat livmoderns slemhinna.",
+      "move": {
+        "tip": "Fortsätt röra på dig: träning lyfter humör och energi. När det är varmt, drick regelbundet och ge dig själv mer tid att svalka av dig.",
+        "why": "Översikter av mer än 1 000 studier visar att träning förbättrar humöret, och att ett enda pass i genomsnitt lyfter det. Progesteron höjer kärntemperaturen och den temperatur vid vilken svettningen sätter in med ungefär en halv grad."
+      },
+      "sources": "Draper m.fl. 2018, Scientific Reports. Kriengsinyos m.fl. 2004, American Journal of Physiology. NHMRC Nutrient Reference Values (magnesium, B12). Tucker m.fl. 2024, Nutrition Reviews. Benton m.fl. 2020, PLoS ONE. Singh m.fl. 2023, British Journal of Sports Medicine. Weinstein m.fl. 2024, Psychosomatic Medicine. Gatorade Sports Science Institute, översikt om vätskeintag hos aktiva kvinnor."
+    },
+    "premenstrual": {
+      "body": "Progesteron och östrogen sjunker under dagarna före mensen. Många kvinnor märker sämre humör, uppblåsthet, sug efter mat eller lättare sömn under de här dagarna.",
+      "move": {
+        "tip": "När humöret eller energin är låg kan en promenad, en cykeltur, simning, yoga eller ett danspass lyfta det. En regelbunden nedvarvning före sänggåendet kan hjälpa sömnen.",
+        "why": "Översikter av mer än 1 000 studier visar att träning förbättrar humöret, och att promenader, yoga och styrketräning ger särskilt goda resultat. I en översikt av 15 studier rapporterade kvinnor som tränade också färre premenstruella symtom."
+      },
+      "sources": "Singh m.fl. 2023, British Journal of Sports Medicine. Noetel m.fl. 2024, BMJ. Pearce m.fl. 2020, BJGP Open. Bertone-Johnson m.fl. 2005, Archives of Internal Medicine (kalcium från mat). Thys-Jacobs m.fl. 1998, American Journal of Obstetrics and Gynecology. Wyatt m.fl. 1999, BMJ (vitamin B6). TGA:s varning om vitamin B6, 2023. Baker och Driver 2007, Sleep Medicine."
+    },
+    "general": {
+      "body": "Sanguine kan inte placera den här dagen i en fas tillräckligt tydligt, till exempel när cyklerna varierar mycket eller när mensen kommer senare än väntat. De här texterna gäller för vilken dag som helst i cykeln.",
+      "anyDay": "De här texterna gäller för vilken dag som helst i cykeln.",
+      "reason": {
+        "late": "Din mens är senare än det spann Sanguine förväntade (senast {date}), så appen kan inte placera den här dagen i en fas.",
+        "wide": "Under dina senaste {n} cykler har längden varierat från {min} till {max} dagar, så mitten av din cykel kan bara avgränsas till {width} dagar. Den här dagen ligger inom det spannet, så den placeras inte i en fas.",
+        "wideNoRange": "Mitten av din cykel kan hittills bara avgränsas till {width} dagar. Den här dagen ligger inom det spannet, så den placeras inte i en fas.",
+        "paused": "Medan {state} är valt uppskattar Sanguine inte mitten av cykeln, så den här dagen kan inte placeras i en fas.",
+        "pausedUnnamed": "En livssituation som du har valt i Inställningar pausar uppskattningen av mitten av din cykel, så Sanguine kan inte placera den här dagen i en fas.",
+        "setAside": "Den här cykeln har lämnats utanför uppskattningarna ({quality}), så dess dagar placeras inte i en fas."
+      },
+      "move": {
+        "tip": "Regelbunden aktivitet de flesta dagar, med muskelstärkande träning minst två gånger i veckan. På tunga dagar hjälper även en kort promenad.",
+        "why": "Det här är Australiens riktlinje för fysisk aktivitet. Översikter av mer än 1 000 studier visar att träning förbättrar humör och energi."
+      },
+      "sources": "Australian Dietary Guidelines 2013. NHMRC Nutrient Reference Values. Australia's Physical Activity and Sedentary Behaviour Guidelines. Singh m.fl. 2023, British Journal of Sports Medicine. Wender m.fl. 2022, Frontiers in Psychology."
+    },
+    "food": {
+      "iron": {
+        "tip": "Järnrik mat, till exempel rött kött, kyckling, fisk, linser, tofu eller bladgrönsaker, med C-vitamin från citrusfrukter, paprika eller tomat i samma måltid. Till exempel: en wok med nötkött och broccoli, linsdahl med en skvätt citron eller en curry med spenat, kikärter och tomat.",
+        "why": "Den månatliga blödningen är anledningen till att kvinnor i åldern 19 till 50 år behöver 18 mg järn om dagen, mot 8 mg för män. C-vitamin i samma måltid hjälper kroppen att ta upp järn från vegetabiliska livsmedel."
+      },
+      "omega3": {
+        "tip": "Omega-3-fetter från fet fisk som lax, sardiner eller makrill, eller från valnötter, chiafrön och linfrö. Till exempel: sardiner på fullkornsbröd eller lax med grönsaker och ris.",
+        "why": "Omega-3 är det fett som testades i studierna om mensvärk, taget som kosttillskott (se nedan). Om det lindrar värken att äta det som mat är inte testat; fisk två gånger i veckan stämmer med allmänna råd för hjärthälsan."
+      },
+      "vitaminC": {
+        "tip": "C-vitamin från kiwi, apelsiner, jordgubbar, paprika eller broccoli, tillsammans med järnrika måltider. Till exempel: müsli med kiwi och yoghurt eller en wok med kyckling och paprika.",
+        "why": "C-vitamin hjälper kroppen att ta upp järn från vegetabiliska livsmedel, vilket hjälper till att fylla på det som mensen förbrukade. Ingen studie visar något särskilt behov av det i den här fasen."
+      },
+      "bVitamins": {
+        "tip": "Mat rik på B-vitaminer, särskilt riboflavin och tiamin, till exempel mjölk, yoghurt, ägg, fullkornsflingor, baljväxter, svamp och bladgrönsaker. Till exempel: gröt kokt på mjölk eller ägg och svamp på fullkornsbröd.",
+        "why": "I en tioårig studie av mer än 3 000 sjuksköterskor hade kvinnor som fick mest riboflavin (B2) och tiamin (B1) från maten 25 till 35 % lägre sannolikhet att utveckla premenstruella symtom. B-vitaminer i tablettform visade inget sådant samband, studien var enbart observerande och ingen har testat om tidpunkten i cykeln spelar roll."
+      },
+      "zinc": {
+        "tip": "Zink från nötkött, kyckling, ostron, pumpafrön, kikärter eller cashewnötter. Till exempel: en sallad med kyckling och kikärter toppad med pumpafrön eller en burritobowl med nötkött.",
+        "why": "Zink hjälper celler att växa och repareras, och kvinnor behöver 8 mg om dagen. I 6 små studier lindrade zinktillskott mensvärk. Ingen har testat om det hjälper att äta mer zink vid den här tiden i cykeln."
+      },
+      "fibre": {
+        "tip": "Fiberrik mat som havre, baljväxter, grönsaker, fullkorn och frukt med skalet kvar. Till exempel: kylskåpsgröt med bär eller en soppa på bönor och grönsaker.",
+        "why": "Fiber hjälper kroppen att göra sig av med östrogen via tarmen, vilket är tanken bakom att äta mer av det runt östrogentoppen. Men i en studie av 250 kvinnor hade de som åt mest fiber lägre hormonnivåer och fler cykler utan ägglossning, så mer är inte alltid bättre. Fiberns vardagliga nytta för tarmen är väl belagd."
+      },
+      "vitaminDB6": {
+        "tip": "Mat med D-vitamin och B6-vitamin, till exempel fet fisk, ägg, kikärter, potatis och bananer. Till exempel: lax och potatis i ugnsform eller en kikärtscurry följd av en banan.",
+        "why": "En liten studie fann lägre markörer för D-vitamin och B6-vitamin runt ägglossningen. Ingen har ännu testat om det hjälper att äta mer av dem vid den här tiden."
+      },
+      "protein": {
+        "tip": "En proteinkälla vid varje måltid, till exempel ägg, grekisk yoghurt, fisk, kött, tofu eller baljväxter. Till exempel: ägg på rostat bröd, grekisk yoghurt med nötter eller en sallad med linser och fetaost. Det är vanligt att känna sig hungrigare i den här fasen.",
+        "why": "Aminosyror, proteinets byggstenar, var lägre i den här fasen, och en liten studie fann ett större behov av en av dem. I genomsnitt äter kvinnor lite mer nu, i takt med en liten ökning av den energi kroppen gör av med i vila."
+      },
+      "magnesium": {
+        "tip": "Magnesium från bladgrönsaker, nötter, frön, baljväxter, fullkorn och mörk choklad. Till exempel: en näve mandlar, råris med svarta bönor eller en sallad med spenat och pumpafrön.",
+        "why": "Kvinnor behöver 310 till 320 mg om dagen. Små studier av magnesiumtillskott rapporterade färre premenstruella symtom, men studier av magnesium från mat visar blandade resultat."
+      },
+      "b12": {
+        "tip": "Vitamin B12 från kött, fisk, ägg och mejeriprodukter, eller från berikade växtdrycker och näringsjäst om du äter växtbaserat. Till exempel: en tonfiskmacka eller en smoothie med berikad sojadryck.",
+        "why": "B12 behövs för att bilda röda blodkroppar, och låga nivåer ger trötthet. Ingen studie kopplar B12-behovet till den här fasen; det finns med här eftersom det är lätt att få för lite utan animaliska livsmedel."
+      },
+      "calcium": {
+        "tip": "Kalciumrik mat som mjölk, yoghurt, ost, kalciumberikad sojadryck, tofu som är gjord med kalcium eller konserverad lax med ben. Till exempel: yoghurt med frukt, en smörgås med ost och sallad eller en wok med tofu.",
+        "why": "I en tioårig studie av mer än 3 000 sjuksköterskor hade kvinnor som fick mest kalcium från maten ungefär 40 % lägre sannolikhet att utveckla premenstruella symtom, och i en studie med 466 kvinnor lindrade kalcium symtomen mer än placebo. Kalcium bidrar också till skelettets hälsa i alla åldrar."
+      },
+      "carbs": {
+        "tip": "Regelbundna måltider med långsamma kolhydrater, till exempel havre, råris, fullkornsbröd, sötpotatis eller baljväxter. Till exempel: en bowl med sötpotatis och svarta bönor eller fullkornsbröd med jordnötssmör.",
+        "why": "Sug efter kolhydrater är vanligt före mens. Regelbundna måltider med fullkorn är ett vanligt förslag för jämnare energi och humör, men få studier har testat det."
+      }
+    },
+    "supp": {
+      "zinc": {
+        "tip": "Zink: i 6 små studier med 739 kvinnor lindrade zinktillskott mensvärk.",
+        "why": "En översikt från 2024 slog samman studierna. Doserna varierade mycket; en studie gav 40 mg zinksulfat om dagen till 103 gymnasieelever. Mer än 40 mg om dagen under lång tid kan sänka kopparnivåerna."
+      },
+      "ginger": {
+        "tip": "Ingefära: i små studier lindrade ingefärspulver mensvärk när det togs under mensens första 3 till 4 dagar.",
+        "why": "En översikt från 2024 av 24 studier fann mindre smärta än med placebo och ingen tydlig skillnad mot inflammationshämmande smärtstillande läkemedel. Studierna använde 750 till 2 000 mg ingefärspulver om dagen. Studierna var små och resultaten varierade."
+      },
+      "omega3": {
+        "tip": "Omega-3 (fiskolja): taget dagligen i 2 till 3 månader lindrade det mensvärk i små studier.",
+        "why": "En översikt från 2024 av 12 studier med 881 kvinnor fann mindre mensvärk med 300 till 1 800 mg omega-3 om dagen. Översikterna är oeniga om hur stor effekten är."
+      },
+      "calcium": {
+        "tip": "Kalcium: i en stor studie lindrade ett dagligt kalciumtillskott premenstruella symtom. Kalciumrik mat räknas in i samma mängd.",
+        "why": "Studien gav 1 200 mg kalcium om dagen under tre cykler till 466 kvinnor. Symtompoängen sjönk mer än med placebo, även om placebogruppen också förbättrades, och en tillverkare av kalciumprodukter var med och finansierade den."
+      },
+      "b6": {
+        "tip": "Vitamin B6: små studier av premenstruella symtom visar blandade resultat. B6 kan skada nerver, ibland vid under 50 mg om dagen: sluta ta det och kontakta en läkare om du känner stickningar, sveda eller domningar.",
+        "why": "En översikt av 9 studier fann viss nytta, men studierna höll låg kvalitet. Sedan 2023 kräver TGA en varning om nervskador på produkter med mer än 10 mg om dagen. Flera produkter kan innehålla B6, även angivet som pyridoxin, så kontrollera varje etikett."
+      },
+      "magnesium": {
+        "tip": "Magnesium: några små, äldre studier rapporterade färre premenstruella symtom; översikter beskriver underlaget som begränsat.",
+        "why": "Studierna hade 28 till 38 kvinnor vardera, och en annan studie fann ingen nytta. Studier som jämför magnesium i blodet hos kvinnor med och utan premenstruella symtom ger inget entydigt svar."
+      }
+    }
+  },
+  "chrome": {
+    "actionAvailable": "{message}, {label} tillgänglig"
+  },
+  "app": {
+    "name": "Sanguine",
+    "discreetName": "Anteckningar"
+  },
+  "tabs": {
+    "today": "Idag",
+    "calendar": "Kalender",
+    "insights": "Insikter",
+    "settings": "Inställningar"
+  },
+  "common": {
+    "continue": "Fortsätt",
+    "skip": "Hoppa över",
+    "done": "Klar",
+    "cancel": "Avbryt",
+    "save": "Spara",
+    "edit": "Redigera",
+    "delete": "Radera",
+    "undo": "Ångra",
+    "close": "Stäng",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "finish": "Slutför",
+    "on": "På",
+    "off": "Av",
+    "yes": "Ja",
+    "no": "Nej",
+    "learnMore": "Läs mer",
+    "mute": "Tysta",
+    "optional": "Valfritt",
+    "openSettings": "Öppna Inställningar",
+    "tryAgain": "Försök igen",
+    "range": "{lo} – {hi}",
+    "dayOfCycle": "dag i cykeln"
+  },
+  "confidence": {
+    "high": "stark uppskattning",
+    "medium": "rimlig uppskattning",
+    "low": "grov uppskattning"
+  },
+  "calendar": {
+    "title": "Kalender",
+    "prevMonth": "Föregående månad",
+    "nextMonth": "Nästa månad",
+    "today": "Idag",
+    "goToday": "Gå till idag",
+    "moonNote": "Månfaser visas eftersom dina senaste cykler har legat nära en månmånad (29.5 dagar). Månen ändrar ingen uppskattning.",
+    "legend": {
+      "cycleDay": "Cykeldag",
+      "period": "Mens",
+      "predicted": "Mens, uppskattning",
+      "predicted95": "Mens, bredare spann",
+      "fertile": "Fertilt fönster, uppskattning",
+      "ovulation": "Ägglossning, uppskattning",
+      "symptoms": "Symtom",
+      "other": "Annan registrering",
+      "moon": "Månfas"
+    },
+    "legendRule": "Heldraget är loggat. Streckat, prickat eller glödande är en uppskattning.",
+    "sheet": {
+      "open": "Öppna dagspanelen",
+      "showDetails": "Mer",
+      "showDetailsA11y": "Visa detaljer: hur detta har räknats fram, mat och rörelse, källor",
+      "hideDetailsA11y": "Dölj detaljerna",
+      "closeA11y": "Stäng dagspanelen",
+      "logRound": "Logga",
+      "openDay": "Öppna dag",
+      "openDayA11y": "Öppna hela dagsvyn"
+    },
+    "selectedSummary": "Dag {day} · {items}",
+    "a11y": {
+      "moon": {
+        "new": "nymåne",
+        "first": "första kvarteret",
+        "full": "fullmåne",
+        "last": "sista kvarteret"
+      },
+      "today": "idag",
+      "cycleDay": "cykeldag {day}",
+      "period": "mens",
+      "predicted": "förutsagd mens, 80% spann",
+      "predicted95": "förutsagd mens, 95% spann",
+      "fertile": "{word} sannolikhet att vara i det fertila fönstret",
+      "ovulation": "uppskattad ägglossning",
+      "logged": "något loggat",
+      "symptoms": "symtom loggade",
+      "periodEstimate": "uppskattad mensdag",
+      "periodEstimateEdge": "möjlig mensdag, uppskattning",
+      "titleHint": "Svep uppåt eller nedåt för att byta månad. Dubbeltryck för att gå till idag."
+    },
+    "fertileWords": {
+      "low": "låg",
+      "moderate": "måttlig",
+      "high": "hög"
+    },
+    "summaryDay": "Dag {day}",
+    "summaryNothing": "Inget loggat",
+    "edit": "Logga den här dagen",
+    "futureNote": "Du kan logga den här dagen när den har kommit.",
+    "weekdays": [
+      "M",
+      "T",
+      "O",
+      "T",
+      "F",
+      "L",
+      "S"
+    ],
+    "ovulationUncertainCaption": "Uppskattad ägglossning, oviss",
+    "legendLogged": "Loggat",
+    "list": {
+      "periodDay": "Mensdag {day}",
+      "period": "Mens",
+      "periodEnds": "Mensen slutar troligen · uppskattning utifrån din vanliga längd",
+      "fertile": "Fertilt fönster, uppskattning",
+      "fertileMost": "mest troligt {range}",
+      "ovulation": "Uppskattad ägglossning, spann {range}",
+      "ovulationUncertain": "Uppskattad ägglossning, oviss, spann {range}",
+      "nextPeriod": "Nästa mens troligen",
+      "atMost": "högst {range}",
+      "confidence": {
+        "high": "stark uppskattning",
+        "medium": "rimlig uppskattning",
+        "low": "grov uppskattning"
+      },
+      "rowRange": "{from} till {to}",
+      "empty": "Inget loggat eller uppskattat den här månaden."
+    }
+  },
+  "report": {
+    "title": "Cykelsammanfattning för vårdpersonal",
+    "made": "Skapad {date} med Sanguine (uppskattningsmotor {version}) utifrån det personen själv har loggat.",
+    "age": "Ålder: {age}",
+    "lifeState": "Livssituation inställd i appen: {state}",
+    "noCycles": "Inga fullständiga cykler har loggats än.",
+    "cyclesTitle": "Cykler",
+    "covered_one": "{n} cykel från {from} till {to}",
+    "covered_other": "{n} cykler från {from} till {to}",
+    "lengths": "Cykellängder: {min} till {max} dagar, mittvärde {median}",
+    "chartNote": "Staplar: cykellängd i dagar, äldst först. Streckade linjer: 21 och 35 dagar, det spann som FIGO 2018 beskriver som typiskt för vuxna.",
+    "colStart": "Start",
+    "colLength": "Längd (dagar)",
+    "colBleed": "Blödningsdagar",
+    "colHeaviest": "Kraftigaste flöde",
+    "colTemps": "Loggade temperaturer",
+    "colOvulation": "Uppskattad ägglossning",
+    "colNote": "Anteckning",
+    "ovulationAround": "runt {date} ({basis})",
+    "basis": {
+      "calendar": "utifrån cykellängder",
+      "bbt": "temperaturskifte",
+      "wearable": "temperatur från bärbar enhet",
+      "lh": "LH-test",
+      "mucus": "livmoderhalssekret",
+      "cervix": "livmoderhalsens läge",
+      "combined": "flera signaler"
+    },
+    "symptomsTitle": "Symtom loggade under dessa cykler",
+    "colSymptom": "Symtom",
+    "colDays": "Dagar",
+    "noSymptoms": "Inga symtom loggade under dessa cykler.",
+    "flagsTitle": "Mönster som appen har påpekat",
+    "engine": "Uppskattningsmotor {version}, bygge {hash}.",
+    "screenTitle": "Rapport till läkare",
+    "rowDesc": "En PDF-sammanfattning av dina cykler att dela med vårdpersonal.",
+    "intro": "Skapar en PDF av dina registreringar på den här telefonen. Inget skickas om inte du skickar det.",
+    "cyclesN": "Cykler att ta med",
+    "all": "Alla",
+    "includeSymptoms": "Symtom",
+    "includeTemperatures": "Antal temperaturer",
+    "includeFlags": "Mönster som appen har påpekat",
+    "includeOvulation": "Uppskattad ägglossning per cykel",
+    "alsoInclude": "Ta även med",
+    "alwaysIncluded": "Alltid med i PDF:en: cykeltabellen och diagrammet, din ålder, livssituationen du har valt och versionen av uppskattningsmotorn.",
+    "share": "Skapa och dela PDF:en",
+    "failed": "PDF:en kunde inte skapas."
+  },
+  "share": {
+    "calendar": "Kalender",
+    "report": "Rapport",
+    "export": "Sanguine-export",
+    "backup": "Krypterad säkerhetskopia från Sanguine"
+  },
+  "widget": {
+    "day": "Dag {n}",
+    "noCycle": "Ingen cykel än"
+  },
+  "notifications": {
+    "channel": "Påminnelser",
+    "defaultTitle": "Sanguine",
+    "defaultBody": "En påminnelse",
+    "discreetBody": {
+      "phase": "Hur mår du idag?"
+    },
+    "periodTitle": "Sanguine",
+    "periodBody": "Mens troligen om {lo}–{hi} dagar",
+    "body": {
+      "period": "Mens troligen om {lo}–{hi} dagar",
+      "periodNow": "Mens troligen från idag, inom {hi} dagar",
+      "ovulation": "Uppskattad ägglossning: troligen om {lo}–{hi} dagar",
+      "ovulationNow": "Uppskattad ägglossning: troligen från idag, inom {hi} dagar",
+      "fertile": "Uppskattat fertilt fönster: troligen från {lo} till {hi} dagar från nu",
+      "fertileNow": "Uppskattat fertilt fönster: troligen från idag till {hi} dagar från nu",
+      "late": "Din mens har inte loggats än och är senare än det troliga spannet. Logga den när den kommer.",
+      "follicularEarly": "Din follikelfas har troligen startat. Hur mår du?",
+      "follicularLate": "Du är troligen i den senare delen av din follikelfas. Hur mår du?",
+      "lutealEarly": "Din lutealfas har troligen startat. Hur mår du?",
+      "lutealLate": "Du är troligen i den senare delen av din lutealfas. Hur mår du?"
+    }
+  },
+  "lock": {
+    "title": "Sanguine är låst",
+    "unlock": "Lås upp",
+    "reason": "Lås upp Sanguine",
+    "unavailable": "Inget skärmlås är inställt på den här telefonen.",
+    "failed": "Kunde inte låsa upp. Försök igen.",
+    "explain": "Du kan låsa Sanguine med Face ID, ditt fingeravtryck eller telefonens lösenkod i Inställningar, Integritet och data.",
+    "off": "Applåset är av eftersom telefonen saknar skärmlås."
+  },
+  "errors": {
+    "generic": "Något gick fel. Inget har gått förlorat.",
+    "saveFailed": "Kunde inte spara. Försök igen.",
+    "loadFailed": "Kunde inte läsa in dina data.",
+    "openFailedBody": "Dina data har inte raderats. Försök igen, eller stäng Sanguine och öppna appen igen.",
+    "migrationFailed": "Kunde inte uppdatera den lokala databasen.",
+    "keyMismatch": {
+      "title": "Dina data på den här telefonen kan inte öppnas",
+      "body": "De är låsta med en nyckel som bara telefonen där de skapades hade. Det händer när en telefon återställs från en säkerhetskopia. Din historik kan återställas från en säkerhetskopia av Sanguine: starta på nytt och återställ den sedan i Inställningar med din återställningskod.",
+      "action": "Starta på nytt",
+      "confirmTitle": "Starta på nytt utan data?",
+      "confirmBody": "De låsta data på den här telefonen raderas. De kan inte öppnas utan sin nyckel och kan därför inte återställas här.",
+      "confirm": "Radera och starta på nytt"
+    }
+  },
+  "a11y": {
+    "closeSheet": "Stäng loggpanelen",
+    "doneLog": "Klar, stäng loggpanelen",
+    "openLog": "Öppna loggen",
+    "flowSelected": "{level} flöde valt",
+    "symptomSelected": "{symptom}, {strength}, {n} av 3",
+    "symptomHint": "Dubbeltryck för att ändra styrkan. Tryck och håll för att rensa.",
+    "tab": "fliken {name}"
+  },
+  "date": {
+    "change": "Öppnar kalendern för att ändra datum"
+  },
+  "contentKit": {
+    "estimate": "UPPSKATTNING",
+    "remove": "Ta bort: {label}",
+    "source": "Källa {n}"
+  },
+  "symptom": {
+    "cramps": "Mensvärk",
+    "headache": "Huvudvärk",
+    "bloating": "Uppblåsthet",
+    "breast_tenderness": "Ömma bröst",
+    "mood_low": "Nedstämd",
+    "acne": "Akne",
+    "fatigue": "Trötthet",
+    "midcycle_spotting": "Stänkblödning mitt i cykeln",
+    "mid_cycle_pain": "Smärta mitt i cykeln",
+    "back_pain": "Ryggvärk",
+    "joint_pain": "Ledvärk",
+    "pelvic_pain": "Bäckensmärta",
+    "other_pain": "Annan smärta",
+    "nausea": "Illamående",
+    "dizziness": "Yrsel",
+    "irritability": "Lättretlighet",
+    "anxiety": "Ångest",
+    "mood_swings": "Humörsvängningar",
+    "stressed": "Stressad",
+    "sensitive": "Känslig",
+    "self_critical": "Självkritisk",
+    "numb": "Avtrubbad",
+    "unfocused": "Okoncentrerad",
+    "happy": "Glad",
+    "calm": "Lugn",
+    "confident": "Gott självförtroende",
+    "energetic": "Energisk",
+    "excited": "Upprymd",
+    "insomnia": "Sömnsvårigheter",
+    "appetite_increase": "Ökad aptit",
+    "food_cravings": "Sug efter mat",
+    "diarrhoea": "Diarré",
+    "constipation": "Förstoppning",
+    "hot_flushes": "Värmevallningar",
+    "night_sweats": "Nattliga svettningar",
+    "oily_skin": "Fet hy",
+    "puffiness": "Svullnad",
+    "smell_sensitivity": "Luktkänslig",
+    "not_in_control": "Tappar kontrollen",
+    "insecure": "Självtvivel",
+    "grateful": "Tacksam",
+    "indifferent": "Likgiltig",
+    "pms": "PMS",
+    "low_libido": "Låg sexlust",
+    "high_libido": "Hög sexlust",
+    "painful_sex": "Smärtsamt sex"
+  },
+  "aboutPage": {
+    "howToRead": "Varje uppskattning är ett spann med ett ord för hur stark den är. Ett mörkare band för fertilt fönster betyder större sannolikhet att vara i fönstret; det markerar aldrig en enskild dag. Uppskattningarna ändras när du loggar mer. Symtom ändrar aldrig en uppskattning.",
+    "sourceUse": [
+      "Utgångsvärden för cykellängd, follikel- och lutealfasens längd, åldersgrupper",
+      "Kontroll av den genomsnittliga cykellängden",
+      "Det fertila fönstret på sex dagar och varför det varierar",
+      "Tidpunkt för ägglossningstest, temperaturstegring och livmoderhalssekret",
+      "Handledstemperatur jämfört med temperatur i munnen",
+      "Typiska spann för cykellängd, regelbundenhet och blödning",
+      "Gränsvärden under de första åren efter första mensen",
+      "Förändringar i cykelmönster från 40-årsåldern",
+      "Hur missade registreringar förvränger cykellängder"
+    ]
+  },
+  "glossary": {
+    "period": {
+      "term": "mens",
+      "def": "Dagar med menstruationsblödning."
+    },
+    "bleeding": {
+      "term": "blödning",
+      "def": "All blodförlust som loggats, även stänkblödning och blödning utanför mens."
+    },
+    "spotting": {
+      "term": "stänkblödning",
+      "def": "Mycket lätt blödning, mindre än en mens."
+    },
+    "cycle": {
+      "term": "cykel",
+      "def": "Från första dagen av en mens till dagen före nästa."
+    },
+    "estimate": {
+      "term": "uppskattning",
+      "def": "En beräknad gissning som visas med ett spann, aldrig en visshet."
+    },
+    "range": {
+      "term": "spann",
+      "def": "De dagar som en uppskattning troligen hamnar inom."
+    },
+    "ovulation": {
+      "term": "ägglossning",
+      "def": "När ett ägg frigörs. Sanguine uppskattar den dagen och visar ett spann."
+    },
+    "fertile_window": {
+      "term": "fertilt fönster",
+      "def": "Dagarna runt ägglossningen, visade med en sannolikhet. Mörkare betyder större sannolikhet att vara i fönstret."
+    },
+    "biomarker": {
+      "term": "biomarkör",
+      "def": "Ett mätbart tecken, till exempel temperatur, ett ägglossningstest eller livmoderhalssekret."
+    }
+  },
+  "insights": {
+    "energy": {
+      "title": "Energi",
+      "few": "Logga din energi {n} dagar till för att se ett diagram.",
+      "none": "Logga din energi i loggvyn för att se den här över tid.",
+      "chartCaption": "Senaste 12 veckorna. Streckade linjer markerar början på varje mens.",
+      "chartA11y_one": "Energidiagram: {n} dag loggad de senaste 12 veckorna, i snitt {mean} av 5.",
+      "chartA11y_other": "Energidiagram: {n} dagar loggade de senaste 12 veckorna, i snitt {mean} av 5.",
+      "byPhaseTitle": "Snitt per del av cykeln",
+      "meanLine_one": "{mean} av 5 · {n} dag",
+      "meanLine_other": "{mean} av 5 · {n} dagar",
+      "suggestionsTitle": "Vad dina loggar visar",
+      "lowPhase_one": "Din energi var lägst {phaseIn}: i snitt {mean} av 5, mot {overall} totalt, under {n} dag du loggade.",
+      "lowPhase_other": "Din energi var lägst {phaseIn}: i snitt {mean} av 5, mot {overall} totalt, under {n} dagar du loggade.",
+      "lowPhaseTip": "Träning lyfter humör och energi för de flesta, och även ett enda pass hjälper i genomsnitt. De dagarna räknas en promenad, yoga eller ett lättare pass också.",
+      "highPhase": "Din energi var högst {phaseIn}: i snitt {mean} av 5. Om du gillar tuffare pass är det då du har brukat känna dig redo för dem.",
+      "lowOverall_one": "Din energi var låg de flesta dagar du loggade de senaste 4 veckorna: i snitt {mean} av 5 under {n} dag. Trötthet som håller i sig i veckor kan ha många orsaker. En läkare kan hjälpa dig att ta reda på vad det beror på.",
+      "lowOverall_other": "Din energi var låg de flesta dagar du loggade de senaste 4 veckorna: i snitt {mean} av 5 under {n} dagar. Trötthet som håller i sig i veckor kan ha många orsaker. En läkare kan hjälpa dig att ta reda på vad det beror på.",
+      "caption": "Från dina egna loggar. Energi påverkar ingen uppskattning.",
+      "reading": "Energin låg i snitt på {mean} av 5 under {n} loggade dagar.",
+      "axis": "Energi · 1–5"
+    },
+    "pattern": {
+      "title": "Ditt cykelmönster",
+      "intro": "Antal från dina egna loggar, jämförda med två markörer som används i publicerade beskrivningar av cykelförändringar från 40-årsåldern (STRAW+10, Harlow et al. 2012). De beskriver dina loggar; de är ingen bedömning.",
+      "spread": "Dina senaste {n} cykler var {min} till {max} dagar långa.",
+      "changes": "Cykler i följd som skilde sig med 7 dagar eller mer: {n}.",
+      "long": "Cykler på 60 dagar eller mer: {n}.",
+      "since_one": "{n} dag sedan din senaste mens började.",
+      "since_other": "{n} dagar sedan din senaste mens började.",
+      "symptomsTitle": "Loggade dagar",
+      "symptomLine": "{name}: {w4} de senaste 4 veckorna, {w12} de senaste 12.",
+      "symptomsNote": "Symtom ändrar aldrig en uppskattning.",
+      "none": "Logga mensstarter för att se ditt cykelmönster här."
+    },
+    "title": "Insikter",
+    "segments": {
+      "history": "Historik",
+      "charts": "Diagram",
+      "accuracy": "Precision",
+      "thisCycle": "Denna cykel"
+    },
+    "thisCycle": {
+      "heading": "Denna cykel, från {start} · dag {day}",
+      "intro": "Vad uppskattningarna för den här cykeln betyder, hur de togs fram, och mat och rörelse för där du är i den.",
+      "empty": "Logga en mens för att se uppskattningarna för den här cykeln och vad de betyder.",
+      "more": "Mer om den här cykeln",
+      "moreA11y": "Mer om den här cykeln: uppskattningar förklarade, mat och rörelse, källor. Öppnar Insikter, Denna cykel"
+    },
+    "empty": "Insikter visas efter två hela cykler.",
+    "row": "{start} · {length} dagar · {bleed} blödningsdagar",
+    "lengthDays_one": "{n} dag",
+    "lengthDays_other": "{n} dagar",
+    "bleedDays": "{n} blödningsdagar",
+    "ovulation": {
+      "uncertain": "Ägglossningsuppskattningen är oviss",
+      "pastUncertain": "Ägglossningsuppskattningen är oviss: kan ha inträffat {range}"
+    },
+    "quality": {
+      "valid": "typisk",
+      "suspect_skip": "ovanligt lång",
+      "suspect_short": "mycket kort",
+      "user_excluded": "utesluten",
+      "life_state": "pausad mens"
+    },
+    "missedLogPrompt": "Var det en mens däremellan?",
+    "wasPregnant": "Jag var gravid",
+    "pregnancyOutcome": "Hur slutade graviditeten?",
+    "outcome": {
+      "birth": "Jag födde barn",
+      "loss": "Förlorad graviditet"
+    },
+    "charts": {
+      "cycleLength": "Cykellängd",
+      "temperature": "Temperatur",
+      "symptomsByPhase": "Symtom per fas",
+      "coverline": "Täcklinje",
+      "band": "80%-spann"
+    },
+    "phases": {
+      "menstrual": "Mens",
+      "follicular": "Follikelfas",
+      "ovulatory": "Ägglossningsfas",
+      "luteal": "Lutealfas",
+      "late": "Sen"
+    },
+    "accuracy": {
+      "summary_one": "Dina 80%-spann för mens har innehållit det faktiska startdatumet {hits} av {total} gång.",
+      "summary_other": "Dina 80%-spann för mens har innehållit det faktiska startdatumet {hits} av {total} gånger.",
+      "averageMiss": "Missar i snitt: {days} dagar",
+      "explain": "Ett spann stämmer ungefär 8 gånger av 10. Några missar är väntade.",
+      "none": "Din precision visas efter din första avslutade cykel med en uppskattning.",
+      "rowActual": "Mensen kom {date}",
+      "rowIn": "inom spannet",
+      "rowOff_one": "{n} dag fel",
+      "rowOff_other": "{n} dagar fel"
+    },
+    "current": "pågående",
+    "dayN": "dag {day} hittills",
+    "confirmLong": "Nej, cykeln var verkligen så här lång",
+    "viewCycle": "Cykeldetaljer",
+    "needTwo": "Insikter visas efter två hela cykler.",
+    "excludedByYou": "utesluten av dig",
+    "includeLabel": "Ta med cykeln som började {date} i dina uppskattningar",
+    "lengthSummary": {
+      "range": "{min}–{max} dagar",
+      "lengths": "{list} dagar · {spread} dagars spridning.",
+      "scope": "Dina senaste {n} avslutade cykler, inklusive dem du har uteslutit ur uppskattningarna. Diagrammet över cykellängd visar bara typiska cykler."
+    },
+    "chart": {
+      "yAxis": "dagar",
+      "dayLabel": "Dag {n}",
+      "lengthA11y": "Diagram över cykellängd: {list} dagar.",
+      "tempA11y_one": "Temperaturdiagram, {n} mätning.",
+      "tempA11y_other": "Temperaturdiagram, {n} mätningar.",
+      "tempA11yCoverline_one": "Temperaturdiagram, {n} mätning, täcklinje {value} {unit}.",
+      "tempA11yCoverline_other": "Temperaturdiagram, {n} mätningar, täcklinje {value} {unit}.",
+      "readLengthSame": "Dina senaste {n} typiska cykler var {len} dagar långa.",
+      "readLengthRange": "Dina senaste {n} typiska cykler var {min} till {max} dagar långa.",
+      "readTempAbove": "De tre senaste mätningarna ligger över täcklinjen.",
+      "readTempBelow": "De tre senaste mätningarna ligger under täcklinjen.",
+      "readPhase": "{name}: oftast loggat {phaseIn}.",
+      "readPhaseIn": {
+        "menstrual": "under blödningen",
+        "follicular": "i follikelfasen",
+        "luteal": "i lutealfasen"
+      },
+      "bandCaption": "Skuggat: där nästa cykel troligen hamnar (80%).",
+      "noTemps": "Inga temperaturer loggade den här cykeln.",
+      "fewTemps": "Diagrammet visas efter sex morgontemperaturer i den här cykeln. Kvar: {n}.",
+      "fewLengths": "Diagrammet visas efter tre typiska cykler.",
+      "coverlineNote": "Streckad linje: täcklinje från dina temperaturer.",
+      "phaseCaption": "Andel loggade dagar med symtomet, per fas. Det här är ett mönster i dina egna loggar; det ändrar aldrig en uppskattning.",
+      "noSymptoms": "Logga några symtom för att se hur de hänger ihop med din cykel."
+    },
+    "cycleDetail": {
+      "title": "Cykel",
+      "length": "Längd",
+      "bleed": "Blödning",
+      "started": "Började {date}",
+      "ended": "Sista blödningsdag {date}",
+      "quality": "Status",
+      "ovulation": "Ägglossning",
+      "ovulationNone": "Uppskattad enbart utifrån cykellängder.",
+      "ovulationBasis": "Beräknad {basis}.",
+      "luteal_one": "Andra halvan: {days} dag",
+      "luteal_other": "Andra halvan: {days} dagar",
+      "exclude": "Uteslut ur uppskattningar",
+      "include": "Ta med i uppskattningar",
+      "excluded": "Den här cykeln är utesluten ur dina uppskattningar.",
+      "conflict": "Signalerna du loggade stämde inte överens, så den mest exakta användes.",
+      "timeline": "Tidslinje",
+      "timelineBleeding": "{range} · Blödning",
+      "timelineLh": "{date} · Positivt LH-test",
+      "timelineRise": "{date} · Temperaturhöjning",
+      "timelineReading": "{date} · {value} °{unit}",
+      "timelineNext": "{date} · Nästa mens",
+      "missing": "Den här cykeln finns inte längre i din historik."
+    }
+  },
+  "estimates": {
+    "title": "Uppskattningar",
+    "legendLogged": "loggad",
+    "legendEstimate": "uppskattning",
+    "periodEnd": {
+      "title": "När den här mensen slutar",
+      "line": "Slutar troligast {range}, runt {point}.",
+      "lineOne": "Slutar troligast {point}."
+    },
+    "nextPeriod": {
+      "title": "Nästa mens",
+      "line": "Börjar troligast {range}, runt {point}.",
+      "lineOne": "Börjar troligast {point}.",
+      "legend80": "8 av 10 chans att den börjar här",
+      "legend95": "Cirka 19 av 20 inom hela stapeln",
+      "a11y": "8 av 10 chans att den börjar mellan {lo80} och {hi80}; cirka 19 av 20 mellan {lo95} och {hi95}",
+      "thisDay": "den här dagen",
+      "thisDayA11y": "Den här dagen, {day}, är markerad på stapeln."
+    },
+    "ovulation": {
+      "title": "Ägglossning och fertilt fönster",
+      "titleWords": "Ägglossning",
+      "line": "Ägglossning troligast {range}, runt {point}.",
+      "linePast": "Ägglossningen var troligast {range}, runt {point}.",
+      "lineOne": "Ägglossning troligast {point}.",
+      "linePastOne": "Ägglossningen var troligast {point}.",
+      "curveLabel": "ägglossning",
+      "curve": {
+        "lh": "LH",
+        "fsh": "FSH",
+        "temperature": "Temperatur",
+        "band": "Det skuggade bandet är det troliga spannet för ägglossning.",
+        "labelExtras": "LH (luteiniserande hormon) toppar kort runt mitten; FSH (follikelstimulerande hormon) är högst tidigt; kroppstemperaturen stiger lite under andra halvan."
+      },
+      "stripStart": "Den här cykeln från dag 1",
+      "stripOvulation": "uppskattad ägglossning dag {lo} till {hi}, troligast dag {point}",
+      "stripFertile": "uppskattat fertilt fönster från dag {lo} till dag {hi}",
+      "stripNext": "nästa mens troligen dag {lo} till {hi}"
+    },
+    "how": {
+      "label": "SÅ RÄKNADES DET UT",
+      "confidence": {
+        "high": "Stark uppskattning",
+        "medium": "Rimlig uppskattning",
+        "low": "Grov uppskattning"
+      },
+      "days_one": "{n} dag",
+      "days_other": "{n} dagar",
+      "and": "och",
+      "periodEndLengths_one": "Din senaste mens varade {list}.",
+      "periodEndLengths_other": "Dina senaste {count} mensperioder varade {list}.",
+      "periodEndNone": "Det finns inga tidigare mensperioder att utgå från än, så en typisk längd används och spannet är brett. Det smalnar av när du loggar mer.",
+      "periodEndFew": "Några få mensperioder ger inte mycket att gå på, så spannet är brett. Det smalnar av när du loggar mer.",
+      "periodEndPicture": "En typisk menslängd är upp till 8 dagar. Dina: {list}.",
+      "periodEndYours": "dina",
+      "periodEndShaded": "Skuggat: mens upp till 8 dagar ligger inom det typiska spann som gynekologer världen över använder.",
+      "nextPeriodNone": "Du har inga avslutade cykler än, så det här bygger på vad en studie av 612,613 cykler kom fram till: cyklerna var i snitt 29.3 dagar, och två av tre var 25 till 30 dagar långa.",
+      "nextPeriod": "Dina egna cykler ({count} använda) kombineras med vad en studie av 612,613 cykler kom fram till: cyklerna var i snitt 29.3 dagar, och två av tre var 25 till 30 dagar långa. Tillsammans pekar de på en cykel på cirka {mean} dagar för dig.",
+      "nextPeriodFew": "Med bara {count} av dina cykler väger studien fortfarande tungt. Efter ungefär sex regelbundna cykler tar ditt eget mönster över och uppskattningen kan bli stark.",
+      "calendarOnly": "Beräknad enbart från dina mensdatum: inga ägglossningstester eller temperaturer den här cykeln",
+      "ovulationCalendar": "Fasen efter ägglossningen varar i snitt cirka 12.4 dagar, och Sanguine räknar med 2.6 dagar hit eller dit, så ägglossningen placeras så långt före din väntade nästa mens.",
+      "ovulationCalendarWide": "Cykler skiljer sig mest i fasen före ägglossningen, så en uppskattning från enbart mensdatum kan slå fel med flera dagar. Positiva ägglossningstester eller en temperaturhöjning skulle göra den snävare.",
+      "ovulationPast": "Den här cykeln är slut, så uppskattningen använder dess kända längd i stället för en prognos.",
+      "fertile": "Det fertila fönstret är de 6 dagar som slutar på ägglossningsdagen.",
+      "fertileWide": "Eftersom själva ägglossningen är oviss sprids det gröna bandet ut mer, mörkare de dagar som troligast ligger i fönstret.",
+      "sources": "Källor",
+      "src1": "Munro med flera 2018, International Journal of Gynecology and Obstetrics (FIGO:s blödningsspann).",
+      "src2": "Bull med flera 2019, npj Digital Medicine (612,613 cykler, 124,648 användare).",
+      "src3": "Wilcox med flera 1995, New England Journal of Medicine (221 kvinnor)."
+    }
+  },
+  "onboarding": {
+    "progress": "Steg {n} av {total}",
+    "skipStep": "Hoppa över frågan",
+    "s1": {
+      "title": "Följ och förstå din cykel"
+    },
+    "s2": {
+      "title": "Hur gammal är du?",
+      "dateLabel": "Födelsedatum",
+      "menarcheLabel": "År för din första mens (valfritt)",
+      "tooYoung": "Sanguine är för dig som har fyllt 13 år.",
+      "ageHelp": "Din ålder avgör startspannen för uppskattningarna. Ditt födelsedatum stannar på den här telefonen.",
+      "invalidYear": "Ange ett fyrsiffrigt årtal.",
+      "invalidDate": "Välj ett giltigt födelsedatum."
+    },
+    "s3": {
+      "title": "När började din senaste mens?",
+      "dontKnow": "Jag vet inte",
+      "usualLength": "Vanlig cykellängd (valfritt)",
+      "usualLengthHelp": "Lämna tomt om du inte vet",
+      "emptyNote": "Inga problem. Logga din nästa mens för att börja.",
+      "today": "Idag",
+      "yesterday": "Igår",
+      "weekAgo": "För en vecka sedan",
+      "other": "Ett annat datum",
+      "chosen": "Senaste mens började {date}",
+      "startedLabel": "Senaste mens började",
+      "usualLengthInvalid": "Ange ett antal dagar från 15 till 90."
+    },
+    "s4": {
+      "title": "Är det något som påverkar din cykel just nu?",
+      "options": {
+        "none": "Inget (inklusive kopparspiral)",
+        "hormonal": "Hormonella preventivmedel",
+        "postHormonal": "Har nyligen slutat med preventivmedel",
+        "pregnant": "Gravid",
+        "postpartum": "Har nyligen fött barn",
+        "afterLoss": "Efter en förlorad graviditet",
+        "perimenopause": "Perimenopaus",
+        "irregular": "Oregelbundna cykler"
+      },
+      "method": "Metod",
+      "whenStopped": "När slutade du?",
+      "whenBirth": "När födde du?",
+      "whenLoss": "När tog graviditeten slut?",
+      "whenStarted": "Sedan när?"
+    },
+    "s5": {
+      "title": "Dina data stannar hos dig",
+      "importIos": "Importera från Apple Hälsa",
+      "importAndroid": "Importera från Health Connect",
+      "backup": "Ställ in krypterad säkerhetskopia",
+      "consent": "Jag förstår vad Sanguine sparar och var.",
+      "healthUnavailable": "Hälsoimport kommer i en senare uppdatering. Inget delas.",
+      "healthLater": "Hälsosynk öppnas när du är klar. Inget slås på förrän du väljer det.",
+      "consentExplicit": "Jag godkänner att Sanguine sparar mina hälsouppgifter på den här telefonen, enligt beskrivningen ovan.",
+      "backupHint": "Du kan ställa in en krypterad säkerhetskopia i Inställningar, under Integritet och data.",
+      "finishHint": "Markera rutan ovan för att slutföra.",
+      "finishHintBoth": "Markera båda rutorna ovan för att slutföra."
+    },
+    "teenNote": "Vissa funktioner är dolda som standard för dig under 18. Du kan ändra det i Inställningar."
+  },
+  "today": {
+    "shortCycle": {
+      "title": "Var det här mens?",
+      "body_one": "Blödningen började {date}, {days} dag efter din senaste mens. Dina cykler brukar vara mycket längre. Blödning mellan menstruationerna kan se ut som mens, och att räkna den som mens skulle flytta dina uppskattningar.",
+      "body_other": "Blödningen började {date}, {days} dagar efter din senaste mens. Dina cykler brukar vara mycket längre. Blödning mellan menstruationerna kan se ut som mens, och att räkna den som mens skulle flytta dina uppskattningar.",
+      "yes": "Ja, det var mens",
+      "no": "Nej, det var blödning mellan menstruationerna"
+    },
+    "empty": {
+      "title": "Logga din mens för att börja",
+      "body": "Sanguine behöver ett mensdatum för att börja; två eller tre cykler gör uppskattningarna användbara."
+    },
+    "pregnancy": {
+      "week": "Vecka {week}, dag {day}",
+      "due": "Beräknad förlossning troligen {range}",
+      "fromDue": "Räknat från det förlossningsdatum du angav.",
+      "fromPeriod": "Räknat från din senaste mensstart. Du kan ange ett förlossningsdatum i Inställningar, Livssituation.",
+      "none": "Ange ett förlossningsdatum i Inställningar, Livssituation, för att se vilken vecka det är."
+    },
+    "symptomNote": {
+      "line_one": "I {hits} av din senaste {cycles} cykel loggade du {name} runt den här dagen.",
+      "line_other": "I {hits} av dina senaste {cycles} cykler loggade du {name} runt den här dagen.",
+      "caption": "Från dina egna loggar. Det ändrar ingen uppskattning."
+    },
+    "periodEndsLikely": "Mensen slutar troligen",
+    "nextPeriodLikely": "Nästa mens troligen",
+    "logsToday": "Loggat idag",
+    "closeSheet": "Stäng anteckningarna om mat och rörelse",
+    "periodInProgress": "Dag {day} av din mens",
+    "periodLogged": "Loggat: {flow} flöde",
+    "periodLikely": "Mens troligen om {lo}–{hi} dagar",
+    "periodExpectedBy": "Mens väntas senast {date}",
+    "periodLater": "Senare än vanligt. Inget att göra än.",
+    "mostLikely": "Troligast {date}",
+    "ovulationUncertainShort": "Uppskattningen av ägglossning är oviss",
+    "ovulationTitle": "Ägglossning: {confidence}",
+    "mostLikelyRange": "{range} · troligast {date}",
+    "suspended": "Uppskattningarna är pausade medan ”{state}” är valt.",
+    "quick": {
+      "log": "Logga idag"
+    },
+    "dial": {
+      "kicker": "CYKELDAG",
+      "noDataKicker": "INGA DATA ÄN",
+      "noDataSub": "Logga en mens för att börja",
+      "pillFertile": "Fertilt fönster · uppskattning",
+      "likelyEnds": "Slutar troligen {range}",
+      "ovulationLikely": "Ägglossning troligen {range}",
+      "nextPeriod": "Nästa mens {range}",
+      "day": "Cykeldag {day}.",
+      "periodLogged": "Mens loggad dag {from} till {to}.",
+      "periodLoggedOne": "Mens loggad dag {day}.",
+      "periodEnding": "Slutar troligen dag {from} till {to}.",
+      "periodEndingOne": "Slutar troligen dag {day}.",
+      "fertile": "Uppskattat fertilt fönster, dag {from} till {to}.",
+      "ovulation": "Uppskattad ägglossning runt dag {day}.",
+      "next": "Nästa mens troligen dag {from} till {to}.",
+      "nextOne": "Nästa mens troligen dag {day}.",
+      "legend": {
+        "period": "Mens",
+        "estimate": "Uppskattning",
+        "fertile": "Fertilt fönster",
+        "ovulation": "Ägglossning"
+      }
+    },
+    "legend": "mörkare = troligare att vara i det fertila fönstret",
+    "ring": {
+      "dayLabel": "Dag {day} av din cykel",
+      "noData": "Inga cykeldata än"
+    },
+    "estimateBasis": {
+      "calendar": "Baserat på dina cykellängder.",
+      "bbt": "Baserat på din temperatur.",
+      "lh": "Baserat på ditt ägglossningstest.",
+      "mucus": "Baserat på ditt livmoderhalssekret.",
+      "combined": "Baserat på flera signaler du har loggat."
+    },
+    "legendFertile": "mörkare = troligare att vara i det fertila fönstret",
+    "expandEstimate": "Visa detaljer",
+    "collapseEstimate": "Dölj detaljer",
+    "periodLateRange": "Väntas {range}"
+  },
+  "log": {
+    "energy": "Energi",
+    "energyLevels": {
+      "1": "Mycket låg",
+      "2": "Låg",
+      "3": "OK",
+      "4": "Bra",
+      "5": "Hög"
+    },
+    "energyNotLogged": "Inte loggad",
+    "energyHint": "Tryck på ett steg för att logga",
+    "energyClear": "Rensa",
+    "energyClearLabel": "Rensa energi",
+    "loggedOnDay": "Loggat den här dagen",
+    "removed": "Borttaget: {label}",
+    "title": "Logga",
+    "flow": "Flöde",
+    "bleeding": "Blödning",
+    "symptoms": "Symtom",
+    "more": "Mer",
+    "flowLevels": {
+      "spotting": "Stänkblödning",
+      "light": "Lätt",
+      "medium": "Medel",
+      "heavy": "Kraftig"
+    },
+    "newPeriod": "Det här startar en ny mens {date}",
+    "withdrawalBleed": "Bortfallsblödning",
+    "otherBleed": "Annan",
+    "afterPregnancyBleed": "Blödning efter graviditet",
+    "periodBleed": "Min mens",
+    "strength": {
+      "1": "Lindrig",
+      "2": "Måttlig",
+      "3": "Stark"
+    },
+    "temperature": "Temperatur",
+    "ovulationTest": "Ägglossningstest",
+    "mucus": "Livmoderhalssekret",
+    "cervix": "Livmoderhalsens läge",
+    "sex": "Sex",
+    "sexCondom": "Kondom användes",
+    "note": "Anteckning",
+    "notePlaceholder": "Lägg till en privat anteckning",
+    "temperatureSource": {
+      "oral": "Oralt",
+      "wrist": "Handled",
+      "finger": "Finger",
+      "vaginal": "Vaginalt",
+      "other": "Annat"
+    },
+    "disturbed": "Störd (sjukdom, alkohol, lite sömn)",
+    "lh": {
+      "negative": "Negativt",
+      "positive": "Positivt",
+      "high": "Högt",
+      "peak": "Topp",
+      "indeterminate": "Otydligt"
+    },
+    "mucusLevels": {
+      "dry": "Torrt",
+      "sticky": "Klibbigt",
+      "creamy": "Krämigt",
+      "watery": "Vattnigt",
+      "eggwhite": "Som äggvita"
+    },
+    "previousDay": "Föregående dag",
+    "nextDay": "Nästa dag",
+    "saved": "Sparat",
+    "cervixValues": {
+      "position": {
+        "low": "Lågt",
+        "mid": "Mitten",
+        "high": "Högt"
+      },
+      "firmness": {
+        "firm": "Fast",
+        "medium": "Medel",
+        "soft": "Mjuk"
+      },
+      "opening": {
+        "closed": "Stängd",
+        "partial": "Delvis öppen",
+        "open": "Öppen"
+      }
+    },
+    "add": "Lägg till",
+    "change": "Ändra",
+    "timeLabel": "Tid (24 h)",
+    "tempInvalid": "Ange en temperatur mellan 30 och 45 °C.",
+    "timeInvalid": "Ange en tid som 06:40.",
+    "save": "Spara",
+    "tapHint": "Tryck på ett symtom för lindrig, igen för måttlig, igen för stark. Tryck och håll för att rensa.",
+    "condomYes": "Kondom användes",
+    "condomNo": "Ingen kondom",
+    "conditionNone": "Inget loggat",
+    "tempSummary": "{value} · {time} · {source}",
+    "noteSaved": "Anteckningen sparad",
+    "noteLocked": "Anteckningar är privata för den här telefonen."
+  },
+  "day": {
+    "title": "{date}",
+    "nothingLogged": "Inget loggat för den här dagen.",
+    "estimates": {
+      "period": "Mensen börjar troligen {range}",
+      "period95": "Mens möjlig: det bredare spannet är {range}",
+      "ovulationPoint": "Uppskattad ägglossning {range}, troligast den här dagen",
+      "ovulation": "Uppskattad ägglossning {range}",
+      "ovulationUncertain": "Uppskattningen av ägglossning är oviss: kan infalla {range}",
+      "periodEnd": "Mensen slutar troligen {range}",
+      "ovulationPastPoint": "Uppskattad ägglossning {range}, troligast den här dagen · {basis}",
+      "ovulationPast": "Uppskattad ägglossning {range} · {basis}",
+      "ovulationPastUncertain": "Uppskattningen av ägglossning är oviss: kan ha infallit {range} · {basis}",
+      "basis": {
+        "calendar": "uträknad från dina cykellängder",
+        "lh": "från dina LH-tester",
+        "bbt": "från dina temperaturmätningar",
+        "mucus": "från dina anteckningar om livmoderhalssekret",
+        "combined": "från dina tester och mätningar",
+        "wearable": "från temperaturmätningarna i din bärbara enhet",
+        "cervix": "från dina anteckningar om livmoderhalsen"
+      },
+      "fertile": "Fertilt fönster: {word} sannolikhet",
+      "none": "Ingen uppskattning gäller den här dagen.",
+      "note": "Uppskattningar är spann som räknats fram ur dina egna loggar, inga löften.",
+      "title": "Uppskattningar för den här dagen"
+    },
+    "notAPeriod": "Inte mens",
+    "markSpotting": "Markera som stänkblödning",
+    "provenance": {
+      "manual": "Loggat här",
+      "imported": "Importerat",
+      "sensor": "Från en sensor"
+    },
+    "confirmImported": "Bekräfta",
+    "joinPrompt": "Det här är inom en vecka från mensen som började {date}. Är det samma mens?",
+    "samePeriod": "Samma mens",
+    "newPeriod": "En ny mens",
+    "subline": {
+      "cycleDay": "Dag {day} av din cykel",
+      "period": "Mens",
+      "estimate": "uppskattning"
+    },
+    "entry": {
+      "energy": "Energi: {level} ({n} av 5)",
+      "flow": "{level} flöde",
+      "flowKind": {
+        "withdrawal_bleed": " · bortfallsblödning",
+        "intermenstrual": " · mellan menstruationerna",
+        "on_contraception": " · annan blödning",
+        "post_pregnancy": " · efter graviditet"
+      },
+      "symptom": "{name} ({level})",
+      "lh": "Ägglossningstest: {result}",
+      "mucus": "Livmoderhalssekret: {quality}",
+      "mucusAmount": "Livmoderhalssekret: {quality}, {amount}",
+      "mucusAmounts": {
+        "light": "lite",
+        "medium": "en del",
+        "heavy": "mycket"
+      },
+      "pregTest": "Graviditetstest: {result}",
+      "cervix": "Livmoderhalsens läge: {position}, {firmness}, {opening}",
+      "sex": "Sex: {condom}",
+      "note": "Privat anteckning",
+      "periodStart": "Mensstart",
+      "periodEnd": "Mensslut",
+      "temp": "Temperatur {value} {unit}"
+    }
+  }
+}

@@ -160,14 +160,14 @@ export default function TodayScreen() {
       {note.length ? (
         <Card testID="symptom-note" accessibilityRole="summary">
           {/* labels are lower-cased mid-sentence in English only; other languages keep their own casing (German nouns, Turkish I) */}
-          {note.map((l) => <Text key={l.code} variant="bodySmall" testID={`symptom-note-${l.code}`}>{t('today.symptomNote.line', { hits: l.hits, cycles: l.cycles, name: i18n.language.startsWith('en') ? t(`symptom.${l.code}`).toLocaleLowerCase(i18n.language) : t(`symptom.${l.code}`) })}</Text>)}
+          {note.map((l) => <Text key={l.code} variant="bodySmall" testID={`symptom-note-${l.code}`}>{t('today.symptomNote.line', { hits: l.hits, cycles: l.cycles, count: l.cycles, name: !i18n.language.startsWith('de') ? t(`symptom.${l.code}`).toLocaleLowerCase(i18n.language) : t(`symptom.${l.code}`) })}</Text>)}
           <Text variant="caption" color="textSecondary">{t('today.symptomNote.caption')}</Text>
         </Card>
       ) : null}
       {shortQ && db && store ? (
         <Card testID="short-cycle-card">
           <Text variant="heading">{t('today.shortCycle.title')}</Text>
-          <Text variant="bodySmall">{t('today.shortCycle.body', { date: formatDay(shortQ.start), days: shortQ.length })}</Text>
+          <Text variant="bodySmall">{t('today.shortCycle.body', { date: formatDay(shortQ.start), days: shortQ.length, count: shortQ.length })}</Text>
           <Button testID="short-cycle-yes" kind="secondary" label={t('today.shortCycle.yes')} onPress={() => answer(() => keepAsPeriod(db, shortQ))} />
           <Button testID="short-cycle-no" kind="secondary" label={t('today.shortCycle.no')} onPress={() => answer(() => notAPeriod(store, db, shortQ))} />
         </Card>

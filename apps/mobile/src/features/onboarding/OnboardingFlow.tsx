@@ -23,6 +23,7 @@ import { OptionList } from '@/ui/OptionList';
 import { ProgressDots } from '@/ui/ProgressDots';
 import { TextField } from '@/ui/TextField';
 import { Text } from '@/ui/Text';
+import { formatDateLong } from '@/ui/format';
 import { defaultBirthDate, isTeenOn, validateBirthDate } from '@/data/age';
 import {
   type Answers, buildOnboardingWrites, canContinue, LIFE_CHOICES, METHODS, TOTAL_STEPS, validateMenarcheYear, validateUsualLength,
@@ -163,7 +164,7 @@ export function OnboardingFlow() {
             { value: 'today', label: tr('onboarding.s3.today') }, { value: 'yesterday', label: tr('onboarding.s3.yesterday') },
             { value: 'weekAgo', label: tr('onboarding.s3.weekAgo') }, { value: 'other', label: tr('onboarding.s3.other') }]} />
           {lastChoice === 'other' ? <View style={{ ...group, borderRadius: 28 }}><DateRow label={tr('onboarding.s3.startedLabel')}><DateField testID="last-date" value={other} onChange={setOther} min={addDays(today, -730)} max={today} /></DateRow></View> : null}
-          {lastPeriod ? (lastChoice === 'other' ? null : <Text variant="bodySmall" color="textSecondary">{tr('onboarding.s3.chosen', { date: new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${lastPeriod}T00:00:00Z`)) })}</Text>) : <Text variant="bodySmall" color="textSecondary" accessibilityLiveRegion="polite">{tr('onboarding.s3.emptyNote')}</Text>}
+          {lastPeriod ? (lastChoice === 'other' ? null : <Text variant="bodySmall" color="textSecondary">{tr('onboarding.s3.chosen', { date: formatDateLong(lastPeriod) })}</Text>) : <Text variant="bodySmall" color="textSecondary" accessibilityLiveRegion="polite">{tr('onboarding.s3.emptyNote')}</Text>}
           <View style={{ height: 8 }} />
           <TextField testID="usual-length" label={tr('onboarding.s3.usualLength')} value={usualText} onChangeText={(s) => setUsualText(digits(s).slice(0, 2))} maxLength={2} helper={tr('onboarding.s3.usualLengthHelp')} error={!usualCheck.ok ? tr('onboarding.s3.usualLengthInvalid') : undefined} />
         </>)}

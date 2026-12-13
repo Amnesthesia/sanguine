@@ -2,6 +2,7 @@
 import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
+import i18n from '@/i18n';
 import { exportBundle, importBundle, importPeriodCsv, type CsvImportResult, type ImportResult } from '@/data/exportImport';
 import { ADAPTERS } from '@/data/adapters';
 import { ZipWrongPassword, listZip } from '@/data/adapters/zipCrypto';
@@ -19,7 +20,7 @@ export async function shareExport(db: Database, store: EventStore): Promise<{ ev
   file.create();
   file.write(zip);
   try {
-    await Sharing.shareAsync(file.uri, { mimeType: 'application/zip', UTI: 'public.zip-archive', dialogTitle: 'Sanguine export' });
+    await Sharing.shareAsync(file.uri, { mimeType: 'application/zip', UTI: 'public.zip-archive', dialogTitle: i18n.t('share.export') });
   } finally {
     removeTempFile(file);
   }

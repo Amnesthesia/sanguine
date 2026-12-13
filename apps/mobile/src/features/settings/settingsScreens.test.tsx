@@ -19,9 +19,11 @@ vi.mock('@/features/settings/lifeState', () => ({ lifeStateHistory: async () => 
 vi.mock('@/data/settings', () => ({ getSetting: async (_db: unknown, _k: string, d: unknown) => d, setSetting: async () => undefined }));
 vi.mock('@/services/notifications', () => ({ ensurePermission: async () => true, remindersSupported: true }));
 vi.mock('@/services/widgets', () => ({ widgetsSupported: true }));
+vi.mock('@/services/locale', () => ({ deviceLanguageTags: () => ['en-AU'], deviceLocale: () => 'en-AU' }));
 import SettingsRoot from '@/app/(tabs)/settings';
 import AppearanceScreen from '@/app/settings/appearance';
 import HowScreen from '@/app/settings/how';
+import LanguageScreen from '@/app/settings/language';
 import NotificationsScreen from '@/app/settings/notifications';
 import TrackingScreen from '@/app/settings/tracking';
 
@@ -37,14 +39,39 @@ beforeEach(() => { update.mockClear(); setup(); });
 afterEach(cleanup);
 
 describe('settings root', () => {
-  it('draws a round icon on each of the seven rows and keeps their ids', () => {
+  it('draws a round icon on each row and keeps their ids', () => {
     render(<SettingsRoot />);
-    for (const id of ['life', 'health', 'privacy', 'notifications', 'appearance', 'tracking', 'about']) {
+    for (const id of ['life', 'health', 'privacy', 'notifications', 'appearance', 'language', 'tracking', 'about']) {
       const row = screen.getByTestId(`settings-${id}`);
       expect(row.querySelector('svg'), id).toBeTruthy();
       // the svg sits directly in SettingsRow's round rose-tinted disc
       expect(row.querySelector('svg')?.parentElement?.style.backgroundColor, id).toBe('rgb(244, 220, 224)');
     }
+  });
+});
+
+describe('language (D-164)', () => {
+  it('the root row says the app follows the phone, or names the chosen language in itself', () => {
+    render(<SettingsRoot />);
+    expect(screen.getByTestId('settings-language').textContent).toContain('Follows your phone: English');
+    cleanup();
+    setup({ language: 'sv' });
+    render(<SettingsRoot />);
+    expect(screen.getByTestId('settings-language').textContent).toContain('Svenska');
+  });
+  it('offers the phone language, English and Swedish as a labelled draft, and writes the choice', () => {
+    render(<LanguageScreen />);
+    expect(screen.getAllByRole('radio').map((r) => r.getAttribute('aria-label'))).toEqual(['Phone language. Follows your phone: English', 'English', 'Svenska. Draft translation']);
+    expect(screen.getByTestId('language-system').getAttribute('aria-checked')).toBe('true');
+    expect(screen.queryByTestId('language-draft-note')).toBeNull();
+    fireEvent.click(screen.getByTestId('language-sv'));
+    expect(update).toHaveBeenCalledWith({ language: 'sv' });
+  });
+  it('explains a chosen draft', () => {
+    setup({ language: 'sv' });
+    render(<LanguageScreen />);
+    expect(screen.getByTestId('language-sv').getAttribute('aria-checked')).toBe('true');
+    expect(screen.getByTestId('language-draft-note').textContent).toContain('stay in English');
   });
 });
 

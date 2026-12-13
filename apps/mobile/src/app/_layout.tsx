@@ -77,6 +77,7 @@ function Shell() {
           <Stack.Screen name="settings/legal" />
           <Stack.Screen name="settings/notifications" />
           <Stack.Screen name="settings/appearance" />
+          <Stack.Screen name="settings/language" />
           <Stack.Screen name="settings/tracking" />
           <Stack.Screen name="settings/about" />
           <Stack.Screen name="settings/how" />

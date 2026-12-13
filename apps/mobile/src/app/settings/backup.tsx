@@ -110,7 +110,7 @@ export default function BackupScreen() {
       if (!bytes) return fromCloud ? setMsg(t('settings.privacy.cloud.none', { service })) : undefined;
       const r = await restoreBackup(db, store, bytes, pass, secret, (f) => setPct(Math.round(f * 100)), nativeArgon2() ?? undefined);
       await refresh();
-      setMsg(t('settings.privacy.importDone', { n: r.imported }));
+      setMsg(t('settings.privacy.importDone', { count: r.imported, n: r.imported }));
     } catch (e) {
       setMsg(e instanceof BackupError && e.code === 'auth' ? t('settings.privacy.restoreWrongPassphrase') : (e as Error).message);
     } finally { setPct(undefined); setPass(''); setCode(''); }

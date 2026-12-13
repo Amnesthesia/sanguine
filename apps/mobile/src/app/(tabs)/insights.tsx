@@ -116,7 +116,7 @@ export default function InsightsScreen() {
         <Card testID="card-pattern">
           <Text variant="heading" accessibilityRole="header">{tr('insights.pattern.title')}</Text>
           {pattern.daysSinceStart === undefined ? <Text variant="bodySmall" color="textSecondary">{tr('insights.pattern.none')}</Text> : (<>
-            <Text testID="pattern-since">{tr('insights.pattern.since', { n: pattern.daysSinceStart })}</Text>
+            <Text testID="pattern-since">{tr('insights.pattern.since', { count: pattern.daysSinceStart, n: pattern.daysSinceStart })}</Text>
             {pattern.spread ? <Text testID="pattern-spread" variant="bodySmall">{tr('insights.pattern.spread', { n: pattern.lengths.length, min: pattern.spread.min, max: pattern.spread.max })}</Text> : null}
             {pattern.lengths.length > 1 ? <Text testID="pattern-changes" variant="bodySmall">{tr('insights.pattern.changes', { n: pattern.changes7 })}</Text> : null}
             {pattern.lengths.length ? <Text testID="pattern-long" variant="bodySmall">{tr('insights.pattern.long', { n: pattern.longCycles })}</Text> : null}
@@ -148,7 +148,7 @@ export default function InsightsScreen() {
               const read = tempReading(temps.points.map((p) => p.value), cover);
               return (<>
                 <TempChart points={temps.points} coverline={cover} unitLabel={unit} coverlineLabel={tr('insights.charts.coverline')} dayLabel={(n) => tr('insights.chart.dayLabel', { n })}
-                  label={cover === undefined ? tr('insights.chart.tempA11y', { n: temps.points.length }) : tr('insights.chart.tempA11yCoverline', { n: temps.points.length, value: cover.toFixed(2), unit })} />
+                  label={cover === undefined ? tr('insights.chart.tempA11y', { count: temps.points.length, n: temps.points.length }) : tr('insights.chart.tempA11yCoverline', { count: temps.points.length, n: temps.points.length, value: cover.toFixed(2), unit })} />
                 {cover !== undefined ? <Text variant="caption" color="textSecondary">{tr('insights.chart.coverlineNote')}</Text> : null}
                 {read ? <Text testID="reading-temp">{tr(read === 'above' ? 'insights.chart.readTempAbove' : 'insights.chart.readTempBelow')}</Text> : null}
               </>);
@@ -179,17 +179,17 @@ export default function InsightsScreen() {
           <Text variant="heading" accessibilityRole="header">{tr('insights.energy.title')}</Text>
           {energy.window.length >= MIN_CHART_POINTS ? (<>
             <EnergyChart points={energy.window} starts={cycles.map((c) => c.start).filter((s) => s >= energyFrom)} from={energyFrom} to={today}
-              unit={tr('insights.energy.axis')} label={tr('insights.energy.chartA11y', { n: energy.window.length, mean: energyMean })} />
+              unit={tr('insights.energy.axis')} label={tr('insights.energy.chartA11y', { count: energy.window.length, n: energy.window.length, mean: energyMean })} />
             <Text variant="caption" color="textSecondary">{tr('insights.energy.chartCaption')}</Text>
             <Text testID="reading-energy">{tr('insights.energy.reading', { mean: energyMean, n: energy.window.length })}</Text>
           </>) : <Text testID="chart-energy-few" variant="bodySmall" color="textSecondary">{energy.window.length ? tr('insights.energy.few', { n: MIN_CHART_POINTS - energy.window.length }) : tr('insights.energy.none')}</Text>}
           {energy.byPhase.length ? (<>
             <Text variant="bodySmall" style={{ marginTop: 10, fontWeight: '600' }}>{tr('insights.energy.byPhaseTitle')}</Text>
             {energy.byPhase.map((b) => (
-              <View key={b.phase} testID={`energy-phase-${b.phase}`} accessible accessibilityLabel={`${tr(`guidance.phase.${b.phase}`)}: ${tr('insights.energy.meanLine', { mean: b.mean, n: b.n })}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <View key={b.phase} testID={`energy-phase-${b.phase}`} accessible accessibilityLabel={`${tr(`guidance.phase.${b.phase}`)}: ${tr('insights.energy.meanLine', { mean: b.mean, count: b.n, n: b.n })}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <Text variant="caption" color="textSecondary" style={{ width: 110 }}>{tr(`guidance.phase.${b.phase}`)}</Text>
                 <View style={{ flex: 1, height: 10, backgroundColor: t.c.border, borderRadius: 5, overflow: 'hidden' }}><View style={{ width: `${(b.mean / 5) * 100}%`, height: 10, backgroundColor: t.c.accent }} /></View>
-                <Text variant="caption" tabular style={{ width: 92, textAlign: 'right' }}>{tr('insights.energy.meanLine', { mean: b.mean, n: b.n })}</Text>
+                <Text variant="caption" tabular style={{ width: 92, textAlign: 'right' }}>{tr('insights.energy.meanLine', { mean: b.mean, count: b.n, n: b.n })}</Text>
               </View>
             ))}
           </>) : null}
@@ -197,7 +197,7 @@ export default function InsightsScreen() {
             <Text variant="bodySmall" style={{ marginTop: 10, fontWeight: '600' }}>{tr('insights.energy.suggestionsTitle')}</Text>
             {energy.suggestions.map((s) => (
               <View key={s.kind} testID={`energy-suggestion-${s.kind}`} style={{ gap: 2 }}>
-                <Text variant="bodySmall">{s.kind === 'lowOverall' ? tr('insights.energy.lowOverall', { mean: s.mean, n: s.n }) : tr(`insights.energy.${s.kind}`, { phaseIn: tr(`guidance.phaseIn.${s.phase}`), mean: s.mean, overall: s.overall, n: s.n })}</Text>
+                <Text variant="bodySmall">{s.kind === 'lowOverall' ? tr('insights.energy.lowOverall', { mean: s.mean, count: s.n, n: s.n }) : tr(`insights.energy.${s.kind}`, { phaseIn: tr(`guidance.phaseIn.${s.phase}`), mean: s.mean, overall: s.overall, count: s.n, n: s.n })}</Text>
                 {s.kind === 'lowPhase' ? (<>
                   <Text variant="bodySmall" color="textSecondary">{tr('insights.energy.lowPhaseTip')}</Text>
                   <Text variant="caption" color="textSecondary">{tr(`guidance.evidence.${GUIDANCE[s.phase].move}`)}</Text>
@@ -212,7 +212,7 @@ export default function InsightsScreen() {
       {tab === 'accuracy' ? (
         <Card testID="card-accuracy">
           {acc ? (<>
-            <Text testID="accuracy-summary">{tr('insights.accuracy.summary', acc.summary)}</Text>
+            <Text testID="accuracy-summary">{tr('insights.accuracy.summary', { ...acc.summary, count: acc.summary.total })}</Text>
             <Text variant="bodySmall" color="textSecondary">{tr('insights.accuracy.averageMiss', { days: acc.missDays })}</Text>
             <Text variant="caption" color="textSecondary" style={{ marginTop: 6 }}>{tr('insights.accuracy.explain')}</Text>
           </>) : <Text color="textSecondary" testID="accuracy-none">{tr('insights.accuracy.none')}</Text>}
@@ -229,7 +229,7 @@ export default function InsightsScreen() {
                 <Text variant="caption" color="textSecondary">{tr('insights.accuracy.rowActual', { date: formatDay(r.actual) })}</Text>
               </View>
               <View style={{ backgroundColor: r.in80 ? t.chipBg : t.c.accentSoft, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 2 }}>
-                <Text variant="caption" color={r.in80 ? 'textSecondary' : 'onAccentSoft'}>{r.in80 ? tr('insights.accuracy.rowIn') : tr('insights.accuracy.rowOff', { n: r.absError })}</Text>
+                <Text variant="caption" color={r.in80 ? 'textSecondary' : 'onAccentSoft'}>{r.in80 ? tr('insights.accuracy.rowIn') : tr('insights.accuracy.rowOff', { count: r.absError, n: r.absError })}</Text>
               </View>
             </View>
           ))}

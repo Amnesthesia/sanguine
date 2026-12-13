@@ -1,6 +1,7 @@
 // Device side of the calendar export (P8-2, D-079): a stable per-install id and a rising sequence, the .ics file through the share sheet.
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
+import i18n from '@/i18n';
 import type { Database } from '@/data/database';
 import { getSetting, setSetting } from '@/data/settings';
 import { deviceClock } from './clock';
@@ -21,7 +22,7 @@ export async function shareCalendarFile(ics: string): Promise<void> {
   file.create();
   file.write(ics);
   try {
-    await Sharing.shareAsync(file.uri, { mimeType: 'text/calendar', UTI: 'com.apple.ical.ics', dialogTitle: 'Calendar' });
+    await Sharing.shareAsync(file.uri, { mimeType: 'text/calendar', UTI: 'com.apple.ical.ics', dialogTitle: i18n.t('share.calendar') });
   } finally {
     removeTempFile(file);
   }

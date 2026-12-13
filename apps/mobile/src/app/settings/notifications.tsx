@@ -81,12 +81,12 @@ export default function NotificationsScreen() {
   }
   const ruleText = (r: Pick<ReminderRule, 'days' | 'event'>) => {
     const what = t(`settings.notifications.event.${r.event}`);
-    return r.days === 0 ? t('settings.notifications.ruleOnDay', { event: what }) : t(r.days === 1 ? 'settings.notifications.ruleBefore1' : 'settings.notifications.ruleBefore', { n: r.days, event: what });
+    return r.days === 0 ? t('settings.notifications.ruleOnDay', { event: what }) : t('settings.notifications.ruleBefore', { count: r.days, n: r.days, event: what });
   };
   function add() {
     const d = Number(days);
     if (n.rules.some((r) => r.days === d && r.event === event)) return setMsg(t('settings.notifications.duplicate'));
-    if (n.rules.length >= MAX_RULES) return setMsg(t('settings.notifications.maxRules', { n: MAX_RULES }));
+    if (n.rules.length >= MAX_RULES) return setMsg(t('settings.notifications.maxRules', { count: MAX_RULES, n: MAX_RULES }));
     setMsg(undefined);
     const own = cleanText(text);
     set({ rules: [...n.rules, { id: `r-${Date.now().toString(36)}`, days: d, event, ...(own ? { text: own } : {}) }] });
@@ -161,7 +161,7 @@ export default function NotificationsScreen() {
       <Card testID="notif-add" style={{ gap: 12 }}>
         <Text variant="heading" accessibilityRole="header">{t('settings.notifications.notifyMe')}</Text>
         <View style={{ gap: 10 }}>
-          <Chips testIDPrefix="rule-days" value={days} onChange={setDays} options={REMINDER_DAYS.map((d) => ({ value: String(d), label: d === 0 ? t('settings.notifications.onTheDay') : t(d === 1 ? 'settings.notifications.days1' : 'settings.notifications.daysN', { n: d }) }))} />
+          <Chips testIDPrefix="rule-days" value={days} onChange={setDays} options={REMINDER_DAYS.map((d) => ({ value: String(d), label: d === 0 ? t('settings.notifications.onTheDay') : t('settings.notifications.daysN', { count: d, n: d }) }))} />
           <Text variant="bodySmall" color="textSecondary">{t('settings.notifications.beforeThe')}</Text>
           <Chips testIDPrefix="rule-event" value={events.includes(event) ? event : 'period'} onChange={setEvent} options={events.map((e) => ({ value: e, label: t(`settings.notifications.eventLabel.${e}`) }))} />
           <TextField testID="rule-own-text" label={t('settings.notifications.ownText')} helper={t('settings.notifications.ownTextHelper')} placeholder={placeholderFor(events.includes(event) ? event : 'period', Number(days))} keyboardType="default" maxLength={MAX_TEXT} value={text} onChangeText={setText} />

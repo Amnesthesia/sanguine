@@ -18,6 +18,7 @@ import { useApp } from '@/state/app';
 import { useTheme } from '@/theme';
 import about from '../../../../../copy/about.en-AU.json';
 import glossary from '../../../../../copy/glossary.en-AU.json';
+import { glossaryKey } from '@/i18n/source';
 import { POLICIES } from '@/features/legal/policies.generated';
 import { Card } from '@/ui/Card';
 import { Group, SettingsRow } from '@/ui/SettingsRow';
@@ -52,7 +53,7 @@ export default function AboutScreen() {
     setChecking(false);
     if (r !== 'reloading') showToast(t(`settings.about.check.${r}`));
   };
-  const terms = Object.entries(glossary.terms);
+  const terms = Object.keys(glossary.terms).map((k) => glossaryKey(k)).map((k) => [t(`glossary.${k}.term`), t(`glossary.${k}.def`)] as const);
   return (
     <SubScreen testID="screen-about" title={t('settings.about.title')}>
       <View testID="about-band" accessible accessibilityRole="image" accessibilityLabel={t('app.name')} style={{ borderRadius: theme.radius.card, backgroundColor: brand.field, alignItems: 'center', paddingVertical: 28, gap: 18 }}>
@@ -80,7 +81,7 @@ export default function AboutScreen() {
       </Card>
       <Card testID="about-disclaimer"><Text>{t('legal.aboutDisclaimer')}</Text><Text variant="bodySmall" color="textSecondary">{t('legal.notMedicalDevice')}</Text></Card>
       <Text variant="title" accessibilityRole="header">{t('settings.about.wording')}</Text>
-      <Card><Text variant="bodySmall">{about.howToRead}</Text></Card>
+      <Card><Text variant="bodySmall">{t('aboutPage.howToRead')}</Text></Card>
       <Group><SettingsRow testID="about-how" leadingIcon={<SettingsIcon name="about" />} title={t('settings.how.title')} description={t('settings.how.rowDesc')} onPress={() => router.push('/settings/how' as never)} last /></Group>
       <Card style={{ gap: 0 }}>
         {terms.map(([term, def], i) => (
@@ -96,7 +97,7 @@ export default function AboutScreen() {
         {about.sources.map((s, i) => (
           <View key={s.cite} style={{ flexDirection: 'row', gap: 8 }}>
             <Text variant="bodySmall" color="textSecondary" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{i + 1}.</Text>
-            <View style={{ flex: 1 }}><Text variant="bodySmall" style={{ fontWeight: '600' }}>{s.cite}</Text><Text variant="bodySmall" color="textSecondary">{s.use}</Text></View>
+            <View style={{ flex: 1 }}><Text variant="bodySmall" style={{ fontWeight: '600' }}>{s.cite}</Text><Text variant="bodySmall" color="textSecondary">{t(`aboutPage.sourceUse.${i}`)}</Text></View>
           </View>
         ))}
       </Card>

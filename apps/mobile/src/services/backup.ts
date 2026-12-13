@@ -2,6 +2,7 @@
 import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
+import i18n from '@/i18n';
 import { createBackup, restoreBackup } from '@/data/backup';
 import type { Database } from '@/data/database';
 import type { ImportResult } from '@/data/exportImport';
@@ -19,7 +20,7 @@ export async function shareBackup(db: Database, store: EventStore, passphrase: s
   file.create();
   file.write(bytes);
   try {
-    await Sharing.shareAsync(file.uri, { mimeType: 'application/octet-stream', dialogTitle: 'Sanguine encrypted backup' });
+    await Sharing.shareAsync(file.uri, { mimeType: 'application/octet-stream', dialogTitle: i18n.t('share.backup') });
   } finally {
     removeTempFile(file);
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultTempUnit, pickLocale, pickTranslated, weekdayLabels, weekStartFrom } from './locale';
+import { defaultTempUnit, pickLocale, weekdayLabels, weekStartFrom } from './locale';
 
 describe('pickLocale', () => {
   it('maps the English regions we ship and falls back to en-AU', () => {
@@ -35,19 +35,5 @@ describe('defaults from the locale', () => {
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     expect(weekdayLabels(days, 'mon')).toEqual(days);
     expect(weekdayLabels(days, 'sun')).toEqual(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
-  });
-});
-
-describe('pickTranslated', () => {
-  const have = ['de', 'pt-BR'];
-  it('uses an exact tag, then the bare language, in the user\'s order', () => {
-    expect(pickTranslated(['pt-BR'], have)).toBe('pt-BR');
-    expect(pickTranslated(['de-AT'], have)).toBe('de');
-    expect(pickTranslated(['fr-FR', 'de-DE'], have)).toBe('de');
-  });
-  it('does not stretch pt-PT to pt-BR and returns null when nothing matches', () => {
-    expect(pickTranslated(['pt-PT'], have)).toBeNull();
-    expect(pickTranslated(['en-US'], have)).toBeNull();
-    expect(pickTranslated(['de'], [])).toBeNull();
   });
 });

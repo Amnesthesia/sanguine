@@ -30,7 +30,7 @@ export function LengthSummaryCard({ s }: { s: LengthSummary }) {
 export function HistoryRow({ r, estimates, onOpen, onInclude, actions }: { r: Row; estimates: { show: boolean; includeUncertain: boolean }; onOpen: () => void; onInclude?: () => void; actions?: ReactNode }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
-  const title = [r.start, r.lengthDays ? tr('insights.lengthDays', { n: r.lengthDays }) : tr('insights.dayN', { day: r.dayOfCycle })].join(' · ');
+  const title = [r.start, r.lengthDays ? tr('insights.lengthDays', { count: r.lengthDays, n: r.lengthDays }) : tr('insights.dayN', { day: r.dayOfCycle })].join(' · ');
   const ov = ovulationWords(r.ovulation, estimates, tr);
   const detail = [r.bleedDays ? tr('insights.bleedDays', { n: r.bleedDays }) : null, ov?.line, ov?.basis].filter(Boolean).join(' · ');
   const status = r.current ? tr('insights.current') : tr(`insights.quality.${r.quality}`);

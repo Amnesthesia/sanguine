@@ -16,13 +16,15 @@ export type TodayWidgetProps = {
   appName: string;
   /** The user opted in to details (Settings, Notifications and widgets). Lock-screen widgets show nothing about the cycle without it. */
   details: boolean;
+  /** "Day 12" or "No cycle yet" in the app's language (the widget has no i18n of its own); older snapshots lack it. */
+  dayText?: string;
   headline?: string;
   detail?: string;
 };
 
 function TodayWidget(props: TodayWidgetProps, env: WidgetEnvironment) {
   'widget';
-  const dayText = props.day > 0 ? `Day ${props.day}` : 'No cycle yet';
+  const dayText = props.dayText ?? (props.day > 0 ? `Day ${props.day}` : 'No cycle yet');
   // Lock-screen widgets are readable without unlocking the phone, so they carry nothing about the cycle unless the user opted in (PLAN.md §8.8)
   const lockScreen = env.widgetFamily === 'accessoryCircular' || env.widgetFamily === 'accessoryRectangular' || env.widgetFamily === 'accessoryInline';
   if (lockScreen && !props.details) {

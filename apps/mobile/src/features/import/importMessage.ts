@@ -19,7 +19,7 @@ export const newSymptoms = (r: DoneImport, current: string[]): string[] => (r.ki
 export function importParts(t: Tr, r: DoneImport, switchedOn: string[]): ImportParts {
   const data = r.kind === 'data' ? r : undefined;
   const added = r.kind === 'sanguine' ? r.result.imported : r.result.added;
-  const paras = [t('settings.privacy.importDone', { n: added }) + (data && data.result.notesDropped > 0 ? ` ${t('settings.privacy.importNotesDropped', { n: data.result.notesDropped })}` : '')];
+  const paras = [t('settings.privacy.importDone', { count: added, n: added }) + (data && data.result.notesDropped > 0 ? ` ${t('settings.privacy.importNotesDropped', { count: data.result.notesDropped, n: data.result.notesDropped })}` : '')];
   if (data && data.result.kept > 0) paras.push(t('settings.privacy.importKept', { count: data.result.kept, n: data.result.kept }));
   if (switchedOn.length > 0) paras.push(t('settings.privacy.importSymptomsOn', { list: switchedOn.map((c) => t(`symptom.${c}`).toLowerCase()).join(', ') }));
   const problems = data?.problems ?? [];

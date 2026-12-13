@@ -1,0 +1,54 @@
+appId: ${APP_ID}
+name: Settings - Language (D-164) - phone language, Swedish draft, back to English
+---
+- runFlow:
+    file: _open.yaml
+    env:
+      LINK: ${LINKBASE}dev/seed?scenario=typical
+- extendedWaitUntil:
+    visible:
+      id: screen-today
+    timeout: 90000
+- tapOn: Settings
+- extendedWaitUntil:
+    visible:
+      id: screen-settings
+    timeout: 10000
+- tapOn:
+    id: settings-language
+- extendedWaitUntil:
+    visible:
+      id: screen-language
+    timeout: 10000
+- assertVisible: Phone language
+- assertVisible: Svenska
+- assertVisible: Draft translation
+- takeScreenshot: language
+# Swedish: the screen re-renders in Swedish and explains the draft
+- tapOn:
+    id: language-sv
+- assertVisible: Språk
+- assertVisible:
+    id: language-draft-note
+- takeScreenshot: language-sv
+- tapOn:
+    id: back
+- assertVisible: Inställningar
+- tapOn: Idag
+- extendedWaitUntil:
+    visible:
+      id: screen-today
+    timeout: 10000
+- takeScreenshot: today-sv
+# back to English through the same rows
+- tapOn: Inställningar
+- tapOn:
+    id: settings-language
+- tapOn:
+    id: language-en
+- assertVisible: Language
+- tapOn:
+    id: language-system
+- tapOn:
+    id: back
+- assertVisible: Settings
