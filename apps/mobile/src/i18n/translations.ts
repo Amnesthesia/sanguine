@@ -4,9 +4,15 @@ type Tree = Record<string, unknown>;
 const load = (m: { default?: Tree } & Tree): Tree => (m.default ?? m) as Tree;
 
 export const TRANSLATIONS: Record<string, () => Promise<Tree>> = {
+  'es': () => import('../../../../copy/es.json').then(load),
+  'fr': () => import('../../../../copy/fr.json').then(load),
   'it': () => import('../../../../copy/it.json').then(load),
   'ja': () => import('../../../../copy/ja.json').then(load),
+  'ko': () => import('../../../../copy/ko.json').then(load),
+  'nl': () => import('../../../../copy/nl.json').then(load),
   'pt-BR': () => import('../../../../copy/pt-BR.json').then(load),
   'sv': () => import('../../../../copy/sv.json').then(load),
+  'vi': () => import('../../../../copy/vi.json').then(load),
   'zh-Hans': () => import('../../../../copy/zh-Hans.json').then(load),
+  'zh-Hant': () => import('../../../../copy/zh-Hant.json').then(load),
 };

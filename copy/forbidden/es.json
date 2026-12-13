@@ -1,0 +1,82 @@
+{
+  "_note": "Forbidden-word equivalents for copy/es.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "segur\\p{L}*|insegur\\p{L}*"
+    },
+    {
+      "name": "protected",
+      "pattern": "protegid\\p{L}*|desprotegid\\p{L}*|sin protecci[oó]n"
+    },
+    {
+      "name": "contraception",
+      "pattern": "anticoncep\\p{L}*|contracep\\p{L}*"
+    },
+    {
+      "name": "conceive",
+      "pattern": "conceb\\p{L}*|concib\\p{L}*|concepci[oó]n"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "f[eé]rtil(?:es)? hoy|hoy (?:eres|est[aá]s) f[eé]rtil"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "(?:probabilidad|posibilidad|oportunidad)(?:es)? de (?:un )?embarazo|(?:probabilidad|posibilidad)(?:es)? de quedar embarazada"
+    },
+    {
+      "name": "risk",
+      "pattern": "riesgos?|arriesg\\p{L}*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "diagn[oó]stic\\p{L}*"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "SOP|SOPQ|ovarios? poliqu[ií]stic\\p{L}*"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "endometriosis"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "perimenopaus\\p{L}*"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "anormal\\p{L}*|an[oó]mal\\p{L}*"
+    },
+    {
+      "name": "normal",
+      "pattern": "normal\\p{L}*"
+    },
+    {
+      "name": "should",
+      "pattern": "deb(?:e|es|en|er|ería|erías|ería|erían|eríamos|iera|ieras)|tienes que|hay que"
+    },
+    {
+      "name": "girls",
+      "pattern": "chicas?|niñas?|muchachas?|señoritas?"
+    },
+    {
+      "name": "ladies",
+      "pattern": "damas?|señoras?"
+    },
+    {
+      "name": "feminine",
+      "pattern": "femenin\\p{L}*"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "feminidad|condición de mujer"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}

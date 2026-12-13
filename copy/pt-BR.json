@@ -729,8 +729,7 @@
     "actionAvailable": "{message}, {label} disponível"
   },
   "app": {
-    "name": "Sanguine",
-    "discreetName": "Notas"
+    "name": "Sanguine"
   },
   "tabs": {
     "today": "Hoje",

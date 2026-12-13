@@ -1,0 +1,1594 @@
+{
+  "settings": {
+    "title": "Cài đặt",
+    "summary": {
+      "healthN_other": "{n} loại",
+      "lockOn": "Đã bật khóa",
+      "lockOff": "Đã tắt khóa",
+      "backupOn": "Đã bật sao lưu",
+      "backupOff": "Đã tắt sao lưu",
+      "reminderOn": "Đã bật lời nhắc",
+      "reminderOff": "Đã tắt lời nhắc",
+      "symptomsN_other": "{n} triệu chứng"
+    },
+    "lifeState": {
+      "title": "Tình trạng",
+      "current": "Hiện tại",
+      "sinceLabel": "Từ",
+      "history": "Tình trạng trước đây",
+      "options": {
+        "none": "Không có (kể cả vòng tránh thai bằng đồng)",
+        "hormonal": "Tránh thai bằng nội tiết",
+        "postHormonal": "Mới ngừng tránh thai",
+        "pregnant": "Mang thai",
+        "postpartum": "Mới sinh con",
+        "afterLoss": "Sau khi mất thai",
+        "perimenopause": "Tiền mãn kinh",
+        "irregular": "Chu kỳ không đều"
+      },
+      "methods": {
+        "combined_pill": "Thuốc viên kết hợp",
+        "pop": "Thuốc viên chỉ có progestogen",
+        "implant": "Que cấy",
+        "injection": "Thuốc tiêm",
+        "hormonal_iud": "Vòng nội tiết (IUD)",
+        "ring": "Vòng âm đạo",
+        "patch": "Miếng dán"
+      },
+      "knowDue": "Tôi biết ngày dự sinh",
+      "dueDate": "Ngày dự sinh {date}",
+      "patternSymptoms": "Bốc hỏa, đổ mồ hôi đêm và khó ngủ được thêm vào bảng ghi của bạn.",
+      "breastfeeding": "Cho con bú",
+      "pregnancyEnded": "Nếu thai kỳ đã kết thúc, chọn “Mới sinh con” hoặc “Sau khi mất thai”.",
+      "effect": {
+        "paused": "Ước tính tạm dừng khi tình trạng này được đặt. Dữ liệu ghi của bạn vẫn được giữ.",
+        "iud": "Ước tính tiếp tục từ các kỳ kinh bạn ghi, như với mọi chu kỳ, kể cả ước tính rụng trứng. Vòng nội tiết có thể làm thay đổi hoặc ngừng ra máu, vì vậy các thông báo về kiểu chu kỳ được tạm dừng.",
+        "warmup": "Ước tính dùng các khoảng khởi đầu chung cho ba chu kỳ đầu tiên của bạn.",
+        "wider": "Các khoảng rộng hơn khi tình trạng này được đặt."
+      }
+    },
+    "health": {
+      "title": "Đồng bộ sức khỏe",
+      "unavailable": "Đồng bộ sức khỏe không có trên điện thoại này.",
+      "intro": "Chọn những gì chia sẻ với {platform}. Không có gì được bật cho đến khi bạn yêu cầu, và mỗi loại là một lựa chọn riêng.",
+      "shared": "Mọi thứ ghi vào {platform} tuân theo quy tắc quyền riêng tư của nền tảng đó và hiển thị với các ứng dụng khác bạn đã cho phép.",
+      "readWrite": "Đọc và ghi",
+      "readOnly": "Chỉ đọc",
+      "types": {
+        "period_flow": {
+          "title": "Lượng máu kinh",
+          "body": "Sanguine nhập các kỳ kinh bạn đã ghi trong {platform} và ghi lại những kỳ bạn ghi ở đây, để hai bên luôn khớp nhau."
+        },
+        "intermenstrual": {
+          "title": "Ra máu lấm tấm giữa các kỳ kinh",
+          "body": "Ra máu giữa các kỳ kinh được nhập và ghi theo cùng cách."
+        },
+        "bbt": {
+          "title": "Nhiệt độ cơ thể cơ bản",
+          "body": "Nhiệt độ buổi sáng được nhập và ghi theo °C."
+        },
+        "skin_temp": {
+          "title": "Nhiệt độ cổ tay",
+          "body": "Nhiệt độ cổ tay ban đêm được đọc để giúp ước tính rụng trứng sau khi đã xảy ra. Dữ liệu này không bao giờ được ghi ngược lại.",
+          "bodyTeen": "Nhiệt độ cổ tay ban đêm được đọc để cải thiện ước tính chu kỳ. Dữ liệu này không bao giờ được ghi ngược lại."
+        },
+        "lh": {
+          "title": "Que thử rụng trứng",
+          "body": "Kết quả thử được nhập và ghi."
+        },
+        "mucus": {
+          "title": "Chất nhầy cổ tử cung",
+          "body": "Các quan sát được nhập và ghi."
+        },
+        "sex": {
+          "title": "Hoạt động tình dục",
+          "body": "Được nhập và ghi kèm thông tin có dùng biện pháp bảo vệ hay không. Mục thiếu thông tin này sẽ không được nhập."
+        }
+      },
+      "since": "Nhập từ",
+      "window": {
+        "30d": "30 ngày",
+        "1y": "1 năm",
+        "2y": "2 năm",
+        "all": "Toàn bộ lịch sử"
+      },
+      "otherApps": "Bạn chuyển từ Flo hoặc Natural Cycles? Cả hai đều có thể chia sẻ dữ liệu với {platform}. Chọn Toàn bộ lịch sử để chuyển dữ liệu từ đó sang.",
+      "windowNote": "Áp dụng vào lần tới bạn bật một loại.",
+      "offNote": "Tắt một loại sẽ dừng đồng bộ. Các mục đã nhập vẫn ở lại trong Sanguine.",
+      "syncNow": "Đồng bộ ngay",
+      "syncing": "Đang đồng bộ…",
+      "lastSync": "Lần đồng bộ cuối {when}",
+      "never": "Chưa đồng bộ",
+      "result": "Đã thêm {imported}, khớp {duplicates} mục bạn đã có, xóa {retracted}, ghi {written}.",
+      "failed": "{n} mục không đồng bộ được.",
+      "emptyHint": "Không nhận được gì. Nếu bạn đang chờ dữ liệu, hãy kiểm tra quyền truy cập của Sanguine trong cài đặt Sức khỏe.",
+      "openSettings": "Mở cài đặt Sức khỏe",
+      "denied": "Sanguine không thể yêu cầu quyền truy cập.",
+      "ask": {
+        "title": "Đã xóa trong {platform}",
+        "body": "{platform} đã xóa một mục bạn tự ghi vào {day}. Cũng xóa mục đó ở đây?",
+        "remove": "Xóa ở đây",
+        "keep": "Giữ lại"
+      }
+    },
+    "how": {
+      "title": "Cách Sanguine ước tính",
+      "rowDesc": "Cách tính các khoảng, ý nghĩa của các mức ước tính và điều gì làm chúng thay đổi.",
+      "rangeTitle": "Khoảng kỳ kinh đến từ đâu",
+      "rangeBody": "Sanguine xem độ dài 36 chu kỳ gần nhất của bạn. Trước khi bạn ghi được vài chu kỳ, ứng dụng bắt đầu từ số liệu trung bình đã công bố cho nhóm tuổi của bạn (Bull et al. 2019) và dần chuyển sang kiểu chu kỳ của riêng bạn khi có thêm chu kỳ. Ở hầu hết các tình trạng, chu kỳ gần đây và chu kỳ cũ được tính như nhau. Chu kỳ trông như bị sót ghi, hoặc rơi vào một thay đổi bạn đã đặt (như mang thai, hoặc các tháng sau khi ngừng một phương pháp nội tiết), sẽ bị loại ra hoặc tính ít hơn. Kết quả là khoảng ngày có 80% khả năng chứa ngày bắt đầu kỳ kinh tới; lịch cũng hiển thị khoảng 95% rộng hơn.",
+      "confidenceTitle": "Ý nghĩa của các mức ước tính",
+      "confidence": {
+        "high": {
+          "word": "Ước tính vững",
+          "rule": "Ít nhất sáu chu kỳ và khoảng kỳ kinh không rộng hơn khoảng một tuần."
+        },
+        "medium": {
+          "word": "Ước tính tương đối",
+          "rule": "Ít nhất hai chu kỳ và khoảng kỳ kinh tối đa khoảng 11 ngày."
+        },
+        "low": {
+          "word": "Ước tính sơ bộ",
+          "rule": "Ít hơn hai chu kỳ, hoặc các chu kỳ chênh lệch nhiều đến mức khoảng rộng hơn khoảng 11 ngày. Khoảng được để rộng có chủ ý."
+        },
+        "none": {
+          "word": "Chưa có ước tính",
+          "rule": "Chưa đủ dữ liệu, hoặc một thay đổi bạn đã đặt làm tạm dừng ước tính."
+        }
+      },
+      "narrowTitle": "Điều gì thu hẹp khoảng",
+      "narrowBody": "Quan trọng nhất là ghi mọi lần bắt đầu kỳ kinh, kể cả ngày đầu tiên. Nhiệt độ buổi sáng, que thử rụng trứng, chất nhầy cổ tử cung và vị trí cổ tử cung có thể xác định ngày rụng trứng trong chu kỳ sau khi đã xảy ra, giúp ước tính kỳ kinh tới và cửa sổ sinh sản sát hơn.",
+      "narrowBodyTeen": "Quan trọng nhất là ghi mọi lần bắt đầu kỳ kinh, kể cả ngày đầu tiên. Bạn ghi càng nhiều chu kỳ, khoảng càng hẹp lại.",
+      "symptomsTitle": "Điều gì không làm thay đổi ước tính",
+      "symptomsBody": "Triệu chứng, tâm trạng và ghi chú không bao giờ làm thay đổi ước tính. Chúng hiện trong Phân tích để bạn thấy kiểu của riêng mình, nhưng chưa có bằng chứng công bố nào cho thấy chúng dự đoán được khi nào kỳ kinh bắt đầu.",
+      "signals": {
+        "period": "Mọi lần bắt đầu kỳ kinh",
+        "temperature": "Nhiệt độ buổi sáng",
+        "ovulationTest": "Que thử rụng trứng",
+        "mucus": "Chất nhầy cổ tử cung",
+        "position": "Vị trí cổ tử cung"
+      },
+      "notChange": {
+        "symptoms": "Triệu chứng",
+        "mood": "Tâm trạng",
+        "notes": "Ghi chú"
+      },
+      "accuracyTitle": "Độ chính xác với bạn đến nay",
+      "accuracyBody": "Khi một chu kỳ kết thúc, Sanguine kiểm tra xem khoảng đưa ra lúc đầu chu kỳ, chỉ dựa trên những gì bạn đã ghi đến lúc đó, có chứa ngày bắt đầu thực tế không. Khi một bản cập nhật thay đổi cách tính ước tính, các chu kỳ trước được kiểm tra lại theo cùng cách. Mục Phân tích, Độ chính xác hiển thị số lần.",
+      "draw": {
+        "blendLabel": "Với hai chu kỳ đã ghi, ước tính vẫn dựa nhiều vào số liệu trung bình đã công bố; ước tính dần chuyển sang kiểu của riêng bạn khi có thêm chu kỳ, tối đa 36 chu kỳ gần nhất.",
+        "blendLeft": "Số liệu trung bình đã công bố",
+        "blendRight": "Kiểu chu kỳ của bạn",
+        "blendZero": "0 chu kỳ",
+        "blendYou": "bạn: 2",
+        "blendMax": "12",
+        "rangeHeading": "Kỳ kinh tới của bạn, dưới dạng khoảng",
+        "rangeLabel": "80% khả năng kỳ kinh tới bắt đầu từ 26 đến 30 tháng 11; khoảng 95% rộng hơn là từ 24 tháng 11 đến 2 tháng 12.",
+        "rangeFrom95": "24 thg 11",
+        "rangeFrom80": "26",
+        "rangeTo80": "30",
+        "rangeTo95": "2 thg 12",
+        "range80": "Khoảng 80%",
+        "range95": "Khoảng 95%",
+        "accuracyLabel": "Hình minh họa: ba chu kỳ trước. Với mỗi chu kỳ, khoảng đưa ra lúc đầu chu kỳ và ngày bắt đầu thực tế: hai lần nằm trong khoảng, một lần nằm sát ngoài khoảng.",
+        "narrowLabel": "Ghi mọi lần bắt đầu kỳ kinh, rồi nhiệt độ buổi sáng, que thử rụng trứng, chất nhầy cổ tử cung và vị trí cổ tử cung, giúp một khoảng rộng thu hẹp lại.",
+        "narrowLabelTeen": "Ghi mọi lần bắt đầu kỳ kinh giúp một khoảng rộng thu hẹp lại.",
+        "notChangeLabel": "Triệu chứng, tâm trạng và ghi chú đi vào Phân tích, không bao giờ vào ước tính.",
+        "notChangeInsights": "Phân tích",
+        "notChangeEstimates": "Ước tính",
+        "sampleNote": "Hình minh họa, không phải dữ liệu của bạn."
+      }
+    },
+    "calendar": {
+      "title": "Thêm vào lịch của người khác",
+      "rowDesc": "Gửi khoảng kỳ kinh dự đoán của bạn dưới dạng tệp lịch.",
+      "intro": "Mục này tạo một tệp lịch với kỳ kinh dự đoán của bạn dưới dạng một khoảng ngày. Bạn gửi tệp bằng bảng chia sẻ, ví dụ cho người bạn đời, để họ thêm vào lịch của mình. Không có gì được gửi trừ khi bạn tự gửi.",
+      "period": "Kỳ kinh có thể vào {range}",
+      "fertile": "Ước tính cửa sổ sinh sản {range}",
+      "none": "Chưa có ước tính kỳ kinh. Ghi lại một kỳ kinh để tạo ước tính.",
+      "eventTitle": "Tiêu đề sự kiện",
+      "eventTitleHelp": "Nội dung hiển thị trên lịch kia. Một chữ cái duy nhất giúp giữ kín.",
+      "includeFertile": "Thêm ước tính cửa sổ sinh sản",
+      "includeFertileDesc": "Thêm dưới dạng một khoảng ngày, không bao giờ là một ngày duy nhất. Đây chỉ là ước tính.",
+      "fertileTitle": "Tiêu đề sự kiện cửa sổ sinh sản",
+      "share": "Chia sẻ tệp lịch",
+      "resend": "Để cập nhật ngày sau này, hãy gửi tệp mới. Lịch nhận ra sự kiện sẽ thay thế nó; với lịch khác, xóa sự kiện cũ trước.",
+      "failed": "Không thể chia sẻ tệp lịch."
+    },
+    "importClue": {
+      "row": "Nhập từ Clue",
+      "rowDesc": "Hướng dẫn từng bước để chuyển lịch sử Clue của bạn sang.",
+      "title": "Nhập từ Clue",
+      "intro": "Chuyển lịch sử Clue vào Sanguine trong bốn bước. Bước 1 đến 3 thực hiện trong Clue và email của bạn; bước 4 ở đây.",
+      "stepA11y": "Bước {n}:",
+      "crumbsA11y": "Chỗ cần chạm: {path}",
+      "crumbsJoin": ", rồi",
+      "step1": {
+        "title": "Yêu cầu Clue gửi dữ liệu",
+        "body": "Trong Clue, mở More, rồi Settings, rồi Download my data.",
+        "crumbs": {
+          "more": "More",
+          "settings": "Settings",
+          "download": "Download my data"
+        }
+      },
+      "step2": {
+        "title": "Ghi lại mật khẩu",
+        "body": "Clue hiển thị một mật khẩu. Ghi lại hoặc để màn hình đó mở: bạn nhập nó ở bước 4. Nếu Clue báo dữ liệu đã được gửi, mật khẩu cũ vẫn ở trên màn hình đó.",
+        "drawing": "Mật khẩu của Clue, dùng ở bước 4"
+      },
+      "step3": {
+        "title": "Lưu tệp từ email của Clue",
+        "body": "Clue gửi cho bạn một liên kết qua email. Mở liên kết trên điện thoại này trong vòng 72 giờ và lưu tệp vào Tệp.",
+        "bodyAndroid": "Clue gửi cho bạn một liên kết qua email. Mở liên kết trên điện thoại này trong vòng 72 giờ và lưu tệp vào Tệp đã tải xuống.",
+        "crumbs": {
+          "email": "Email từ Clue",
+          "link": "Mở liên kết",
+          "save": "Lưu vào Tệp",
+          "saveAndroid": "Lưu vào Tệp đã tải xuống"
+        },
+        "fileLabel": "Tên tệp bắt đầu bằng",
+        "fileName": "ClueDataDownload"
+      },
+      "step4": {
+        "title": "Chọn tệp ở đây",
+        "body": "Sanguine hỏi mật khẩu, rồi hiển thị những gì đã chuyển sang.",
+        "button": "Chọn tệp Clue",
+        "ownEntries": "Những ngày bạn đã ghi trong Sanguine giữ nguyên mục của bạn."
+      },
+      "unzipped": "Đã giải nén trên máy tính? Thay vào đó, chọn measurements.json trong thư mục. Tệp này không cần mật khẩu.",
+      "privacy": "Tệp được đọc trên điện thoại này. Không có gì được gửi đi, và mật khẩu không được lưu.",
+      "sheet": {
+        "title": "Nhập mật khẩu của Clue",
+        "body": "Mật khẩu Clue hiển thị trên màn hình Download my data. Bạn có thể dán vào.",
+        "label": "Mật khẩu",
+        "a11yLabel": "Mật khẩu của Clue",
+        "placeholder": "Dán hoặc nhập mật khẩu",
+        "show": "Hiện mật khẩu",
+        "hide": "Ẩn mật khẩu",
+        "wrong": "Mật khẩu đó không mở được tệp này. So sánh với mật khẩu trên màn hình Download my data của Clue; chữ hoa và chữ thường là khác nhau.",
+        "open": "Mở"
+      },
+      "result": {
+        "notImported": "Không được nhập",
+        "notImportedNote": "Những mục này vẫn ở trong tệp Clue của bạn."
+      },
+      "cannotOpen": {
+        "title": "Sanguine không mở được tệp zip này",
+        "body": "Clue đã khóa tệp bằng một kiểu mã hóa ứng dụng này không đọc được. Trên máy tính, giải nén bằng mật khẩu, chuyển tệp measurements.json vào điện thoại này (ví dụ qua email) và chọn tệp đó ở đây.",
+        "button": "Chọn measurements.json"
+      }
+    },
+    "privacy": {
+      "title": "Quyền riêng tư và dữ liệu",
+      "intro": "Dữ liệu của bạn chỉ được lưu trên điện thoại này, trong một cơ sở dữ liệu được mã hóa. Sanguine không có tài khoản và không có máy chủ.",
+      "export": "Xuất dữ liệu của tôi",
+      "exportDesc": "Một tệp zip gồm các tệp JSON và CSV.",
+      "import": "Nhập",
+      "importDesc": "Tệp xuất từ Clue, Natural Cycles hoặc drip, tệp xuất Sanguine, hoặc CSV ngày bắt đầu kỳ kinh.",
+      "backup": "Sao lưu mã hóa",
+      "backupDesc": "Lưu một tệp mã hóa mà bạn có thể giữ ở bất cứ đâu.",
+      "backupOff": "Sao lưu đang tắt",
+      "backedUp": "Đã sao lưu {date}",
+      "appLock": "Khóa ứng dụng",
+      "appLockDesc": "Dùng Face ID, vân tay hoặc mật mã để mở Sanguine.",
+      "discreetIcon": "Biểu tượng kín đáo",
+      "discreetIconDesc": "Hiển thị biểu tượng chiếc lá trên màn hình chính. Lời nhắc và tiện ích ghi là Ghi chú.",
+      "discreetIconDescAndroid": "Hiển thị ứng dụng dưới tên Ghi chú, với biểu tượng chiếc lá, trên màn hình chính. Ứng dụng sẽ đóng khi thay đổi; mở lại từ màn hình chính.",
+      "discreetIconUnavailable": "Không có trên điện thoại này.",
+      "screenProtection": "Ẩn ứng dụng khỏi ảnh chụp màn hình và ứng dụng gần đây",
+      "screenProtectionDesc": "Bật: chặn chụp màn hình và hình xem trước trong ứng dụng gần đây. Màn hình mã khôi phục luôn chặn cả hai.",
+      "consentTitle": "Sự đồng ý của bạn",
+      "consentGiven": "Đã đồng ý vào {date}. Để rút lại, hãy xóa dữ liệu của bạn.",
+      "consentNone": "Không có sự đồng ý nào được ghi nhận trên điện thoại này.",
+      "deleteAll": "Xóa tất cả",
+      "deleteConfirmTitle": "Xóa tất cả?",
+      "deleteConfirmBody": "Thao tác này xóa mọi dữ liệu ghi, cài đặt và khóa sao lưu khỏi điện thoại này. Không thể hoàn tác. Bản sao lưu bạn đã lưu trong iCloud Drive, Google Drive hoặc Tệp, và các mục đã ghi vào Apple Health hoặc Health Connect, vẫn ở đó cho đến khi bạn xóa chúng ở đó.",
+      "deleteConfirmAction": "Xóa toàn bộ dữ liệu của tôi",
+      "deleted": "Đã xóa tất cả.",
+      "exportDone": "Tệp xuất đã sẵn sàng.",
+      "exportFailed": "Không thể tạo tệp xuất.",
+      "importDone_other": "Đã nhập {n} bản ghi.",
+      "importNotesDropped_other": "Đã bỏ qua {n} ghi chú vì tệp không có cột ghi chú.",
+      "importSkipped": "Không nhập được tất cả:",
+      "importMore": "và {n} mục khác.",
+      "importFailed": "Không đọc được tệp đó.",
+      "importKept_other": "Đã giữ mục của bạn ở {n} ngày mà tệp có dữ liệu khác.",
+      "importSymptomsOn": "Đã bật trong Theo dõi để hiện khi bạn ghi: {list}.",
+      "recoveryCode": {
+        "title": "Mã khôi phục",
+        "body": "Ghi lại mã này. Nếu không có mã và điện thoại này, bản sao lưu không thể mở được, theo thiết kế.",
+        "saved": "Tôi đã lưu mã",
+        "words": "24 từ khôi phục của bạn"
+      },
+      "passphrase": "Cụm mật khẩu sao lưu",
+      "passphraseConfirm": "Nhập lại cụm mật khẩu",
+      "passphraseMismatch": "Hai cụm mật khẩu không khớp.",
+      "backupCreate": "Tạo bản sao lưu mã hóa",
+      "backupModeCreate": "Sao lưu",
+      "backupRestore": "Khôi phục",
+      "backupWorking": "Đang mã hóa… {pct}%",
+      "backupReady": "Bản sao lưu đã sẵn sàng. Chọn nơi lưu giữ.",
+      "restoreTitle": "Khôi phục",
+      "restorePick": "Chọn tệp sao lưu",
+      "restoreCodeLabel": "Mã khôi phục (cần khi dùng điện thoại mới)",
+      "restoreWrongPassphrase": "Cụm mật khẩu hoặc mã khôi phục đó không mở được bản sao lưu này.",
+      "restoreNeedCode": "Điện thoại này không có khóa khôi phục. Nhập mã khôi phục của bạn.",
+      "restoreBadCode": "Mã khôi phục đó không hợp lệ. Kiểm tra từng từ.",
+      "passphraseTooShort": "Dùng ít nhất 8 ký tự.",
+      "cloud": {
+        "otherPhone": "{service} đã có một bản sao từ điện thoại khác, tạo bằng mã khôi phục hoặc cụm mật khẩu khác. Không có gì bị thay thế. Để hai điện thoại khớp nhau, nhập mã khôi phục và cụm mật khẩu của điện thoại kia, rồi bật lại mục này.",
+        "linkFailed": "Mã khôi phục và cụm mật khẩu đó không mở được bản sao trong {service}. Không có gì thay đổi.",
+        "linkCode": "Mã khôi phục từ điện thoại kia của bạn",
+        "linkHelp": "Sau đó điện thoại này dùng cùng mã, và hai điện thoại hợp nhất các mục của nhau qua bản sao.",
+        "title": "Bản sao trên đám mây",
+        "switch": "Giữ một bản sao trong {service}",
+        "switchDesc": "Tải lên một bản sao mã hóa sau khi có thay đổi, qua Wi-Fi, tối đa mỗi giờ một lần. Bật mục này sẽ lưu một khóa tạo từ cụm mật khẩu vào bộ nhớ bảo mật của điện thoại. Khi dùng nhiều điện thoại, mỗi máy hợp nhất các mục của máy khác từ bản sao trước.",
+        "needPass": "Nhập cụm mật khẩu sao lưu ở trên trước.",
+        "working": "Đang thiết lập…",
+        "uploadNow": "Tải lên ngay",
+        "uploaded": "Đã tải lên {service}.",
+        "waitingWifi": "Đã lưu. Lần tải lên đầu tiên diễn ra khi điện thoại này kết nối Wi-Fi.",
+        "lastUpload": "Lần tải lên cuối {when}",
+        "failed": "Không kết nối được {service}. Sanguine sẽ thử lại.",
+        "unavailable": "{service} không có trên điện thoại này.",
+        "restore": "Khôi phục từ {service}",
+        "none": "Chưa có bản sao lưu nào trong {service}.",
+        "off": "Bản sao trên đám mây đã tắt. Khóa đã bị xóa khỏi điện thoại này; tệp trong {service} vẫn còn đến khi bạn xóa nó ở đó."
+      },
+      "backupNote": "Giữ cụm mật khẩu và mã khôi phục ở nơi riêng tư. Không có chúng, bản sao lưu không thể mở được, theo thiết kế.",
+      "discreetSoon": "Có trong bản cập nhật sau.",
+      "appLockOnly": "Bật khóa màn hình trên điện thoại này trước.",
+      "deleteDone": "Đã xóa tất cả.",
+      "exportBusy": "Đang chuẩn bị…"
+    },
+    "notifications": {
+      "title": "Thông báo và tiện ích",
+      "reminders": "Lời nhắc",
+      "remindersDesc": "Lời nhắc cục bộ trên điện thoại này lúc 9:00. Không có gì được gửi đi.",
+      "late": "Khi kỳ kinh đến muộn hơn khoảng dự kiến",
+      "lateDesc": "Một lời nhắc vào sáng hôm sau khi khoảng dự kiến kết thúc, nếu chưa ghi kỳ kinh nào.",
+      "yourReminders": "Lời nhắc của bạn",
+      "noRules": "Chưa có lời nhắc. Thêm một lời nhắc bên dưới.",
+      "ruleBefore_other": "{n} ngày trước {event}",
+      "ruleOnDay": "Vào ngày khoảng {event} bắt đầu",
+      "event": {
+        "period": "kỳ kinh",
+        "ovulation": "ước tính rụng trứng",
+        "fertile": "ước tính cửa sổ sinh sản",
+        "follicularEarly": "đầu pha nang noãn",
+        "follicularLate": "cuối pha nang noãn",
+        "lutealEarly": "đầu pha hoàng thể",
+        "lutealLate": "cuối pha hoàng thể"
+      },
+      "eventLabel": {
+        "period": "Kỳ kinh",
+        "ovulation": "Rụng trứng",
+        "fertile": "Cửa sổ sinh sản",
+        "follicularEarly": "Đầu pha nang noãn",
+        "follicularLate": "Cuối pha nang noãn",
+        "lutealEarly": "Đầu pha hoàng thể",
+        "lutealLate": "Cuối pha hoàng thể"
+      },
+      "ownText": "Lời của riêng bạn (tùy chọn)",
+      "ownTextHelper": "Để trống để gửi nội dung hiển thị. Lời của bạn hiện đúng như đã viết, kể cả trên màn hình khóa, ngay cả khi đã tắt chi tiết.",
+      "editText": "Sửa lời",
+      "saveText": "Lưu",
+      "clearText": "Dùng nội dung có sẵn",
+      "ownTextOn": "Lời của bạn: {text}",
+      "notifyMe": "Nhắc tôi",
+      "onTheDay": "Vào ngày đó",
+      "daysN_other": "{n} ngày",
+      "beforeThe": "trước ngày có thể bắt đầu của",
+      "add": "Thêm thông báo",
+      "remove": "Xóa",
+      "duplicate": "Lời nhắc đó đã có trong danh sách.",
+      "maxRules_other": "Tối đa {n} lời nhắc.",
+      "descriptive": "Hiện chi tiết trong thông báo",
+      "descriptiveDesc": "Thông báo sẽ ghi “{text}”.",
+      "defaultText": "Sanguine: một lời nhắc",
+      "widgets": "Tiện ích",
+      "widgetsDesc": "Hiện tại tiện ích chỉ có trên iPhone.",
+      "quickActions": "Lối tắt trên màn hình chính",
+      "quickActionsDesc": "Nhấn giữ biểu tượng ứng dụng để thấy Ghi kỳ kinh và Ghi nhiệt độ. Các tiêu đề hiện dưới biểu tượng.",
+      "quickActionsDiscreet": "Tắt khi đang dùng biểu tượng kín đáo: các tiêu đề sẽ hiện dưới biểu tượng đó.",
+      "quickPeriod": "Ghi kỳ kinh",
+      "quickTemperature": "Ghi nhiệt độ",
+      "widgetDetails": "Hiện chi tiết trong tiện ích",
+      "widgetDetailsDesc": "Tắt: tiện ích chỉ hiện ngày trong chu kỳ của bạn.",
+      "next": "Lời nhắc tiếp theo: {date}",
+      "pairLabel": "{setting}. Khi tắt hiện: {off}. Khi bật hiện: {on}.",
+      "none": "Chưa có lời nhắc nào đến hạn. Lời nhắc theo ước tính của bạn sau khi bạn ghi một kỳ kinh.",
+      "denied": "Thông báo của Sanguine đang bị tắt trong cài đặt điện thoại.",
+      "permissionTitle": "Lời nhắc Sanguine",
+      "androidLater": "Lời nhắc trên Android sẽ có trong bản cập nhật sau."
+    },
+    "language": {
+      "title": "Ngôn ngữ",
+      "phone": "Ngôn ngữ điện thoại",
+      "phoneDesc": "Theo điện thoại của bạn: {name}",
+      "draft": "Bản dịch nháp",
+      "draftNote": "Bản dịch nháp chưa được kiểm tra. Các thông báo sức khỏe và nội dung pháp lý cố định vẫn bằng tiếng Anh cho đến khi được kiểm tra."
+    },
+    "appearance": {
+      "title": "Giao diện",
+      "theme": "Chủ đề",
+      "themeSystem": "Theo hệ thống",
+      "themeLight": "Sáng",
+      "themeDark": "Tối",
+      "motionNote": "Giảm chuyển động theo cài đặt của điện thoại.",
+      "cycleDay": "Ngày chu kỳ trên lịch",
+      "cycleDayDesc": "Hiện ngày trong chu kỳ phía trên mỗi ngày.",
+      "cycleDayPreview": "Xem trước: ngày 1, 2 và 3 tháng 11, với ngày chu kỳ 2, 3 và 4 phía trên"
+    },
+    "tracking": {
+      "title": "Tùy chọn theo dõi",
+      "symptoms": "Triệu chứng hiện trong bảng ghi",
+      "temperatureUnit": "Đơn vị nhiệt độ",
+      "celsius": "°C",
+      "fahrenheit": "°F",
+      "temperatureSource": "Cách đo nhiệt độ thường dùng",
+      "sexLogging": "Ghi hoạt động tình dục",
+      "sexLoggingDesc": "Tùy chọn, mặc định tắt.",
+      "symptomNote": "Hiện những gì bạn đã ghi quanh ngày này",
+      "symptomNoteDesc": "Trên Hôm nay, ghi chú về triệu chứng bạn đã ghi quanh cùng ngày ở các chu kỳ trước.",
+      "guidance": "Hiện ghi chú ăn uống và vận động",
+      "guidanceDesc": "Trên Hôm nay và màn hình ngày, ghi chú về ăn uống, tập luyện và thực phẩm bổ sung cho từng giai đoạn của chu kỳ, kèm nghiên cứu liên quan và mức độ mạnh của bằng chứng.",
+      "ovulationEstimate": "Hiện ước tính rụng trứng",
+      "ovulationEstimateDesc": "Tắt để ẩn ước tính rụng trứng và cửa sổ sinh sản.",
+      "teenLocked": "Mặc định ẩn với người dưới 18 tuổi. Bạn có thể bật ở đây.",
+      "uncertainEstimates": "Hiện ước tính chưa chắc",
+      "uncertainEstimatesDesc": "Vẽ ước tính rụng trứng và cửa sổ sinh sản ngay cả khi dữ liệu quá không đều để có khoảng vững. Chúng được đánh dấu là chưa chắc."
+    },
+    "about": {
+      "title": "Giới thiệu",
+      "version": "Phiên bản {v}",
+      "builtIn": "Như khi cài từ cửa hàng",
+      "devBuild": "Bản dựng phát triển",
+      "updated": "Cập nhật {d}",
+      "checkHint": "Chạm để kiểm tra cập nhật",
+      "checkAction": "Kiểm tra cập nhật",
+      "checking": "Đang kiểm tra cập nhật…",
+      "check": {
+        "off": "Cập nhật bị tắt trong bản dựng này.",
+        "latest": "Sanguine đã là bản mới nhất.",
+        "failed": "Không kiểm tra được cập nhật. Thử lại khi có kết nối mạng."
+      },
+      "justUpdated": "Sanguine vừa được cập nhật.",
+      "engine": "Bộ máy ước tính {v}",
+      "engineHash": "Mã băm bộ máy {h}",
+      "privacyPolicy": "Chính sách quyền riêng tư",
+      "consumerHealthPolicy": "Chính sách dữ liệu sức khỏe người dùng",
+      "sources": "Nguồn",
+      "sourcesDesc": "Các nghiên cứu đã công bố làm cơ sở cho ước tính.",
+      "licences": "Giấy phép",
+      "wording": "Cách đọc ước tính"
+    }
+  },
+  "guidance": {
+    "title": "Chu kỳ của bạn",
+    "phaseLine": "{phase} · ước tính",
+    "phaseExpected": "{phase} · dự kiến",
+    "foodLabel": "Ăn uống",
+    "moveLabel": "Vận động",
+    "bodyLabel": "Điều gì đang thay đổi",
+    "sourcesLabel": "Nguồn",
+    "suppLabel": "Thực phẩm bổ sung có một số nghiên cứu",
+    "suppCaveat": "Thực phẩm bổ sung không được thử nghiệm như thuốc và có thể tương tác với thuốc. Dược sĩ hoặc bác sĩ có thể cùng bạn kiểm tra trước khi bắt đầu, nhất là khi bạn đang dùng thuốc khác.",
+    "moreA11y": "Đọc lý do, bằng chứng và nguồn của các ghi chú này",
+    "readMore": "Đọc thêm",
+    "summary": {
+      "menstrual": {
+        "food": "Thực phẩm giàu sắt kèm vitamin C, như món đậu lăng hầm (dahl) vắt thêm chanh.",
+        "move": "Bất kỳ vận động nào khiến bạn thấy dễ chịu đều có thể cải thiện tâm trạng và năng lượng. Nghỉ ngơi cũng được."
+      },
+      "follicular": {
+        "food": "Vitamin C, vitamin nhóm B và kẽm, như ngũ cốc muesli với kiwi và sữa chua.",
+        "move": "Tập luyện cải thiện tâm trạng và năng lượng. Thử buổi tập nặng hơn nếu bạn thấy đủ sức."
+      },
+      "ovulatory": {
+        "food": "Thực phẩm giàu chất xơ, như yến mạch ngâm qua đêm với quả mọng.",
+        "move": "Tập như thường lệ, và khởi động kỹ trước khi nhảy và đổi hướng nhanh."
+      },
+      "luteal": {
+        "food": "Đạm, magiê và B12, như trứng với bánh mì nướng hoặc một nắm hạnh nhân.",
+        "move": "Tiếp tục vận động: tập luyện cải thiện tâm trạng. Uống nước đều đặn khi trời nóng."
+      },
+      "premenstrual": {
+        "food": "Thực phẩm giàu canxi, như sữa chua với trái cây hoặc bánh mì kẹp phô mai và rau.",
+        "move": "Đi bộ, bơi hoặc yoga có thể cải thiện khi tâm trạng hay năng lượng thấp."
+      },
+      "general": {
+        "food": "Sắt và canxi: salad đậu lăng, hoặc sữa chua với trái cây.",
+        "move": "Vận động đều đặn cải thiện tâm trạng và năng lượng. Đi bộ ngắn cũng có ích."
+      }
+    },
+    "energyLow": "Trong dữ liệu bạn ghi, năng lượng của bạn thấp nhất ở giai đoạn này của chu kỳ. Với hầu hết mọi người, vận động giúp tăng năng lượng, kể cả đi bộ ngắn.",
+    "caveat": "Nghiên cứu về ăn uống và tập luyện theo pha chu kỳ còn mới, và cảm nhận của bạn là chỉ dẫn tốt hơn lịch. Đây là thông tin chung, không phải lời khuyên y tế.",
+    "phase": {
+      "menstrual": "Kỳ kinh",
+      "follicular": "Pha nang noãn",
+      "ovulatory": "Quanh thời điểm rụng trứng",
+      "luteal": "Pha hoàng thể",
+      "premenstrual": "Những ngày trước kỳ kinh",
+      "general": "Bất kỳ ngày nào trong chu kỳ"
+    },
+    "phaseIn": {
+      "menstrual": "trong kỳ kinh",
+      "follicular": "trong pha nang noãn",
+      "ovulatory": "quanh thời điểm rụng trứng",
+      "luteal": "trong pha hoàng thể",
+      "premenstrual": "trong những ngày trước kỳ kinh",
+      "general": "vào những ngày Sanguine không xếp được pha"
+    },
+    "evidence": {
+      "strong": "Bằng chứng mạnh",
+      "some": "Một số bằng chứng",
+      "early": "Bằng chứng ban đầu",
+      "general": "Hướng dẫn chung, không riêng cho pha này"
+    },
+    "evidenceKey": {
+      "title": "Cách đọc các thanh bằng chứng",
+      "strong": {
+        "word": "Mạnh",
+        "def": "các tổng quan lớn hoặc hướng dẫn quốc gia thống nhất."
+      },
+      "some": {
+        "word": "Một số",
+        "def": "nhiều thử nghiệm nhỏ cùng một hướng, kết quả khác nhau."
+      },
+      "early": {
+        "word": "Ban đầu",
+        "def": "một nghiên cứu, thí nghiệm phòng lab, hoặc một mối liên hệ hợp lý chưa được thử trên người."
+      },
+      "general": {
+        "word": "Chung",
+        "def": "lời khuyên tốt cho mọi ngày, không riêng cho pha này."
+      },
+      "note": "Ước tính dùng cùng loại thanh cho mức độ tin cậy: ứng dụng tin vào một ngày đến mức nào, dựa trên dữ liệu của bạn."
+    },
+    "curve": {
+      "label": "Minh họa một chu kỳ điển hình: estrogen tăng ở nửa đầu và tăng nhẹ lần nữa sau giữa chu kỳ; progesterone tăng ở nửa sau; cả hai giảm trước kỳ kinh tới.",
+      "labelHere": "Bạn đang ở giai đoạn này của chu kỳ: {phase}.",
+      "labelExpected": "Dự kiến: {phase}.",
+      "caption": "Một chu kỳ điển hình, vẽ để giải thích. Không phải nồng độ hormone của bạn.",
+      "period": "kỳ kinh",
+      "estrogen": "Estrogen",
+      "progesterone": "Progesterone",
+      "here": "bạn ở đây",
+      "hereExpected": "dự kiến ở đây",
+      "day1": "Ngày 1",
+      "day28": "Ngày 28",
+      "dayN": "Ngày {n}",
+      "captionOwn": "Vẽ để giải thích, theo ngày trong chu kỳ của bạn. Một kiểu điển hình, không phải nồng độ hormone của bạn."
+    },
+    "foodName": {
+      "iron": "Sắt, kèm vitamin C",
+      "omega3": "Omega-3 từ thực phẩm",
+      "vitaminC": "Vitamin C",
+      "bVitamins": "Vitamin nhóm B",
+      "zinc": "Kẽm",
+      "fibre": "Chất xơ",
+      "vitaminDB6": "Vitamin D và B6",
+      "protein": "Chất đạm",
+      "magnesium": "Magiê",
+      "b12": "Vitamin B12",
+      "calcium": "Canxi",
+      "carbs": "Tinh bột"
+    },
+    "menstrual": {
+      "body": "Estrogen và progesterone ở mức thấp nhất, và máu kinh mang sắt ra khỏi cơ thể. Trong một nghiên cứu theo dõi 397 chất trong máu và nước tiểu của 34 phụ nữ qua chu kỳ, axit amin và vitamin D trong kỳ kinh cao hơn so với nửa sau của chu kỳ.",
+      "move": {
+        "tip": "Bất kỳ vận động nào khiến bạn thấy dễ chịu, như đi bộ, bơi, yoga hoặc bài tập quen thuộc, đều có thể cải thiện tâm trạng và năng lượng. Nghỉ ngơi cũng được.",
+        "why": "Các tổng quan của hơn 1.000 thử nghiệm cho thấy tập luyện cải thiện tâm trạng và năng lượng, và trung bình một buổi tập đã giúp tâm trạng tốt hơn. Trong các thử nghiệm nhỏ hơn, tập đều đặn cũng làm giảm đau bụng kinh."
+      },
+      "sources": "NHMRC Nutrient Reference Values: sắt. Singh và cộng sự 2023, British Journal of Sports Medicine. Weinstein và cộng sự 2024, Psychosomatic Medicine. Armour và cộng sự 2019, tổng quan Cochrane về tập luyện cho đau bụng kinh. Daily và cộng sự 2015, Pain Medicine (gừng). Các tổng quan năm 2024 về gừng và omega-3 cho đau bụng kinh. Hsu và cộng sự 2024, Nutrients (kẽm). Draper và cộng sự 2018, Scientific Reports."
+    },
+    "follicular": {
+      "body": "Sau kỳ kinh, estrogen tăng khi một nang noãn phát triển trong buồng trứng. Trong cùng nghiên cứu đó, axit amin và chất béo trong máu ở pha này cao hơn so với nửa sau của chu kỳ.",
+      "move": {
+        "tip": "Tập luyện cải thiện tâm trạng và năng lượng. Nếu bạn thấy tràn năng lượng, đây có thể là lúc tốt để thử buổi tập nặng hơn.",
+        "why": "Các tổng quan của hơn 1.000 thử nghiệm cho thấy tập luyện cải thiện tâm trạng và năng lượng. Thành tích giữa các pha khác nhau rất ít, vì vậy hãy để cảm nhận của bạn quyết định mức tập."
+      },
+      "sources": "NHMRC Nutrient Reference Values (sắt, kẽm). Chocano-Bedoya và cộng sự 2011, American Journal of Clinical Nutrition (vitamin nhóm B). Hsu và cộng sự 2024, Nutrients (kẽm). Singh và cộng sự 2023, British Journal of Sports Medicine. Wender và cộng sự 2022, Frontiers in Psychology. McNulty và cộng sự 2020, Sports Medicine. Draper và cộng sự 2018, Scientific Reports."
+    },
+    "ovulatory": {
+      "body": "Estrogen đạt đỉnh và một đợt tăng hormone hoàng thể hóa (LH) kích hoạt rụng trứng. Trong cùng nghiên cứu đó, vitamin D và một chỉ dấu của vitamin B6 quanh thời điểm rụng trứng thấp hơn so với trong kỳ kinh.",
+      "move": {
+        "tip": "Tập như thường lệ, và khởi động kỹ trước các môn có nhảy, tiếp đất và đổi hướng nhanh.",
+        "why": "Một số nghiên cứu thấy dây chằng gối hơi lỏng hơn vào thời gian này, nhưng các tổng quan không thấy pha nào rõ ràng có nhiều chấn thương gối hơn. Chương trình khởi động giảm một nửa chấn thương dây chằng gối ở mọi thời điểm của chu kỳ."
+      },
+      "sources": "Draper và cộng sự 2018, Scientific Reports. Gaskins và cộng sự 2009, American Journal of Clinical Nutrition (chất xơ). Tổng quan hệ thống về pha chu kỳ và các chỉ số chấn thương gối, 2022. Webster và Hewett 2018, Journal of Orthopaedic Research."
+    },
+    "luteal": {
+      "body": "Progesterone tăng và thân nhiệt tăng vài phần mười độ. Trong cùng nghiên cứu đó, 39 axit amin và 18 chất béo trong máu thấp hơn ở pha này, serotonin cũng vậy, một chất truyền tin liên quan đến tâm trạng. Các tác giả cho rằng cơ thể đang dùng axit amin và chất béo để xây dựng mô, kể cả niêm mạc tử cung.",
+      "move": {
+        "tip": "Tiếp tục vận động: tập luyện cải thiện tâm trạng và năng lượng. Khi trời nóng, uống nước đều đặn và cho cơ thể thêm thời gian để hạ nhiệt.",
+        "why": "Các tổng quan của hơn 1.000 thử nghiệm cho thấy tập luyện cải thiện tâm trạng, và trung bình một buổi tập đã giúp tâm trạng tốt hơn. Progesterone làm tăng thân nhiệt lõi và ngưỡng nhiệt độ bắt đầu đổ mồ hôi khoảng nửa độ."
+      },
+      "sources": "Draper và cộng sự 2018, Scientific Reports. Kriengsinyos và cộng sự 2004, American Journal of Physiology. NHMRC Nutrient Reference Values (magiê, B12). Tucker và cộng sự 2024, Nutrition Reviews. Benton và cộng sự 2020, PLoS ONE. Singh và cộng sự 2023, British Journal of Sports Medicine. Weinstein và cộng sự 2024, Psychosomatic Medicine. Tổng quan của Gatorade Sports Science Institute về bù nước ở phụ nữ năng động."
+    },
+    "premenstrual": {
+      "body": "Progesterone và estrogen giảm trong những ngày trước kỳ kinh. Nhiều phụ nữ nhận thấy tâm trạng thấp hơn, đầy hơi, thèm ăn hoặc ngủ không sâu trong những ngày này.",
+      "move": {
+        "tip": "Khi tâm trạng hoặc năng lượng thấp, đi bộ, đạp xe, bơi, yoga hoặc một lớp nhảy có thể giúp cải thiện. Thói quen thư giãn đều đặn trước khi ngủ có thể giúp ngủ ngon hơn.",
+        "why": "Các tổng quan của hơn 1.000 thử nghiệm cho thấy tập luyện cải thiện tâm trạng, đặc biệt là đi bộ, yoga và tập sức mạnh. Trong một tổng quan 15 thử nghiệm, phụ nữ tập luyện cũng báo cáo ít triệu chứng tiền kinh nguyệt hơn."
+      },
+      "sources": "Singh và cộng sự 2023, British Journal of Sports Medicine. Noetel và cộng sự 2024, BMJ. Pearce và cộng sự 2020, BJGP Open. Bertone-Johnson và cộng sự 2005, Archives of Internal Medicine (canxi từ thực phẩm). Thys-Jacobs và cộng sự 1998, American Journal of Obstetrics and Gynecology. Wyatt và cộng sự 1999, BMJ (vitamin B6). Cảnh báo của TGA về vitamin B6, 2023. Baker và Driver 2007, Sleep Medicine."
+    },
+    "general": {
+      "body": "Sanguine chưa xếp được ngày này vào một pha với đủ độ tin cậy, ví dụ khi chu kỳ dao động nhiều hoặc kỳ kinh đến muộn hơn dự kiến. Các ghi chú này áp dụng cho mọi ngày trong chu kỳ.",
+      "anyDay": "Các ghi chú này áp dụng cho mọi ngày trong chu kỳ.",
+      "reason": {
+        "late": "Kỳ kinh của bạn muộn hơn khoảng Sanguine dự kiến (trước {date}), vì vậy không thể xếp ngày này vào một pha.",
+        "wide": "Trong {n} chu kỳ gần nhất, độ dài dao động từ {min} đến {max} ngày, vì vậy giữa chu kỳ chỉ thu hẹp được còn {width} ngày. Ngày này nằm trong khoảng đó, vì vậy không được xếp vào pha nào.",
+        "wideNoRange": "Đến nay giữa chu kỳ của bạn chỉ thu hẹp được còn {width} ngày. Ngày này nằm trong khoảng đó, vì vậy không được xếp vào pha nào.",
+        "paused": "Khi {state} được đặt, Sanguine không ước tính giữa chu kỳ, vì vậy không thể xếp ngày này vào một pha.",
+        "pausedUnnamed": "Một tình trạng bạn đặt trong Cài đặt làm tạm dừng ước tính giữa chu kỳ, vì vậy Sanguine không thể xếp ngày này vào một pha.",
+        "setAside": "Chu kỳ này bị loại khỏi ước tính ({quality}), vì vậy các ngày của nó không được xếp vào pha nào."
+      },
+      "move": {
+        "tip": "Vận động đều đặn hầu hết các ngày, kèm bài tập tăng cơ ít nhất hai lần mỗi tuần. Vào những ngày mệt, đi bộ ngắn cũng có ích.",
+        "why": "Đây là hướng dẫn hoạt động thể chất của Úc. Các tổng quan của hơn 1.000 thử nghiệm cho thấy tập luyện cải thiện tâm trạng và năng lượng."
+      },
+      "sources": "Australian Dietary Guidelines 2013. NHMRC Nutrient Reference Values. Australia's Physical Activity and Sedentary Behaviour Guidelines. Singh và cộng sự 2023, British Journal of Sports Medicine. Wender và cộng sự 2022, Frontiers in Psychology."
+    },
+    "food": {
+      "iron": {
+        "tip": "Thực phẩm giàu sắt, như thịt đỏ, thịt gà, cá, đậu lăng, đậu phụ hoặc rau lá xanh, kèm vitamin C từ cam quýt, ớt chuông hoặc cà chua trong cùng bữa. Ví dụ: bò xào bông cải xanh, đậu lăng hầm vắt chanh, hoặc cà ri rau bina và đậu gà với cà chua.",
+        "why": "Vì ra máu hằng tháng, phụ nữ từ 19 đến 50 tuổi cần 18 mg sắt mỗi ngày, so với 8 mg ở nam giới. Vitamin C trong cùng bữa giúp cơ thể hấp thu sắt từ thực phẩm thực vật."
+      },
+      "omega3": {
+        "tip": "Chất béo omega-3 từ cá béo như cá hồi, cá mòi hoặc cá thu, hoặc từ óc chó, hạt chia và hạt lanh. Ví dụ: cá mòi với bánh mì nguyên cám nướng, hoặc cá hồi với rau xanh và cơm.",
+        "why": "Omega-3 là chất béo được thử trong các thử nghiệm về đau bụng kinh, dưới dạng thực phẩm bổ sung (xem bên dưới). Việc ăn qua thực phẩm có giảm đau hay không chưa được thử; ăn cá hai lần mỗi tuần phù hợp với lời khuyên chung cho tim mạch."
+      },
+      "vitaminC": {
+        "tip": "Vitamin C từ kiwi, cam, dâu tây, ớt chuông hoặc bông cải xanh, ăn cùng các bữa giàu sắt. Ví dụ: muesli với kiwi và sữa chua, hoặc gà xào ớt chuông.",
+        "why": "Vitamin C giúp cơ thể hấp thu sắt từ thực phẩm thực vật, giúp bù lại lượng đã mất trong kỳ kinh. Chưa có nghiên cứu nào cho thấy cần đặc biệt nhiều vitamin C ở pha này."
+      },
+      "bVitamins": {
+        "tip": "Thực phẩm giàu vitamin nhóm B, nhất là riboflavin và thiamine, như sữa, sữa chua, trứng, ngũ cốc nguyên hạt, các loại đậu, nấm và rau lá xanh. Ví dụ: cháo yến mạch nấu sữa, hoặc trứng và nấm với bánh mì nguyên cám nướng.",
+        "why": "Trong một nghiên cứu 10 năm trên hơn 3.000 y tá, những người nhận nhiều riboflavin (B2) và thiamine (B1) nhất từ thực phẩm ít bị triệu chứng tiền kinh nguyệt hơn 25 đến 35%. Vitamin B dạng viên không cho thấy mối liên hệ như vậy, nghiên cứu chỉ quan sát, và chưa ai thử xem thời điểm trong chu kỳ có ảnh hưởng hay không."
+      },
+      "zinc": {
+        "tip": "Kẽm từ thịt bò, thịt gà, hàu, hạt bí, đậu gà hoặc hạt điều. Ví dụ: salad gà và đậu gà rắc hạt bí, hoặc bát burrito thịt bò.",
+        "why": "Kẽm giúp tế bào phát triển và phục hồi, và phụ nữ cần 8 mg mỗi ngày. Trong 6 thử nghiệm nhỏ, kẽm bổ sung làm giảm đau bụng kinh. Chưa ai thử xem ăn nhiều kẽm hơn vào thời điểm này của chu kỳ có ích hay không."
+      },
+      "fibre": {
+        "tip": "Thực phẩm giàu chất xơ như yến mạch, các loại đậu, rau, ngũ cốc nguyên hạt và trái cây ăn cả vỏ. Ví dụ: yến mạch ngâm qua đêm với quả mọng, hoặc súp đậu và rau.",
+        "why": "Chất xơ giúp cơ thể đào thải estrogen qua đường ruột, đó là lý do có ý tưởng ăn nhiều chất xơ hơn quanh lúc estrogen đạt đỉnh. Nhưng trong một nghiên cứu trên 250 phụ nữ, người ăn nhiều chất xơ nhất có nồng độ hormone thấp hơn và nhiều chu kỳ không rụng trứng hơn, vì vậy nhiều hơn không phải lúc nào cũng tốt hơn. Lợi ích hằng ngày của chất xơ cho đường ruột đã được khẳng định rõ."
+      },
+      "vitaminDB6": {
+        "tip": "Thực phẩm có vitamin D và vitamin B6, như cá béo, trứng, đậu gà, khoai tây và chuối. Ví dụ: cá hồi nướng khay với khoai tây, hoặc cà ri đậu gà rồi ăn thêm một quả chuối.",
+        "why": "Một nghiên cứu nhỏ thấy chỉ dấu vitamin D và vitamin B6 thấp hơn quanh thời điểm rụng trứng. Chưa ai thử xem ăn nhiều các chất này hơn vào lúc này có ích hay không."
+      },
+      "protein": {
+        "tip": "Một nguồn đạm trong mỗi bữa, như trứng, sữa chua Hy Lạp, cá, thịt, đậu phụ hoặc các loại đậu. Ví dụ: trứng với bánh mì nướng, sữa chua Hy Lạp với các loại hạt, hoặc salad đậu lăng và phô mai feta. Thấy đói hơn ở pha này là thường gặp.",
+        "why": "Axit amin, thành phần cấu tạo của chất đạm, thấp hơn ở pha này, và một nghiên cứu nhỏ thấy nhu cầu cao hơn với một trong số chúng. Trung bình phụ nữ ăn nhiều hơn một chút lúc này, tương ứng với mức tăng nhỏ năng lượng cơ thể dùng khi nghỉ."
+      },
+      "magnesium": {
+        "tip": "Magiê từ rau lá xanh, các loại hạt, đậu, ngũ cốc nguyên hạt và sô-cô-la đen. Ví dụ: một nắm hạnh nhân, gạo lứt với đậu đen, hoặc salad rau bina và hạt bí.",
+        "why": "Phụ nữ cần 310 đến 320 mg mỗi ngày. Các thử nghiệm nhỏ với magiê bổ sung ghi nhận ít triệu chứng tiền kinh nguyệt hơn, nhưng kết quả nghiên cứu về magiê từ thực phẩm không thống nhất."
+      },
+      "b12": {
+        "tip": "Vitamin B12 từ thịt, cá, trứng và sữa, hoặc từ sữa thực vật bổ sung vi chất và men dinh dưỡng nếu bạn ăn thuần thực vật. Ví dụ: bánh mì kẹp cá ngừ, hoặc sinh tố làm với sữa đậu nành bổ sung vi chất.",
+        "why": "B12 cần để tạo hồng cầu, và thiếu B12 gây mệt mỏi. Chưa có nghiên cứu nào liên hệ nhu cầu B12 với pha này; B12 có ở đây vì dễ thiếu khi không ăn thực phẩm động vật."
+      },
+      "calcium": {
+        "tip": "Thực phẩm giàu canxi như sữa, sữa chua, phô mai, sữa đậu nành bổ sung canxi, đậu phụ làm đông bằng canxi hoặc cá hồi đóng hộp cả xương. Ví dụ: sữa chua với trái cây, bánh mì kẹp phô mai và rau, hoặc đậu phụ xào.",
+        "why": "Trong một nghiên cứu 10 năm trên hơn 3.000 y tá, những người nhận nhiều canxi nhất từ thực phẩm ít bị triệu chứng tiền kinh nguyệt hơn khoảng 40%, và trong một thử nghiệm trên 466 phụ nữ, canxi làm giảm triệu chứng nhiều hơn giả dược. Canxi cũng hỗ trợ sức khỏe xương ở mọi lứa tuổi."
+      },
+      "carbs": {
+        "tip": "Bữa ăn đều đặn với tinh bột tiêu hóa chậm, như yến mạch, gạo lứt, bánh mì nguyên cám, khoai lang hoặc các loại đậu. Ví dụ: bát khoai lang và đậu đen, hoặc bánh mì nguyên cám nướng với bơ đậu phộng.",
+        "why": "Thèm tinh bột thường gặp trước kỳ kinh. Bữa ăn ngũ cốc nguyên hạt đều đặn là gợi ý phổ biến để năng lượng và tâm trạng ổn định hơn, nhưng ít thử nghiệm đã kiểm chứng điều này."
+      }
+    },
+    "supp": {
+      "zinc": {
+        "tip": "Kẽm: trong 6 thử nghiệm nhỏ với 739 phụ nữ, kẽm bổ sung làm giảm đau bụng kinh.",
+        "why": "Một tổng quan năm 2024 đã gộp các thử nghiệm. Liều dùng rất khác nhau; một thử nghiệm cho 103 học sinh trung học dùng 40 mg kẽm sulfat mỗi ngày. Dùng hơn 40 mg mỗi ngày trong thời gian dài có thể làm giảm lượng đồng."
+      },
+      "ginger": {
+        "tip": "Gừng: trong các thử nghiệm nhỏ, bột gừng dùng trong 3 đến 4 ngày đầu kỳ kinh làm giảm đau bụng kinh.",
+        "why": "Một tổng quan năm 2024 gồm 24 nghiên cứu thấy đau ít hơn so với giả dược và không khác biệt rõ so với thuốc giảm đau kháng viêm. Các thử nghiệm dùng 750 đến 2.000 mg bột gừng mỗi ngày. Các thử nghiệm nhỏ và kết quả không đồng đều."
+      },
+      "omega3": {
+        "tip": "Omega-3 (dầu cá): dùng hằng ngày trong 2 đến 3 tháng đã làm giảm đau bụng kinh trong các thử nghiệm nhỏ.",
+        "why": "Một tổng quan năm 2024 gồm 12 nghiên cứu với 881 phụ nữ thấy đau bụng kinh ít hơn khi dùng 300 đến 1.800 mg omega-3 mỗi ngày. Các tổng quan chưa thống nhất về mức độ tác dụng."
+      },
+      "calcium": {
+        "tip": "Canxi: trong một thử nghiệm lớn, canxi bổ sung hằng ngày làm giảm triệu chứng tiền kinh nguyệt. Thực phẩm giàu canxi cũng được tính vào cùng lượng đó.",
+        "why": "Thử nghiệm cho 466 phụ nữ dùng 1.200 mg canxi mỗi ngày trong ba chu kỳ. Điểm triệu chứng giảm nhiều hơn so với giả dược, dù nhóm giả dược cũng cải thiện, và một nhà sản xuất sản phẩm canxi đã góp phần tài trợ."
+      },
+      "b6": {
+        "tip": "Vitamin B6: các thử nghiệm nhỏ cho triệu chứng tiền kinh nguyệt có kết quả không thống nhất. B6 có thể gây tổn thương thần kinh, đôi khi ở liều dưới 50 mg mỗi ngày: ngừng dùng và đi khám bác sĩ nếu bạn thấy tê, rát hoặc mất cảm giác.",
+        "why": "Một tổng quan 9 thử nghiệm thấy có một số lợi ích, nhưng chất lượng các thử nghiệm kém. Từ năm 2023, TGA yêu cầu cảnh báo về thần kinh trên sản phẩm có hơn 10 mg mỗi ngày. Nhiều sản phẩm có thể chứa B6, còn ghi là pyridoxine, vì vậy hãy kiểm tra mọi nhãn."
+      },
+      "magnesium": {
+        "tip": "Magiê: một vài thử nghiệm nhỏ, cũ hơn ghi nhận ít triệu chứng tiền kinh nguyệt hơn; các tổng quan đánh giá bằng chứng còn hạn chế.",
+        "why": "Mỗi thử nghiệm có 28 đến 38 phụ nữ, và một nghiên cứu khác không thấy lợi ích. Các nghiên cứu so sánh magiê trong máu ở phụ nữ có và không có triệu chứng tiền kinh nguyệt chưa đưa ra kết luận."
+      }
+    }
+  },
+  "chrome": {
+    "actionAvailable": "{message}, có {label}"
+  },
+  "app": {
+    "name": "Sanguine"
+  },
+  "tabs": {
+    "today": "Hôm nay",
+    "calendar": "Lịch",
+    "insights": "Phân tích",
+    "settings": "Cài đặt"
+  },
+  "common": {
+    "continue": "Tiếp tục",
+    "skip": "Bỏ qua",
+    "done": "Xong",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "undo": "Hoàn tác",
+    "close": "Đóng",
+    "back": "Quay lại",
+    "next": "Tiếp",
+    "finish": "Hoàn tất",
+    "on": "Bật",
+    "off": "Tắt",
+    "yes": "Có",
+    "no": "Không",
+    "learnMore": "Tìm hiểu thêm",
+    "mute": "Tắt tiếng",
+    "optional": "Tùy chọn",
+    "openSettings": "Mở Cài đặt",
+    "tryAgain": "Thử lại",
+    "range": "{lo} – {hi}",
+    "dayOfCycle": "ngày của chu kỳ"
+  },
+  "confidence": {
+    "high": "ước tính vững",
+    "medium": "ước tính tương đối",
+    "low": "ước tính sơ bộ"
+  },
+  "calendar": {
+    "title": "Lịch",
+    "prevMonth": "Tháng trước",
+    "nextMonth": "Tháng sau",
+    "today": "Hôm nay",
+    "goToday": "Về hôm nay",
+    "moonNote": "Các pha mặt trăng được hiển thị vì các chu kỳ gần đây của bạn gần bằng một tháng âm lịch (29,5 ngày). Mặt trăng không làm thay đổi ước tính nào.",
+    "legend": {
+      "cycleDay": "Ngày của chu kỳ",
+      "period": "Kỳ kinh",
+      "predicted": "Kỳ kinh, ước tính",
+      "predicted95": "Kỳ kinh, khoảng rộng hơn",
+      "fertile": "Cửa sổ sinh sản, ước tính",
+      "ovulation": "Rụng trứng, ước tính",
+      "symptoms": "Triệu chứng",
+      "other": "Mục ghi khác",
+      "moon": "Pha mặt trăng"
+    },
+    "legendRule": "Nét liền là đã ghi. Nét gạch, chấm hoặc phát sáng là ước tính.",
+    "sheet": {
+      "open": "Mở bảng ngày",
+      "showDetails": "Thêm",
+      "showDetailsA11y": "Hiện chi tiết: cách tính, ăn uống và vận động, nguồn",
+      "hideDetailsA11y": "Ẩn chi tiết",
+      "closeA11y": "Đóng bảng ngày",
+      "logRound": "Ghi",
+      "openDay": "Mở ngày",
+      "openDayA11y": "Mở màn hình ngày đầy đủ"
+    },
+    "selectedSummary": "Ngày {day} · {items}",
+    "a11y": {
+      "moon": {
+        "new": "trăng non",
+        "first": "trăng thượng huyền",
+        "full": "trăng tròn",
+        "last": "trăng hạ huyền"
+      },
+      "today": "hôm nay",
+      "cycleDay": "ngày chu kỳ {day}",
+      "period": "kỳ kinh",
+      "predicted": "kỳ kinh dự đoán, khoảng 80%",
+      "predicted95": "kỳ kinh dự đoán, khoảng 95%",
+      "fertile": "khả năng nằm trong cửa sổ sinh sản: {word}",
+      "ovulation": "ước tính rụng trứng",
+      "logged": "có mục đã ghi",
+      "symptoms": "có triệu chứng đã ghi",
+      "periodEstimate": "ngày kỳ kinh ước tính",
+      "periodEstimateEdge": "ngày có thể có kinh, ước tính",
+      "titleHint": "Vuốt lên hoặc xuống để đổi tháng. Chạm hai lần để về hôm nay."
+    },
+    "fertileWords": {
+      "low": "thấp",
+      "moderate": "vừa",
+      "high": "cao"
+    },
+    "summaryDay": "Ngày {day}",
+    "summaryNothing": "Chưa ghi gì",
+    "edit": "Ghi ngày này",
+    "futureNote": "Bạn có thể ghi ngày này khi ngày đó đến.",
+    "weekdays": [
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "CN"
+    ],
+    "ovulationUncertainCaption": "Ước tính rụng trứng chưa chắc",
+    "legendLogged": "Đã ghi",
+    "list": {
+      "periodDay": "Ngày kinh thứ {day}",
+      "period": "Kỳ kinh",
+      "periodEnds": "Kỳ kinh có thể kết thúc · ước tính theo độ dài thường gặp của bạn",
+      "fertile": "Cửa sổ sinh sản, ước tính",
+      "fertileMost": "nhiều khả năng nhất {range}",
+      "ovulation": "Ước tính rụng trứng, khoảng {range}",
+      "ovulationUncertain": "Ước tính rụng trứng chưa chắc, khoảng {range}",
+      "nextPeriod": "Kỳ kinh tới có thể vào",
+      "atMost": "muộn nhất {range}",
+      "confidence": {
+        "high": "ước tính vững",
+        "medium": "ước tính tương đối",
+        "low": "ước tính sơ bộ"
+      },
+      "rowRange": "{from} đến {to}",
+      "empty": "Tháng này chưa có mục ghi hay ước tính nào."
+    }
+  },
+  "report": {
+    "title": "Tóm tắt chu kỳ cho nhân viên y tế",
+    "made": "Tạo ngày {date} bằng Sanguine (bộ máy ước tính {version}) từ dữ liệu người dùng tự ghi.",
+    "age": "Tuổi: {age}",
+    "lifeState": "Tình trạng đặt trong ứng dụng: {state}",
+    "noCycles": "Chưa ghi được chu kỳ trọn vẹn nào.",
+    "cyclesTitle": "Chu kỳ",
+    "covered_other": "{n} chu kỳ từ {from} đến {to}",
+    "lengths": "Độ dài chu kỳ: {min} đến {max} ngày, trung vị {median}",
+    "chartNote": "Cột: độ dài chu kỳ tính bằng ngày, cũ nhất trước. Đường gạch: 21 và 35 ngày, khoảng FIGO 2018 mô tả là điển hình ở người trưởng thành.",
+    "colStart": "Bắt đầu",
+    "colLength": "Độ dài (ngày)",
+    "colBleed": "Số ngày ra máu",
+    "colHeaviest": "Lượng máu nhiều nhất",
+    "colTemps": "Số lần ghi nhiệt độ",
+    "colOvulation": "Ước tính rụng trứng",
+    "colNote": "Ghi chú",
+    "ovulationAround": "khoảng {date} ({basis})",
+    "basis": {
+      "calendar": "từ độ dài chu kỳ",
+      "bbt": "thay đổi nhiệt độ",
+      "wearable": "nhiệt độ từ thiết bị đeo",
+      "lh": "que thử LH",
+      "mucus": "chất nhầy cổ tử cung",
+      "cervix": "vị trí cổ tử cung",
+      "combined": "nhiều dấu hiệu"
+    },
+    "symptomsTitle": "Triệu chứng đã ghi trong các chu kỳ này",
+    "colSymptom": "Triệu chứng",
+    "colDays": "Số ngày",
+    "noSymptoms": "Không có triệu chứng nào được ghi trong các chu kỳ này.",
+    "flagsTitle": "Các kiểu ứng dụng đã chỉ ra",
+    "engine": "Bộ máy ước tính {version}, bản dựng {hash}.",
+    "screenTitle": "Báo cáo cho bác sĩ",
+    "rowDesc": "Bản tóm tắt PDF về chu kỳ của bạn để chia sẻ với nhân viên y tế.",
+    "intro": "Tạo một tệp PDF từ dữ liệu ghi trên điện thoại này. Không có gì được gửi trừ khi bạn tự gửi.",
+    "cyclesN": "Số chu kỳ đưa vào",
+    "all": "Tất cả",
+    "includeSymptoms": "Triệu chứng",
+    "includeTemperatures": "Số lần ghi nhiệt độ",
+    "includeFlags": "Các kiểu ứng dụng đã chỉ ra",
+    "includeOvulation": "Ước tính rụng trứng mỗi chu kỳ",
+    "alsoInclude": "Đưa thêm vào",
+    "alwaysIncluded": "Luôn có trong PDF: bảng và biểu đồ chu kỳ, tuổi của bạn, tình trạng bạn đã đặt và phiên bản bộ máy ước tính.",
+    "share": "Tạo và chia sẻ PDF",
+    "failed": "Không thể tạo tệp PDF."
+  },
+  "share": {
+    "calendar": "Lịch",
+    "report": "Báo cáo",
+    "export": "Tệp xuất Sanguine",
+    "backup": "Bản sao lưu mã hóa Sanguine"
+  },
+  "widget": {
+    "day": "Ngày {n}",
+    "noCycle": "Chưa có chu kỳ"
+  },
+  "notifications": {
+    "channel": "Lời nhắc",
+    "defaultTitle": "Sanguine",
+    "defaultBody": "Một lời nhắc",
+    "discreetBody": {
+      "phase": "Hôm nay bạn thấy thế nào?"
+    },
+    "periodTitle": "Sanguine",
+    "periodBody": "Kỳ kinh có thể đến sau {lo}–{hi} ngày",
+    "body": {
+      "period": "Kỳ kinh có thể đến sau {lo}–{hi} ngày",
+      "periodNow": "Kỳ kinh có thể đến từ hôm nay, trong vòng {hi} ngày",
+      "ovulation": "Ước tính rụng trứng: có thể sau {lo}–{hi} ngày",
+      "ovulationNow": "Ước tính rụng trứng: có thể từ hôm nay, trong vòng {hi} ngày",
+      "fertile": "Ước tính cửa sổ sinh sản: có thể từ {lo} đến {hi} ngày nữa",
+      "fertileNow": "Ước tính cửa sổ sinh sản: có thể từ hôm nay đến {hi} ngày nữa",
+      "late": "Kỳ kinh của bạn chưa được ghi và đã muộn hơn khoảng dự kiến. Ghi lại khi kỳ kinh bắt đầu.",
+      "follicularEarly": "Pha nang noãn của bạn có thể đã bắt đầu. Bạn thấy thế nào?",
+      "follicularLate": "Có thể bạn đang ở cuối pha nang noãn. Bạn thấy thế nào?",
+      "lutealEarly": "Pha hoàng thể của bạn có thể đã bắt đầu. Bạn thấy thế nào?",
+      "lutealLate": "Có thể bạn đang ở cuối pha hoàng thể. Bạn thấy thế nào?"
+    }
+  },
+  "lock": {
+    "title": "Sanguine đang khóa",
+    "unlock": "Mở khóa",
+    "reason": "Mở khóa Sanguine",
+    "unavailable": "Điện thoại này chưa thiết lập khóa màn hình.",
+    "failed": "Không mở khóa được. Thử lại.",
+    "explain": "Bạn có thể khóa Sanguine bằng Face ID, vân tay hoặc mật mã điện thoại trong Cài đặt, Quyền riêng tư và dữ liệu.",
+    "off": "Khóa ứng dụng đang tắt vì điện thoại này không có khóa màn hình."
+  },
+  "errors": {
+    "generic": "Đã xảy ra lỗi. Không có gì bị mất.",
+    "saveFailed": "Không lưu được. Thử lại.",
+    "loadFailed": "Không tải được dữ liệu của bạn.",
+    "openFailedBody": "Dữ liệu của bạn chưa bị xóa. Thử lại, hoặc đóng Sanguine rồi mở lại.",
+    "migrationFailed": "Không cập nhật được cơ sở dữ liệu cục bộ.",
+    "keyMismatch": {
+      "title": "Không mở được dữ liệu trên điện thoại này",
+      "body": "Dữ liệu bị khóa bằng một khóa mà chỉ chiếc điện thoại tạo ra nó mới có. Điều này xảy ra sau khi điện thoại được khôi phục từ bản sao lưu. Lịch sử của bạn có thể lấy lại từ bản sao lưu Sanguine: bắt đầu lại, rồi khôi phục trong Cài đặt bằng mã khôi phục.",
+      "action": "Bắt đầu lại",
+      "confirmTitle": "Bắt đầu lại không có dữ liệu?",
+      "confirmBody": "Dữ liệu bị khóa trên điện thoại này sẽ bị xóa. Không thể mở dữ liệu đó khi thiếu khóa, vì vậy không thể khôi phục ở đây.",
+      "confirm": "Xóa và bắt đầu lại"
+    }
+  },
+  "a11y": {
+    "closeSheet": "Đóng bảng ghi",
+    "doneLog": "Xong, đóng bảng ghi",
+    "openLog": "Mở bảng ghi",
+    "flowSelected": "Đã chọn lượng máu: {level}",
+    "symptomSelected": "{symptom}, {strength}, {n} trên 3",
+    "symptomHint": "Chạm hai lần để đổi mức độ. Nhấn giữ để xóa.",
+    "tab": "Thẻ {name}"
+  },
+  "date": {
+    "change": "Mở lịch để đổi ngày"
+  },
+  "contentKit": {
+    "estimate": "ƯỚC TÍNH",
+    "remove": "Xóa: {label}",
+    "source": "Nguồn {n}"
+  },
+  "symptom": {
+    "cramps": "Đau quặn bụng",
+    "headache": "Đau đầu",
+    "bloating": "Đầy hơi",
+    "breast_tenderness": "Căng tức ngực",
+    "mood_low": "Tâm trạng thấp",
+    "acne": "Mụn",
+    "fatigue": "Mệt mỏi",
+    "midcycle_spotting": "Ra máu lấm tấm giữa chu kỳ",
+    "mid_cycle_pain": "Đau giữa chu kỳ",
+    "back_pain": "Đau lưng",
+    "joint_pain": "Đau khớp",
+    "pelvic_pain": "Đau vùng chậu",
+    "other_pain": "Đau khác",
+    "nausea": "Buồn nôn",
+    "dizziness": "Chóng mặt",
+    "irritability": "Cáu kỉnh",
+    "anxiety": "Lo âu",
+    "mood_swings": "Tâm trạng thất thường",
+    "stressed": "Căng thẳng",
+    "sensitive": "Nhạy cảm",
+    "self_critical": "Tự trách mình",
+    "numb": "Vô cảm",
+    "unfocused": "Mất tập trung",
+    "happy": "Vui vẻ",
+    "calm": "Bình tĩnh",
+    "confident": "Tự tin",
+    "energetic": "Tràn năng lượng",
+    "excited": "Hào hứng",
+    "insomnia": "Khó ngủ",
+    "appetite_increase": "Ăn ngon miệng hơn",
+    "food_cravings": "Thèm ăn",
+    "diarrhoea": "Tiêu chảy",
+    "constipation": "Táo bón",
+    "hot_flushes": "Bốc hỏa",
+    "night_sweats": "Đổ mồ hôi đêm",
+    "oily_skin": "Da dầu",
+    "puffiness": "Sưng phù",
+    "smell_sensitivity": "Nhạy cảm với mùi",
+    "not_in_control": "Mất kiểm soát",
+    "insecure": "Bất an",
+    "grateful": "Biết ơn",
+    "indifferent": "Thờ ơ",
+    "pms": "PMS",
+    "low_libido": "Ham muốn thấp",
+    "high_libido": "Ham muốn cao",
+    "painful_sex": "Đau khi quan hệ"
+  },
+  "aboutPage": {
+    "howToRead": "Mỗi ước tính là một khoảng kèm một từ chỉ mức tin cậy. Dải cửa sổ sinh sản càng đậm nghĩa là khả năng nằm trong cửa sổ càng cao; dải này không bao giờ đánh dấu một ngày duy nhất. Ước tính thay đổi khi bạn ghi thêm. Triệu chứng không bao giờ làm thay đổi ước tính.",
+    "sourceUse": [
+      "Giá trị khởi đầu cho độ dài chu kỳ, độ dài pha nang noãn và pha hoàng thể, nhóm tuổi",
+      "Đối chiếu độ dài chu kỳ trung bình",
+      "Cửa sổ sinh sản sáu ngày và lý do nó thay đổi",
+      "Thời điểm của que thử rụng trứng, tăng nhiệt độ và chất nhầy cổ tử cung",
+      "So sánh nhiệt độ cổ tay với nhiệt độ đo ở miệng",
+      "Các khoảng điển hình về độ dài chu kỳ, độ đều và lượng máu",
+      "Ngưỡng trong những năm đầu sau kỳ kinh đầu tiên",
+      "Thay đổi kiểu chu kỳ từ tuổi 40",
+      "Việc sót ghi làm sai lệch độ dài chu kỳ ra sao"
+    ]
+  },
+  "glossary": {
+    "period": {
+      "term": "kỳ kinh",
+      "def": "Những ngày ra máu kinh nguyệt."
+    },
+    "bleeding": {
+      "term": "ra máu",
+      "def": "Mọi lần mất máu được ghi, kể cả ra máu lấm tấm và ra máu ngoài kỳ kinh."
+    },
+    "spotting": {
+      "term": "ra máu lấm tấm",
+      "def": "Ra máu rất ít, ít hơn kỳ kinh."
+    },
+    "cycle": {
+      "term": "chu kỳ",
+      "def": "Từ ngày đầu tiên của một kỳ kinh đến ngày trước kỳ kinh tiếp theo."
+    },
+    "estimate": {
+      "term": "ước tính",
+      "def": "Một phỏng đoán có tính toán, hiển thị kèm một khoảng, không bao giờ là điều chắc chắn."
+    },
+    "range": {
+      "term": "khoảng",
+      "def": "Khoảng ngày mà một ước tính có thể rơi vào."
+    },
+    "ovulation": {
+      "term": "rụng trứng",
+      "def": "Khi trứng được phóng thích. Sanguine ước tính ngày này và hiển thị một khoảng."
+    },
+    "fertile_window": {
+      "term": "cửa sổ sinh sản",
+      "def": "Những ngày quanh thời điểm rụng trứng, hiển thị kèm mức khả năng. Càng đậm nghĩa là khả năng nằm trong cửa sổ càng cao."
+    },
+    "biomarker": {
+      "term": "chỉ dấu sinh học",
+      "def": "Một dấu hiệu đo được như nhiệt độ, que thử rụng trứng hoặc chất nhầy cổ tử cung."
+    }
+  },
+  "insights": {
+    "energy": {
+      "title": "Năng lượng",
+      "few": "Ghi năng lượng thêm {n} ngày nữa để xem biểu đồ.",
+      "none": "Ghi năng lượng trong bảng ghi để xem diễn biến ở đây.",
+      "chartCaption": "12 tuần qua. Đường gạch đánh dấu ngày bắt đầu mỗi kỳ kinh.",
+      "chartA11y_other": "Biểu đồ năng lượng: {n} ngày đã ghi trong 12 tuần qua, trung bình {mean} trên 5.",
+      "byPhaseTitle": "Trung bình theo giai đoạn của chu kỳ",
+      "meanLine_other": "{mean} trên 5 · {n} ngày",
+      "suggestionsTitle": "Dữ liệu ghi của bạn cho thấy",
+      "lowPhase_other": "Năng lượng của bạn thấp nhất {phaseIn}: trung bình {mean} trên 5, so với {overall} nói chung, trong {n} ngày bạn đã ghi.",
+      "lowPhaseTip": "Với hầu hết mọi người, tập luyện cải thiện tâm trạng và năng lượng, và trung bình một buổi tập đã có ích. Vào những ngày đó, đi bộ, yoga hoặc một buổi tập nhẹ hơn vẫn có giá trị.",
+      "highPhase": "Năng lượng của bạn cao nhất {phaseIn}: trung bình {mean} trên 5. Nếu bạn thích các buổi tập nặng hơn, đây là lúc bạn thường thấy đủ sức.",
+      "lowOverall_other": "Năng lượng của bạn thấp trong hầu hết các ngày đã ghi trong 4 tuần qua: trung bình {mean} trên 5 trong {n} ngày. Mệt mỏi kéo dài nhiều tuần có thể do nhiều nguyên nhân. Bác sĩ có thể giúp bạn kiểm tra nguyên nhân.",
+      "caption": "Từ dữ liệu bạn ghi. Năng lượng không làm thay đổi ước tính nào.",
+      "reading": "Năng lượng trung bình {mean} trên 5 trong {n} ngày đã ghi.",
+      "axis": "Năng lượng · 1–5"
+    },
+    "pattern": {
+      "title": "Kiểu chu kỳ của bạn",
+      "intro": "Số liệu đếm từ dữ liệu bạn ghi, so với hai mốc dùng trong các mô tả đã công bố về thay đổi chu kỳ từ tuổi 40 (STRAW+10, Harlow et al. 2012). Các số liệu này mô tả dữ liệu ghi của bạn; đây không phải là một đánh giá.",
+      "spread": "{n} chu kỳ gần nhất của bạn dài từ {min} đến {max} ngày.",
+      "changes": "Số cặp chu kỳ liên tiếp chênh nhau từ 7 ngày trở lên: {n}.",
+      "long": "Số chu kỳ dài từ 60 ngày trở lên: {n}.",
+      "since_other": "{n} ngày kể từ khi kỳ kinh gần nhất bắt đầu.",
+      "symptomsTitle": "Số ngày đã ghi",
+      "symptomLine": "{name}: {w4} trong 4 tuần qua, {w12} trong 12 tuần qua.",
+      "symptomsNote": "Triệu chứng không bao giờ làm thay đổi ước tính.",
+      "none": "Ghi ngày bắt đầu kỳ kinh để xem kiểu chu kỳ của bạn ở đây."
+    },
+    "title": "Phân tích",
+    "segments": {
+      "history": "Lịch sử",
+      "charts": "Biểu đồ",
+      "accuracy": "Độ chính xác",
+      "thisCycle": "Chu kỳ này"
+    },
+    "thisCycle": {
+      "heading": "Chu kỳ này, từ {start} · ngày {day}",
+      "intro": "Ý nghĩa của các ước tính cho chu kỳ này, cách tính, cùng ăn uống và vận động cho giai đoạn bạn đang ở.",
+      "empty": "Ghi một kỳ kinh để xem ước tính cho chu kỳ này và ý nghĩa của chúng.",
+      "more": "Thêm về chu kỳ này",
+      "moreA11y": "Thêm về chu kỳ này: giải thích ước tính, ăn uống và vận động, nguồn. Mở Phân tích, Chu kỳ này"
+    },
+    "empty": "Phân tích hiện ra sau hai chu kỳ trọn vẹn.",
+    "row": "{start} · {length} ngày · {bleed} ngày ra máu",
+    "lengthDays_other": "{n} ngày",
+    "bleedDays": "{n} ngày ra máu",
+    "ovulation": {
+      "uncertain": "Ước tính rụng trứng chưa chắc",
+      "pastUncertain": "Ước tính rụng trứng chưa chắc: có thể đã rơi vào {range}"
+    },
+    "quality": {
+      "valid": "điển hình",
+      "suspect_skip": "dài khác thường",
+      "suspect_short": "rất ngắn",
+      "user_excluded": "đã loại",
+      "life_state": "giai đoạn tạm dừng"
+    },
+    "missedLogPrompt": "Có kỳ kinh nào ở giữa không?",
+    "wasPregnant": "Tôi đã mang thai",
+    "pregnancyOutcome": "Thai kỳ kết thúc thế nào?",
+    "outcome": {
+      "birth": "Tôi đã sinh con",
+      "loss": "Mất thai"
+    },
+    "charts": {
+      "cycleLength": "Độ dài chu kỳ",
+      "temperature": "Nhiệt độ",
+      "symptomsByPhase": "Triệu chứng theo pha",
+      "coverline": "Đường ngưỡng",
+      "band": "Khoảng 80%"
+    },
+    "phases": {
+      "menstrual": "Kỳ kinh",
+      "follicular": "Nang noãn",
+      "ovulatory": "Rụng trứng",
+      "luteal": "Hoàng thể",
+      "late": "Cuối"
+    },
+    "accuracy": {
+      "summary_other": "Khoảng kỳ kinh 80% của bạn đã chứa đúng ngày bắt đầu thực tế {hits} trên {total} lần.",
+      "averageMiss": "Lệch trung bình: {days} ngày",
+      "explain": "Một khoảng đúng khoảng 8 trên 10 lần. Vài lần lệch là điều được dự liệu.",
+      "none": "Độ chính xác hiện ra sau chu kỳ trọn vẹn đầu tiên có ước tính.",
+      "rowActual": "Kỳ kinh đến {date}",
+      "rowIn": "trong khoảng",
+      "rowOff_other": "lệch {n} ngày"
+    },
+    "current": "hiện tại",
+    "dayN": "đến nay là ngày {day}",
+    "confirmLong": "Không, chu kỳ này đúng là dài như vậy",
+    "viewCycle": "Chi tiết chu kỳ",
+    "needTwo": "Phân tích hiện ra sau hai chu kỳ trọn vẹn.",
+    "excludedByYou": "do bạn loại",
+    "includeLabel": "Đưa chu kỳ bắt đầu {date} vào ước tính",
+    "lengthSummary": {
+      "range": "{min}–{max} ngày",
+      "lengths": "{list} ngày · chênh lệch {spread} ngày.",
+      "scope": "{n} chu kỳ trọn vẹn gần nhất, kể cả những chu kỳ bạn đã loại khỏi ước tính. Biểu đồ độ dài chu kỳ chỉ hiện các chu kỳ điển hình."
+    },
+    "chart": {
+      "yAxis": "ngày",
+      "dayLabel": "Ngày {n}",
+      "lengthA11y": "Biểu đồ độ dài chu kỳ: {list} ngày.",
+      "tempA11y_other": "Biểu đồ nhiệt độ, {n} lần đo.",
+      "tempA11yCoverline_other": "Biểu đồ nhiệt độ, {n} lần đo, đường ngưỡng {value} {unit}.",
+      "readLengthSame": "{n} chu kỳ điển hình gần nhất của bạn đều dài {len} ngày.",
+      "readLengthRange": "{n} chu kỳ điển hình gần nhất của bạn dài từ {min} đến {max} ngày.",
+      "readTempAbove": "Ba lần đo gần nhất nằm trên đường ngưỡng.",
+      "readTempBelow": "Ba lần đo gần nhất nằm dưới đường ngưỡng.",
+      "readPhase": "{name}: được ghi nhiều nhất {phaseIn}.",
+      "readPhaseIn": {
+        "menstrual": "trong những ngày ra máu",
+        "follicular": "trong pha nang noãn",
+        "luteal": "trong pha hoàng thể"
+      },
+      "bandCaption": "Vùng tô: nơi chu kỳ tới có thể rơi vào (80%).",
+      "noTemps": "Chưa ghi nhiệt độ nào trong chu kỳ này.",
+      "fewTemps": "Biểu đồ hiện ra sau sáu lần đo nhiệt độ buổi sáng trong chu kỳ này. Còn thiếu: {n}.",
+      "fewLengths": "Biểu đồ hiện ra sau ba chu kỳ điển hình.",
+      "coverlineNote": "Đường gạch: đường ngưỡng tính từ nhiệt độ của bạn.",
+      "phaseCaption": "Tỉ lệ ngày đã ghi có triệu chứng, theo pha. Đây là một kiểu trong dữ liệu bạn ghi; nó không bao giờ làm thay đổi ước tính.",
+      "noSymptoms": "Ghi vài triệu chứng để xem chúng khớp với chu kỳ của bạn ra sao."
+    },
+    "cycleDetail": {
+      "title": "Chu kỳ",
+      "length": "Độ dài",
+      "bleed": "Ra máu",
+      "started": "Bắt đầu {date}",
+      "ended": "Ngày ra máu cuối {date}",
+      "quality": "Trạng thái",
+      "ovulation": "Rụng trứng",
+      "ovulationNone": "Chỉ ước tính từ độ dài chu kỳ.",
+      "ovulationBasis": "Tính {basis}.",
+      "luteal_other": "Nửa sau: {days} ngày",
+      "exclude": "Loại khỏi ước tính",
+      "include": "Đưa vào ước tính",
+      "excluded": "Chu kỳ này đã bị loại khỏi ước tính của bạn.",
+      "conflict": "Các dấu hiệu bạn ghi không thống nhất, vì vậy dấu hiệu chính xác nhất đã được dùng.",
+      "timeline": "Dòng thời gian",
+      "timelineBleeding": "{range} · Ra máu",
+      "timelineLh": "{date} · Que thử LH dương tính",
+      "timelineRise": "{date} · Nhiệt độ tăng",
+      "timelineReading": "{date} · {value} °{unit}",
+      "timelineNext": "{date} · Kỳ kinh tới",
+      "missing": "Chu kỳ này không còn trong lịch sử của bạn."
+    }
+  },
+  "estimates": {
+    "title": "Ước tính",
+    "legendLogged": "đã ghi",
+    "legendEstimate": "ước tính",
+    "periodEnd": {
+      "title": "Khi nào kỳ kinh này kết thúc",
+      "line": "Nhiều khả năng kết thúc {range}, khoảng {point}.",
+      "lineOne": "Nhiều khả năng kết thúc {point}."
+    },
+    "nextPeriod": {
+      "title": "Kỳ kinh tới",
+      "line": "Nhiều khả năng bắt đầu {range}, khoảng {point}.",
+      "lineOne": "Nhiều khả năng bắt đầu {point}.",
+      "legend80": "8 trên 10 khả năng bắt đầu trong đoạn này",
+      "legend95": "Khoảng 19 trên 20 trong cả thanh",
+      "a11y": "8 trên 10 khả năng bắt đầu trong khoảng {lo80} đến {hi80}; khoảng 19 trên 20 trong khoảng {lo95} đến {hi95}",
+      "thisDay": "ngày này",
+      "thisDayA11y": "Ngày này, {day}, được đánh dấu trên thanh."
+    },
+    "ovulation": {
+      "title": "Rụng trứng và cửa sổ sinh sản",
+      "titleWords": "Rụng trứng",
+      "line": "Nhiều khả năng rụng trứng {range}, khoảng {point}.",
+      "linePast": "Nhiều khả năng đã rụng trứng {range}, khoảng {point}.",
+      "lineOne": "Nhiều khả năng rụng trứng {point}.",
+      "linePastOne": "Nhiều khả năng đã rụng trứng {point}.",
+      "curveLabel": "rụng trứng",
+      "curve": {
+        "lh": "LH",
+        "fsh": "FSH",
+        "temperature": "Nhiệt độ",
+        "band": "Dải tô màu là khoảng có thể rụng trứng.",
+        "labelExtras": "LH (hormone hoàng thể hóa) tăng vọt ngắn quanh giữa chu kỳ; FSH (hormone kích thích nang noãn) cao nhất lúc đầu; thân nhiệt tăng nhẹ ở nửa sau."
+      },
+      "stripStart": "Chu kỳ này từ ngày 1",
+      "stripOvulation": "ước tính rụng trứng ngày {lo} đến {hi}, nhiều khả năng nhất ngày {point}",
+      "stripFertile": "ước tính cửa sổ sinh sản từ ngày {lo} đến ngày {hi}",
+      "stripNext": "kỳ kinh tới có thể vào ngày {lo} đến {hi}"
+    },
+    "how": {
+      "label": "CÁCH TÍNH",
+      "confidence": {
+        "high": "Ước tính vững",
+        "medium": "Ước tính tương đối",
+        "low": "Ước tính sơ bộ"
+      },
+      "days_other": "{n} ngày",
+      "and": "và",
+      "periodEndLengths_other": "{count} kỳ kinh gần nhất của bạn kéo dài {list}.",
+      "periodEndNone": "Chưa có kỳ kinh trước nào để dựa vào, vì vậy dùng độ dài điển hình và khoảng còn rộng. Khoảng sẽ hẹp lại khi bạn ghi thêm.",
+      "periodEndFew": "Vài kỳ kinh là chưa nhiều để dựa vào, vì vậy khoảng còn rộng. Khoảng sẽ hẹp lại khi bạn ghi thêm.",
+      "periodEndPicture": "Độ dài kỳ kinh điển hình là tối đa 8 ngày. Của bạn: {list}.",
+      "periodEndYours": "của bạn",
+      "periodEndShaded": "Vùng tô: kỳ kinh dài tối đa 8 ngày nằm trong khoảng điển hình mà bác sĩ phụ khoa trên thế giới sử dụng.",
+      "nextPeriodNone": "Bạn chưa có chu kỳ trọn vẹn nào, vì vậy ước tính dựa trên kết quả một nghiên cứu 612.613 chu kỳ: chu kỳ trung bình 29,3 ngày, và hai phần ba dài từ 25 đến 30 ngày.",
+      "nextPeriod": "Các chu kỳ của bạn ({count} chu kỳ được dùng) được kết hợp với kết quả một nghiên cứu 612.613 chu kỳ: chu kỳ trung bình 29,3 ngày, và hai phần ba dài từ 25 đến 30 ngày. Kết hợp lại, chúng cho thấy chu kỳ của bạn khoảng {mean} ngày.",
+      "nextPeriodFew": "Với chỉ {count} chu kỳ của bạn, nghiên cứu vẫn chiếm phần lớn trọng số. Sau khoảng sáu chu kỳ đều, kiểu chu kỳ của riêng bạn sẽ chiếm ưu thế và mức tin cậy có thể đạt mức cao.",
+      "calendarOnly": "Chỉ tính từ ngày kỳ kinh: chu kỳ này không có que thử rụng trứng hay nhiệt độ",
+      "ovulationCalendar": "Pha sau rụng trứng kéo dài trung bình khoảng 12,4 ngày, và Sanguine cho phép chênh lệch 2,6 ngày, vì vậy rụng trứng được đặt cách ngày dự kiến của kỳ kinh tới đúng khoảng đó.",
+      "ovulationCalendarWide": "Các chu kỳ khác nhau chủ yếu ở pha trước rụng trứng, vì vậy ước tính chỉ từ ngày kỳ kinh có thể lệch vài ngày. Que thử rụng trứng dương tính hoặc nhiệt độ tăng sẽ giúp thu hẹp.",
+      "ovulationPast": "Chu kỳ này đã kết thúc, vì vậy ước tính dùng độ dài đã biết thay vì dự báo.",
+      "fertile": "Cửa sổ sinh sản là 6 ngày kết thúc vào ngày rụng trứng.",
+      "fertileWide": "Vì bản thân thời điểm rụng trứng chưa chắc, dải màu xanh lá trải rộng hơn, đậm hơn vào những ngày có nhiều khả năng nằm trong cửa sổ nhất.",
+      "sources": "Nguồn",
+      "src1": "Munro và cộng sự 2018, International Journal of Gynecology and Obstetrics (khoảng ra máu theo FIGO).",
+      "src2": "Bull và cộng sự 2019, npj Digital Medicine (612.613 chu kỳ, 124.648 người dùng).",
+      "src3": "Wilcox và cộng sự 1995, New England Journal of Medicine (221 phụ nữ)."
+    }
+  },
+  "onboarding": {
+    "progress": "Bước {n} trên {total}",
+    "skipStep": "Bỏ qua câu hỏi này",
+    "s1": {
+      "title": "Theo dõi và hiểu chu kỳ của bạn"
+    },
+    "s2": {
+      "title": "Bạn bao nhiêu tuổi?",
+      "dateLabel": "Ngày sinh",
+      "menarcheLabel": "Năm có kỳ kinh đầu tiên (tùy chọn)",
+      "tooYoung": "Sanguine dành cho người từ 13 tuổi trở lên.",
+      "ageHelp": "Tuổi của bạn quyết định các khoảng khởi đầu cho ước tính. Ngày sinh của bạn chỉ lưu trên điện thoại này.",
+      "invalidYear": "Nhập năm gồm bốn chữ số.",
+      "invalidDate": "Chọn một ngày sinh có thật."
+    },
+    "s3": {
+      "title": "Kỳ kinh gần nhất của bạn bắt đầu khi nào?",
+      "dontKnow": "Tôi không biết",
+      "usualLength": "Độ dài chu kỳ thường gặp (tùy chọn)",
+      "usualLengthHelp": "Để trống nếu không rõ",
+      "emptyNote": "Không sao. Ghi kỳ kinh tới của bạn để bắt đầu.",
+      "today": "Hôm nay",
+      "yesterday": "Hôm qua",
+      "weekAgo": "Một tuần trước",
+      "other": "Ngày khác",
+      "chosen": "Kỳ kinh gần nhất bắt đầu {date}",
+      "startedLabel": "Kỳ kinh gần nhất bắt đầu",
+      "usualLengthInvalid": "Nhập số ngày từ 15 đến 90."
+    },
+    "s4": {
+      "title": "Hiện có điều gì ảnh hưởng đến chu kỳ của bạn không?",
+      "options": {
+        "none": "Không có (kể cả vòng tránh thai bằng đồng)",
+        "hormonal": "Tránh thai bằng nội tiết",
+        "postHormonal": "Mới ngừng tránh thai",
+        "pregnant": "Mang thai",
+        "postpartum": "Mới sinh con",
+        "afterLoss": "Sau khi mất thai",
+        "perimenopause": "Tiền mãn kinh",
+        "irregular": "Chu kỳ không đều"
+      },
+      "method": "Phương pháp",
+      "whenStopped": "Bạn ngừng khi nào?",
+      "whenBirth": "Bạn sinh con khi nào?",
+      "whenLoss": "Thai kỳ kết thúc khi nào?",
+      "whenStarted": "Từ khi nào?"
+    },
+    "s5": {
+      "title": "Dữ liệu của bạn ở lại với bạn",
+      "importIos": "Nhập từ Apple Health",
+      "importAndroid": "Nhập từ Health Connect",
+      "backup": "Thiết lập sao lưu mã hóa",
+      "consent": "Tôi hiểu Sanguine lưu những gì và lưu ở đâu.",
+      "healthUnavailable": "Nhập dữ liệu sức khỏe sẽ có trong bản cập nhật sau. Không có gì được chia sẻ.",
+      "healthLater": "Đồng bộ sức khỏe mở ra khi bạn hoàn tất. Không có gì được bật cho đến khi bạn chọn.",
+      "consentExplicit": "Tôi đồng ý để Sanguine lưu thông tin sức khỏe của tôi trên điện thoại này, như mô tả ở trên.",
+      "backupHint": "Bạn có thể thiết lập sao lưu mã hóa trong Cài đặt, mục Quyền riêng tư và dữ liệu.",
+      "finishHint": "Đánh dấu ô ở trên để hoàn tất.",
+      "finishHintBoth": "Đánh dấu cả hai ô ở trên để hoàn tất."
+    },
+    "teenNote": "Một số tính năng mặc định bị ẩn với người dưới 18 tuổi. Bạn có thể thay đổi trong Cài đặt."
+  },
+  "today": {
+    "shortCycle": {
+      "title": "Đây là kỳ kinh hay không?",
+      "body_other": "Ra máu bắt đầu {date}, {days} ngày sau kỳ kinh gần nhất. Chu kỳ của bạn thường dài hơn nhiều. Ra máu giữa các kỳ kinh có thể trông giống kỳ kinh, và tính nó là kỳ kinh sẽ làm dịch chuyển ước tính.",
+      "yes": "Có, đó là kỳ kinh",
+      "no": "Không, đó là ra máu giữa các kỳ kinh"
+    },
+    "empty": {
+      "title": "Ghi kỳ kinh để bắt đầu",
+      "body": "Sanguine cần một ngày kỳ kinh để bắt đầu; hai hoặc ba chu kỳ giúp ước tính có ích."
+    },
+    "pregnancy": {
+      "week": "Tuần {week}, ngày {day}",
+      "due": "Ngày dự sinh có thể vào {range}",
+      "fromDue": "Tính từ ngày dự sinh bạn đã nhập.",
+      "fromPeriod": "Tính từ ngày bắt đầu kỳ kinh gần nhất. Bạn có thể nhập ngày dự sinh trong Cài đặt, Tình trạng.",
+      "none": "Nhập ngày dự sinh trong Cài đặt, Tình trạng, để xem số tuần."
+    },
+    "symptomNote": {
+      "line_other": "Trong {hits} trên {cycles} chu kỳ gần nhất, bạn đã ghi {name} quanh ngày này.",
+      "caption": "Từ dữ liệu bạn ghi. Điều này không làm thay đổi ước tính nào."
+    },
+    "periodEndsLikely": "Kỳ kinh có thể kết thúc",
+    "nextPeriodLikely": "Kỳ kinh tới có thể vào",
+    "logsToday": "Đã ghi hôm nay",
+    "closeSheet": "Đóng ghi chú ăn uống và vận động",
+    "periodInProgress": "Ngày {day} của kỳ kinh",
+    "periodLogged": "Đã ghi: lượng máu {flow}",
+    "periodLikely": "Kỳ kinh có thể đến sau {lo}–{hi} ngày",
+    "periodExpectedBy": "Kỳ kinh dự kiến trước {date}",
+    "periodLater": "Muộn hơn thường lệ. Chưa cần làm gì.",
+    "mostLikely": "Nhiều khả năng nhất {date}",
+    "ovulationUncertainShort": "Ước tính rụng trứng chưa chắc",
+    "ovulationTitle": "Rụng trứng: {confidence}",
+    "mostLikelyRange": "{range} · nhiều khả năng nhất {date}",
+    "suspended": "Ước tính tạm dừng khi “{state}” được đặt.",
+    "quick": {
+      "log": "Ghi hôm nay"
+    },
+    "dial": {
+      "kicker": "NGÀY CHU KỲ",
+      "noDataKicker": "CHƯA CÓ DỮ LIỆU",
+      "noDataSub": "Ghi một kỳ kinh để bắt đầu",
+      "pillFertile": "Cửa sổ sinh sản · ước tính",
+      "likelyEnds": "Có thể kết thúc {range}",
+      "ovulationLikely": "Có thể rụng trứng {range}",
+      "nextPeriod": "Kỳ kinh tới {range}",
+      "day": "Ngày chu kỳ {day}.",
+      "periodLogged": "Kỳ kinh đã ghi vào ngày {from} đến {to}.",
+      "periodLoggedOne": "Kỳ kinh đã ghi vào ngày {day}.",
+      "periodEnding": "Có thể kết thúc vào ngày {from} đến {to}.",
+      "periodEndingOne": "Có thể kết thúc vào ngày {day}.",
+      "fertile": "Ước tính cửa sổ sinh sản, ngày {from} đến {to}.",
+      "ovulation": "Ước tính rụng trứng khoảng ngày {day}.",
+      "next": "Kỳ kinh tới có thể vào ngày {from} đến {to}.",
+      "nextOne": "Kỳ kinh tới có thể vào ngày {day}.",
+      "legend": {
+        "period": "Kỳ kinh",
+        "estimate": "Ước tính",
+        "fertile": "Cửa sổ sinh sản",
+        "ovulation": "Rụng trứng"
+      }
+    },
+    "legend": "đậm hơn = nhiều khả năng nằm trong cửa sổ sinh sản hơn",
+    "ring": {
+      "dayLabel": "Ngày {day} của chu kỳ",
+      "noData": "Chưa có dữ liệu chu kỳ"
+    },
+    "estimateBasis": {
+      "calendar": "Dựa trên độ dài chu kỳ của bạn.",
+      "bbt": "Dựa trên nhiệt độ của bạn.",
+      "lh": "Dựa trên que thử rụng trứng của bạn.",
+      "mucus": "Dựa trên chất nhầy cổ tử cung của bạn.",
+      "combined": "Dựa trên nhiều dấu hiệu bạn đã ghi."
+    },
+    "legendFertile": "đậm hơn = nhiều khả năng nằm trong cửa sổ sinh sản hơn",
+    "expandEstimate": "Hiện chi tiết",
+    "collapseEstimate": "Ẩn chi tiết",
+    "periodLateRange": "Dự kiến {range}"
+  },
+  "log": {
+    "energy": "Năng lượng",
+    "energyLevels": {
+      "1": "Rất thấp",
+      "2": "Thấp",
+      "3": "Tạm ổn",
+      "4": "Tốt",
+      "5": "Cao"
+    },
+    "energyNotLogged": "Chưa ghi",
+    "energyHint": "Chạm vào một mức để ghi",
+    "energyClear": "Xóa",
+    "energyClearLabel": "Xóa năng lượng",
+    "loggedOnDay": "Đã ghi vào ngày này",
+    "removed": "Đã xóa: {label}",
+    "title": "Ghi",
+    "flow": "Lượng máu",
+    "bleeding": "Ra máu",
+    "symptoms": "Triệu chứng",
+    "more": "Thêm",
+    "flowLevels": {
+      "spotting": "Lấm tấm",
+      "light": "Ít",
+      "medium": "Vừa",
+      "heavy": "Nhiều"
+    },
+    "newPeriod": "Thao tác này sẽ bắt đầu một kỳ kinh mới vào {date}",
+    "withdrawalBleed": "Ra máu do ngưng nội tiết",
+    "otherBleed": "Khác",
+    "afterPregnancyBleed": "Ra máu sau thai kỳ",
+    "periodBleed": "Kỳ kinh của tôi",
+    "strength": {
+      "1": "Nhẹ",
+      "2": "Vừa",
+      "3": "Mạnh"
+    },
+    "temperature": "Nhiệt độ",
+    "ovulationTest": "Que thử rụng trứng",
+    "mucus": "Chất nhầy cổ tử cung",
+    "cervix": "Vị trí cổ tử cung",
+    "sex": "Quan hệ",
+    "sexCondom": "Có dùng bao cao su",
+    "note": "Ghi chú",
+    "notePlaceholder": "Thêm ghi chú riêng tư",
+    "temperatureSource": {
+      "oral": "Miệng",
+      "wrist": "Cổ tay",
+      "finger": "Ngón tay",
+      "vaginal": "Âm đạo",
+      "other": "Khác"
+    },
+    "disturbed": "Bị ảnh hưởng (ốm, rượu, ngủ ít)",
+    "lh": {
+      "negative": "Âm tính",
+      "positive": "Dương tính",
+      "high": "Cao",
+      "peak": "Đỉnh",
+      "indeterminate": "Không rõ"
+    },
+    "mucusLevels": {
+      "dry": "Khô",
+      "sticky": "Dính",
+      "creamy": "Sệt như kem",
+      "watery": "Loãng như nước",
+      "eggwhite": "Lòng trắng trứng"
+    },
+    "previousDay": "Ngày trước",
+    "nextDay": "Ngày sau",
+    "saved": "Đã lưu",
+    "cervixValues": {
+      "position": {
+        "low": "Thấp",
+        "mid": "Giữa",
+        "high": "Cao"
+      },
+      "firmness": {
+        "firm": "Cứng",
+        "medium": "Vừa",
+        "soft": "Mềm"
+      },
+      "opening": {
+        "closed": "Đóng",
+        "partial": "Hé mở",
+        "open": "Mở"
+      }
+    },
+    "add": "Thêm",
+    "change": "Thay đổi",
+    "timeLabel": "Giờ (24 h)",
+    "tempInvalid": "Nhập nhiệt độ từ 30 đến 45 °C.",
+    "timeInvalid": "Nhập giờ theo dạng 06:40.",
+    "save": "Lưu",
+    "tapHint": "Chạm một triệu chứng để chọn nhẹ, chạm lần nữa để chọn vừa, lần nữa để chọn mạnh. Nhấn giữ để xóa.",
+    "condomYes": "Có dùng bao cao su",
+    "condomNo": "Không dùng bao cao su",
+    "conditionNone": "Chưa ghi gì",
+    "tempSummary": "{value} · {time} · {source}",
+    "noteSaved": "Đã lưu ghi chú",
+    "noteLocked": "Ghi chú chỉ lưu riêng trên điện thoại này."
+  },
+  "day": {
+    "title": "{date}",
+    "nothingLogged": "Chưa ghi gì cho ngày này.",
+    "estimates": {
+      "period": "Kỳ kinh có thể bắt đầu {range}",
+      "period95": "Có thể có kinh: khoảng rộng hơn là {range}",
+      "ovulationPoint": "Ước tính rụng trứng {range}, nhiều khả năng nhất là ngày này",
+      "ovulation": "Ước tính rụng trứng {range}",
+      "ovulationUncertain": "Ước tính rụng trứng chưa chắc: có thể rơi vào {range}",
+      "periodEnd": "Kỳ kinh có thể kết thúc {range}",
+      "ovulationPastPoint": "Ước tính rụng trứng {range}, nhiều khả năng nhất là ngày này · {basis}",
+      "ovulationPast": "Ước tính rụng trứng {range} · {basis}",
+      "ovulationPastUncertain": "Ước tính rụng trứng chưa chắc: có thể đã rơi vào {range} · {basis}",
+      "basis": {
+        "calendar": "tính từ độ dài chu kỳ của bạn",
+        "lh": "từ que thử LH của bạn",
+        "bbt": "từ các lần đo nhiệt độ của bạn",
+        "mucus": "từ ghi chép chất nhầy cổ tử cung",
+        "combined": "từ các lần thử và đo của bạn",
+        "wearable": "từ nhiệt độ đo bằng thiết bị đeo của bạn",
+        "cervix": "từ ghi chép về cổ tử cung"
+      },
+      "fertile": "Cửa sổ sinh sản: khả năng {word}",
+      "none": "Không có ước tính nào cho ngày này.",
+      "note": "Ước tính là các khoảng tính từ dữ liệu bạn ghi, không phải lời hứa.",
+      "title": "Ước tính cho ngày này"
+    },
+    "notAPeriod": "Không phải kỳ kinh",
+    "markSpotting": "Đánh dấu là ra máu lấm tấm",
+    "provenance": {
+      "manual": "Ghi tại đây",
+      "imported": "Đã nhập",
+      "sensor": "Từ cảm biến"
+    },
+    "confirmImported": "Xác nhận",
+    "joinPrompt": "Ngày này cách kỳ kinh bắt đầu {date} chưa đến một tuần. Đây là cùng kỳ kinh đó hay kỳ mới?",
+    "samePeriod": "Cùng kỳ kinh",
+    "newPeriod": "Kỳ kinh mới",
+    "subline": {
+      "cycleDay": "Ngày {day} của chu kỳ",
+      "period": "Kỳ kinh",
+      "estimate": "ước tính"
+    },
+    "entry": {
+      "energy": "Năng lượng: {level} ({n} trên 5)",
+      "flow": "Lượng máu: {level}",
+      "flowKind": {
+        "withdrawal_bleed": " · ra máu do ngưng nội tiết",
+        "intermenstrual": " · giữa các kỳ kinh",
+        "on_contraception": " · ra máu khác",
+        "post_pregnancy": " · sau thai kỳ"
+      },
+      "symptom": "{name} ({level})",
+      "lh": "Que thử rụng trứng: {result}",
+      "mucus": "Chất nhầy cổ tử cung: {quality}",
+      "mucusAmount": "Chất nhầy cổ tử cung: {quality}, {amount}",
+      "mucusAmounts": {
+        "light": "một chút",
+        "medium": "vừa",
+        "heavy": "nhiều"
+      },
+      "pregTest": "Que thử thai: {result}",
+      "cervix": "Vị trí cổ tử cung: {position}, {firmness}, {opening}",
+      "sex": "Quan hệ tình dục: {condom}",
+      "note": "Ghi chú riêng tư",
+      "periodStart": "Bắt đầu kỳ kinh",
+      "periodEnd": "Kết thúc kỳ kinh",
+      "temp": "Nhiệt độ {value} {unit}"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "_note": "Forbidden-word equivalents for copy/nl.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "(?:on)?veilig\\p{L}*"
+    },
+    {
+      "name": "protected",
+      "pattern": "(?:on)?beschermd\\p{L}*"
+    },
+    {
+      "name": "contraception",
+      "pattern": "anticonceptie\\p{L}*|anticonceptiva|anticonceptief\\p{L}*|voorbehoedsmiddel\\p{L}*|geboortebeperking\\p{L}*|gezinsplanning"
+    },
+    {
+      "name": "conceive",
+      "pattern": "conceptie\\p{L}*|bevrucht\\p{L}*|zwanger\\s+(?:te\\s+)?(?:word\\p{L}*|raken|raakt|geraakt)"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "vandaag\\s+vruchtbaar|vruchtbaar\\s+vandaag|vruchtbare\\s+dag\\p{L}*"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "kans\\s+op\\s+(?:een\\s+)?zwangerschap|zwangerschapskans\\p{L}*"
+    },
+    {
+      "name": "risk",
+      "pattern": "risico\\p{L}*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "diagnos\\p{L}*|gediagnosticeerd\\p{L}*|diagnosticer\\p{L}*"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "PCOS|PCOS-\\p{L}*|polycysteus\\p{L}*"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "endometriose\\p{L}*"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "perimenopau\\p{L}*|overgang|overgangs\\p{L}*"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "abnormal\\p{L}*|abnormaal|afwijkend\\p{L}*|afwijking\\p{L}*"
+    },
+    {
+      "name": "normal",
+      "pattern": "normaal\\p{L}*|normale\\p{L}*|normal\\p{L}*"
+    },
+    {
+      "name": "should",
+      "pattern": "moet|moeten|moest|moesten|behoort|behoren|zou\\s+moeten|zouden\\s+moeten|dien(?:t|en)\\s+te"
+    },
+    {
+      "name": "girls",
+      "pattern": "meisje\\p{L}*|meiden|meid"
+    },
+    {
+      "name": "ladies",
+      "pattern": "dame|dames"
+    },
+    {
+      "name": "feminine",
+      "pattern": "vrouwelijk\\p{L}*"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "vrouwzijn|vrouw-zijn|vrouwelijkheid"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}

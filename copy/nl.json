@@ -1,0 +1,1618 @@
+{
+  "settings": {
+    "title": "Instellingen",
+    "summary": {
+      "healthN_one": "{n} soort",
+      "healthN_other": "{n} soorten",
+      "lockOn": "Slot aan",
+      "lockOff": "Slot uit",
+      "backupOn": "Back-up aan",
+      "backupOff": "Back-up uit",
+      "reminderOn": "Herinneringen aan",
+      "reminderOff": "Herinneringen uit",
+      "symptomsN_one": "{n} symptoom",
+      "symptomsN_other": "{n} symptomen"
+    },
+    "lifeState": {
+      "title": "Levensfase",
+      "current": "Nu",
+      "sinceLabel": "Sinds",
+      "history": "Eerdere fasen",
+      "options": {
+        "none": "Geen (ook koperspiraal)",
+        "hormonal": "Hormonale anticonceptie",
+        "postHormonal": "Pas gestopt met anticonceptie",
+        "pregnant": "Zwanger",
+        "postpartum": "Pas bevallen",
+        "afterLoss": "Na een zwangerschapsverlies",
+        "perimenopause": "Perimenopauze",
+        "irregular": "Onregelmatige cycli"
+      },
+      "methods": {
+        "combined_pill": "Combinatiepil",
+        "pop": "Progestageenpil",
+        "implant": "Implantaat",
+        "injection": "Prikpil",
+        "hormonal_iud": "Hormoonspiraal",
+        "ring": "Ring",
+        "patch": "Pleister"
+      },
+      "knowDue": "Ik weet mijn uitgerekende datum",
+      "dueDate": "Uitgerekend op {date}",
+      "patternSymptoms": "Opvliegers, nachtelijk zweten en slaapproblemen worden aan je invoerblad toegevoegd.",
+      "breastfeeding": "Borstvoeding",
+      "pregnancyEnded": "Is de zwangerschap voorbij? Kies dan “Pas bevallen” of “Na een zwangerschapsverlies”.",
+      "effect": {
+        "paused": "Schattingen zijn gepauzeerd zolang dit is ingesteld. Wat je invoert, blijft bewaard.",
+        "iud": "Schattingen gaan door op basis van de menstruaties die je invoert, zoals bij elke cyclus, ook de ovulatieschatting. Een hormoonspiraal kan het bloedverlies veranderen of stoppen, dus meldingen over je cycluspatroon zijn gepauzeerd.",
+        "warmup": "Voor je eerste drie cycli gebruiken schattingen algemene startbereiken.",
+        "wider": "Bereiken zijn breder zolang dit is ingesteld."
+      }
+    },
+    "health": {
+      "title": "Gezondheidssynchronisatie",
+      "unavailable": "Gezondheidssynchronisatie is niet beschikbaar op deze telefoon.",
+      "intro": "Kies wat je deelt met {platform}. Er staat niets aan tot je erom vraagt, en elke soort is een aparte keuze.",
+      "shared": "Alles wat naar {platform} wordt geschreven, valt onder de privacyregels daarvan en is zichtbaar voor andere apps die je toegang hebt gegeven.",
+      "readWrite": "Lezen en schrijven",
+      "readOnly": "Alleen lezen",
+      "types": {
+        "period_flow": {
+          "title": "Menstruatiebloedverlies",
+          "body": "Sanguine importeert menstruaties die je in {platform} hebt ingevoerd en schrijft de menstruaties die je hier invoert weg, zodat beide gelijk blijven."
+        },
+        "intermenstrual": {
+          "title": "Spotting tussen menstruaties",
+          "body": "Bloedverlies tussen menstruaties wordt op dezelfde manier geïmporteerd en geschreven."
+        },
+        "bbt": {
+          "title": "Basale lichaamstemperatuur",
+          "body": "Ochtendtemperaturen worden geïmporteerd en geschreven in °C."
+        },
+        "skin_temp": {
+          "title": "Polstemperatuur",
+          "body": "De nachtelijke polstemperatuur wordt gelezen om achteraf de ovulatie te helpen schatten. Er wordt nooit iets teruggeschreven.",
+          "bodyTeen": "De nachtelijke polstemperatuur wordt gelezen om je cyclusschattingen te verbeteren. Er wordt nooit iets teruggeschreven."
+        },
+        "lh": {
+          "title": "Ovulatietests",
+          "body": "Testuitslagen worden geïmporteerd en geschreven."
+        },
+        "mucus": {
+          "title": "Baarmoederhalsslijm",
+          "body": "Waarnemingen worden geïmporteerd en geschreven."
+        },
+        "sex": {
+          "title": "Seksuele activiteit",
+          "body": "Geïmporteerd en geschreven met de vermelding of er bescherming is gebruikt. Items zonder die vermelding worden niet geïmporteerd."
+        }
+      },
+      "since": "Importeren vanaf",
+      "window": {
+        "30d": "30 dagen",
+        "1y": "1 jaar",
+        "2y": "2 jaar",
+        "all": "Alle geschiedenis"
+      },
+      "otherApps": "Kom je van Flo of Natural Cycles? Beide kunnen hun gegevens delen met {platform}. Kies Alle geschiedenis, dan komen ze daarvandaan mee.",
+      "windowNote": "Geldt de volgende keer dat je een soort aanzet.",
+      "offNote": "Als je een soort uitzet, stopt de synchronisatie. Items die al zijn geïmporteerd, blijven in Sanguine.",
+      "syncNow": "Nu synchroniseren",
+      "syncing": "Synchroniseren…",
+      "lastSync": "Laatst gesynchroniseerd {when}",
+      "never": "Nog niet gesynchroniseerd",
+      "result": "{imported} toegevoegd, {duplicates} herkend die je al had, {retracted} verwijderd, {written} geschreven.",
+      "failed": "{n} kon niet worden gesynchroniseerd.",
+      "emptyHint": "Er kwam niets terug. Verwachtte je gegevens? Controleer dan de toegang van Sanguine in de gezondheidsinstellingen.",
+      "openSettings": "Gezondheidsinstellingen openen",
+      "denied": "Sanguine kon geen toegang vragen.",
+      "ask": {
+        "title": "Verwijderd in {platform}",
+        "body": "{platform} heeft een item verwijderd dat je zelf hebt ingevoerd op {day}. Hier ook verwijderen?",
+        "remove": "Hier verwijderen",
+        "keep": "Bewaren"
+      }
+    },
+    "how": {
+      "title": "Hoe Sanguine schat",
+      "rowDesc": "Hoe de bereiken worden berekend, wat de betrouwbaarheidswoorden betekenen en wat ze verandert.",
+      "rangeTitle": "Waar het menstruatiebereik vandaan komt",
+      "rangeBody": "Sanguine kijkt naar de lengte van je laatste 36 cycli. Zolang je er nog maar een paar hebt ingevoerd, begint het bij gepubliceerde gemiddelden voor je leeftijdsgroep (Bull et al. 2019) en schuift het naar je eigen patroon naarmate er cycli bijkomen. In de meeste levensfasen tellen recente en oudere cycli even zwaar. Een cyclus die op een vergeten invoer lijkt, of die valt in een levensverandering die je hebt ingesteld (zoals een zwangerschap of de maanden na het stoppen met een hormonale methode), wordt weggelaten of telt minder mee. De uitkomst is de reeks dagen waarin je volgende menstruatie met 80% waarschijnlijkheid begint; de kalender toont ook het bredere 95%-bereik.",
+      "confidenceTitle": "Wat de betrouwbaarheidswoorden betekenen",
+      "confidence": {
+        "high": {
+          "word": "Stevige schatting",
+          "rule": "Minstens zes cycli en een menstruatiebereik van hooguit ongeveer een week."
+        },
+        "medium": {
+          "word": "Redelijke schatting",
+          "rule": "Minstens twee cycli en een menstruatiebereik van hooguit ongeveer 11 dagen."
+        },
+        "low": {
+          "word": "Ruwe schatting",
+          "rule": "Minder dan twee cycli, of cycli die zo verschillen dat het bereik breder is dan ongeveer 11 dagen. Het bereik is bewust breed."
+        },
+        "none": {
+          "word": "Geen schatting",
+          "rule": "Nog niet genoeg gegevens, of een levensverandering die je hebt ingesteld pauzeert de schattingen."
+        }
+      },
+      "narrowTitle": "Wat het bereik smaller maakt",
+      "narrowBody": "Het belangrijkst is dat je elk begin van je menstruatie invoert, ook de eerste dag. Ochtendtemperatuur, ovulatietests, baarmoederhalsslijm en baarmoederhalspositie kunnen de ovulatie in een cyclus achteraf dateren. Dat maakt de schatting van de volgende menstruatie en van het vruchtbaar venster scherper.",
+      "narrowBodyTeen": "Het belangrijkst is dat je elk begin van je menstruatie invoert, ook de eerste dag. Hoe meer cycli je invoert, hoe smaller het bereik wordt.",
+      "symptomsTitle": "Wat de schattingen niet verandert",
+      "symptomsBody": "Symptomen, stemming en notities veranderen nooit een schatting. Ze verschijnen bij Inzichten, zodat je je eigen patronen kunt zien, maar er is geen gepubliceerd bewijs dat ze voorspellen wanneer een menstruatie begint.",
+      "signals": {
+        "period": "Elk begin van je menstruatie",
+        "temperature": "Ochtendtemperatuur",
+        "ovulationTest": "Ovulatietests",
+        "mucus": "Baarmoederhalsslijm",
+        "position": "Baarmoederhalspositie"
+      },
+      "notChange": {
+        "symptoms": "Symptomen",
+        "mood": "Stemming",
+        "notes": "Notities"
+      },
+      "accuracyTitle": "Hoe goed het voor jou werkte",
+      "accuracyBody": "Als een cyclus eindigt, controleert Sanguine of het bereik dat het aan het begin van die cyclus gaf, met alleen wat je toen had ingevoerd, de echte startdatum bevatte. Als een update verandert hoe schattingen worden berekend, worden eerdere cycli op dezelfde manier opnieuw gecontroleerd. Inzichten, Jouw nauwkeurigheid, toont de telling.",
+      "draw": {
+        "blendLabel": "Met twee ingevoerde cycli leunt de schatting nog op gepubliceerde gemiddelden; ze schuift naar je eigen patroon naarmate er cycli bijkomen, tot je laatste 36.",
+        "blendLeft": "Gepubliceerde gemiddelden",
+        "blendRight": "Je eigen patroon",
+        "blendZero": "0 cycli",
+        "blendYou": "jij: 2",
+        "blendMax": "12",
+        "rangeHeading": "Je volgende menstruatie, als bereik",
+        "rangeLabel": "80% waarschijnlijkheid dat de volgende menstruatie begint tussen 26 en 30 november; het bredere 95%-bereik is 24 november tot 2 december.",
+        "rangeFrom95": "24 nov",
+        "rangeFrom80": "26",
+        "rangeTo80": "30",
+        "rangeTo95": "2 dec",
+        "range80": "80%-bereik",
+        "range95": "95%-bereik",
+        "accuracyLabel": "Tekening: drie eerdere cycli. Voor elke cyclus het bereik dat aan het begin werd gegeven, en de echte startdatum: twee keer binnen het bereik, één keer er net buiten.",
+        "narrowLabel": "Elk begin van je menstruatie invoeren, en daarna ochtendtemperatuur, ovulatietests, baarmoederhalsslijm en baarmoederhalspositie, maakt van een breed bereik een smaller bereik.",
+        "narrowLabelTeen": "Elk begin van je menstruatie invoeren maakt van een breed bereik een smaller bereik.",
+        "notChangeLabel": "Symptomen, stemming en notities gaan naar Inzichten, nooit naar de schattingen.",
+        "notChangeInsights": "Inzichten",
+        "notChangeEstimates": "Schattingen",
+        "sampleNote": "Getekend als uitleg, niet je eigen gegevens."
+      }
+    },
+    "calendar": {
+      "title": "Toevoegen aan iemands agenda",
+      "rowDesc": "Stuur je voorspelde menstruatiebereik als agendabestand.",
+      "intro": "Dit maakt een agendabestand met je voorspelde menstruatie als reeks dagen. Je verstuurt het via het deelmenu, bijvoorbeeld naar een partner, die het aan de eigen agenda toevoegt. Er wordt niets verstuurd tenzij jij het verstuurt.",
+      "period": "Menstruatie waarschijnlijk {range}",
+      "fertile": "Schatting vruchtbaar venster {range}",
+      "none": "Er is nog geen menstruatieschatting. Voer een menstruatie in om er een te maken.",
+      "eventTitle": "Titel van de afspraak",
+      "eventTitleHelp": "Wat de andere agenda toont. Eén letter houdt het privé.",
+      "includeFertile": "Schatting vruchtbaar venster toevoegen",
+      "includeFertileDesc": "Toegevoegd als reeks dagen, nooit als één dag. Het is alleen een schatting.",
+      "fertileTitle": "Titel afspraak vruchtbaar venster",
+      "share": "Agendabestand delen",
+      "resend": "Wil je de data later bijwerken, stuur dan een nieuw bestand. Agenda's die de afspraak herkennen, vervangen hem; in andere agenda's verwijder je eerst de eerdere afspraak.",
+      "failed": "Het agendabestand kon niet worden gedeeld."
+    },
+    "importClue": {
+      "row": "Importeren uit Clue",
+      "rowDesc": "Een stapsgewijze uitleg om je Clue-geschiedenis over te zetten.",
+      "title": "Importeren uit Clue",
+      "intro": "Zet je Clue-geschiedenis in vier stappen over naar Sanguine. Stap 1 tot 3 doe je in Clue en je e-mail; stap 4 hier.",
+      "stepA11y": "Stap {n}:",
+      "crumbsA11y": "Waar je tikt: {path}",
+      "crumbsJoin": ", dan",
+      "step1": {
+        "title": "Vraag Clue om je gegevens",
+        "body": "Open in Clue Meer, dan Instellingen, dan Mijn gegevens downloaden.",
+        "crumbs": {
+          "more": "Meer",
+          "settings": "Instellingen",
+          "download": "Mijn gegevens downloaden"
+        }
+      },
+      "step2": {
+        "title": "Noteer het wachtwoord",
+        "body": "Clue toont een wachtwoord. Schrijf het op of laat dat scherm open: je typt het in stap 4. Zegt Clue dat je gegevens al zijn verstuurd, dan staat hetzelfde wachtwoord nog op dat scherm.",
+        "drawing": "Wachtwoord van Clue, voor stap 4"
+      },
+      "step3": {
+        "title": "Bewaar het bestand uit de e-mail van Clue",
+        "body": "Clue mailt je een link. Open die binnen 72 uur op deze telefoon en bewaar het bestand in Bestanden.",
+        "bodyAndroid": "Clue mailt je een link. Open die binnen 72 uur op deze telefoon en bewaar het bestand in Downloads.",
+        "crumbs": {
+          "email": "E-mail van Clue",
+          "link": "Open de link",
+          "save": "Bewaar in Bestanden",
+          "saveAndroid": "Bewaar in Downloads"
+        },
+        "fileLabel": "De bestandsnaam begint met",
+        "fileName": "ClueDataDownload"
+      },
+      "step4": {
+        "title": "Kies het bestand hier",
+        "body": "Sanguine vraagt om het wachtwoord en toont daarna wat er is overgekomen.",
+        "button": "Kies het Clue-bestand",
+        "ownEntries": "Op dagen die je al in Sanguine had ingevoerd, blijft je eigen invoer staan."
+      },
+      "unzipped": "Heb je het op een computer uitgepakt? Kies dan measurements.json uit de map. Daarvoor is geen wachtwoord nodig.",
+      "privacy": "Het bestand wordt op deze telefoon gelezen. Er wordt niets verstuurd, en het wachtwoord wordt niet bewaard.",
+      "sheet": {
+        "title": "Typ het wachtwoord van Clue",
+        "body": "Het wachtwoord dat Clue op het scherm Mijn gegevens downloaden toonde. Je kunt het plakken.",
+        "label": "Wachtwoord",
+        "a11yLabel": "Wachtwoord van Clue",
+        "placeholder": "Plak of typ het wachtwoord",
+        "show": "Wachtwoord tonen",
+        "hide": "Wachtwoord verbergen",
+        "wrong": "Met dat wachtwoord gaat dit bestand niet open. Vergelijk het met het wachtwoord op het scherm Mijn gegevens downloaden in Clue; let op hoofdletters.",
+        "open": "Openen"
+      },
+      "result": {
+        "notImported": "Niet geïmporteerd",
+        "notImportedNote": "Deze blijven in je Clue-bestand."
+      },
+      "cannotOpen": {
+        "title": "Sanguine kan deze zip niet openen",
+        "body": "Clue heeft hem vergrendeld met een soort versleuteling die deze app niet kan lezen. Pak hem op een computer uit met het wachtwoord, zet het bestand measurements.json op deze telefoon (bijvoorbeeld via e-mail) en kies het hier.",
+        "button": "Kies measurements.json"
+      }
+    },
+    "privacy": {
+      "title": "Privacy en gegevens",
+      "intro": "Je gegevens staan alleen op deze telefoon, in een versleutelde database. Sanguine heeft geen account en geen server.",
+      "export": "Mijn gegevens exporteren",
+      "exportDesc": "Een zip met JSON- en CSV-bestanden.",
+      "import": "Importeren",
+      "importDesc": "Export uit Clue, Natural Cycles of drip, een Sanguine-export of een CSV met begindata van menstruaties.",
+      "backup": "Versleutelde back-up",
+      "backupDesc": "Bewaart een versleuteld bestand dat je overal kunt opslaan.",
+      "backupOff": "Back-up staat uit",
+      "backedUp": "Back-up gemaakt {date}",
+      "appLock": "App-vergrendeling",
+      "appLockDesc": "Gebruik Face ID, je vingerafdruk of je toegangscode om Sanguine te openen.",
+      "discreetIcon": "Onopvallend app-icoon",
+      "discreetIconDesc": "Toont een blaadje als icoon op je beginscherm. Herinneringen en widgets heten dan Notities.",
+      "discreetIconDescAndroid": "Toont de app als Notities, met een blaadje als icoon, op je beginscherm. De app sluit als dit verandert; open hem opnieuw vanaf het beginscherm.",
+      "discreetIconUnavailable": "Niet beschikbaar op deze telefoon.",
+      "screenProtection": "App verbergen in screenshots en recente apps",
+      "screenProtectionDesc": "Aan: screenshots en het beeld bij recente apps worden geblokkeerd. Het scherm met de herstelcode blokkeert ze altijd.",
+      "consentTitle": "Je toestemming",
+      "consentGiven": "Gegeven op {date}. Wil je die intrekken, wis dan je gegevens.",
+      "consentNone": "Er is geen toestemming vastgelegd op deze telefoon.",
+      "deleteAll": "Alles wissen",
+      "deleteConfirmTitle": "Alles wissen?",
+      "deleteConfirmBody": "Dit verwijdert alle invoer, instellingen en back-upsleutels van deze telefoon. Dit kan niet ongedaan worden gemaakt. Back-ups die je in iCloud Drive, Google Drive of Bestanden hebt bewaard, en items die naar Apple Health of Health Connect zijn geschreven, blijven daar staan tot je ze daar verwijdert.",
+      "deleteConfirmAction": "Al mijn gegevens wissen",
+      "deleted": "Alles is gewist.",
+      "exportDone": "Export klaar.",
+      "exportFailed": "De export kon niet worden gemaakt.",
+      "importDone_one": "{n} item geïmporteerd.",
+      "importDone_other": "{n} items geïmporteerd.",
+      "importNotesDropped_one": "{n} notitie is overgeslagen omdat het bestand geen kolom voor notities heeft.",
+      "importNotesDropped_other": "{n} notities zijn overgeslagen omdat het bestand geen kolom voor notities heeft.",
+      "importSkipped": "Niet alles kon worden geïmporteerd:",
+      "importMore": "en nog {n}.",
+      "importFailed": "Dat bestand kon niet worden gelezen.",
+      "importKept_one": "Je eigen invoer is bewaard op {n} dag waarop het bestand iets anders had.",
+      "importKept_other": "Je eigen invoer is bewaard op {n} dagen waarop het bestand iets anders had.",
+      "importSymptomsOn": "Aangezet bij Bijhouden, zodat ze verschijnen als je invoert: {list}.",
+      "recoveryCode": {
+        "title": "Herstelcode",
+        "body": "Schrijf dit op. Zonder deze code en deze telefoon kan je back-up niet worden geopend. Dat is bewust zo.",
+        "saved": "Ik heb hem bewaard",
+        "words": "Je 24 herstelwoorden"
+      },
+      "passphrase": "Wachtzin voor back-up",
+      "passphraseConfirm": "Herhaal wachtzin",
+      "passphraseMismatch": "De wachtzinnen komen niet overeen.",
+      "backupCreate": "Versleutelde back-up maken",
+      "backupModeCreate": "Back-up maken",
+      "backupRestore": "Herstellen",
+      "backupWorking": "Versleutelen… {pct}%",
+      "backupReady": "Back-up klaar. Kies waar je hem bewaart.",
+      "restoreTitle": "Herstellen",
+      "restorePick": "Kies back-upbestand",
+      "restoreCodeLabel": "Herstelcode (nodig op een nieuwe telefoon)",
+      "restoreWrongPassphrase": "Met die wachtzin of herstelcode gaat deze back-up niet open.",
+      "restoreNeedCode": "Deze telefoon heeft geen herstelsleutel. Vul je herstelcode in.",
+      "restoreBadCode": "Die herstelcode is niet geldig. Controleer elk woord.",
+      "passphraseTooShort": "Gebruik minstens 8 tekens.",
+      "cloud": {
+        "otherPhone": "{service} heeft al een kopie van een andere telefoon, gemaakt met een andere herstelcode of wachtzin. Er is niets vervangen. Wil je beide telefoons gelijk houden, vul dan de herstelcode en de wachtzin van die telefoon in en zet dit opnieuw aan.",
+        "linkFailed": "Met die herstelcode en wachtzin gaat de kopie in {service} niet open. Er is niets veranderd.",
+        "linkCode": "Herstelcode van je andere telefoon",
+        "linkHelp": "Deze telefoon gebruikt dan dezelfde code, en beide telefoons voegen hun invoer samen via de kopie.",
+        "title": "Kopie in de cloud",
+        "switch": "Kopie bewaren in {service}",
+        "switchDesc": "Uploadt na wijzigingen een versleutelde kopie, via wifi, hooguit één keer per uur. Als je dit aanzet, wordt een sleutel die van je wachtzin is gemaakt in de beveiligde opslag van deze telefoon bewaard. Op meer dan één telefoon voegt elke telefoon eerst de invoer van de andere uit de kopie samen.",
+        "needPass": "Typ eerst hierboven je wachtzin voor de back-up.",
+        "working": "Instellen…",
+        "uploadNow": "Nu uploaden",
+        "uploaded": "Geüpload naar {service}.",
+        "waitingWifi": "Bewaard. De eerste upload gebeurt als deze telefoon op wifi zit.",
+        "lastUpload": "Laatste upload {when}",
+        "failed": "{service} is niet bereikbaar. Sanguine probeert het later opnieuw.",
+        "unavailable": "{service} is niet beschikbaar op deze telefoon.",
+        "restore": "Herstellen uit {service}",
+        "none": "Er staat nog geen back-up in {service}.",
+        "off": "Kopie in de cloud staat uit. De sleutel is van deze telefoon verwijderd; het bestand in {service} blijft staan tot je het daar verwijdert."
+      },
+      "backupNote": "Bewaar de wachtzin en herstelcode op een privéplek. Zonder deze kan de back-up niet worden geopend. Dat is bewust zo.",
+      "discreetSoon": "Beschikbaar in een latere update.",
+      "appLockOnly": "Stel eerst een schermvergrendeling in op deze telefoon.",
+      "deleteDone": "Alles is gewist.",
+      "exportBusy": "Voorbereiden…"
+    },
+    "notifications": {
+      "title": "Meldingen en widgets",
+      "reminders": "Herinneringen",
+      "remindersDesc": "Lokale herinneringen op deze telefoon om 9.00 uur. Er wordt niets verstuurd.",
+      "late": "Als een menstruatie later is dan waarschijnlijk",
+      "lateDesc": "Eén herinnering op de ochtend nadat het waarschijnlijke bereik eindigt, als er geen menstruatie is ingevoerd.",
+      "yourReminders": "Je herinneringen",
+      "noRules": "Nog geen herinneringen. Voeg er hieronder een toe.",
+      "ruleBefore_one": "{n} dag vóór de {event}",
+      "ruleBefore_other": "{n} dagen vóór de {event}",
+      "ruleOnDay": "Op de dag dat het bereik van de {event} begint",
+      "event": {
+        "period": "menstruatie",
+        "ovulation": "ovulatieschatting",
+        "fertile": "schatting vruchtbaar venster",
+        "follicularEarly": "vroege folliculaire fase",
+        "follicularLate": "late folliculaire fase",
+        "lutealEarly": "vroege luteale fase",
+        "lutealLate": "late luteale fase"
+      },
+      "eventLabel": {
+        "period": "Menstruatie",
+        "ovulation": "Ovulatie",
+        "fertile": "Vruchtbaar venster",
+        "follicularEarly": "Vroeg folliculair",
+        "follicularLate": "Laat folliculair",
+        "lutealEarly": "Vroeg luteaal",
+        "lutealLate": "Laat luteaal"
+      },
+      "ownText": "Je eigen woorden (optioneel)",
+      "ownTextHelper": "Laat leeg om de getoonde tekst te sturen. Je eigen woorden verschijnen precies zoals je ze schrijft, ook op het toegangsscherm, zelfs als details uit staan.",
+      "editText": "Woorden bewerken",
+      "saveText": "Bewaren",
+      "clearText": "Standaardtekst gebruiken",
+      "ownTextOn": "Je woorden: {text}",
+      "notifyMe": "Meld het me",
+      "onTheDay": "Op de dag zelf",
+      "daysN_one": "{n} dag",
+      "daysN_other": "{n} dagen",
+      "beforeThe": "vóór het waarschijnlijke begin van",
+      "add": "Melding toevoegen",
+      "remove": "Verwijderen",
+      "duplicate": "Die herinnering staat al in de lijst.",
+      "maxRules_one": "Hooguit {n} herinnering.",
+      "maxRules_other": "Hooguit {n} herinneringen.",
+      "descriptive": "Details tonen in meldingen",
+      "descriptiveDesc": "Meldingen luiden dan “{text}”.",
+      "defaultText": "Sanguine: een herinnering",
+      "widgets": "Widgets",
+      "widgetsDesc": "Widgets zijn voorlopig beschikbaar op iPhone.",
+      "quickActions": "Snelkoppelingen op beginscherm",
+      "quickActionsDesc": "Houd het app-icoon vast voor Menstruatie invoeren en Temperatuur invoeren. De titels verschijnen onder het icoon.",
+      "quickActionsDiscreet": "Uit zolang het onopvallende icoon aan staat: de titels zouden eronder verschijnen.",
+      "quickPeriod": "Menstruatie invoeren",
+      "quickTemperature": "Temperatuur invoeren",
+      "widgetDetails": "Details tonen in widgets",
+      "widgetDetailsDesc": "Uit: widgets tonen alleen de dag van je cyclus.",
+      "next": "Volgende herinnering: {date}",
+      "pairLabel": "{setting}. Uit toont: {off}. Aan toont: {on}.",
+      "none": "Er staat nog geen herinnering gepland. Herinneringen volgen je schattingen zodra je een menstruatie invoert.",
+      "denied": "Meldingen voor Sanguine staan uit in de instellingen van je telefoon.",
+      "permissionTitle": "Herinnering van Sanguine",
+      "androidLater": "Herinneringen op Android komen in een latere update."
+    },
+    "language": {
+      "title": "Taal",
+      "phone": "Taal van telefoon",
+      "phoneDesc": "Volgt je telefoon: {name}",
+      "draft": "Voorlopige vertaling",
+      "draftNote": "Een voorlopige vertaling is nog niet gecontroleerd. Gezondheidsmeldingen en de vaste wettelijke teksten blijven in het Engels tot dat gebeurd is."
+    },
+    "appearance": {
+      "title": "Weergave",
+      "theme": "Thema",
+      "themeSystem": "Zoals systeem",
+      "themeLight": "Licht",
+      "themeDark": "Donker",
+      "motionNote": "Minder beweging volgt de instelling van je telefoon.",
+      "cycleDay": "Cyclusdag in kalender",
+      "cycleDayDesc": "Toon de dag van je cyclus boven elke datum.",
+      "cycleDayPreview": "Voorbeeld: 1, 2 en 3 november, met cyclusdag 2, 3 en 4 boven de data"
+    },
+    "tracking": {
+      "title": "Opties voor bijhouden",
+      "symptoms": "Symptomen op het invoerblad",
+      "temperatureUnit": "Temperatuureenheid",
+      "celsius": "°C",
+      "fahrenheit": "°F",
+      "temperatureSource": "Gebruikelijke meetplek",
+      "sexLogging": "Seksuele activiteit invoeren",
+      "sexLoggingDesc": "Optioneel en standaard uit.",
+      "symptomNote": "Toon wat je rond deze dag invoerde",
+      "symptomNoteDesc": "Bij Vandaag een notitie met symptomen die je in eerdere cycli rond dezelfde dag invoerde.",
+      "guidance": "Notities over eten en bewegen tonen",
+      "guidanceDesc": "Bij Vandaag en op het dagscherm notities over eten, beweging en supplementen voor elk deel van de cyclus, met het onderzoek erachter en hoe sterk dat is.",
+      "ovulationEstimate": "Ovulatieschatting tonen",
+      "ovulationEstimateDesc": "Zet uit om schattingen van ovulatie en vruchtbaar venster te verbergen.",
+      "teenLocked": "Standaard verborgen voor wie onder de 18 is. Je kunt het hier aanzetten.",
+      "uncertainEstimates": "Onzekere schattingen tonen",
+      "uncertainEstimatesDesc": "Toon schattingen van ovulatie en vruchtbaar venster ook als je gegevens te onregelmatig zijn voor een stevig bereik. Ze zijn gemarkeerd als onzeker."
+    },
+    "about": {
+      "title": "Over",
+      "version": "Versie {v}",
+      "builtIn": "Zoals geïnstalleerd uit de store",
+      "devBuild": "Ontwikkelversie",
+      "updated": "Bijgewerkt {d}",
+      "checkHint": "Tik om op updates te controleren",
+      "checkAction": "Controleren op updates",
+      "checking": "Controleren op updates…",
+      "check": {
+        "off": "Updates staan uit in deze versie.",
+        "latest": "Sanguine is up-to-date.",
+        "failed": "Kon niet op updates controleren. Probeer het opnieuw als je online bent."
+      },
+      "justUpdated": "Sanguine is bijgewerkt.",
+      "engine": "Schattingsmodel {v}",
+      "engineHash": "Hash van model {h}",
+      "privacyPolicy": "Privacybeleid",
+      "consumerHealthPolicy": "Beleid voor gezondheidsgegevens van consumenten",
+      "sources": "Bronnen",
+      "sourcesDesc": "De gepubliceerde studies waarop de schattingen zijn gebaseerd.",
+      "licences": "Licenties",
+      "wording": "Hoe je schattingen leest"
+    }
+  },
+  "guidance": {
+    "title": "Je cyclus",
+    "phaseLine": "{phase} · schatting",
+    "phaseExpected": "{phase} · verwacht",
+    "foodLabel": "Eten",
+    "moveLabel": "Bewegen",
+    "bodyLabel": "Wat er verandert",
+    "sourcesLabel": "Bronnen",
+    "suppLabel": "Supplementen met enig onderzoek",
+    "suppCaveat": "Supplementen worden niet getest zoals geneesmiddelen en kunnen ermee op elkaar inwerken. Een apotheker of arts kan er een met je doornemen voordat je begint, vooral als je andere geneesmiddelen gebruikt.",
+    "moreA11y": "Lees de redenen, het bewijs en de bronnen bij deze notities",
+    "readMore": "Lees meer",
+    "summary": {
+      "menstrual": {
+        "food": "IJzerrijk eten met vitamine C, zoals linzendahl met een scheutje citroen.",
+        "move": "Elke beweging die goed voelt, kan je stemming en energie verbeteren. Rust is ook prima."
+      },
+      "follicular": {
+        "food": "Vitamine C, B-vitamines en zink, zoals muesli met kiwi en yoghurt.",
+        "move": "Bewegen verbetert stemming en energie. Probeer zwaardere trainingen als je je daartoe in staat voelt."
+      },
+      "ovulatory": {
+        "food": "Vezelrijk eten, zoals overnight oats met bessen.",
+        "move": "Train zoals gewoonlijk, en warm goed op voor springen en snelle draaibewegingen."
+      },
+      "luteal": {
+        "food": "Eiwit, magnesium en B12, zoals eieren op toast of een handje amandelen.",
+        "move": "Blijf bewegen: bewegen verbetert je stemming. Drink regelmatig bij warm weer."
+      },
+      "premenstrual": {
+        "food": "Calciumrijk eten, zoals yoghurt met fruit of een broodje kaas met salade.",
+        "move": "Een wandeling, zwemmen of yoga kan een sombere stemming of weinig energie verbeteren."
+      },
+      "general": {
+        "food": "IJzer en calcium: een linzensalade, of yoghurt met fruit.",
+        "move": "Regelmatig bewegen verbetert stemming en energie. Zelfs een korte wandeling helpt."
+      }
+    },
+    "energyLow": "Volgens je eigen invoer was je energie het laagst in dit deel van je cyclus. Bij de meeste mensen geeft bewegen meer energie, zelfs een korte wandeling.",
+    "caveat": "Onderzoek naar eten en trainen per cyclusfase staat nog in de kinderschoenen, en hoe je je voelt is een betere gids dan de kalender. Dit is algemene informatie, geen medisch advies.",
+    "phase": {
+      "menstrual": "Menstruatie",
+      "follicular": "Folliculaire fase",
+      "ovulatory": "Rond de ovulatie",
+      "luteal": "Luteale fase",
+      "premenstrual": "Dagen voor je menstruatie",
+      "general": "Elke dag van de cyclus"
+    },
+    "phaseIn": {
+      "menstrual": "tijdens je menstruatie",
+      "follicular": "in de folliculaire fase",
+      "ovulatory": "rond de ovulatie",
+      "luteal": "in de luteale fase",
+      "premenstrual": "in de dagen voor je menstruatie",
+      "general": "op dagen die Sanguine niet kon plaatsen"
+    },
+    "evidence": {
+      "strong": "Sterk bewijs",
+      "some": "Enig bewijs",
+      "early": "Vroeg bewijs",
+      "general": "Algemeen advies, niet specifiek voor deze fase"
+    },
+    "evidenceKey": {
+      "title": "Zo lees je de bewijsbalken",
+      "strong": {
+        "word": "Sterk",
+        "def": "grote overzichtsstudies of nationale richtlijnen zijn het eens."
+      },
+      "some": {
+        "word": "Enig",
+        "def": "meerdere kleine studies wijzen dezelfde kant op, de uitkomsten verschillen."
+      },
+      "early": {
+        "word": "Vroeg",
+        "def": "één studie, laboratoriumonderzoek, of een aannemelijk verband dat niet bij mensen is getest."
+      },
+      "general": {
+        "word": "Algemeen",
+        "def": "goed advies op elke dag, niet specifiek voor deze fase."
+      },
+      "note": "Schattingen gebruiken dezelfde balken voor betrouwbaarheid: hoe stellig de app is over een datum, op basis van je eigen gegevens."
+    },
+    "curve": {
+      "label": "Illustratie van een gebruikelijke cyclus: oestrogeen stijgt in de eerste helft en opnieuw iets na het midden; progesteron stijgt in de tweede helft; beide dalen voor de volgende menstruatie.",
+      "labelHere": "Je zit in dit deel van de cyclus: {phase}.",
+      "labelExpected": "Verwacht: {phase}.",
+      "caption": "Een gebruikelijke cyclus, getekend als uitleg. Niet je eigen hormoonwaarden.",
+      "period": "menstruatie",
+      "estrogen": "Oestrogeen",
+      "progesterone": "Progesteron",
+      "here": "je bent hier",
+      "hereExpected": "verwacht hier",
+      "day1": "Dag 1",
+      "day28": "Dag 28",
+      "dayN": "Dag {n}",
+      "captionOwn": "Getekend als uitleg, op de data van je cyclus. Een gebruikelijk patroon, niet je eigen hormoonwaarden."
+    },
+    "foodName": {
+      "iron": "IJzer, met vitamine C",
+      "omega3": "Omega-3 uit voeding",
+      "vitaminC": "Vitamine C",
+      "bVitamins": "B-vitamines",
+      "zinc": "Zink",
+      "fibre": "Vezels",
+      "vitaminDB6": "Vitamine D en B6",
+      "protein": "Eiwit",
+      "magnesium": "Magnesium",
+      "b12": "Vitamine B12",
+      "calcium": "Calcium",
+      "carbs": "Koolhydraten"
+    },
+    "menstrual": {
+      "body": "Oestrogeen en progesteron zijn op hun laagst, en met het bloedverlies verlaat ijzer het lichaam. In een studie die 397 stoffen in het bloed en de urine van 34 vrouwen door de cyclus heen volgde, waren aminozuren en vitamine D tijdens de menstruatie hoger dan in de tweede helft van de cyclus.",
+      "move": {
+        "tip": "Elke beweging die goed voelt, zoals wandelen, zwemmen, yoga of je gewone training, kan je stemming en energie verbeteren. Rust is ook prima.",
+        "why": "Overzichtsstudies van meer dan 1000 onderzoeken vinden dat bewegen stemming en energie verbetert, en één training verbetert de stemming gemiddeld al. In kleinere studies verminderde regelmatig bewegen ook menstruatiepijn."
+      },
+      "sources": "NHMRC Nutrient Reference Values: ijzer. Singh e.a. 2023, British Journal of Sports Medicine. Weinstein e.a. 2024, Psychosomatic Medicine. Armour e.a. 2019, Cochrane-review over beweging bij menstruatiepijn. Daily e.a. 2015, Pain Medicine (gember). Reviews uit 2024 over gember en over omega-3 bij menstruatiepijn. Hsu e.a. 2024, Nutrients (zink). Draper e.a. 2018, Scientific Reports."
+    },
+    "follicular": {
+      "body": "Na de menstruatie stijgt oestrogeen terwijl er een follikel groeit in de eierstok. In dezelfde studie waren aminozuren en vetten in het bloed in deze fase hoger dan in de tweede helft van de cyclus.",
+      "move": {
+        "tip": "Bewegen verbetert stemming en energie. Voel je je energiek, dan kan dit een goed moment zijn om zwaardere trainingen te proberen.",
+        "why": "Overzichtsstudies van meer dan 1000 onderzoeken vinden dat bewegen stemming en energie verbetert. De prestatie zelf verschilt weinig tussen fasen, dus laat je gevoel bepalen hoe zwaar je gaat."
+      },
+      "sources": "NHMRC Nutrient Reference Values (ijzer, zink). Chocano-Bedoya e.a. 2011, American Journal of Clinical Nutrition (B-vitamines). Hsu e.a. 2024, Nutrients (zink). Singh e.a. 2023, British Journal of Sports Medicine. Wender e.a. 2022, Frontiers in Psychology. McNulty e.a. 2020, Sports Medicine. Draper e.a. 2018, Scientific Reports."
+    },
+    "ovulatory": {
+      "body": "Oestrogeen bereikt een piek en een golf van luteïniserend hormoon zet de ovulatie in gang. In dezelfde studie waren vitamine D en een marker van vitamine B6 rond de ovulatie lager dan tijdens de menstruatie.",
+      "move": {
+        "tip": "Train zoals gewoonlijk, en warm goed op voor sporten met springen, landen en snelle richtingsveranderingen.",
+        "why": "In sommige studies worden kniebanden rond deze tijd iets losser, maar overzichtsstudies vinden geen fase met duidelijk meer knieblessures. Warming-upprogramma's halveren blessures aan de kniebanden op elk moment van de cyclus."
+      },
+      "sources": "Draper e.a. 2018, Scientific Reports. Gaskins e.a. 2009, American Journal of Clinical Nutrition (vezels). Systematische review over cyclusfase en metingen van knieblessures, 2022. Webster en Hewett 2018, Journal of Orthopaedic Research."
+    },
+    "luteal": {
+      "body": "Progesteron stijgt en de lichaamstemperatuur gaat een paar tiende graad omhoog. In dezelfde studie waren 39 aminozuren en 18 vetten in het bloed lager in deze fase, net als serotonine, een signaalstof die met stemming samenhangt. De auteurs denken dat het lichaam de aminozuren en vetten gebruikt om weefsel op te bouwen, waaronder het baarmoederslijmvlies.",
+      "move": {
+        "tip": "Blijf bewegen: bewegen verbetert stemming en energie. Drink bij warm weer regelmatig en neem meer tijd om af te koelen.",
+        "why": "Overzichtsstudies van meer dan 1000 onderzoeken vinden dat bewegen de stemming verbetert, en één training verbetert die gemiddeld al. Progesteron verhoogt de kerntemperatuur en de temperatuur waarbij je begint te zweten met ongeveer een halve graad."
+      },
+      "sources": "Draper e.a. 2018, Scientific Reports. Kriengsinyos e.a. 2004, American Journal of Physiology. NHMRC Nutrient Reference Values (magnesium, B12). Tucker e.a. 2024, Nutrition Reviews. Benton e.a. 2020, PLoS ONE. Singh e.a. 2023, British Journal of Sports Medicine. Weinstein e.a. 2024, Psychosomatic Medicine. Review van het Gatorade Sports Science Institute over vochtinname bij actieve vrouwen."
+    },
+    "premenstrual": {
+      "body": "Progesteron en oestrogeen dalen in de dagen voor de menstruatie. Veel vrouwen merken in deze dagen een sombere stemming, een opgeblazen gevoel, trek of lichtere slaap.",
+      "move": {
+        "tip": "Als je stemming of energie laag is, kan een wandeling, een fietstocht, zwemmen, yoga of een dansles helpen. Een vast rustmoment voor het slapengaan kan helpen bij het slapen.",
+        "why": "Overzichtsstudies van meer dan 1000 onderzoeken vinden dat bewegen de stemming verbetert, en wandelen, yoga en krachttraining doen het bijzonder goed. In een review van 15 studies meldden vrouwen die bewogen ook minder premenstruele klachten."
+      },
+      "sources": "Singh e.a. 2023, British Journal of Sports Medicine. Noetel e.a. 2024, BMJ. Pearce e.a. 2020, BJGP Open. Bertone-Johnson e.a. 2005, Archives of Internal Medicine (calcium uit voeding). Thys-Jacobs e.a. 1998, American Journal of Obstetrics and Gynecology. Wyatt e.a. 1999, BMJ (vitamine B6). TGA-waarschuwing over vitamine B6, 2023. Baker en Driver 2007, Sleep Medicine."
+    },
+    "general": {
+      "body": "Sanguine kan deze dag niet met genoeg zekerheid in een fase plaatsen, bijvoorbeeld als cycli sterk verschillen of een menstruatie later is dan verwacht. Deze notities gelden voor elke dag van de cyclus.",
+      "anyDay": "Deze notities gelden voor elke dag van de cyclus.",
+      "reason": {
+        "late": "Je menstruatie is later dan het bereik dat Sanguine verwachtte (uiterlijk {date}), dus deze dag kan niet in een fase worden geplaatst.",
+        "wide": "Over je laatste {n} cycli varieerde de lengte van {min} tot {max} dagen, dus het midden van je cyclus valt maar te beperken tot {width} dagen. Deze dag valt binnen die periode, dus hij wordt niet in een fase geplaatst.",
+        "wideNoRange": "Het midden van je cyclus valt tot nu toe maar te beperken tot {width} dagen. Deze dag valt binnen die periode, dus hij wordt niet in een fase geplaatst.",
+        "paused": "Zolang {state} is ingesteld, schat Sanguine het midden van de cyclus niet, dus deze dag kan niet in een fase worden geplaatst.",
+        "pausedUnnamed": "Een levensfase die je bij Instellingen hebt ingesteld, pauzeert de schatting van het midden van je cyclus, dus Sanguine kan deze dag niet in een fase plaatsen.",
+        "setAside": "Deze cyclus is buiten de schattingen gelaten ({quality}), dus de dagen ervan worden niet in een fase geplaatst."
+      },
+      "move": {
+        "tip": "Beweeg op de meeste dagen, met minstens twee keer per week spierversterkende oefeningen. Op mindere dagen helpt zelfs een korte wandeling.",
+        "why": "Dit is de Australische beweegrichtlijn. Overzichtsstudies van meer dan 1000 onderzoeken vinden dat bewegen stemming en energie verbetert."
+      },
+      "sources": "Australian Dietary Guidelines 2013. NHMRC Nutrient Reference Values. Australia's Physical Activity and Sedentary Behaviour Guidelines. Singh e.a. 2023, British Journal of Sports Medicine. Wender e.a. 2022, Frontiers in Psychology."
+    },
+    "food": {
+      "iron": {
+        "tip": "IJzerrijk eten, zoals rood vlees, kip, vis, linzen, tofu of bladgroenten, met vitamine C uit citrusvruchten, paprika of tomaat in dezelfde maaltijd. Bijvoorbeeld: roerbakgerecht met rundvlees en broccoli, linzendahl met een scheutje citroen, of een curry met spinazie, kikkererwten en tomaat.",
+        "why": "Door het maandelijkse bloedverlies hebben vrouwen van 19 tot 50 jaar 18 mg ijzer per dag nodig, tegenover 8 mg voor mannen. Vitamine C in dezelfde maaltijd helpt het lichaam ijzer uit plantaardig eten op te nemen."
+      },
+      "omega3": {
+        "tip": "Omega-3-vetten uit vette vis zoals zalm, sardines of makreel, of uit walnoten, chiazaad en lijnzaad. Bijvoorbeeld: sardines op volkorentoast, of zalm met groenten en rijst.",
+        "why": "Omega-3 is het vet dat in de studies naar menstruatiepijn is getest, als supplement (zie hieronder). Of het als voeding de pijn verlicht, is niet getest; twee keer per week vis past bij algemeen advies voor een gezond hart."
+      },
+      "vitaminC": {
+        "tip": "Vitamine C uit kiwi, sinaasappels, aardbeien, paprika of broccoli, bij ijzerrijke maaltijden. Bijvoorbeeld: muesli met kiwi en yoghurt, of een roerbakgerecht met kip en paprika.",
+        "why": "Vitamine C helpt het lichaam ijzer uit plantaardig eten op te nemen, wat aanvult wat de menstruatie heeft gekost. Geen studie toont een speciale behoefte in deze fase."
+      },
+      "bVitamins": {
+        "tip": "Eten met veel B-vitamines, vooral riboflavine en thiamine, zoals melk, yoghurt, eieren, volkorengranen, peulvruchten, paddenstoelen en bladgroenten. Bijvoorbeeld: havermout met melk, of eieren en champignons op volkorentoast.",
+        "why": "In een 10 jaar durende studie onder meer dan 3000 verpleegkundigen kregen vrouwen die de meeste riboflavine (B2) en thiamine (B1) uit voeding haalden 25 tot 35% minder vaak premenstruele klachten. B-vitamines uit tabletten lieten zo'n verband niet zien, de studie observeerde alleen, en niemand heeft getest of het moment in de cyclus uitmaakt."
+      },
+      "zinc": {
+        "tip": "Zink uit rundvlees, kip, oesters, pompoenpitten, kikkererwten of cashewnoten. Bijvoorbeeld: een salade met kip en kikkererwten met pompoenpitten erover, of een burritobowl met rundvlees.",
+        "why": "Zink helpt cellen groeien en herstellen, en vrouwen hebben 8 mg per dag nodig. In 6 kleine studies verlichtten zinksupplementen menstruatiepijn. Niemand heeft getest of meer zink eten op dit moment van de cyclus helpt."
+      },
+      "fibre": {
+        "tip": "Vezelrijk eten zoals haver, peulvruchten, groenten, volkorenproducten en fruit met schil. Bijvoorbeeld: overnight oats met bessen, of soep met bonen en groenten.",
+        "why": "Vezels helpen het lichaam oestrogeen via de darm af te voeren; daarom wordt geopperd er rond de oestrogeenpiek meer van te eten. Maar in een studie onder 250 vrouwen hadden degenen die de meeste vezels aten lagere hormoonwaarden en meer cycli zonder ovulatie, dus meer is niet altijd beter. De dagelijkse voordelen van vezels voor de darm zijn goed onderbouwd."
+      },
+      "vitaminDB6": {
+        "tip": "Eten met vitamine D en vitamine B6, zoals vette vis, eieren, kikkererwten, aardappelen en bananen. Bijvoorbeeld: een ovenschotel met zalm en aardappel, of een kikkererwtencurry met daarna een banaan.",
+        "why": "Eén kleine studie vond lagere markers van vitamine D en vitamine B6 rond de ovulatie. Niemand heeft nog getest of meer daarvan eten op dit moment helpt."
+      },
+      "protein": {
+        "tip": "Een eiwitbron bij elke maaltijd, zoals eieren, Griekse yoghurt, vis, vlees, tofu of peulvruchten. Bijvoorbeeld: eieren op toast, Griekse yoghurt met noten, of een salade met linzen en feta. Meer honger in deze fase komt vaak voor.",
+        "why": "Aminozuren, de bouwstenen van eiwit, waren in deze fase lager, en een kleine studie vond een grotere behoefte aan een ervan. Gemiddeld eten vrouwen nu iets meer, in lijn met een kleine stijging van de energie die het lichaam in rust verbruikt."
+      },
+      "magnesium": {
+        "tip": "Magnesium uit bladgroenten, noten, zaden, peulvruchten, volkorenproducten en pure chocolade. Bijvoorbeeld: een handje amandelen, zilvervliesrijst met zwarte bonen, of een salade met spinazie en pompoenpitten.",
+        "why": "Vrouwen hebben 310 tot 320 mg per dag nodig. Kleine studies met magnesiumsupplementen meldden minder premenstruele klachten, maar studies naar magnesium uit voeding geven wisselende uitkomsten."
+      },
+      "b12": {
+        "tip": "Vitamine B12 uit vlees, vis, eieren en zuivel, of uit verrijkte plantaardige dranken en edelgistvlokken als je plantaardig eet. Bijvoorbeeld: een broodje tonijn, of een smoothie met verrijkte sojadrink.",
+        "why": "B12 is nodig om rode bloedcellen te maken, en een tekort veroorzaakt vermoeidheid. Geen studie koppelt de behoefte aan B12 aan deze fase; het staat hier omdat je het zonder dierlijke producten makkelijk mist."
+      },
+      "calcium": {
+        "tip": "Calciumrijk eten zoals melk, yoghurt, kaas, sojadrink met toegevoegd calcium, tofu gemaakt met calcium of zalm uit blik met graten. Bijvoorbeeld: yoghurt met fruit, een broodje kaas met salade, of een roerbakgerecht met tofu.",
+        "why": "In een 10 jaar durende studie onder meer dan 3000 verpleegkundigen kregen vrouwen die de meeste calcium uit voeding haalden ongeveer 40% minder vaak premenstruele klachten, en in een studie onder 466 vrouwen verlichtte calcium de klachten meer dan een placebo. Calcium ondersteunt ook de botten, op elke leeftijd."
+      },
+      "carbs": {
+        "tip": "Regelmatige maaltijden met langzaam verteerbare koolhydraten, zoals haver, zilvervliesrijst, volkorenbrood, zoete aardappel of peulvruchten. Bijvoorbeeld: een bowl met zoete aardappel en zwarte bonen, of volkorentoast met pindakaas.",
+        "why": "Trek in koolhydraten komt voor een menstruatie vaak voor. Regelmatige volkorenmaaltijden worden vaak aangeraden voor een stabielere energie en stemming, maar weinig studies hebben dat getest."
+      }
+    },
+    "supp": {
+      "zinc": {
+        "tip": "Zink: in 6 kleine studies met 739 vrouwen verlichtten zinksupplementen menstruatiepijn.",
+        "why": "Een review uit 2024 voegde de studies samen. De doses liepen sterk uiteen; in één studie kregen 103 middelbare scholieren 40 mg zinksulfaat per dag. Meer dan 40 mg per dag gedurende lange tijd kan het kopergehalte verlagen."
+      },
+      "ginger": {
+        "tip": "Gember: in kleine studies verlichtte gemberpoeder, ingenomen in de eerste 3 tot 4 dagen van de menstruatie, menstruatiepijn.",
+        "why": "Een review uit 2024 van 24 studies vond minder pijn dan met een placebo en geen duidelijk verschil met ontstekingsremmende pijnstillers. De studies gebruikten 750 tot 2000 mg gemberpoeder per dag. De studies waren klein en de uitkomsten wisselend."
+      },
+      "omega3": {
+        "tip": "Omega-3 (visolie): dagelijks ingenomen gedurende 2 tot 3 maanden verlichtte het menstruatiepijn in kleine studies.",
+        "why": "Een review uit 2024 van 12 studies met 881 vrouwen vond minder menstruatiepijn bij 300 tot 1800 mg omega-3 per dag. Reviews verschillen van mening over hoe groot het effect is."
+      },
+      "calcium": {
+        "tip": "Calcium: in één grote studie verlichtte een dagelijks calciumsupplement premenstruele klachten. Calciumrijk eten telt mee voor dezelfde hoeveelheid.",
+        "why": "In de studie kregen 466 vrouwen drie cycli lang 1200 mg calcium per dag. De klachtenscores daalden meer dan met een placebo, al verbeterde de placebogroep ook, en een maker van calciumproducten betaalde mee."
+      },
+      "b6": {
+        "tip": "Vitamine B6: kleine studies bij premenstruele klachten geven wisselende uitkomsten. B6 kan zenuwen beschadigen, soms al onder 50 mg per dag: stop en ga naar een arts als je tintelingen, een branderig gevoel of gevoelloosheid merkt.",
+        "why": "Een review van 9 studies vond enig voordeel, maar de studies waren van slechte kwaliteit. Sinds 2023 eist de TGA een waarschuwing over zenuwen op producten met meer dan 10 mg per dag. Meerdere producten kunnen B6 bevatten, ook vermeld als pyridoxine, dus controleer elk etiket."
+      },
+      "magnesium": {
+        "tip": "Magnesium: een paar kleine, oudere studies meldden minder premenstruele klachten; reviews noemen het bewijs beperkt.",
+        "why": "De studies hadden elk 28 tot 38 vrouwen, en een andere studie vond geen voordeel. Studies die magnesium in het bloed vergelijken tussen vrouwen met en zonder premenstruele klachten zijn niet eenduidig."
+      }
+    }
+  },
+  "chrome": {
+    "actionAvailable": "{message}, {label} beschikbaar"
+  },
+  "app": {
+    "name": "Sanguine"
+  },
+  "tabs": {
+    "today": "Vandaag",
+    "calendar": "Kalender",
+    "insights": "Inzichten",
+    "settings": "Instellingen"
+  },
+  "common": {
+    "continue": "Doorgaan",
+    "skip": "Overslaan",
+    "done": "Klaar",
+    "cancel": "Annuleren",
+    "save": "Bewaren",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "undo": "Ongedaan maken",
+    "close": "Sluiten",
+    "back": "Terug",
+    "next": "Volgende",
+    "finish": "Afronden",
+    "on": "Aan",
+    "off": "Uit",
+    "yes": "Ja",
+    "no": "Nee",
+    "learnMore": "Meer informatie",
+    "mute": "Dempen",
+    "optional": "Optioneel",
+    "openSettings": "Instellingen openen",
+    "tryAgain": "Opnieuw proberen",
+    "range": "{lo} – {hi}",
+    "dayOfCycle": "dag van je cyclus"
+  },
+  "confidence": {
+    "high": "stevige schatting",
+    "medium": "redelijke schatting",
+    "low": "ruwe schatting"
+  },
+  "calendar": {
+    "title": "Kalender",
+    "prevMonth": "Vorige maand",
+    "nextMonth": "Volgende maand",
+    "today": "Vandaag",
+    "goToday": "Naar vandaag",
+    "moonNote": "Maanfasen worden getoond omdat je recente cycli dicht bij een maanmaand (29,5 dagen) lagen. De maan verandert geen enkele schatting.",
+    "legend": {
+      "cycleDay": "Dag van je cyclus",
+      "period": "Menstruatie",
+      "predicted": "Menstruatie, schatting",
+      "predicted95": "Menstruatie, breder bereik",
+      "fertile": "Vruchtbaar venster, schatting",
+      "ovulation": "Ovulatie, schatting",
+      "symptoms": "Symptomen",
+      "other": "Andere invoer",
+      "moon": "Maanfase"
+    },
+    "legendRule": "Doorgetrokken is ingevoerd. Gestreept, gestippeld of gloeiend is een schatting.",
+    "sheet": {
+      "open": "Dagblad openen",
+      "showDetails": "Meer",
+      "showDetailsA11y": "Details tonen: hoe dit is berekend, eten en bewegen, bronnen",
+      "hideDetailsA11y": "Details verbergen",
+      "closeA11y": "Dagblad sluiten",
+      "logRound": "Invoeren",
+      "openDay": "Dag openen",
+      "openDayA11y": "Het volledige dagscherm openen"
+    },
+    "selectedSummary": "Dag {day} · {items}",
+    "a11y": {
+      "moon": {
+        "new": "nieuwe maan",
+        "first": "eerste kwartier",
+        "full": "volle maan",
+        "last": "laatste kwartier"
+      },
+      "today": "vandaag",
+      "cycleDay": "cyclusdag {day}",
+      "period": "menstruatie",
+      "predicted": "voorspelde menstruatie, 80%-bereik",
+      "predicted95": "voorspelde menstruatie, 95%-bereik",
+      "fertile": "waarschijnlijkheid van vruchtbaar venster: {word}",
+      "ovulation": "ovulatieschatting",
+      "logged": "iets ingevoerd",
+      "symptoms": "symptomen ingevoerd",
+      "periodEstimate": "geschatte menstruatiedag",
+      "periodEstimateEdge": "mogelijke menstruatiedag, schatting",
+      "titleHint": "Veeg omhoog of omlaag om van maand te wisselen. Tik twee keer om naar vandaag te gaan."
+    },
+    "fertileWords": {
+      "low": "laag",
+      "moderate": "matig",
+      "high": "hoog"
+    },
+    "summaryDay": "Dag {day}",
+    "summaryNothing": "Niets ingevoerd",
+    "edit": "Deze dag invoeren",
+    "futureNote": "Je kunt deze dag invoeren zodra hij er is.",
+    "weekdays": [
+      "M",
+      "D",
+      "W",
+      "D",
+      "V",
+      "Z",
+      "Z"
+    ],
+    "ovulationUncertainCaption": "Ovulatieschatting onzeker",
+    "legendLogged": "Ingevoerd",
+    "list": {
+      "periodDay": "Menstruatiedag {day}",
+      "period": "Menstruatie",
+      "periodEnds": "Menstruatie eindigt waarschijnlijk · schatting uit je gebruikelijke lengte",
+      "fertile": "Vruchtbaar venster, schatting",
+      "fertileMost": "meest waarschijnlijk {range}",
+      "ovulation": "Ovulatieschatting, bereik {range}",
+      "ovulationUncertain": "Ovulatieschatting onzeker, bereik {range}",
+      "nextPeriod": "Volgende menstruatie waarschijnlijk",
+      "atMost": "hooguit {range}",
+      "confidence": {
+        "high": "stevige schatting",
+        "medium": "redelijke schatting",
+        "low": "ruwe schatting"
+      },
+      "rowRange": "{from} tot {to}",
+      "empty": "Deze maand niets ingevoerd of geschat."
+    }
+  },
+  "report": {
+    "title": "Cyclusoverzicht voor een zorgverlener",
+    "made": "Gemaakt op {date} met Sanguine (schattingsmodel {version}) op basis van wat de persoon zelf heeft ingevoerd.",
+    "age": "Leeftijd: {age}",
+    "lifeState": "Levensfase ingesteld in de app: {state}",
+    "noCycles": "Er zijn nog geen volledige cycli ingevoerd.",
+    "cyclesTitle": "Cycli",
+    "covered_one": "{n} cyclus van {from} tot {to}",
+    "covered_other": "{n} cycli van {from} tot {to}",
+    "lengths": "Cycluslengtes: {min} tot {max} dagen, middelste waarde {median}",
+    "chartNote": "Balken: cycluslengte in dagen, oudste eerst. Stippellijnen: 21 en 35 dagen, het bereik dat FIGO 2018 als gebruikelijk voor volwassenen beschrijft.",
+    "colStart": "Begin",
+    "colLength": "Lengte (dagen)",
+    "colBleed": "Dagen bloedverlies",
+    "colHeaviest": "Hevigste bloedverlies",
+    "colTemps": "Temperaturen ingevoerd",
+    "colOvulation": "Ovulatieschatting",
+    "colNote": "Notitie",
+    "ovulationAround": "rond {date} ({basis})",
+    "basis": {
+      "calendar": "uit cycluslengtes",
+      "bbt": "temperatuurstijging",
+      "wearable": "temperatuur van wearable",
+      "lh": "LH-test",
+      "mucus": "baarmoederhalsslijm",
+      "cervix": "baarmoederhalspositie",
+      "combined": "meerdere signalen"
+    },
+    "symptomsTitle": "Symptomen ingevoerd in deze cycli",
+    "colSymptom": "Symptoom",
+    "colDays": "Dagen",
+    "noSymptoms": "Geen symptomen ingevoerd in deze cycli.",
+    "flagsTitle": "Patronen die de app heeft gesignaleerd",
+    "engine": "Schattingsmodel {version}, build {hash}.",
+    "screenTitle": "Verslag voor een arts",
+    "rowDesc": "Een pdf-overzicht van je cycli om te delen met een zorgverlener.",
+    "intro": "Maakt een pdf van je invoer op deze telefoon. Er wordt niets verstuurd tenzij jij het verstuurt.",
+    "cyclesN": "Aantal cycli",
+    "all": "Alle",
+    "includeSymptoms": "Symptomen",
+    "includeTemperatures": "Aantal temperaturen",
+    "includeFlags": "Patronen die de app heeft gesignaleerd",
+    "includeOvulation": "Ovulatieschattingen per cyclus",
+    "alsoInclude": "Ook opnemen",
+    "alwaysIncluded": "Altijd in de pdf: de cyclustabel en grafiek, je leeftijd, de levensfase die je hebt ingesteld en de versie van het schattingsmodel.",
+    "share": "Pdf maken en delen",
+    "failed": "De pdf kon niet worden gemaakt."
+  },
+  "share": {
+    "calendar": "Agenda",
+    "report": "Verslag",
+    "export": "Sanguine-export",
+    "backup": "Versleutelde back-up van Sanguine"
+  },
+  "widget": {
+    "day": "Dag {n}",
+    "noCycle": "Nog geen cyclus"
+  },
+  "notifications": {
+    "channel": "Herinneringen",
+    "defaultTitle": "Sanguine",
+    "defaultBody": "Een herinnering",
+    "discreetBody": {
+      "phase": "Hoe voel je je vandaag?"
+    },
+    "periodTitle": "Sanguine",
+    "periodBody": "Menstruatie waarschijnlijk over {lo}–{hi} dagen",
+    "body": {
+      "period": "Menstruatie waarschijnlijk over {lo}–{hi} dagen",
+      "periodNow": "Menstruatie waarschijnlijk vanaf vandaag, binnen {hi} dagen",
+      "ovulation": "Ovulatieschatting: waarschijnlijk over {lo}–{hi} dagen",
+      "ovulationNow": "Ovulatieschatting: waarschijnlijk vanaf vandaag, binnen {hi} dagen",
+      "fertile": "Schatting vruchtbaar venster: waarschijnlijk over {lo} tot {hi} dagen",
+      "fertileNow": "Schatting vruchtbaar venster: waarschijnlijk vanaf vandaag tot over {hi} dagen",
+      "late": "Je menstruatie is nog niet ingevoerd en is later dan het waarschijnlijke bereik. Voer haar in als ze begint.",
+      "follicularEarly": "Je folliculaire fase is waarschijnlijk begonnen. Hoe voel je je?",
+      "follicularLate": "Je zit waarschijnlijk in het latere deel van je folliculaire fase. Hoe voel je je?",
+      "lutealEarly": "Je luteale fase is waarschijnlijk begonnen. Hoe voel je je?",
+      "lutealLate": "Je zit waarschijnlijk in het latere deel van je luteale fase. Hoe voel je je?"
+    }
+  },
+  "lock": {
+    "title": "Sanguine is vergrendeld",
+    "unlock": "Ontgrendelen",
+    "reason": "Sanguine ontgrendelen",
+    "unavailable": "Er is geen schermvergrendeling ingesteld op deze telefoon.",
+    "failed": "Ontgrendelen lukte niet. Probeer het opnieuw.",
+    "explain": "Je kunt Sanguine vergrendelen met Face ID, je vingerafdruk of de toegangscode van je telefoon via Instellingen, Privacy en gegevens.",
+    "off": "App-vergrendeling staat uit omdat deze telefoon geen schermvergrendeling heeft."
+  },
+  "errors": {
+    "generic": "Er ging iets mis. Er is niets verloren gegaan.",
+    "saveFailed": "Bewaren lukte niet. Probeer het opnieuw.",
+    "loadFailed": "Je gegevens konden niet worden geladen.",
+    "openFailedBody": "Je gegevens zijn niet gewist. Probeer het opnieuw, of sluit Sanguine en open het opnieuw.",
+    "migrationFailed": "De lokale database kon niet worden bijgewerkt.",
+    "keyMismatch": {
+      "title": "Je gegevens op deze telefoon kunnen niet worden geopend",
+      "body": "Ze zijn vergrendeld met een sleutel die alleen de telefoon had waarop ze zijn gemaakt. Dit gebeurt nadat een telefoon is hersteld uit een back-up. Je geschiedenis kan terugkomen uit een back-up van Sanguine: begin opnieuw en herstel hem daarna bij Instellingen met je herstelcode.",
+      "action": "Opnieuw beginnen",
+      "confirmTitle": "Opnieuw beginnen zonder gegevens?",
+      "confirmBody": "De vergrendelde gegevens op deze telefoon worden gewist. Zonder sleutel kunnen ze niet worden geopend, dus hier ook niet worden teruggehaald.",
+      "confirm": "Wissen en opnieuw beginnen"
+    }
+  },
+  "a11y": {
+    "closeSheet": "Invoerblad sluiten",
+    "doneLog": "Klaar, invoerblad sluiten",
+    "openLog": "Invoer openen",
+    "flowSelected": "{level} bloedverlies gekozen",
+    "symptomSelected": "{symptom}, {strength}, {n} van 3",
+    "symptomHint": "Tik twee keer om de sterkte te wijzigen. Houd ingedrukt om te wissen.",
+    "tab": "Tabblad {name}"
+  },
+  "date": {
+    "change": "Opent de kalender om de datum te wijzigen"
+  },
+  "contentKit": {
+    "estimate": "SCHATTING",
+    "remove": "Verwijderen: {label}",
+    "source": "Bron {n}"
+  },
+  "symptom": {
+    "cramps": "Krampen",
+    "headache": "Hoofdpijn",
+    "bloating": "Opgeblazen gevoel",
+    "breast_tenderness": "Gevoelige borsten",
+    "mood_low": "Sombere stemming",
+    "acne": "Acne",
+    "fatigue": "Vermoeidheid",
+    "midcycle_spotting": "Spotting midden in cyclus",
+    "mid_cycle_pain": "Pijn midden in cyclus",
+    "back_pain": "Rugpijn",
+    "joint_pain": "Gewrichtspijn",
+    "pelvic_pain": "Bekkenpijn",
+    "other_pain": "Andere pijn",
+    "nausea": "Misselijkheid",
+    "dizziness": "Duizeligheid",
+    "irritability": "Prikkelbaarheid",
+    "anxiety": "Angst",
+    "mood_swings": "Stemmingswisselingen",
+    "stressed": "Gestrest",
+    "sensitive": "Gevoelig",
+    "self_critical": "Zelfkritisch",
+    "numb": "Afgevlakt",
+    "unfocused": "Ongeconcentreerd",
+    "happy": "Blij",
+    "calm": "Rustig",
+    "confident": "Vol zelfvertrouwen",
+    "energetic": "Energiek",
+    "excited": "Enthousiast",
+    "insomnia": "Slecht slapen",
+    "appetite_increase": "Meer eetlust",
+    "food_cravings": "Trek in eten",
+    "diarrhoea": "Diarree",
+    "constipation": "Verstopping",
+    "hot_flushes": "Opvliegers",
+    "night_sweats": "Nachtelijk zweten",
+    "oily_skin": "Vette huid",
+    "puffiness": "Opgezwollen",
+    "smell_sensitivity": "Gevoelig voor geuren",
+    "not_in_control": "Geen grip",
+    "insecure": "Onzeker",
+    "grateful": "Dankbaar",
+    "indifferent": "Onverschillig",
+    "pms": "PMS",
+    "low_libido": "Weinig zin in seks",
+    "high_libido": "Veel zin in seks",
+    "painful_sex": "Pijn bij seks"
+  },
+  "aboutPage": {
+    "howToRead": "Elke schatting is een bereik met een betrouwbaarheidswoord. Een donkerder band bij het vruchtbaar venster betekent een grotere waarschijnlijkheid om in het venster te zitten; hij markeert nooit één dag. Schattingen veranderen als je meer invoert. Symptomen veranderen nooit een schatting.",
+    "sourceUse": [
+      "Startwaarde voor cycluslengte, lengte van folliculaire en luteale fase, leeftijdsgroepen",
+      "Controle van de gemiddelde cycluslengte",
+      "Het vruchtbaar venster van zes dagen en waarom het varieert",
+      "Timing van ovulatietests, temperatuurstijging en baarmoederhalsslijm",
+      "Polstemperatuur vergeleken met temperatuur in de mond",
+      "Gebruikelijke bereiken voor cycluslengte, regelmaat en bloedverlies",
+      "Drempels in de eerste jaren na de eerste menstruatie",
+      "Veranderingen in cycluspatronen vanaf de veertig",
+      "Hoe vergeten invoer cycluslengtes vertekent"
+    ]
+  },
+  "glossary": {
+    "period": {
+      "term": "menstruatie",
+      "def": "Dagen met menstruatiebloedverlies."
+    },
+    "bleeding": {
+      "term": "bloedverlies",
+      "def": "Elk ingevoerd bloedverlies, ook spotting en bloedverlies buiten een menstruatie."
+    },
+    "spotting": {
+      "term": "spotting",
+      "def": "Heel licht bloedverlies, minder dan een menstruatie."
+    },
+    "cycle": {
+      "term": "cyclus",
+      "def": "Van de eerste dag van een menstruatie tot de dag voor de volgende."
+    },
+    "estimate": {
+      "term": "schatting",
+      "def": "Een berekende inschatting, getoond met een bereik, nooit een zekerheid."
+    },
+    "range": {
+      "term": "bereik",
+      "def": "De reeks dagen waarin een schatting waarschijnlijk valt."
+    },
+    "ovulation": {
+      "term": "ovulatie",
+      "def": "Wanneer er een eicel vrijkomt. Sanguine schat deze dag en toont een bereik."
+    },
+    "fertile_window": {
+      "term": "vruchtbaar venster",
+      "def": "De dagen rond de ovulatie, getoond met een waarschijnlijkheid. Donkerder betekent een grotere waarschijnlijkheid om in het venster te zitten."
+    },
+    "biomarker": {
+      "term": "biomarker",
+      "def": "Een meetbaar teken, zoals temperatuur, een ovulatietest of baarmoederhalsslijm."
+    }
+  },
+  "insights": {
+    "energy": {
+      "title": "Energie",
+      "few": "Voer op nog {n} dagen je energie in om een grafiek te zien.",
+      "none": "Voer je energie in op het invoerblad om die hier in de loop van de tijd te zien.",
+      "chartCaption": "Laatste 12 weken. Stippellijnen markeren het begin van elke menstruatie.",
+      "chartA11y_one": "Energiegrafiek: {n} dag ingevoerd in de laatste 12 weken, gemiddeld {mean} van de 5.",
+      "chartA11y_other": "Energiegrafiek: {n} dagen ingevoerd in de laatste 12 weken, gemiddeld {mean} van de 5.",
+      "byPhaseTitle": "Gemiddelde per deel van de cyclus",
+      "meanLine_one": "{mean} van 5 · {n} dag",
+      "meanLine_other": "{mean} van 5 · {n} dagen",
+      "suggestionsTitle": "Wat je invoer laat zien",
+      "lowPhase_one": "Je energie was het laagst {phaseIn}: gemiddeld {mean} van de 5, tegenover {overall} in totaal, over {n} dag die je invoerde.",
+      "lowPhase_other": "Je energie was het laagst {phaseIn}: gemiddeld {mean} van de 5, tegenover {overall} in totaal, over {n} dagen die je invoerde.",
+      "lowPhaseTip": "Bij de meeste mensen verbetert bewegen stemming en energie, en zelfs één training helpt gemiddeld al. Op die dagen telt een wandeling, yoga of een lichtere training ook.",
+      "highPhase": "Je energie was het hoogst {phaseIn}: gemiddeld {mean} van de 5. Als je van zwaardere trainingen houdt, voelde je je daar in deze periode meestal toe in staat.",
+      "lowOverall_one": "Je energie was laag op de meeste dagen die je in de laatste 4 weken invoerde: gemiddeld {mean} van de 5 over {n} dag. Vermoeidheid die weken aanhoudt, kan veel oorzaken hebben. Een arts kan met je nagaan wat er speelt.",
+      "lowOverall_other": "Je energie was laag op de meeste dagen die je in de laatste 4 weken invoerde: gemiddeld {mean} van de 5 over {n} dagen. Vermoeidheid die weken aanhoudt, kan veel oorzaken hebben. Een arts kan met je nagaan wat er speelt.",
+      "caption": "Uit je eigen invoer. Energie verandert geen enkele schatting.",
+      "reading": "Je energie was gemiddeld {mean} van de 5 over {n} ingevoerde dagen.",
+      "axis": "Energie · 1–5"
+    },
+    "pattern": {
+      "title": "Je cycluspatroon",
+      "intro": "Tellingen uit je eigen invoer, vergeleken met twee kenmerken uit gepubliceerde beschrijvingen van cyclusveranderingen vanaf de veertig (STRAW+10, Harlow et al. 2012). Ze beschrijven je invoer; ze zijn geen beoordeling.",
+      "spread": "Je laatste {n} cycli duurden {min} tot {max} dagen.",
+      "changes": "Opeenvolgende cycli die 7 dagen of meer verschilden: {n}.",
+      "long": "Cycli van 60 dagen of langer: {n}.",
+      "since_one": "{n} dag sinds het begin van je laatste menstruatie.",
+      "since_other": "{n} dagen sinds het begin van je laatste menstruatie.",
+      "symptomsTitle": "Ingevoerde dagen",
+      "symptomLine": "{name}: {w4} in de laatste 4 weken, {w12} in de laatste 12.",
+      "symptomsNote": "Symptomen veranderen nooit een schatting.",
+      "none": "Voer het begin van je menstruaties in om hier je cycluspatroon te zien."
+    },
+    "title": "Inzichten",
+    "segments": {
+      "history": "Geschiedenis",
+      "charts": "Grafieken",
+      "accuracy": "Nauwkeurigheid",
+      "thisCycle": "Deze cyclus"
+    },
+    "thisCycle": {
+      "heading": "Deze cyclus, vanaf {start} · dag {day}",
+      "intro": "Wat de schattingen voor deze cyclus betekenen, hoe ze zijn berekend, en eten en bewegen voor waar je nu in de cyclus zit.",
+      "empty": "Voer een menstruatie in om de schattingen voor deze cyclus te zien en wat ze betekenen.",
+      "more": "Meer over deze cyclus",
+      "moreA11y": "Meer over deze cyclus: schattingen uitgelegd, eten en bewegen, bronnen. Opent Inzichten, Deze cyclus"
+    },
+    "empty": "Inzichten verschijnen na twee volledige cycli.",
+    "row": "{start} · {length} dagen · {bleed} dagen bloedverlies",
+    "lengthDays_one": "{n} dag",
+    "lengthDays_other": "{n} dagen",
+    "bleedDays": "{n} dagen bloedverlies",
+    "ovulation": {
+      "uncertain": "Ovulatieschatting onzeker",
+      "pastUncertain": "Ovulatieschatting onzeker: had kunnen vallen {range}"
+    },
+    "quality": {
+      "valid": "gebruikelijk",
+      "suspect_skip": "ongewoon lang",
+      "suspect_short": "erg kort",
+      "user_excluded": "weggelaten",
+      "life_state": "gepauzeerde periode"
+    },
+    "missedLogPrompt": "Was er tussendoor een menstruatie?",
+    "wasPregnant": "Ik was zwanger",
+    "pregnancyOutcome": "Hoe is de zwangerschap geëindigd?",
+    "outcome": {
+      "birth": "Ik ben bevallen",
+      "loss": "Zwangerschapsverlies"
+    },
+    "charts": {
+      "cycleLength": "Cycluslengte",
+      "temperature": "Temperatuur",
+      "symptomsByPhase": "Symptomen per fase",
+      "coverline": "Hulplijn",
+      "band": "80%-bereik"
+    },
+    "phases": {
+      "menstrual": "Menstrueel",
+      "follicular": "Folliculair",
+      "ovulatory": "Ovulatoir",
+      "luteal": "Luteaal",
+      "late": "Laat"
+    },
+    "accuracy": {
+      "summary_one": "Je 80%-menstruatiebereiken bevatten de echte startdatum {hits} van de {total} keer.",
+      "summary_other": "Je 80%-menstruatiebereiken bevatten de echte startdatum {hits} van de {total} keer.",
+      "averageMiss": "Gemiddeld verschil: {days} dagen",
+      "explain": "Een bereik klopt ongeveer 8 van de 10 keer. Een paar missers zijn te verwachten.",
+      "none": "Je nauwkeurigheid verschijnt na je eerste afgeronde cyclus met een schatting.",
+      "rowActual": "Menstruatie kwam {date}",
+      "rowIn": "binnen bereik",
+      "rowOff_one": "{n} dag ernaast",
+      "rowOff_other": "{n} dagen ernaast"
+    },
+    "current": "huidig",
+    "dayN": "tot nu toe dag {day}",
+    "confirmLong": "Nee, deze cyclus was echt zo lang",
+    "viewCycle": "Cyclusdetails",
+    "needTwo": "Inzichten verschijnen na twee volledige cycli.",
+    "excludedByYou": "door jou weggelaten",
+    "includeLabel": "De cyclus die begon op {date} meenemen in je schattingen",
+    "lengthSummary": {
+      "range": "{min}–{max} dagen",
+      "lengths": "{list} dagen · spreiding van {spread} dagen.",
+      "scope": "Je laatste {n} afgeronde cycli, ook de cycli die je buiten de schattingen hebt gelaten. De grafiek van cycluslengte toont alleen gebruikelijke cycli."
+    },
+    "chart": {
+      "yAxis": "dagen",
+      "dayLabel": "Dag {n}",
+      "lengthA11y": "Grafiek van cycluslengte: {list} dagen.",
+      "tempA11y_one": "Temperatuurgrafiek, {n} meting.",
+      "tempA11y_other": "Temperatuurgrafiek, {n} metingen.",
+      "tempA11yCoverline_one": "Temperatuurgrafiek, {n} meting, hulplijn {value} {unit}.",
+      "tempA11yCoverline_other": "Temperatuurgrafiek, {n} metingen, hulplijn {value} {unit}.",
+      "readLengthSame": "Je laatste {n} gebruikelijke cycli duurden {len} dagen.",
+      "readLengthRange": "Je laatste {n} gebruikelijke cycli duurden {min} tot {max} dagen.",
+      "readTempAbove": "De laatste drie metingen liggen boven de hulplijn.",
+      "readTempBelow": "De laatste drie metingen liggen onder de hulplijn.",
+      "readPhase": "{name}: het vaakst ingevoerd {phaseIn}.",
+      "readPhaseIn": {
+        "menstrual": "tijdens bloedverlies",
+        "follicular": "in de folliculaire fase",
+        "luteal": "in de luteale fase"
+      },
+      "bandCaption": "Gearceerd: waar de volgende cyclus waarschijnlijk valt (80%).",
+      "noTemps": "Geen temperaturen ingevoerd in deze cyclus.",
+      "fewTemps": "De grafiek verschijnt na zes ochtendtemperaturen in deze cyclus. Nog te gaan: {n}.",
+      "fewLengths": "De grafiek verschijnt na drie gebruikelijke cycli.",
+      "coverlineNote": "Stippellijn: hulplijn op basis van je temperaturen.",
+      "phaseCaption": "Aandeel ingevoerde dagen met het symptoom, per fase. Dit is een patroon in je eigen invoer; het verandert nooit een schatting.",
+      "noSymptoms": "Voer een paar symptomen in om te zien hoe ze samenvallen met je cyclus."
+    },
+    "cycleDetail": {
+      "title": "Cyclus",
+      "length": "Lengte",
+      "bleed": "Bloedverlies",
+      "started": "Begonnen {date}",
+      "ended": "Laatste dag bloedverlies {date}",
+      "quality": "Status",
+      "ovulation": "Ovulatie",
+      "ovulationNone": "Alleen geschat uit cycluslengtes.",
+      "ovulationBasis": "Berekend {basis}.",
+      "luteal_one": "Tweede helft: {days} dag",
+      "luteal_other": "Tweede helft: {days} dagen",
+      "exclude": "Buiten schattingen laten",
+      "include": "Meenemen in schattingen",
+      "excluded": "Deze cyclus blijft buiten je schattingen.",
+      "conflict": "De signalen die je invoerde kwamen niet overeen, dus het meest precieze is gebruikt.",
+      "timeline": "Tijdlijn",
+      "timelineBleeding": "{range} · Bloedverlies",
+      "timelineLh": "{date} · LH-test positief",
+      "timelineRise": "{date} · Temperatuurstijging",
+      "timelineReading": "{date} · {value} °{unit}",
+      "timelineNext": "{date} · Volgende menstruatie",
+      "missing": "Deze cyclus staat niet meer in je geschiedenis."
+    }
+  },
+  "estimates": {
+    "title": "Schattingen",
+    "legendLogged": "ingevoerd",
+    "legendEstimate": "schatting",
+    "periodEnd": {
+      "title": "Wanneer deze menstruatie eindigt",
+      "line": "Eindigt het waarschijnlijkst {range}, rond {point}.",
+      "lineOne": "Eindigt het waarschijnlijkst {point}."
+    },
+    "nextPeriod": {
+      "title": "Volgende menstruatie",
+      "line": "Begint het waarschijnlijkst {range}, rond {point}.",
+      "lineOne": "Begint het waarschijnlijkst {point}.",
+      "legend80": "8 op 10 kans dat ze hier begint",
+      "legend95": "Ongeveer 19 op 20 binnen de hele balk",
+      "a11y": "8 op 10 kans dat ze begint tussen {lo80} en {hi80}; ongeveer 19 op 20 tussen {lo95} en {hi95}",
+      "thisDay": "deze dag",
+      "thisDayA11y": "Deze dag, {day}, is gemarkeerd op de balk."
+    },
+    "ovulation": {
+      "title": "Ovulatie en vruchtbaar venster",
+      "titleWords": "Ovulatie",
+      "line": "Ovulatie het waarschijnlijkst {range}, rond {point}.",
+      "linePast": "Ovulatie was het waarschijnlijkst {range}, rond {point}.",
+      "lineOne": "Ovulatie het waarschijnlijkst {point}.",
+      "linePastOne": "Ovulatie was het waarschijnlijkst {point}.",
+      "curveLabel": "ovulatie",
+      "curve": {
+        "lh": "LH",
+        "fsh": "FSH",
+        "temperature": "Temperatuur",
+        "band": "De gearceerde band is het waarschijnlijke bereik voor de ovulatie.",
+        "labelExtras": "LH (luteïniserend hormoon) piekt kort rond het midden; FSH (follikelstimulerend hormoon) is vroeg het hoogst; de lichaamstemperatuur stijgt iets in de tweede helft."
+      },
+      "stripStart": "Deze cyclus vanaf dag 1",
+      "stripOvulation": "ovulatieschatting dag {lo} tot {hi}, waarschijnlijkst dag {point}",
+      "stripFertile": "schatting vruchtbaar venster van dag {lo} tot dag {hi}",
+      "stripNext": "volgende menstruatie waarschijnlijk dag {lo} tot {hi}"
+    },
+    "how": {
+      "label": "ZO IS HET BEREKEND",
+      "confidence": {
+        "high": "Stevige schatting",
+        "medium": "Redelijke schatting",
+        "low": "Ruwe schatting"
+      },
+      "days_one": "{n} dag",
+      "days_other": "{n} dagen",
+      "and": "en",
+      "periodEndLengths_one": "Je laatste menstruatie duurde {list}.",
+      "periodEndLengths_other": "Je laatste {count} menstruaties duurden {list}.",
+      "periodEndNone": "Er zijn nog geen eerdere menstruaties om op te bouwen, dus wordt een gebruikelijke lengte gebruikt en is het bereik breed. Het wordt smaller naarmate je meer invoert.",
+      "periodEndFew": "Een paar menstruaties is niet veel om op te bouwen, dus het bereik is breed. Het wordt smaller naarmate je meer invoert.",
+      "periodEndPicture": "Een gebruikelijke menstruatie duurt tot 8 dagen. Die van jou: {list}.",
+      "periodEndYours": "van jou",
+      "periodEndShaded": "Gearceerd: menstruaties tot 8 dagen vallen binnen het gebruikelijke bereik dat gynaecologen wereldwijd hanteren.",
+      "nextPeriodNone": "Je hebt nog geen afgeronde cycli, dus dit steunt op wat een studie van 612.613 cycli vond: cycli duurden gemiddeld 29,3 dagen, en twee op de drie duurden 25 tot 30 dagen.",
+      "nextPeriod": "Je eigen cycli ({count} gebruikt) worden gecombineerd met wat een studie van 612.613 cycli vond: cycli duurden gemiddeld 29,3 dagen, en twee op de drie duurden 25 tot 30 dagen. Samen wijzen ze voor jou op een cyclus van ongeveer {mean} dagen.",
+      "nextPeriodFew": "Met maar {count} van je cycli weegt de studie nog zwaar mee. Na ongeveer zes regelmatige cycli neemt je eigen patroon het over en kan de schatting stevig worden.",
+      "calendarOnly": "Alleen berekend uit je menstruatiedata: geen ovulatietests of temperaturen in deze cyclus",
+      "ovulationCalendar": "De fase na de ovulatie duurt gemiddeld ongeveer 12,4 dagen, en Sanguine houdt daarbij 2,6 dagen speling aan, dus de ovulatie wordt zo ver vóór je verwachte volgende menstruatie geplaatst.",
+      "ovulationCalendarWide": "Cycli verschillen vooral in de fase vóór de ovulatie, dus een schatting op basis van alleen menstruatiedata kan enkele dagen ernaast zitten. Positieve ovulatietests of een temperatuurstijging zouden haar smaller maken.",
+      "ovulationPast": "Deze cyclus is afgelopen, dus de schatting gebruikt de bekende lengte in plaats van een voorspelling.",
+      "fertile": "Het vruchtbaar venster bestaat uit de 6 dagen die eindigen op de ovulatiedag.",
+      "fertileWide": "Omdat de ovulatie zelf onzeker is, wordt de groene band breder, donkerder op de dagen met de grootste waarschijnlijkheid om in het venster te vallen.",
+      "sources": "Bronnen",
+      "src1": "Munro e.a. 2018, International Journal of Gynecology and Obstetrics (FIGO-bereiken voor bloedverlies).",
+      "src2": "Bull e.a. 2019, npj Digital Medicine (612.613 cycli, 124.648 gebruikers).",
+      "src3": "Wilcox e.a. 1995, New England Journal of Medicine (221 vrouwen)."
+    }
+  },
+  "onboarding": {
+    "progress": "Stap {n} van {total}",
+    "skipStep": "Deze vraag overslaan",
+    "s1": {
+      "title": "Volg en begrijp je cyclus"
+    },
+    "s2": {
+      "title": "Hoe oud ben je?",
+      "dateLabel": "Geboortedatum",
+      "menarcheLabel": "Jaar van eerste menstruatie (optioneel)",
+      "tooYoung": "Sanguine is voor mensen van 13 jaar en ouder.",
+      "ageHelp": "Je leeftijd bepaalt de startbereiken voor schattingen. Je geboortedatum blijft op deze telefoon.",
+      "invalidYear": "Vul een jaartal van vier cijfers in.",
+      "invalidDate": "Kies een bestaande geboortedatum."
+    },
+    "s3": {
+      "title": "Wanneer begon je laatste menstruatie?",
+      "dontKnow": "Weet ik niet",
+      "usualLength": "Gebruikelijke cycluslengte (optioneel)",
+      "usualLengthHelp": "Laat leeg als je het niet weet",
+      "emptyNote": "Geen probleem. Voer je volgende menstruatie in om te beginnen.",
+      "today": "Vandaag",
+      "yesterday": "Gisteren",
+      "weekAgo": "Een week geleden",
+      "other": "Andere datum",
+      "chosen": "Laatste menstruatie begon {date}",
+      "startedLabel": "Laatste menstruatie begon",
+      "usualLengthInvalid": "Vul een aantal dagen in van 15 tot 90."
+    },
+    "s4": {
+      "title": "Is er nu iets dat je cyclus beïnvloedt?",
+      "options": {
+        "none": "Geen (ook koperspiraal)",
+        "hormonal": "Hormonale anticonceptie",
+        "postHormonal": "Pas gestopt met anticonceptie",
+        "pregnant": "Zwanger",
+        "postpartum": "Pas bevallen",
+        "afterLoss": "Na een zwangerschapsverlies",
+        "perimenopause": "Perimenopauze",
+        "irregular": "Onregelmatige cycli"
+      },
+      "method": "Methode",
+      "whenStopped": "Wanneer ben je gestopt?",
+      "whenBirth": "Wanneer ben je bevallen?",
+      "whenLoss": "Wanneer is de zwangerschap geëindigd?",
+      "whenStarted": "Sinds wanneer?"
+    },
+    "s5": {
+      "title": "Je gegevens blijven bij jou",
+      "importIos": "Importeren uit Apple Health",
+      "importAndroid": "Importeren uit Health Connect",
+      "backup": "Versleutelde back-up instellen",
+      "consent": "Ik begrijp wat Sanguine bewaart en waar.",
+      "healthUnavailable": "Importeren uit gezondheidsapps komt in een latere update. Er wordt niets gedeeld.",
+      "healthLater": "Gezondheidssynchronisatie opent als je klaar bent. Er staat niets aan tot je het kiest.",
+      "consentExplicit": "Ik ga ermee akkoord dat Sanguine mijn gezondheidsgegevens op deze telefoon bewaart, zoals hierboven beschreven.",
+      "backupHint": "Je kunt een versleutelde back-up instellen bij Instellingen, onder Privacy en gegevens.",
+      "finishHint": "Vink het vakje hierboven aan om af te ronden.",
+      "finishHintBoth": "Vink beide vakjes hierboven aan om af te ronden."
+    },
+    "teenNote": "Sommige functies zijn standaard verborgen voor wie onder de 18 is. Je kunt dit wijzigen bij Instellingen."
+  },
+  "today": {
+    "shortCycle": {
+      "title": "Was dit een menstruatie?",
+      "body_one": "Het bloedverlies begon {date}, {days} dag na je laatste menstruatie. Je cycli zijn meestal veel langer. Bloedverlies tussen menstruaties kan op een menstruatie lijken, en het als menstruatie tellen zou je schattingen verschuiven.",
+      "body_other": "Het bloedverlies begon {date}, {days} dagen na je laatste menstruatie. Je cycli zijn meestal veel langer. Bloedverlies tussen menstruaties kan op een menstruatie lijken, en het als menstruatie tellen zou je schattingen verschuiven.",
+      "yes": "Ja, het was een menstruatie",
+      "no": "Nee, het was bloedverlies tussen menstruaties"
+    },
+    "empty": {
+      "title": "Voer je menstruatie in om te beginnen",
+      "body": "Sanguine heeft één menstruatiedatum nodig om te beginnen; na twee of drie cycli worden schattingen bruikbaar."
+    },
+    "pregnancy": {
+      "week": "Week {week}, dag {day}",
+      "due": "Uitgerekende datum waarschijnlijk {range}",
+      "fromDue": "Geteld vanaf de uitgerekende datum die je invoerde.",
+      "fromPeriod": "Geteld vanaf het begin van je laatste menstruatie. Je kunt een uitgerekende datum invoeren bij Instellingen, Levensfase.",
+      "none": "Voer een uitgerekende datum in bij Instellingen, Levensfase, om het aantal weken te zien."
+    },
+    "symptomNote": {
+      "line_one": "In {hits} van je laatste {cycles} cyclus voerde je rond deze dag {name} in.",
+      "line_other": "In {hits} van je laatste {cycles} cycli voerde je rond deze dag {name} in.",
+      "caption": "Uit je eigen invoer. Het verandert geen enkele schatting."
+    },
+    "periodEndsLikely": "Menstruatie eindigt waarschijnlijk",
+    "nextPeriodLikely": "Volgende menstruatie waarschijnlijk",
+    "logsToday": "Vandaag ingevoerd",
+    "closeSheet": "Notities over eten en bewegen sluiten",
+    "periodInProgress": "Dag {day} van je menstruatie",
+    "periodLogged": "Ingevoerd: {flow} bloedverlies",
+    "periodLikely": "Menstruatie waarschijnlijk over {lo}–{hi} dagen",
+    "periodExpectedBy": "Menstruatie verwacht uiterlijk {date}",
+    "periodLater": "Later dan gebruikelijk. Je hoeft nog niets te doen.",
+    "mostLikely": "Waarschijnlijkst {date}",
+    "ovulationUncertainShort": "Ovulatieschatting onzeker",
+    "ovulationTitle": "Ovulatie: {confidence}",
+    "mostLikelyRange": "{range} · waarschijnlijkst {date}",
+    "suspended": "Schattingen zijn gepauzeerd zolang “{state}” is ingesteld.",
+    "quick": {
+      "log": "Vandaag invoeren"
+    },
+    "dial": {
+      "kicker": "CYCLUSDAG",
+      "noDataKicker": "NOG GEEN GEGEVENS",
+      "noDataSub": "Voer een menstruatie in om te beginnen",
+      "pillFertile": "Vruchtbaar venster · schatting",
+      "likelyEnds": "Eindigt waarschijnlijk {range}",
+      "ovulationLikely": "Ovulatie waarschijnlijk {range}",
+      "nextPeriod": "Volgende menstruatie {range}",
+      "day": "Cyclusdag {day}.",
+      "periodLogged": "Menstruatie ingevoerd op dag {from} tot {to}.",
+      "periodLoggedOne": "Menstruatie ingevoerd op dag {day}.",
+      "periodEnding": "Eindigt waarschijnlijk op dag {from} tot {to}.",
+      "periodEndingOne": "Eindigt waarschijnlijk op dag {day}.",
+      "fertile": "Schatting vruchtbaar venster, dag {from} tot {to}.",
+      "ovulation": "Ovulatieschatting rond dag {day}.",
+      "next": "Volgende menstruatie waarschijnlijk dag {from} tot {to}.",
+      "nextOne": "Volgende menstruatie waarschijnlijk dag {day}.",
+      "legend": {
+        "period": "Menstruatie",
+        "estimate": "Schatting",
+        "fertile": "Vruchtbaar venster",
+        "ovulation": "Ovulatie"
+      }
+    },
+    "legend": "donkerder = waarschijnlijker in het vruchtbaar venster",
+    "ring": {
+      "dayLabel": "Dag {day} van je cyclus",
+      "noData": "Nog geen cyclusgegevens"
+    },
+    "estimateBasis": {
+      "calendar": "Op basis van je cycluslengtes.",
+      "bbt": "Op basis van je temperatuur.",
+      "lh": "Op basis van je ovulatietest.",
+      "mucus": "Op basis van je baarmoederhalsslijm.",
+      "combined": "Op basis van meerdere signalen die je invoerde."
+    },
+    "legendFertile": "donkerder = waarschijnlijker in het vruchtbaar venster",
+    "expandEstimate": "Details tonen",
+    "collapseEstimate": "Details verbergen",
+    "periodLateRange": "Verwacht {range}"
+  },
+  "log": {
+    "energy": "Energie",
+    "energyLevels": {
+      "1": "Heel laag",
+      "2": "Laag",
+      "3": "Oké",
+      "4": "Goed",
+      "5": "Hoog"
+    },
+    "energyNotLogged": "Niet ingevoerd",
+    "energyHint": "Tik op een stap om in te voeren",
+    "energyClear": "Wissen",
+    "energyClearLabel": "Energie wissen",
+    "loggedOnDay": "Ingevoerd op deze dag",
+    "removed": "Verwijderd: {label}",
+    "title": "Invoeren",
+    "flow": "Hevigheid",
+    "bleeding": "Bloedverlies",
+    "symptoms": "Symptomen",
+    "more": "Meer",
+    "flowLevels": {
+      "spotting": "Spotting",
+      "light": "Licht",
+      "medium": "Gemiddeld",
+      "heavy": "Hevig"
+    },
+    "newPeriod": "Hiermee begint een nieuwe menstruatie op {date}",
+    "withdrawalBleed": "Onttrekkingsbloeding",
+    "otherBleed": "Anders",
+    "afterPregnancyBleed": "Bloedverlies na zwangerschap",
+    "periodBleed": "Mijn menstruatie",
+    "strength": {
+      "1": "Licht",
+      "2": "Matig",
+      "3": "Sterk"
+    },
+    "temperature": "Temperatuur",
+    "ovulationTest": "Ovulatietest",
+    "mucus": "Baarmoederhalsslijm",
+    "cervix": "Baarmoederhalspositie",
+    "sex": "Seks",
+    "sexCondom": "Condoom gebruikt",
+    "note": "Notitie",
+    "notePlaceholder": "Voeg een privénotitie toe",
+    "temperatureSource": {
+      "oral": "Mond",
+      "wrist": "Pols",
+      "finger": "Vinger",
+      "vaginal": "Vaginaal",
+      "other": "Anders"
+    },
+    "disturbed": "Verstoord (ziekte, alcohol, weinig slaap)",
+    "lh": {
+      "negative": "Negatief",
+      "positive": "Positief",
+      "high": "Hoog",
+      "peak": "Piek",
+      "indeterminate": "Onduidelijk"
+    },
+    "mucusLevels": {
+      "dry": "Droog",
+      "sticky": "Kleverig",
+      "creamy": "Romig",
+      "watery": "Waterig",
+      "eggwhite": "Als rauw eiwit"
+    },
+    "previousDay": "Vorige dag",
+    "nextDay": "Volgende dag",
+    "saved": "Bewaard",
+    "cervixValues": {
+      "position": {
+        "low": "Laag",
+        "mid": "Midden",
+        "high": "Hoog"
+      },
+      "firmness": {
+        "firm": "Hard",
+        "medium": "Gemiddeld",
+        "soft": "Zacht"
+      },
+      "opening": {
+        "closed": "Gesloten",
+        "partial": "Half open",
+        "open": "Open"
+      }
+    },
+    "add": "Toevoegen",
+    "change": "Wijzigen",
+    "timeLabel": "Tijd (24 uur)",
+    "tempInvalid": "Vul een temperatuur in tussen 30 en 45 °C.",
+    "timeInvalid": "Vul een tijd in zoals 06:40.",
+    "save": "Bewaren",
+    "tapHint": "Tik op een symptoom voor licht, nog eens voor matig, nog eens voor sterk. Houd ingedrukt om te wissen.",
+    "condomYes": "Condoom gebruikt",
+    "condomNo": "Geen condoom",
+    "conditionNone": "Niets ingevoerd",
+    "tempSummary": "{value} · {time} · {source}",
+    "noteSaved": "Notitie bewaard",
+    "noteLocked": "Notities blijven privé op deze telefoon."
+  },
+  "day": {
+    "title": "{date}",
+    "nothingLogged": "Niets ingevoerd voor deze dag.",
+    "estimates": {
+      "period": "Menstruatie begint waarschijnlijk {range}",
+      "period95": "Menstruatie mogelijk: het bredere bereik is {range}",
+      "ovulationPoint": "Ovulatieschatting {range}, waarschijnlijkst deze dag",
+      "ovulation": "Ovulatieschatting {range}",
+      "ovulationUncertain": "Ovulatieschatting onzeker: kan vallen {range}",
+      "periodEnd": "Menstruatie eindigt waarschijnlijk {range}",
+      "ovulationPastPoint": "Ovulatieschatting {range}, waarschijnlijkst deze dag · {basis}",
+      "ovulationPast": "Ovulatieschatting {range} · {basis}",
+      "ovulationPastUncertain": "Ovulatieschatting onzeker: had kunnen vallen {range} · {basis}",
+      "basis": {
+        "calendar": "berekend uit je cycluslengtes",
+        "lh": "uit je LH-tests",
+        "bbt": "uit je temperatuurmetingen",
+        "mucus": "uit je notities over baarmoederhalsslijm",
+        "combined": "uit je tests en metingen",
+        "wearable": "uit de temperatuurmetingen van je wearable",
+        "cervix": "uit je notities over je baarmoederhals"
+      },
+      "fertile": "Vruchtbaar venster: waarschijnlijkheid {word}",
+      "none": "Geen schatting voor deze dag.",
+      "note": "Schattingen zijn bereiken die uit je eigen invoer zijn berekend, geen beloften.",
+      "title": "Schattingen voor deze dag"
+    },
+    "notAPeriod": "Geen menstruatie",
+    "markSpotting": "Markeren als spotting",
+    "provenance": {
+      "manual": "Hier ingevoerd",
+      "imported": "Geïmporteerd",
+      "sensor": "Van een sensor"
+    },
+    "confirmImported": "Bevestigen",
+    "joinPrompt": "Dit valt binnen een week na de menstruatie die op {date} begon. Is het dezelfde menstruatie?",
+    "samePeriod": "Dezelfde menstruatie",
+    "newPeriod": "Een nieuwe menstruatie",
+    "subline": {
+      "cycleDay": "Dag {day} van je cyclus",
+      "period": "Menstruatie",
+      "estimate": "schatting"
+    },
+    "entry": {
+      "energy": "Energie: {level} ({n} van 5)",
+      "flow": "{level} bloedverlies",
+      "flowKind": {
+        "withdrawal_bleed": " · onttrekkingsbloeding",
+        "intermenstrual": " · tussen menstruaties",
+        "on_contraception": " · ander bloedverlies",
+        "post_pregnancy": " · na zwangerschap"
+      },
+      "symptom": "{name} ({level})",
+      "lh": "Ovulatietest: {result}",
+      "mucus": "Baarmoederhalsslijm: {quality}",
+      "mucusAmount": "Baarmoederhalsslijm: {quality}, {amount}",
+      "mucusAmounts": {
+        "light": "een beetje",
+        "medium": "wat",
+        "heavy": "veel"
+      },
+      "pregTest": "Zwangerschapstest: {result}",
+      "cervix": "Baarmoederhalspositie: {position}, {firmness}, {opening}",
+      "sex": "Seks: {condom}",
+      "note": "Privénotitie",
+      "periodStart": "Begin menstruatie",
+      "periodEnd": "Einde menstruatie",
+      "temp": "Temperatuur {value} {unit}"
+    }
+  }
+}

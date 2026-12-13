@@ -1,0 +1,82 @@
+{
+  "_note": "Forbidden-word equivalents for copy/vi.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "an toàn"
+    },
+    {
+      "name": "protected",
+      "pattern": "(?:được|không được|chưa được|không) bảo vệ"
+    },
+    {
+      "name": "contraception",
+      "pattern": "(?:tránh|ngừa|ngăn ngừa) thai"
+    },
+    {
+      "name": "conception",
+      "pattern": "thụ thai|thụ tinh"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "dễ (?:có|mang|thụ) thai"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "(?:khả năng|cơ hội|xác suất|tỉ lệ|tỷ lệ|nguy cơ) (?:mang|có|bị có) thai"
+    },
+    {
+      "name": "risk",
+      "pattern": "rủi ro|nguy cơ"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "chẩn đoán"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "PCOS|buồng trứng đa nang"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "lạc nội mạc(?: tử cung)?|endometriosis"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "(?:tiền|quanh) mãn kinh"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "bất thường"
+    },
+    {
+      "name": "normal",
+      "pattern": "bình thường"
+    },
+    {
+      "name": "should",
+      "pattern": "(?<!trở )nên|cần phải|(?<!(?:không|chẳng|chưa) )phải"
+    },
+    {
+      "name": "girls",
+      "pattern": "con gái|cô gái|bé gái|thiếu nữ"
+    },
+    {
+      "name": "ladies",
+      "pattern": "quý cô|chị em|phái đẹp|phái yếu"
+    },
+    {
+      "name": "feminine",
+      "pattern": "nữ tính"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "thiên chức|nữ giới"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}

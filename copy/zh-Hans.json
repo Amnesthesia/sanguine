@@ -713,8 +713,7 @@
     "actionAvailable": "{message}，可使用“{label}”"
   },
   "app": {
-    "name": "Sanguine",
-    "discreetName": "备忘"
+    "name": "Sanguine"
   },
   "tabs": {
     "today": "今天",
@@ -950,7 +949,7 @@
     "doneLog": "完成，关闭记录面板",
     "openLog": "打开记录",
     "flowSelected": "已选择经量：{level}",
-    "symptomSelected": "{symptom}，{strength}，{n}/3",
+    "symptomSelected": "{symptom}，{strength}，{n}（共 3 级）",
     "symptomHint": "轻点两下可更改程度。按住可清除。",
     "tab": "“{name}”标签"
   },
@@ -1070,7 +1069,7 @@
       "chartCaption": "最近 12 周。虚线标记每次经期的开始。",
       "chartA11y_other": "精力图表：最近 12 周记录了 {n} 天，平均 {mean}（满分 5）。",
       "byPhaseTitle": "按周期阶段的平均值",
-      "meanLine_other": "{mean}/5 · {n} 天",
+      "meanLine_other": "{mean}（满分 5） · {n} 天",
       "suggestionsTitle": "你的记录显示",
       "lowPhase_other": "你的精力{phaseIn}最低：在你记录的 {n} 天中，平均为 {mean}（满分 5），而整体平均为 {overall}。",
       "lowPhaseTip": "对大多数人来说，运动能提升情绪和精力，平均而言即使一次运动也有帮助。在这些日子里，散步、瑜伽或较轻松的训练都算数。",
@@ -1566,7 +1565,7 @@
       "estimate": "估算"
     },
     "entry": {
-      "energy": "精力：{level}（{n}/5）",
+      "energy": "精力：{level}（{n}（满分 5））",
       "flow": "经量：{level}",
       "flowKind": {
         "withdrawal_bleed": " · 撤退性出血",

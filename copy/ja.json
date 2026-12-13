@@ -713,8 +713,7 @@
     "actionAvailable": "{message}、{label}を利用できます"
   },
   "app": {
-    "name": "Sanguine",
-    "discreetName": "メモ"
+    "name": "Sanguine"
   },
   "tabs": {
     "today": "今日",

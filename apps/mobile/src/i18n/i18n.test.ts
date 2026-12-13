@@ -42,6 +42,7 @@ describe('switching language (D-164)', () => {
     expect(i18n.t('legal.estimateCard', { point: 'p', lo: 'a', hi: 'b' })).toContain('Do not use it to prevent pregnancy.');
     expect(i18n.t('flags.long.body')).toBe(i18n.getFixedT('en-AU')('flags.long.body'));
     expect(i18n.t('app.taglines', { returnObjects: true })).toEqual(i18n.getFixedT('en-AU')('app.taglines', { returnObjects: true }));
+    expect(i18n.t('app.discreetName')).toBe('Notes'); // the launcher label the native build fixes
   });
   it('uses a language’s own plural forms and falls back to English for a missing key', async () => {
     i18n.addResourceBundle('pl', 'translation', { settings: { summary: { symptomsN_one: '{n} objaw', symptomsN_few: '{n} objawy', symptomsN_many: '{n} objawów', symptomsN_other: '{n} objawu' } } });

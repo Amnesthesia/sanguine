@@ -1,0 +1,1642 @@
+{
+  "settings": {
+    "title": "Réglages",
+    "summary": {
+      "healthN_one": "{n} type",
+      "healthN_many": "{n} types",
+      "healthN_other": "{n} types",
+      "lockOn": "Verrouillage activé",
+      "lockOff": "Verrouillage désactivé",
+      "backupOn": "Sauvegarde activée",
+      "backupOff": "Sauvegarde désactivée",
+      "reminderOn": "Rappels activés",
+      "reminderOff": "Rappels désactivés",
+      "symptomsN_one": "{n} symptôme",
+      "symptomsN_many": "{n} symptômes",
+      "symptomsN_other": "{n} symptômes"
+    },
+    "lifeState": {
+      "title": "Situation de vie",
+      "current": "Actuelle",
+      "sinceLabel": "Depuis",
+      "history": "Situations précédentes",
+      "options": {
+        "none": "Aucune (y compris DIU au cuivre)",
+        "hormonal": "Contraception hormonale",
+        "postHormonal": "Arrêt récent de la contraception",
+        "pregnant": "Enceinte",
+        "postpartum": "Accouchement récent",
+        "afterLoss": "Après une perte de grossesse",
+        "perimenopause": "Périménopause",
+        "irregular": "Cycles irréguliers"
+      },
+      "methods": {
+        "combined_pill": "Pilule combinée",
+        "pop": "Pilule progestative",
+        "implant": "Implant",
+        "injection": "Injection",
+        "hormonal_iud": "DIU hormonal",
+        "ring": "Anneau",
+        "patch": "Patch"
+      },
+      "knowDue": "Je connais mon terme prévu",
+      "dueDate": "Terme prévu : {date}",
+      "patternSymptoms": "Les bouffées de chaleur, les sueurs nocturnes et les difficultés à dormir sont ajoutées à votre fiche de saisie.",
+      "breastfeeding": "Allaitement",
+      "pregnancyEnded": "Si la grossesse est terminée, choisissez « Accouchement récent » ou « Après une perte de grossesse ».",
+      "effect": {
+        "paused": "Estimations en pause tant que cette situation est choisie. Vos saisies sont conservées.",
+        "iud": "Les estimations continuent à partir des règles que vous notez, comme pour tout cycle, y compris l’estimation de l’ovulation. Un DIU hormonal peut modifier ou arrêter les saignements : les avis sur le profil du cycle sont donc en pause.",
+        "warmup": "Pour vos trois premiers cycles, les estimations partent de fourchettes générales.",
+        "wider": "Fourchettes plus larges tant que cette situation est choisie."
+      }
+    },
+    "health": {
+      "title": "Synchro Santé",
+      "unavailable": "La synchronisation Santé n’est pas disponible sur ce téléphone.",
+      "intro": "Choisissez ce que vous partagez avec {platform}. Rien n’est activé sans votre demande, et chaque type se choisit séparément.",
+      "shared": "Tout ce qui est écrit dans {platform} relève de ses règles de confidentialité et reste visible par les autres apps que vous avez autorisées.",
+      "readWrite": "Lecture et écriture",
+      "readOnly": "Lecture seule",
+      "types": {
+        "period_flow": {
+          "title": "Flux des règles",
+          "body": "Sanguine importe les règles notées dans {platform} et y écrit celles que vous notez ici, pour que les deux restent à jour."
+        },
+        "intermenstrual": {
+          "title": "Petits saignements entre les règles",
+          "body": "Les saignements entre les règles sont importés et écrits de la même façon."
+        },
+        "bbt": {
+          "title": "Température basale",
+          "body": "Les températures du matin sont importées et écrites en °C."
+        },
+        "skin_temp": {
+          "title": "Température au poignet",
+          "body": "La température nocturne au poignet est lue pour aider à estimer l’ovulation après coup. Elle n’est jamais réécrite.",
+          "bodyTeen": "La température nocturne au poignet est lue pour affiner les estimations de votre cycle. Elle n’est jamais réécrite."
+        },
+        "lh": {
+          "title": "Tests d’ovulation",
+          "body": "Les résultats des tests sont importés et écrits."
+        },
+        "mucus": {
+          "title": "Glaire cervicale",
+          "body": "Les observations sont importées et écrites."
+        },
+        "sex": {
+          "title": "Activité sexuelle",
+          "body": "Importée et écrite avec l’indication d’une protection utilisée ou non. Les entrées sans cette précision ne sont pas importées."
+        }
+      },
+      "since": "Importer depuis",
+      "window": {
+        "30d": "30 jours",
+        "1y": "1 an",
+        "2y": "2 ans",
+        "all": "Tout l’historique"
+      },
+      "otherApps": "Vous venez de Flo ou de Natural Cycles ? Les deux peuvent partager leurs données avec {platform}. Choisissez Tout l’historique et elles seront reprises de là.",
+      "windowNote": "S’applique la prochaine fois que vous activez un type.",
+      "offNote": "Désactiver un type arrête la synchronisation. Les entrées déjà importées restent dans Sanguine.",
+      "syncNow": "Synchroniser",
+      "syncing": "Synchronisation…",
+      "lastSync": "Dernière synchro : {when}",
+      "never": "Pas encore synchronisé",
+      "result": "Ajoutées : {imported}, déjà présentes : {duplicates}, retirées : {retracted}, écrites : {written}.",
+      "failed": "Échec de synchronisation : {n}.",
+      "emptyHint": "Aucune donnée reçue. Si vous en attendiez, vérifiez l’accès de Sanguine dans les réglages de Santé.",
+      "openSettings": "Ouvrir les réglages Santé",
+      "denied": "Sanguine n’a pas pu demander l’accès.",
+      "ask": {
+        "title": "Supprimé dans {platform}",
+        "body": "{platform} a supprimé une entrée que vous aviez notée vous-même ({day}). La supprimer ici aussi ?",
+        "remove": "La supprimer ici",
+        "keep": "La garder"
+      }
+    },
+    "how": {
+      "title": "Comment Sanguine estime",
+      "rowDesc": "Comment les fourchettes sont calculées, ce que veulent dire les niveaux de confiance et ce qui les fait varier.",
+      "rangeTitle": "D’où vient la fourchette des règles",
+      "rangeBody": "Sanguine regarde la durée de vos 36 derniers cycles. Tant que vous en avez noté peu, elle part de moyennes publiées pour votre tranche d’âge (Bull et al. 2019) et se rapproche de votre propre profil à mesure que les cycles s’ajoutent. Dans la plupart des situations de vie, les cycles récents et anciens comptent autant. Un cycle qui ressemble à un oubli de saisie, ou qui tombe dans un changement de vie que vous avez indiqué (grossesse, ou les mois après l’arrêt d’une méthode hormonale, par exemple), est écarté ou compte moins. Le résultat est la fourchette de jours qui a 80 % de probabilité de contenir le début de vos prochaines règles ; le calendrier montre aussi la fourchette plus large à 95 %.",
+      "confidenceTitle": "Ce que veulent dire les niveaux de confiance",
+      "confidence": {
+        "high": {
+          "word": "Solide",
+          "rule": "Au moins six cycles et une fourchette des règles d’environ une semaine au plus."
+        },
+        "medium": {
+          "word": "Estimation raisonnable",
+          "rule": "Au moins deux cycles et une fourchette des règles d’environ 11 jours au plus."
+        },
+        "low": {
+          "word": "Estimation approximative",
+          "rule": "Moins de deux cycles, ou des cycles si variables que la fourchette dépasse environ 11 jours. La fourchette est large à dessein."
+        },
+        "none": {
+          "word": "Aucune estimation",
+          "rule": "Pas encore assez de données, ou un changement de vie que vous avez indiqué met les estimations en pause."
+        }
+      },
+      "narrowTitle": "Ce qui resserre la fourchette",
+      "narrowBody": "Noter chaque début de règles, premier jour compris, compte le plus. La température du matin, les tests d’ovulation, la glaire cervicale et la position du col permettent de dater l’ovulation d’un cycle après coup, ce qui précise l’estimation des prochaines règles et celle de la fenêtre de fertilité.",
+      "narrowBodyTeen": "Noter chaque début de règles, premier jour compris, compte le plus. Plus vous notez de cycles, plus la fourchette se resserre.",
+      "symptomsTitle": "Ce qui ne change pas les estimations",
+      "symptomsBody": "Les symptômes, l’humeur et les notes ne changent jamais une estimation. Ils apparaissent dans Tendances pour que vous voyiez vos propres régularités, mais aucune donnée publiée ne montre qu’ils prédisent le début des règles.",
+      "signals": {
+        "period": "Chaque début de règles",
+        "temperature": "Température du matin",
+        "ovulationTest": "Tests d’ovulation",
+        "mucus": "Glaire cervicale",
+        "position": "Position du col"
+      },
+      "notChange": {
+        "symptoms": "Symptômes",
+        "mood": "Humeur",
+        "notes": "Notes"
+      },
+      "accuracyTitle": "Sa précision pour vous",
+      "accuracyBody": "À la fin d’un cycle, Sanguine vérifie si la fourchette donnée au début de ce cycle, avec seulement ce que vous aviez noté à ce moment-là, contenait la vraie date de début. Quand une mise à jour change le calcul des estimations, les cycles passés sont revérifiés de la même façon. Tendances, Votre précision, en donne le décompte.",
+      "draw": {
+        "blendLabel": "Avec deux cycles notés, l’estimation s’appuie encore sur des moyennes publiées ; elle se rapproche de votre propre profil à mesure que les cycles s’ajoutent, jusqu’à vos 36 derniers.",
+        "blendLeft": "Moyennes publiées",
+        "blendRight": "Votre propre profil",
+        "blendZero": "0 cycle",
+        "blendYou": "vous : 2",
+        "blendMax": "12",
+        "rangeHeading": "Vos prochaines règles, en fourchette",
+        "rangeLabel": "Probabilité de 80 % que les prochaines règles commencent entre le 26 et le 30 novembre ; la fourchette plus large à 95 % va du 24 novembre au 2 décembre.",
+        "rangeFrom95": "24 nov.",
+        "rangeFrom80": "26",
+        "rangeTo80": "30",
+        "rangeTo95": "2 déc.",
+        "range80": "Fourchette à 80 %",
+        "range95": "Fourchette à 95 %",
+        "accuracyLabel": "Schéma : trois cycles passés. Pour chacun, la fourchette donnée au début du cycle et la vraie date de début : deux fois dans la fourchette, une fois juste à côté.",
+        "narrowLabel": "Noter chaque début de règles, puis la température du matin, les tests d’ovulation, la glaire cervicale et la position du col, transforme une large fourchette en fourchette plus étroite.",
+        "narrowLabelTeen": "Noter chaque début de règles transforme une large fourchette en fourchette plus étroite.",
+        "notChangeLabel": "Les symptômes, l’humeur et les notes vont dans Tendances, jamais dans les estimations.",
+        "notChangeInsights": "Tendances",
+        "notChangeEstimates": "Estimations",
+        "sampleNote": "Schéma explicatif, pas vos propres données."
+      }
+    },
+    "calendar": {
+      "title": "Ajouter à l’agenda d’un proche",
+      "rowDesc": "Envoyez la fourchette prévue de vos règles sous forme de fichier d’agenda.",
+      "intro": "Cela crée un fichier d’agenda avec vos règles prévues sous forme de fourchette de jours. Vous l’envoyez avec le menu de partage, par exemple à votre partenaire, qui l’ajoute à son agenda. Rien n’est envoyé si vous ne l’envoyez pas.",
+      "period": "Règles probables : {range}",
+      "fertile": "Estimation de la fenêtre de fertilité : {range}",
+      "none": "Pas encore d’estimation des règles. Notez des règles pour en obtenir une.",
+      "eventTitle": "Titre de l’événement",
+      "eventTitleHelp": "Ce que l’autre agenda affiche. Une seule lettre reste discrète.",
+      "includeFertile": "Inclure l’estimation de la fenêtre de fertilité",
+      "includeFertileDesc": "Ajoutée comme fourchette de jours, jamais comme un seul jour. C’est seulement une estimation.",
+      "fertileTitle": "Titre de l’événement fenêtre de fertilité",
+      "share": "Partager le fichier d’agenda",
+      "resend": "Pour mettre les dates à jour plus tard, envoyez un nouveau fichier. Les agendas qui reconnaissent l’événement le remplacent ; dans les autres, supprimez d’abord l’ancien événement.",
+      "failed": "Le fichier d’agenda n’a pas pu être partagé."
+    },
+    "importClue": {
+      "row": "Importer depuis Clue",
+      "rowDesc": "Un guide pas à pas pour récupérer votre historique Clue.",
+      "title": "Importer depuis Clue",
+      "intro": "Récupérez votre historique Clue dans Sanguine en quatre étapes. Les étapes 1 à 3 se passent dans Clue et vos e-mails ; l’étape 4 se passe ici.",
+      "stepA11y": "Étape {n} :",
+      "crumbsA11y": "Où appuyer : {path}",
+      "crumbsJoin": ", puis",
+      "step1": {
+        "title": "Demandez vos données à Clue",
+        "body": "Dans Clue, ouvrez Plus, puis Paramètres, puis Télécharger mes données.",
+        "crumbs": {
+          "more": "Plus",
+          "settings": "Paramètres",
+          "download": "Télécharger mes données"
+        }
+      },
+      "step2": {
+        "title": "Notez le mot de passe",
+        "body": "Clue affiche un mot de passe. Notez-le ou laissez cet écran ouvert : vous le saisirez à l’étape 4. Si Clue indique que vos données ont déjà été envoyées, le même mot de passe figure encore sur cet écran.",
+        "drawing": "Mot de passe de Clue, pour l’étape 4"
+      },
+      "step3": {
+        "title": "Enregistrez le fichier de l’e-mail de Clue",
+        "body": "Clue vous envoie un lien par e-mail. Ouvrez-le sur ce téléphone dans les 72 heures et enregistrez le fichier dans Fichiers.",
+        "bodyAndroid": "Clue vous envoie un lien par e-mail. Ouvrez-le sur ce téléphone dans les 72 heures et enregistrez le fichier dans Téléchargements.",
+        "crumbs": {
+          "email": "E-mail de Clue",
+          "link": "Ouvrir le lien",
+          "save": "Enregistrer dans Fichiers",
+          "saveAndroid": "Enregistrer dans Téléchargements"
+        },
+        "fileLabel": "Le nom du fichier commence par",
+        "fileName": "ClueDataDownload"
+      },
+      "step4": {
+        "title": "Choisissez le fichier ici",
+        "body": "Sanguine demande le mot de passe, puis montre ce qui a été repris.",
+        "button": "Choisir le fichier Clue",
+        "ownEntries": "Pour les jours déjà notés dans Sanguine, votre propre saisie est conservée."
+      },
+      "unzipped": "Vous l’avez décompressé sur un ordinateur ? Choisissez plutôt measurements.json dans le dossier. Aucun mot de passe n’est demandé.",
+      "privacy": "Le fichier est lu sur ce téléphone. Rien n’est envoyé nulle part, et le mot de passe n’est pas conservé.",
+      "sheet": {
+        "title": "Saisissez le mot de passe de Clue",
+        "body": "Celui que Clue a affiché sur son écran Télécharger mes données. Vous pouvez le coller.",
+        "label": "Mot de passe",
+        "a11yLabel": "Mot de passe de Clue",
+        "placeholder": "Collez ou saisissez le mot de passe",
+        "show": "Afficher le mot de passe",
+        "hide": "Masquer le mot de passe",
+        "wrong": "Ce mot de passe n’ouvre pas ce fichier. Comparez-le avec celui de l’écran Télécharger mes données de Clue ; les majuscules comptent.",
+        "open": "Ouvrir"
+      },
+      "result": {
+        "notImported": "Non importé",
+        "notImportedNote": "Ces éléments restent dans votre fichier Clue."
+      },
+      "cannotOpen": {
+        "title": "Sanguine ne peut pas ouvrir ce zip",
+        "body": "Clue l’a verrouillé avec un type de chiffrement que cette app ne sait pas lire. Sur un ordinateur, décompressez-le avec le mot de passe, transférez le fichier measurements.json sur ce téléphone (par e-mail, par exemple) et choisissez-le ici.",
+        "button": "Choisir measurements.json"
+      }
+    },
+    "privacy": {
+      "title": "Confidentialité et données",
+      "intro": "Vos données sont stockées uniquement sur ce téléphone, dans une base de données chiffrée. Sanguine n’a ni compte ni serveur.",
+      "export": "Exporter mes données",
+      "exportDesc": "Un zip contenant des fichiers JSON et CSV.",
+      "import": "Importer",
+      "importDesc": "Export Clue, Natural Cycles ou drip, export Sanguine, ou CSV de dates de début des règles.",
+      "backup": "Sauvegarde chiffrée",
+      "backupDesc": "Enregistre un fichier chiffré que vous pouvez garder où vous voulez.",
+      "backupOff": "Sauvegarde désactivée",
+      "backedUp": "Sauvegardé : {date}",
+      "appLock": "Verrouillage de l’app",
+      "appLockDesc": "Utilisez Face ID, votre empreinte ou votre code pour ouvrir Sanguine.",
+      "discreetIcon": "Icône d’app discrète",
+      "discreetIconDesc": "Affiche une icône de feuille sur l’écran d’accueil. Les rappels et les widgets indiquent Notes.",
+      "discreetIconDescAndroid": "Affiche l’app sous le nom Notes, avec une icône de feuille, sur l’écran d’accueil. L’app se ferme lors du changement ; rouvrez-la depuis l’écran d’accueil.",
+      "discreetIconUnavailable": "Non disponible sur ce téléphone.",
+      "screenProtection": "Masquer l’app dans les captures et les apps récentes",
+      "screenProtectionDesc": "Activé : les captures d’écran et l’aperçu des apps récentes sont bloqués. L’écran du code de récupération les bloque toujours.",
+      "consentTitle": "Votre consentement",
+      "consentGiven": "Donné : {date}. Pour le retirer, supprimez vos données.",
+      "consentNone": "Aucun consentement n’est enregistré sur ce téléphone.",
+      "deleteAll": "Tout supprimer",
+      "deleteConfirmTitle": "Tout supprimer ?",
+      "deleteConfirmBody": "Cela efface de ce téléphone toutes les saisies, tous les réglages et la clé de sauvegarde. C’est irréversible. Les sauvegardes enregistrées dans iCloud Drive, Google Drive ou Fichiers, et les entrées écrites dans l’app Santé ou Santé Connect, restent en place jusqu’à ce que vous les supprimiez là-bas.",
+      "deleteConfirmAction": "Supprimer toutes mes données",
+      "deleted": "Tout a été supprimé.",
+      "exportDone": "Export prêt.",
+      "exportFailed": "L’export n’a pas pu être créé.",
+      "importDone_one": "{n} élément importé.",
+      "importDone_many": "{n} éléments importés.",
+      "importDone_other": "{n} éléments importés.",
+      "importNotesDropped_one": "{n} note ignorée, car le fichier n’a pas de colonne de notes.",
+      "importNotesDropped_many": "{n} notes ignorées, car le fichier n’a pas de colonne de notes.",
+      "importNotesDropped_other": "{n} notes ignorées, car le fichier n’a pas de colonne de notes.",
+      "importSkipped": "Tout n’a pas pu être importé :",
+      "importMore": "et {n} de plus.",
+      "importFailed": "Ce fichier n’a pas pu être lu.",
+      "importKept_one": "Votre propre saisie a été gardée pour {n} jour où le fichier contenait autre chose.",
+      "importKept_many": "Votre propre saisie a été gardée pour {n} jours où le fichier contenait autre chose.",
+      "importKept_other": "Votre propre saisie a été gardée pour {n} jours où le fichier contenait autre chose.",
+      "importSymptomsOn": "Activés dans Suivi, pour apparaître lors de la saisie : {list}.",
+      "recoveryCode": {
+        "title": "Code de récupération",
+        "body": "Notez-le. Sans lui et sans ce téléphone, votre sauvegarde ne peut pas être ouverte, et c’est voulu.",
+        "saved": "Je l’ai noté",
+        "words": "Vos 24 mots de récupération"
+      },
+      "passphrase": "Phrase secrète de sauvegarde",
+      "passphraseConfirm": "Répétez la phrase secrète",
+      "passphraseMismatch": "Les phrases secrètes ne correspondent pas.",
+      "backupCreate": "Créer une sauvegarde chiffrée",
+      "backupModeCreate": "Sauvegarder",
+      "backupRestore": "Restaurer",
+      "backupWorking": "Chiffrement… {pct} %",
+      "backupReady": "Sauvegarde prête. Choisissez où la garder.",
+      "restoreTitle": "Restaurer",
+      "restorePick": "Choisir le fichier de sauvegarde",
+      "restoreCodeLabel": "Code de récupération (requis sur un nouveau téléphone)",
+      "restoreWrongPassphrase": "Cette phrase secrète ou ce code de récupération n’ouvre pas cette sauvegarde.",
+      "restoreNeedCode": "Ce téléphone n’a pas de clé de récupération. Saisissez votre code de récupération.",
+      "restoreBadCode": "Ce code de récupération n’est pas valide. Vérifiez chaque mot.",
+      "passphraseTooShort": "Utilisez au moins 8 caractères.",
+      "cloud": {
+        "otherPhone": "{service} contient déjà une copie venant d’un autre téléphone, faite avec un autre code de récupération ou une autre phrase secrète. Rien n’a été remplacé. Pour garder les deux téléphones à jour, saisissez le code de récupération et la phrase secrète de cet autre téléphone, puis réactivez cette option.",
+        "linkFailed": "Ce code de récupération et cette phrase secrète n’ouvrent pas la copie dans {service}. Rien n’a été modifié.",
+        "linkCode": "Code de récupération de votre autre téléphone",
+        "linkHelp": "Ce téléphone utilise alors le même code, et les deux téléphones fusionnent leurs entrées via la copie.",
+        "title": "Copie dans le cloud",
+        "switch": "Garder une copie dans {service}",
+        "switchDesc": "Envoie une copie chiffrée après chaque changement, en Wi-Fi, au plus une fois par heure. L’activer garde une clé dérivée de votre phrase secrète dans le stockage chiffré de ce téléphone. Sur plusieurs téléphones, chacun fusionne d’abord les entrées des autres à partir de la copie.",
+        "needPass": "Saisissez d’abord votre phrase secrète de sauvegarde ci-dessus.",
+        "working": "Configuration…",
+        "uploadNow": "Envoyer maintenant",
+        "uploaded": "Envoyé vers {service}.",
+        "waitingWifi": "Enregistré. Le premier envoi aura lieu quand ce téléphone sera en Wi-Fi.",
+        "lastUpload": "Dernier envoi : {when}",
+        "failed": "Impossible de joindre {service}. Sanguine réessaiera.",
+        "unavailable": "{service} n’est pas disponible sur ce téléphone.",
+        "restore": "Restaurer depuis {service}",
+        "none": "Il n’y a pas encore de sauvegarde dans {service}.",
+        "off": "La copie dans le cloud est désactivée. La clé a été retirée de ce téléphone ; le fichier dans {service} reste jusqu’à ce que vous le supprimiez là-bas."
+      },
+      "backupNote": "Gardez la phrase secrète et le code de récupération dans un endroit privé. Sans eux, la sauvegarde ne peut pas être ouverte, et c’est voulu.",
+      "discreetSoon": "Disponible dans une prochaine mise à jour.",
+      "appLockOnly": "Activez d’abord un verrouillage d’écran sur ce téléphone.",
+      "deleteDone": "Tout a été supprimé.",
+      "exportBusy": "Préparation…"
+    },
+    "notifications": {
+      "title": "Notifications et widgets",
+      "reminders": "Rappels",
+      "remindersDesc": "Rappels locaux sur ce téléphone à 9 h. Rien n’est envoyé nulle part.",
+      "late": "Quand les règles tardent plus que prévu",
+      "lateDesc": "Un rappel le matin suivant la fin de la fourchette probable, si vous n’avez pas noté de règles.",
+      "yourReminders": "Vos rappels",
+      "noRules": "Aucun rappel pour l’instant. Ajoutez-en un ci-dessous.",
+      "ruleBefore_one": "{n} jour avant {event}",
+      "ruleBefore_many": "{n} jours avant {event}",
+      "ruleBefore_other": "{n} jours avant {event}",
+      "ruleOnDay": "Le jour où commence la fourchette pour {event}",
+      "event": {
+        "period": "les règles",
+        "ovulation": "l’estimation de l’ovulation",
+        "fertile": "l’estimation de la fenêtre de fertilité",
+        "follicularEarly": "le début de la phase folliculaire",
+        "follicularLate": "la fin de la phase folliculaire",
+        "lutealEarly": "le début de la phase lutéale",
+        "lutealLate": "la fin de la phase lutéale"
+      },
+      "eventLabel": {
+        "period": "Règles",
+        "ovulation": "Ovulation",
+        "fertile": "Fenêtre de fertilité",
+        "follicularEarly": "Folliculaire, début",
+        "follicularLate": "Folliculaire, fin",
+        "lutealEarly": "Lutéale, début",
+        "lutealLate": "Lutéale, fin"
+      },
+      "ownText": "Vos propres mots (facultatif)",
+      "ownTextHelper": "Laissez vide pour envoyer le texte affiché. Vos propres mots s’affichent tels quels, y compris sur l’écran verrouillé, même avec les détails désactivés.",
+      "editText": "Modifier le texte",
+      "saveText": "Enregistrer",
+      "clearText": "Texte par défaut",
+      "ownTextOn": "Vos mots : {text}",
+      "notifyMe": "Me prévenir",
+      "onTheDay": "Le jour même",
+      "daysN_one": "{n} jour",
+      "daysN_many": "{n} jours",
+      "daysN_other": "{n} jours",
+      "beforeThe": "avant le début probable de :",
+      "add": "Ajouter une notification",
+      "remove": "Retirer",
+      "duplicate": "Ce rappel est déjà dans la liste.",
+      "maxRules_one": "Jusqu’à {n} rappel.",
+      "maxRules_many": "Jusqu’à {n} rappels.",
+      "maxRules_other": "Jusqu’à {n} rappels.",
+      "descriptive": "Afficher les détails dans les notifications",
+      "descriptiveDesc": "Les notifications indiqueront « {text} ».",
+      "defaultText": "Sanguine : un rappel",
+      "widgets": "Widgets",
+      "widgetsDesc": "Les widgets sont disponibles sur iPhone pour l’instant.",
+      "quickActions": "Raccourcis de l’écran d’accueil",
+      "quickActionsDesc": "Maintenez l’icône de l’app pour Noter les règles et Noter la température. Les titres s’affichent sous l’icône.",
+      "quickActionsDiscreet": "Désactivé avec l’icône discrète : les titres s’afficheraient sous celle-ci.",
+      "quickPeriod": "Noter les règles",
+      "quickTemperature": "Noter la température",
+      "widgetDetails": "Afficher les détails dans les widgets",
+      "widgetDetailsDesc": "Désactivé : les widgets n’affichent que le jour du cycle.",
+      "next": "Prochain rappel : {date}",
+      "pairLabel": "{setting}. Désactivé : {off}. Activé : {on}.",
+      "none": "Aucun rappel prévu pour l’instant. Les rappels suivent vos estimations dès que vous notez des règles.",
+      "denied": "Les notifications de Sanguine sont désactivées dans les réglages de votre téléphone.",
+      "permissionTitle": "Rappel Sanguine",
+      "androidLater": "Les rappels sur Android arriveront dans une prochaine mise à jour."
+    },
+    "language": {
+      "title": "Langue",
+      "phone": "Langue du téléphone",
+      "phoneDesc": "Suit votre téléphone : {name}",
+      "draft": "Traduction provisoire",
+      "draftNote": "Une traduction provisoire n’a pas encore été vérifiée. Les avis de santé et le texte réglementaire fixe restent en anglais jusqu’à sa vérification."
+    },
+    "appearance": {
+      "title": "Apparence",
+      "theme": "Thème",
+      "themeSystem": "Comme le système",
+      "themeLight": "Clair",
+      "themeDark": "Sombre",
+      "motionNote": "La réduction des animations suit le réglage de votre téléphone.",
+      "cycleDay": "Jour du cycle dans le calendrier",
+      "cycleDayDesc": "Affiche le jour du cycle au-dessus de chaque date.",
+      "cycleDayPreview": "Aperçu : 1, 2 et 3 novembre, avec les jours du cycle 2, 3 et 4 au-dessus des dates"
+    },
+    "tracking": {
+      "title": "Options de suivi",
+      "symptoms": "Symptômes affichés dans la saisie",
+      "temperatureUnit": "Unité de température",
+      "celsius": "°C",
+      "fahrenheit": "°F",
+      "temperatureSource": "Mode de mesure habituel",
+      "sexLogging": "Noter l’activité sexuelle",
+      "sexLoggingDesc": "Facultatif et désactivé par défaut.",
+      "symptomNote": "Montrer ce que vous avez noté vers ce jour",
+      "symptomNoteDesc": "Dans Aujourd’hui, un rappel des symptômes notés vers le même jour lors des cycles passés.",
+      "guidance": "Afficher les notes alimentation et activité",
+      "guidanceDesc": "Dans Aujourd’hui et la vue du jour, des notes sur l’alimentation, l’exercice et les compléments pour chaque partie du cycle, avec les études sur lesquelles elles reposent et leur solidité.",
+      "ovulationEstimate": "Afficher l’estimation de l’ovulation",
+      "ovulationEstimateDesc": "Désactivez pour masquer les estimations de l’ovulation et de la fenêtre de fertilité.",
+      "teenLocked": "Masqué par défaut pour les moins de 18 ans. Vous pouvez l’activer ici.",
+      "uncertainEstimates": "Afficher les estimations incertaines",
+      "uncertainEstimatesDesc": "Affiche les estimations de l’ovulation et de la fertilité même si vos données sont trop irrégulières pour une fourchette solide. Elles sont marquées comme incertaines."
+    },
+    "about": {
+      "title": "À propos",
+      "version": "Version {v}",
+      "builtIn": "Telle qu’installée depuis la boutique",
+      "devBuild": "Version de développement",
+      "updated": "Mise à jour : {d}",
+      "checkHint": "Touchez pour rechercher des mises à jour",
+      "checkAction": "Rechercher des mises à jour",
+      "checking": "Recherche de mises à jour…",
+      "check": {
+        "off": "Les mises à jour sont désactivées dans cette version.",
+        "latest": "Sanguine est à jour.",
+        "failed": "Impossible de rechercher des mises à jour. Réessayez une fois connectée."
+      },
+      "justUpdated": "Sanguine a été mise à jour.",
+      "engine": "Moteur d’estimation {v}",
+      "engineHash": "Empreinte du moteur {h}",
+      "privacyPolicy": "Politique de confidentialité",
+      "consumerHealthPolicy": "Politique relative aux données de santé",
+      "sources": "Sources",
+      "sourcesDesc": "Les études publiées sur lesquelles reposent les estimations.",
+      "licences": "Licences",
+      "wording": "Comment lire les estimations"
+    }
+  },
+  "guidance": {
+    "title": "Votre cycle",
+    "phaseLine": "{phase} · estimation",
+    "phaseExpected": "{phase} · attendue",
+    "foodLabel": "Alimentation",
+    "moveLabel": "Activité",
+    "bodyLabel": "Ce qui change",
+    "sourcesLabel": "Sources",
+    "suppLabel": "Compléments ayant fait l’objet d’études",
+    "suppCaveat": "Les compléments ne sont pas testés comme les médicaments et peuvent interagir avec eux. Un pharmacien ou un médecin peut en vérifier un avec vous avant que vous commenciez, surtout si vous prenez d’autres médicaments.",
+    "moreA11y": "Lire les raisons, les données et les sources de ces notes",
+    "readMore": "En savoir plus",
+    "summary": {
+      "menstrual": {
+        "food": "Des aliments riches en fer avec de la vitamine C, comme un dahl de lentilles avec un filet de citron.",
+        "move": "Toute activité qui vous fait du bien peut améliorer votre humeur et votre énergie. Le repos convient aussi."
+      },
+      "follicular": {
+        "food": "Vitamine C, vitamines B et zinc, comme un muesli avec du kiwi et du yaourt.",
+        "move": "L’exercice améliore l’humeur et l’énergie. Essayez des séances plus intenses si vous vous en sentez capable."
+      },
+      "ovulatory": {
+        "food": "Des aliments riches en fibres, comme des flocons d’avoine trempés la veille avec des baies.",
+        "move": "Entraînez-vous comme d’habitude, et échauffez-vous bien avant sauts et changements de direction rapides."
+      },
+      "luteal": {
+        "food": "Protéines, magnésium et B12, comme des œufs sur du pain grillé ou une poignée d’amandes.",
+        "move": "Continuez à bouger : l’exercice améliore l’humeur. Buvez régulièrement par temps chaud."
+      },
+      "premenstrual": {
+        "food": "Des aliments riches en calcium, comme un yaourt aux fruits ou un sandwich fromage et crudités.",
+        "move": "Une marche, une baignade ou du yoga peuvent relever une humeur ou une énergie basse."
+      },
+      "general": {
+        "food": "Fer et calcium : une salade de lentilles, ou un yaourt aux fruits.",
+        "move": "Une activité régulière améliore l’humeur et l’énergie. Même une courte marche aide."
+      }
+    },
+    "energyLow": "D’après vos saisies, votre énergie était au plus bas dans cette partie du cycle. Bouger améliore l’énergie chez la plupart des gens, même une courte marche.",
+    "caveat": "La recherche sur l’alimentation et l’entraînement selon la phase du cycle est récente, et votre ressenti est un meilleur guide que le calendrier. Ceci est une information générale, pas un avis médical.",
+    "phase": {
+      "menstrual": "Règles",
+      "follicular": "Phase folliculaire",
+      "ovulatory": "Autour de l’ovulation",
+      "luteal": "Phase lutéale",
+      "premenstrual": "Jours avant les règles",
+      "general": "N’importe quel jour du cycle"
+    },
+    "phaseIn": {
+      "menstrual": "pendant vos règles",
+      "follicular": "en phase folliculaire",
+      "ovulatory": "autour de l’ovulation",
+      "luteal": "en phase lutéale",
+      "premenstrual": "dans les jours avant vos règles",
+      "general": "les jours que Sanguine n’a pas pu situer"
+    },
+    "evidence": {
+      "strong": "Données solides",
+      "some": "Quelques données",
+      "early": "Premières données",
+      "general": "Conseil général, pas propre à cette phase"
+    },
+    "evidenceKey": {
+      "title": "Comment lire les barres de niveau de preuve",
+      "strong": {
+        "word": "Solides",
+        "def": "de grandes revues ou des recommandations nationales concordent."
+      },
+      "some": {
+        "word": "Quelques",
+        "def": "plusieurs petits essais vont dans le même sens, les résultats varient."
+      },
+      "early": {
+        "word": "Premières",
+        "def": "une seule étude, des travaux en laboratoire, ou un lien plausible non testé chez l’humain."
+      },
+      "general": {
+        "word": "Général",
+        "def": "un bon conseil n’importe quel jour, pas propre à cette phase."
+      },
+      "note": "Les estimations utilisent les mêmes barres pour la confiance : le degré de certitude de l’app sur une date, d’après vos propres données."
+    },
+    "curve": {
+      "label": "Illustration d’un cycle typique : l’œstrogène augmente pendant la première moitié et de nouveau un peu après le milieu ; la progestérone augmente pendant la seconde moitié ; les deux baissent avant les règles suivantes.",
+      "labelHere": "Vous êtes dans cette partie du cycle : {phase}.",
+      "labelExpected": "Attendu : {phase}.",
+      "caption": "Un cycle typique, dessiné pour expliquer. Ce ne sont pas vos propres taux d’hormones.",
+      "period": "règles",
+      "estrogen": "Œstrogène",
+      "progesterone": "Progestérone",
+      "here": "vous êtes ici",
+      "hereExpected": "attendu ici",
+      "day1": "Jour 1",
+      "day28": "Jour 28",
+      "dayN": "Jour {n}",
+      "captionOwn": "Dessiné pour expliquer, sur les dates de votre cycle. Un profil typique, pas vos propres taux d’hormones."
+    },
+    "foodName": {
+      "iron": "Fer, avec de la vitamine C",
+      "omega3": "Oméga-3 alimentaires",
+      "vitaminC": "Vitamine C",
+      "bVitamins": "Vitamines B",
+      "zinc": "Zinc",
+      "fibre": "Fibres",
+      "vitaminDB6": "Vitamines D et B6",
+      "protein": "Protéines",
+      "magnesium": "Magnésium",
+      "b12": "Vitamine B12",
+      "calcium": "Calcium",
+      "carbs": "Glucides"
+    },
+    "menstrual": {
+      "body": "L’œstrogène et la progestérone sont à leur plus bas, et les saignements font perdre du fer au corps. Dans une étude qui a suivi 397 substances dans le sang et l’urine de 34 femmes au fil du cycle, les acides aminés et la vitamine D étaient plus élevés pendant les règles que pendant la seconde moitié du cycle.",
+      "move": {
+        "tip": "Toute activité qui vous fait du bien, comme une marche, une baignade, du yoga ou votre entraînement habituel, peut améliorer votre humeur et votre énergie. Le repos convient aussi.",
+        "why": "Des revues de plus de 1 000 essais montrent que l’exercice améliore l’humeur et l’énergie, et qu’une seule séance améliore l’humeur en moyenne. Dans des essais plus petits, l’exercice régulier a aussi atténué les douleurs de règles."
+      },
+      "sources": "NHMRC Nutrient Reference Values : fer. Singh et al. 2023, British Journal of Sports Medicine. Weinstein et al. 2024, Psychosomatic Medicine. Armour et al. 2019, revue Cochrane sur l’exercice et les douleurs de règles. Daily et al. 2015, Pain Medicine (gingembre). Revues de 2024 sur le gingembre et sur les oméga-3 contre les douleurs de règles. Hsu et al. 2024, Nutrients (zinc). Draper et al. 2018, Scientific Reports."
+    },
+    "follicular": {
+      "body": "Après les règles, l’œstrogène augmente à mesure qu’un follicule se développe dans l’ovaire. Dans la même étude, les acides aminés et les graisses du sang étaient plus élevés pendant cette phase que pendant la seconde moitié du cycle.",
+      "move": {
+        "tip": "L’exercice améliore l’humeur et l’énergie. Si vous vous sentez en forme, c’est peut-être un bon moment pour essayer des séances plus intenses.",
+        "why": "Des revues de plus de 1 000 essais montrent que l’exercice améliore l’humeur et l’énergie. La performance elle-même varie peu d’une phase à l’autre : laissez votre ressenti décider de l’intensité."
+      },
+      "sources": "NHMRC Nutrient Reference Values (fer, zinc). Chocano-Bedoya et al. 2011, American Journal of Clinical Nutrition (vitamines B). Hsu et al. 2024, Nutrients (zinc). Singh et al. 2023, British Journal of Sports Medicine. Wender et al. 2022, Frontiers in Psychology. McNulty et al. 2020, Sports Medicine. Draper et al. 2018, Scientific Reports."
+    },
+    "ovulatory": {
+      "body": "L’œstrogène atteint son pic et une poussée d’hormone lutéinisante déclenche l’ovulation. Dans la même étude, la vitamine D et un marqueur de la vitamine B6 étaient plus bas autour de l’ovulation que pendant les règles.",
+      "move": {
+        "tip": "Entraînez-vous comme d’habitude, et échauffez-vous bien avant les sports avec sauts, réceptions et changements de direction rapides.",
+        "why": "Dans certaines études, les ligaments du genou se relâchent légèrement à cette période, mais les revues ne trouvent aucune phase avec nettement plus de blessures au genou. Les programmes d’échauffement réduisent de moitié les blessures des ligaments du genou à tout moment du cycle."
+      },
+      "sources": "Draper et al. 2018, Scientific Reports. Gaskins et al. 2009, American Journal of Clinical Nutrition (fibres). Revue systématique sur la phase du cycle et les mesures de blessure au genou, 2022. Webster et Hewett 2018, Journal of Orthopaedic Research."
+    },
+    "luteal": {
+      "body": "La progestérone augmente et la température du corps monte de quelques dixièmes de degré. Dans la même étude, 39 acides aminés et 18 graisses du sang étaient plus bas pendant cette phase, tout comme la sérotonine, un messager lié à l’humeur. Selon les auteurs, le corps utiliserait ces acides aminés et ces graisses pour construire des tissus, dont la muqueuse de l’utérus.",
+      "move": {
+        "tip": "Continuez à bouger : l’exercice améliore l’humeur et l’énergie. Par temps chaud, buvez régulièrement et laissez-vous plus de temps pour récupérer de la chaleur.",
+        "why": "Des revues de plus de 1 000 essais montrent que l’exercice améliore l’humeur, et qu’une seule séance l’améliore en moyenne. La progestérone élève d’environ un demi-degré la température centrale et la température à laquelle la transpiration commence."
+      },
+      "sources": "Draper et al. 2018, Scientific Reports. Kriengsinyos et al. 2004, American Journal of Physiology. NHMRC Nutrient Reference Values (magnésium, B12). Tucker et al. 2024, Nutrition Reviews. Benton et al. 2020, PLoS ONE. Singh et al. 2023, British Journal of Sports Medicine. Weinstein et al. 2024, Psychosomatic Medicine. Revue du Gatorade Sports Science Institute sur l’hydratation des femmes actives."
+    },
+    "premenstrual": {
+      "body": "La progestérone et l’œstrogène baissent dans les jours qui précèdent les règles. Beaucoup de femmes remarquent alors une humeur plus basse, des ballonnements, des fringales ou un sommeil plus léger.",
+      "move": {
+        "tip": "Quand votre humeur ou votre énergie est basse, une marche, du vélo, une baignade, du yoga ou un cours de danse peuvent la relever. Un moment régulier de détente avant le coucher peut aider à dormir.",
+        "why": "Des revues de plus de 1 000 essais montrent que l’exercice améliore l’humeur, avec de bons résultats pour la marche, le yoga et le renforcement musculaire. Dans une revue de 15 essais, les femmes qui faisaient de l’exercice signalaient aussi moins de symptômes prémenstruels."
+      },
+      "sources": "Singh et al. 2023, British Journal of Sports Medicine. Noetel et al. 2024, BMJ. Pearce et al. 2020, BJGP Open. Bertone-Johnson et al. 2005, Archives of Internal Medicine (calcium alimentaire). Thys-Jacobs et al. 1998, American Journal of Obstetrics and Gynecology. Wyatt et al. 1999, BMJ (vitamine B6). Alerte de la TGA sur la vitamine B6, 2023. Baker et Driver 2007, Sleep Medicine."
+    },
+    "general": {
+      "body": "Sanguine ne peut pas situer ce jour dans une phase avec assez de confiance, par exemple quand les cycles varient beaucoup ou que les règles sont plus tardives que prévu. Ces notes valent pour n’importe quel jour du cycle.",
+      "anyDay": "Ces notes valent pour n’importe quel jour du cycle.",
+      "reason": {
+        "late": "Vos règles sont plus tardives que la fourchette prévue par Sanguine (limite : {date}), qui ne peut donc pas situer ce jour dans une phase.",
+        "wide": "Sur vos {n} derniers cycles, la durée a varié de {min} à {max} jours : le milieu de votre cycle ne peut être resserré qu’à {width} jours. Ce jour tombe dans cet intervalle, il n’est donc pas situé dans une phase.",
+        "wideNoRange": "Pour l’instant, le milieu de votre cycle ne peut être resserré qu’à {width} jours. Ce jour tombe dans cet intervalle, il n’est donc pas situé dans une phase.",
+        "paused": "Tant que « {state} » est choisi, Sanguine n’estime pas le milieu du cycle et ne peut donc pas situer ce jour dans une phase.",
+        "pausedUnnamed": "Une situation de vie choisie dans Réglages met en pause l’estimation du milieu de votre cycle : Sanguine ne peut donc pas situer ce jour dans une phase.",
+        "setAside": "Ce cycle a été écarté des estimations ({quality}) : ses jours ne sont donc pas situés dans une phase."
+      },
+      "move": {
+        "tip": "Une activité régulière la plupart des jours, avec du renforcement musculaire au moins deux fois par semaine. Les jours de fatigue, même une courte marche aide.",
+        "why": "Ce sont les recommandations australiennes d’activité physique. Des revues de plus de 1 000 essais montrent que l’exercice améliore l’humeur et l’énergie."
+      },
+      "sources": "Australian Dietary Guidelines 2013. NHMRC Nutrient Reference Values. Australia’s Physical Activity and Sedentary Behaviour Guidelines. Singh et al. 2023, British Journal of Sports Medicine. Wender et al. 2022, Frontiers in Psychology."
+    },
+    "food": {
+      "iron": {
+        "tip": "Des aliments riches en fer, comme la viande rouge, le poulet, le poisson, les lentilles, le tofu ou les légumes verts à feuilles, avec de la vitamine C (agrumes, poivron ou tomate) dans le même repas. Par exemple : un sauté de bœuf au brocoli, un dahl de lentilles avec un filet de citron, ou un curry d’épinards et de pois chiches aux tomates.",
+        "why": "Les saignements mensuels expliquent pourquoi les femmes de 19 à 50 ans ont besoin de 18 mg de fer par jour, contre 8 mg pour les hommes. La vitamine C dans le même repas aide le corps à absorber le fer des aliments végétaux."
+      },
+      "omega3": {
+        "tip": "Des graisses oméga-3 issues de poissons gras comme le saumon, les sardines ou le maquereau, ou des noix, du chia et des graines de lin. Par exemple : des sardines sur du pain complet grillé, ou du saumon avec des légumes verts et du riz.",
+        "why": "Les oméga-3 sont les graisses testées dans les essais sur les douleurs de règles, sous forme de complément (voir plus bas). On ne sait pas si en manger dans l’alimentation atténue la douleur ; du poisson deux fois par semaine correspond aux conseils généraux pour la santé du cœur."
+      },
+      "vitaminC": {
+        "tip": "De la vitamine C issue du kiwi, de l’orange, des fraises, du poivron ou du brocoli, avec des repas riches en fer. Par exemple : un muesli avec du kiwi et du yaourt, ou un sauté de poulet au poivron.",
+        "why": "La vitamine C aide le corps à absorber le fer des aliments végétaux, ce qui aide à reconstituer ce que les règles ont utilisé. Aucune étude ne montre un besoin particulier pendant cette phase."
+      },
+      "bVitamins": {
+        "tip": "Des aliments riches en vitamines B, surtout en riboflavine et en thiamine, comme le lait, le yaourt, les œufs, les céréales complètes, les légumineuses, les champignons et les légumes verts à feuilles. Par exemple : un porridge au lait, ou des œufs et des champignons sur du pain complet grillé.",
+        "why": "Dans une étude de 10 ans sur plus de 3 000 infirmières, celles qui tiraient le plus de riboflavine (B2) et de thiamine (B1) de leur alimentation étaient 25 à 35 % moins susceptibles de développer des symptômes prémenstruels. Les vitamines B en comprimés ne montraient pas ce lien, l’étude était seulement observationnelle, et personne n’a testé si le moment du cycle compte."
+      },
+      "zinc": {
+        "tip": "Du zinc issu du bœuf, du poulet, des huîtres, des graines de courge, des pois chiches ou des noix de cajou. Par exemple : une salade de poulet et de pois chiches parsemée de graines de courge, ou un bol burrito au bœuf.",
+        "why": "Le zinc aide les cellules à se développer et à se réparer, et les femmes en ont besoin de 8 mg par jour. Dans 6 petits essais, les compléments de zinc ont atténué les douleurs de règles. Personne n’a testé si manger plus de zinc à ce moment du cycle aide."
+      },
+      "fibre": {
+        "tip": "Des aliments riches en fibres comme l’avoine, les légumineuses, les légumes, les céréales complètes et les fruits avec la peau. Par exemple : des flocons d’avoine trempés la veille avec des baies, ou une soupe de haricots et de légumes.",
+        "why": "Les fibres aident le corps à éliminer l’œstrogène par l’intestin, d’où l’idée d’en manger plus autour du pic d’œstrogène. Mais dans une étude sur 250 femmes, celles qui mangeaient le plus de fibres avaient des taux d’hormones plus bas et plus de cycles sans ovulation : plus n’est donc pas toujours mieux. Les bienfaits quotidiens des fibres pour l’intestin sont bien établis."
+      },
+      "vitaminDB6": {
+        "tip": "Des aliments contenant de la vitamine D et de la vitamine B6, comme les poissons gras, les œufs, les pois chiches, les pommes de terre et les bananes. Par exemple : du saumon et des pommes de terre au four, ou un curry de pois chiches suivi d’une banane.",
+        "why": "Une petite étude a trouvé des marqueurs de vitamine D et de vitamine B6 plus bas autour de l’ovulation. Personne n’a encore testé si en manger plus à ce moment aide."
+      },
+      "protein": {
+        "tip": "Une source de protéines à chaque repas, comme les œufs, le yaourt grec, le poisson, la viande, le tofu ou les légumineuses. Par exemple : des œufs sur du pain grillé, un yaourt grec aux noix, ou une salade de lentilles à la feta. Avoir plus faim pendant cette phase est courant.",
+        "why": "Les acides aminés, éléments de base des protéines, étaient plus bas pendant cette phase, et une petite étude a trouvé un besoin accru pour l’un d’eux. En moyenne, les femmes mangent un peu plus à ce moment, en lien avec une légère hausse de l’énergie que le corps dépense au repos."
+      },
+      "magnesium": {
+        "tip": "Du magnésium issu des légumes verts à feuilles, des noix, des graines, des légumineuses, des céréales complètes et du chocolat noir. Par exemple : une poignée d’amandes, du riz complet aux haricots noirs, ou une salade d’épinards aux graines de courge.",
+        "why": "Les femmes ont besoin de 310 à 320 mg par jour. De petits essais de compléments de magnésium ont rapporté moins de symptômes prémenstruels, mais les études sur le magnésium alimentaire sont contrastées."
+      },
+      "b12": {
+        "tip": "De la vitamine B12 issue de la viande, du poisson, des œufs et des produits laitiers, ou de boissons végétales enrichies et de levure nutritionnelle si votre alimentation est végétale. Par exemple : un sandwich au thon, ou un smoothie au lait de soja enrichi.",
+        "why": "La B12 est nécessaire pour fabriquer les globules rouges, et en manquer provoque de la fatigue. Aucune étude ne lie les besoins en B12 à cette phase ; elle figure ici parce qu’il est facile d’en manquer sans aliments d’origine animale."
+      },
+      "calcium": {
+        "tip": "Des aliments riches en calcium comme le lait, le yaourt, le fromage, les boissons au soja enrichies en calcium, le tofu préparé au calcium ou le saumon en conserve avec ses arêtes. Par exemple : un yaourt aux fruits, un sandwich fromage et crudités, ou un sauté de tofu.",
+        "why": "Dans une étude de 10 ans sur plus de 3 000 infirmières, celles qui tiraient le plus de calcium de leur alimentation étaient environ 40 % moins susceptibles de développer des symptômes prémenstruels, et dans un essai sur 466 femmes, le calcium les a plus atténués qu’un placebo. Le calcium contribue aussi à la santé des os à tout âge."
+      },
+      "carbs": {
+        "tip": "Des repas réguliers avec des glucides à digestion lente, comme l’avoine, le riz complet, le pain complet, la patate douce ou les légumineuses. Par exemple : un bol de patate douce et de haricots noirs, ou du pain complet grillé au beurre de cacahuète.",
+        "why": "Les envies de glucides sont courantes avant les règles. Des repas complets réguliers sont souvent suggérés pour une énergie et une humeur plus stables, mais peu d’essais l’ont testé."
+      }
+    },
+    "supp": {
+      "zinc": {
+        "tip": "Zinc : dans 6 petits essais portant sur 739 femmes, les compléments de zinc ont atténué les douleurs de règles.",
+        "why": "Une revue de 2024 a regroupé les essais. Les doses variaient beaucoup ; un essai donnait 40 mg de sulfate de zinc par jour à 103 lycéennes. Plus de 40 mg par jour sur une longue période peut faire baisser le taux de cuivre."
+      },
+      "ginger": {
+        "tip": "Gingembre : dans de petits essais, la poudre de gingembre prise pendant les 3 à 4 premiers jours des règles a atténué les douleurs de règles.",
+        "why": "Une revue de 2024 portant sur 24 études a trouvé moins de douleur qu’avec un placebo et pas de différence nette avec les antidouleurs anti-inflammatoires. Les essais utilisaient 750 à 2 000 mg de poudre de gingembre par jour. Les essais étaient petits et leurs résultats variaient."
+      },
+      "omega3": {
+        "tip": "Oméga-3 (huile de poisson) : pris chaque jour pendant 2 à 3 mois, ils ont atténué les douleurs de règles dans de petits essais.",
+        "why": "Une revue de 2024 portant sur 12 études et 881 femmes a trouvé moins de douleurs de règles avec 300 à 1 800 mg d’oméga-3 par jour. Les revues ne s’accordent pas sur l’ampleur de l’effet."
+      },
+      "calcium": {
+        "tip": "Calcium : dans un grand essai, un complément quotidien de calcium a atténué les symptômes prémenstruels. Les aliments riches en calcium comptent dans la même quantité.",
+        "why": "L’essai donnait 1 200 mg de calcium par jour pendant trois cycles à 466 femmes. Les scores de symptômes ont baissé davantage qu’avec un placebo, même si le groupe placebo s’est aussi amélioré, et un fabricant de produits à base de calcium a contribué à le financer."
+      },
+      "b6": {
+        "tip": "Vitamine B6 : de petits essais sur les symptômes prémenstruels donnent des résultats contrastés. La B6 peut abîmer les nerfs, parfois à moins de 50 mg par jour : arrêtez et consultez un médecin si vous ressentez des picotements, des brûlures ou un engourdissement.",
+        "why": "Une revue de 9 essais a trouvé un certain bénéfice, mais les essais étaient de mauvaise qualité. Depuis 2023, la TGA impose un avertissement sur les nerfs pour les produits de plus de 10 mg par jour. Plusieurs produits peuvent contenir de la B6, aussi appelée pyridoxine : vérifiez chaque étiquette."
+      },
+      "magnesium": {
+        "tip": "Magnésium : quelques petits essais anciens ont rapporté moins de symptômes prémenstruels ; les revues jugent les données limitées.",
+        "why": "Les essais comptaient 28 à 38 femmes chacun, et une autre étude n’a trouvé aucun bénéfice. Les études comparant le magnésium sanguin des femmes avec et sans symptômes prémenstruels ne sont pas concluantes."
+      }
+    }
+  },
+  "chrome": {
+    "actionAvailable": "{message}, {label} disponible"
+  },
+  "app": {
+    "name": "Sanguine"
+  },
+  "tabs": {
+    "today": "Aujourd’hui",
+    "calendar": "Calendrier",
+    "insights": "Tendances",
+    "settings": "Réglages"
+  },
+  "common": {
+    "continue": "Continuer",
+    "skip": "Passer",
+    "done": "Terminé",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "undo": "Annuler",
+    "close": "Fermer",
+    "back": "Retour",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "on": "Activé",
+    "off": "Désactivé",
+    "yes": "Oui",
+    "no": "Non",
+    "learnMore": "En savoir plus",
+    "mute": "Masquer",
+    "optional": "Facultatif",
+    "openSettings": "Ouvrir Réglages",
+    "tryAgain": "Réessayer",
+    "range": "{lo} – {hi}",
+    "dayOfCycle": "jour du cycle"
+  },
+  "confidence": {
+    "high": "solide",
+    "medium": "estimation raisonnable",
+    "low": "estimation approximative"
+  },
+  "calendar": {
+    "title": "Calendrier",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "today": "Aujourd’hui",
+    "goToday": "Aller à aujourd’hui",
+    "moonNote": "Les phases de la lune sont affichées parce que vos cycles récents sont proches d’un mois lunaire (29,5 jours). La lune ne change aucune estimation.",
+    "legend": {
+      "cycleDay": "Jour du cycle",
+      "period": "Règles",
+      "predicted": "Règles, estimation",
+      "predicted95": "Règles, fourchette large",
+      "fertile": "Fenêtre de fertilité, estimation",
+      "ovulation": "Ovulation, estimation",
+      "symptoms": "Symptômes",
+      "other": "Autre saisie",
+      "moon": "Phase de la lune"
+    },
+    "legendRule": "Plein : noté. Tirets, pointillés ou halo : estimation.",
+    "sheet": {
+      "open": "Ouvrir la fiche du jour",
+      "showDetails": "Plus",
+      "showDetailsA11y": "Afficher les détails : calcul, alimentation et activité, sources",
+      "hideDetailsA11y": "Masquer les détails",
+      "closeA11y": "Fermer la fiche du jour",
+      "logRound": "Noter",
+      "openDay": "Ouvrir le jour",
+      "openDayA11y": "Ouvrir la vue complète du jour"
+    },
+    "selectedSummary": "Jour {day} · {items}",
+    "a11y": {
+      "moon": {
+        "new": "nouvelle lune",
+        "first": "premier quartier",
+        "full": "pleine lune",
+        "last": "dernier quartier"
+      },
+      "today": "aujourd’hui",
+      "cycleDay": "jour {day} du cycle",
+      "period": "règles",
+      "predicted": "règles prévues, fourchette à 80 %",
+      "predicted95": "règles prévues, fourchette à 95 %",
+      "fertile": "probabilité {word} d’être dans la fenêtre de fertilité",
+      "ovulation": "estimation de l’ovulation",
+      "logged": "saisie présente",
+      "symptoms": "symptômes notés",
+      "periodEstimate": "jour de règles estimé",
+      "periodEstimateEdge": "jour de règles possible, estimation",
+      "titleHint": "Balayez vers le haut ou le bas pour changer de mois. Touchez deux fois pour aller à aujourd’hui."
+    },
+    "fertileWords": {
+      "low": "faible",
+      "moderate": "modérée",
+      "high": "élevée"
+    },
+    "summaryDay": "Jour {day}",
+    "summaryNothing": "Rien de noté",
+    "edit": "Noter ce jour",
+    "futureNote": "Vous pourrez noter ce jour une fois arrivé.",
+    "weekdays": [
+      "L",
+      "M",
+      "M",
+      "J",
+      "V",
+      "S",
+      "D"
+    ],
+    "ovulationUncertainCaption": "Estimation de l’ovulation incertaine",
+    "legendLogged": "Noté",
+    "list": {
+      "periodDay": "Jour {day} des règles",
+      "period": "Règles",
+      "periodEnds": "Fin probable des règles · estimation d’après votre durée habituelle",
+      "fertile": "Fenêtre de fertilité, estimation",
+      "fertileMost": "plus probable : {range}",
+      "ovulation": "Estimation de l’ovulation, fourchette {range}",
+      "ovulationUncertain": "Estimation de l’ovulation incertaine, fourchette {range}",
+      "nextPeriod": "Prochaines règles probables",
+      "atMost": "au plus : {range}",
+      "confidence": {
+        "high": "solide",
+        "medium": "estimation raisonnable",
+        "low": "estimation approximative"
+      },
+      "rowRange": "{from} – {to}",
+      "empty": "Rien de noté ni d’estimé ce mois-ci."
+    }
+  },
+  "report": {
+    "title": "Résumé des cycles pour un professionnel de santé",
+    "made": "Créé avec Sanguine (moteur d’estimation {version}), date : {date}, d’après les saisies de la personne elle-même.",
+    "age": "Âge : {age}",
+    "lifeState": "Situation de vie indiquée dans l’app : {state}",
+    "noCycles": "Aucun cycle complet n’est encore noté.",
+    "cyclesTitle": "Cycles",
+    "covered_one": "{n} cycle : {from} – {to}",
+    "covered_many": "{n} cycles : {from} – {to}",
+    "covered_other": "{n} cycles : {from} – {to}",
+    "lengths": "Durée des cycles : de {min} à {max} jours, valeur médiane {median}",
+    "chartNote": "Barres : durée du cycle en jours, du plus ancien au plus récent. Tirets : 21 et 35 jours, la fourchette que FIGO 2018 décrit comme typique chez l’adulte.",
+    "colStart": "Début",
+    "colLength": "Durée (jours)",
+    "colBleed": "Jours de saignement",
+    "colHeaviest": "Flux le plus abondant",
+    "colTemps": "Températures notées",
+    "colOvulation": "Estimation de l’ovulation",
+    "colNote": "Note",
+    "ovulationAround": "vers {date} ({basis})",
+    "basis": {
+      "calendar": "d’après la durée des cycles",
+      "bbt": "hausse de température",
+      "wearable": "température d’un objet connecté",
+      "lh": "test LH",
+      "mucus": "glaire cervicale",
+      "cervix": "position du col",
+      "combined": "plusieurs signes"
+    },
+    "symptomsTitle": "Symptômes notés pendant ces cycles",
+    "colSymptom": "Symptôme",
+    "colDays": "Jours",
+    "noSymptoms": "Aucun symptôme noté pendant ces cycles.",
+    "flagsTitle": "Régularités signalées par l’app",
+    "engine": "Moteur d’estimation {version}, build {hash}.",
+    "screenTitle": "Rapport pour un médecin",
+    "rowDesc": "Un résumé PDF de vos cycles à partager avec un professionnel de santé.",
+    "intro": "Crée un PDF à partir de vos saisies sur ce téléphone. Rien n’est envoyé si vous ne l’envoyez pas.",
+    "cyclesN": "Cycles à inclure",
+    "all": "Tous",
+    "includeSymptoms": "Symptômes",
+    "includeTemperatures": "Nombre de températures",
+    "includeFlags": "Régularités signalées par l’app",
+    "includeOvulation": "Estimations de l’ovulation par cycle",
+    "alsoInclude": "Inclure aussi",
+    "alwaysIncluded": "Toujours dans le PDF : le tableau et le graphique des cycles, votre âge, la situation de vie indiquée et la version du moteur d’estimation.",
+    "share": "Créer et partager le PDF",
+    "failed": "Le PDF n’a pas pu être créé."
+  },
+  "share": {
+    "calendar": "Agenda",
+    "report": "Rapport",
+    "export": "Export Sanguine",
+    "backup": "Sauvegarde chiffrée Sanguine"
+  },
+  "widget": {
+    "day": "Jour {n}",
+    "noCycle": "Pas encore de cycle"
+  },
+  "notifications": {
+    "channel": "Rappels",
+    "defaultTitle": "Sanguine",
+    "defaultBody": "Un rappel",
+    "discreetBody": {
+      "phase": "Comment vous sentez-vous aujourd’hui ?"
+    },
+    "periodTitle": "Sanguine",
+    "periodBody": "Règles probables dans {lo} à {hi} jours",
+    "body": {
+      "period": "Règles probables dans {lo} à {hi} jours",
+      "periodNow": "Règles probables à partir d’aujourd’hui, d’ici {hi} jours",
+      "ovulation": "Estimation de l’ovulation : probable dans {lo} à {hi} jours",
+      "ovulationNow": "Estimation de l’ovulation : probable à partir d’aujourd’hui, d’ici {hi} jours",
+      "fertile": "Estimation de la fenêtre de fertilité : probable dans {lo} à {hi} jours",
+      "fertileNow": "Estimation de la fenêtre de fertilité : probable entre aujourd’hui et dans {hi} jours",
+      "late": "Vos règles n’ont pas encore été notées et sont plus tardives que la fourchette probable. Notez-les quand elles commencent.",
+      "follicularEarly": "Votre phase folliculaire a probablement commencé. Comment vous sentez-vous ?",
+      "follicularLate": "Vous êtes probablement dans la seconde partie de votre phase folliculaire. Comment vous sentez-vous ?",
+      "lutealEarly": "Votre phase lutéale a probablement commencé. Comment vous sentez-vous ?",
+      "lutealLate": "Vous êtes probablement dans la seconde partie de votre phase lutéale. Comment vous sentez-vous ?"
+    }
+  },
+  "lock": {
+    "title": "Sanguine est verrouillée",
+    "unlock": "Déverrouiller",
+    "reason": "Déverrouiller Sanguine",
+    "unavailable": "Aucun verrouillage d’écran n’est configuré sur ce téléphone.",
+    "failed": "Déverrouillage impossible. Réessayez.",
+    "explain": "Vous pouvez verrouiller Sanguine avec Face ID, votre empreinte ou le code de votre téléphone dans Réglages, Confidentialité et données.",
+    "off": "Le verrouillage de l’app est désactivé car ce téléphone n’a pas de verrouillage d’écran."
+  },
+  "errors": {
+    "generic": "Un problème est survenu. Rien n’a été perdu.",
+    "saveFailed": "Enregistrement impossible. Réessayez.",
+    "loadFailed": "Impossible de charger vos données.",
+    "openFailedBody": "Vos données n’ont pas été supprimées. Réessayez, ou fermez Sanguine puis rouvrez-la.",
+    "migrationFailed": "Impossible de mettre à jour la base de données locale.",
+    "keyMismatch": {
+      "title": "Vos données sur ce téléphone ne peuvent pas être ouvertes",
+      "body": "Elles sont verrouillées avec une clé que seul le téléphone où elles ont été créées possédait. Cela arrive après la restauration d’un téléphone depuis une sauvegarde. Votre historique peut être récupéré depuis une sauvegarde Sanguine : recommencez, puis restaurez-la dans Réglages avec votre code de récupération.",
+      "action": "Recommencer",
+      "confirmTitle": "Recommencer sans données ?",
+      "confirmBody": "Les données verrouillées sur ce téléphone seront supprimées. Elles ne peuvent pas être ouvertes sans leur clé, donc pas récupérées ici.",
+      "confirm": "Supprimer et recommencer"
+    }
+  },
+  "a11y": {
+    "closeSheet": "Fermer la fiche de saisie",
+    "doneLog": "Terminé, fermer la fiche de saisie",
+    "openLog": "Ouvrir la saisie",
+    "flowSelected": "Flux sélectionné : {level}",
+    "symptomSelected": "{symptom}, {strength}, {n} sur 3",
+    "symptomHint": "Touchez deux fois pour changer l’intensité. Maintenez pour effacer.",
+    "tab": "Onglet {name}"
+  },
+  "date": {
+    "change": "Ouvre le calendrier pour changer la date"
+  },
+  "contentKit": {
+    "estimate": "ESTIMATION",
+    "remove": "Retirer : {label}",
+    "source": "Source {n}"
+  },
+  "symptom": {
+    "cramps": "Crampes",
+    "headache": "Maux de tête",
+    "bloating": "Ballonnements",
+    "breast_tenderness": "Seins sensibles",
+    "mood_low": "Humeur basse",
+    "acne": "Acné",
+    "fatigue": "Fatigue",
+    "midcycle_spotting": "Petits saignements en milieu de cycle",
+    "mid_cycle_pain": "Douleur en milieu de cycle",
+    "back_pain": "Mal de dos",
+    "joint_pain": "Douleurs articulaires",
+    "pelvic_pain": "Douleur pelvienne",
+    "other_pain": "Autre douleur",
+    "nausea": "Nausées",
+    "dizziness": "Vertiges",
+    "irritability": "Irritabilité",
+    "anxiety": "Anxiété",
+    "mood_swings": "Sautes d’humeur",
+    "stressed": "Stressée",
+    "sensitive": "Sensible",
+    "self_critical": "Autocritique",
+    "numb": "Engourdie",
+    "unfocused": "Déconcentrée",
+    "happy": "Heureuse",
+    "calm": "Calme",
+    "confident": "Confiante",
+    "energetic": "Énergique",
+    "excited": "Enthousiaste",
+    "insomnia": "Difficultés à dormir",
+    "appetite_increase": "Appétit accru",
+    "food_cravings": "Fringales",
+    "diarrhoea": "Diarrhée",
+    "constipation": "Constipation",
+    "hot_flushes": "Bouffées de chaleur",
+    "night_sweats": "Sueurs nocturnes",
+    "oily_skin": "Peau grasse",
+    "puffiness": "Gonflement",
+    "smell_sensitivity": "Sensible aux odeurs",
+    "not_in_control": "Perte de contrôle",
+    "insecure": "Manque de confiance",
+    "grateful": "Reconnaissante",
+    "indifferent": "Indifférente",
+    "pms": "SPM",
+    "low_libido": "Libido basse",
+    "high_libido": "Libido élevée",
+    "painful_sex": "Rapports douloureux"
+  },
+  "aboutPage": {
+    "howToRead": "Chaque estimation est une fourchette accompagnée d’un niveau de confiance. Une bande de fenêtre de fertilité plus foncée veut dire une probabilité plus forte d’être dans la fenêtre ; elle ne marque jamais un seul jour. Les estimations changent quand vous notez davantage. Les symptômes ne changent jamais une estimation.",
+    "sourceUse": [
+      "Valeurs de départ de la durée du cycle, durée des phases folliculaire et lutéale, tranches d’âge",
+      "Contrôle de la durée moyenne du cycle",
+      "La fenêtre de fertilité de six jours et ses variations",
+      "Moment des tests d’ovulation, de la hausse de température et de la glaire cervicale",
+      "Température au poignet comparée à la température buccale",
+      "Fourchettes typiques de durée, de régularité du cycle et de saignement",
+      "Seuils des premières années après les premières règles",
+      "Évolution des cycles à partir de la quarantaine",
+      "Comment les oublis de saisie faussent la durée des cycles"
+    ]
+  },
+  "glossary": {
+    "period": {
+      "term": "règles",
+      "def": "Jours de saignement menstruel."
+    },
+    "bleeding": {
+      "term": "saignement",
+      "def": "Toute perte de sang notée, y compris les petits saignements et les saignements en dehors des règles."
+    },
+    "spotting": {
+      "term": "petits saignements",
+      "def": "Saignement très léger, moins abondant que des règles."
+    },
+    "cycle": {
+      "term": "cycle",
+      "def": "Du premier jour des règles à la veille des règles suivantes."
+    },
+    "estimate": {
+      "term": "estimation",
+      "def": "Une évaluation calculée, présentée avec une fourchette, jamais une certitude."
+    },
+    "range": {
+      "term": "fourchette",
+      "def": "L’intervalle de jours dans lequel une estimation a des chances de tomber."
+    },
+    "ovulation": {
+      "term": "ovulation",
+      "def": "Le moment où un ovule est libéré. Sanguine estime ce jour et affiche une fourchette."
+    },
+    "fertile_window": {
+      "term": "fenêtre de fertilité",
+      "def": "Les jours autour de l’ovulation, affichés avec une probabilité. Plus c’est foncé, plus la probabilité d’être dans la fenêtre est forte."
+    },
+    "biomarker": {
+      "term": "biomarqueur",
+      "def": "Un signe mesurable comme la température, un test d’ovulation ou la glaire cervicale."
+    }
+  },
+  "insights": {
+    "energy": {
+      "title": "Énergie",
+      "few": "Jours d’énergie à noter encore pour voir un graphique : {n}.",
+      "none": "Notez votre énergie dans la fiche de saisie pour la voir ici au fil du temps.",
+      "chartCaption": "12 dernières semaines. Les tirets marquent le début de chaque période de règles.",
+      "chartA11y_one": "Graphique d’énergie : {n} jour noté ces 12 dernières semaines, moyenne {mean} sur 5.",
+      "chartA11y_many": "Graphique d’énergie : {n} jours notés ces 12 dernières semaines, moyenne {mean} sur 5.",
+      "chartA11y_other": "Graphique d’énergie : {n} jours notés ces 12 dernières semaines, moyenne {mean} sur 5.",
+      "byPhaseTitle": "Moyenne par partie du cycle",
+      "meanLine_one": "{mean} sur 5 · {n} jour",
+      "meanLine_many": "{mean} sur 5 · {n} jours",
+      "meanLine_other": "{mean} sur 5 · {n} jours",
+      "suggestionsTitle": "Ce que montrent vos saisies",
+      "lowPhase_one": "Votre énergie était au plus bas {phaseIn} : {mean} sur 5 en moyenne, contre {overall} en général, sur {n} jour noté.",
+      "lowPhase_many": "Votre énergie était au plus bas {phaseIn} : {mean} sur 5 en moyenne, contre {overall} en général, sur {n} jours notés.",
+      "lowPhase_other": "Votre énergie était au plus bas {phaseIn} : {mean} sur 5 en moyenne, contre {overall} en général, sur {n} jours notés.",
+      "lowPhaseTip": "L’exercice améliore l’humeur et l’énergie chez la plupart des gens, et même une seule séance aide en moyenne. Ces jours-là, une marche, du yoga ou une séance plus légère comptent aussi.",
+      "highPhase": "Votre énergie était au plus haut {phaseIn} : {mean} sur 5 en moyenne. Si vous aimez les séances intenses, c’est le moment où vous vous en êtes le plus souvent sentie capable.",
+      "lowOverall_one": "Votre énergie était basse la plupart des jours notés ces 4 dernières semaines : {mean} sur 5 en moyenne sur {n} jour. Une fatigue qui dure des semaines a de nombreuses causes possibles. Un médecin peut vous aider à vérifier ce qui se passe.",
+      "lowOverall_many": "Votre énergie était basse la plupart des jours notés ces 4 dernières semaines : {mean} sur 5 en moyenne sur {n} jours. Une fatigue qui dure des semaines a de nombreuses causes possibles. Un médecin peut vous aider à vérifier ce qui se passe.",
+      "lowOverall_other": "Votre énergie était basse la plupart des jours notés ces 4 dernières semaines : {mean} sur 5 en moyenne sur {n} jours. Une fatigue qui dure des semaines a de nombreuses causes possibles. Un médecin peut vous aider à vérifier ce qui se passe.",
+      "caption": "D’après vos propres saisies. L’énergie ne change aucune estimation.",
+      "reading": "Énergie moyenne : {mean} sur 5 (jours notés : {n}).",
+      "axis": "Énergie · 1–5"
+    },
+    "pattern": {
+      "title": "Le profil de votre cycle",
+      "intro": "Décomptes issus de vos propres saisies, comparés à deux repères utilisés dans les descriptions publiées de l’évolution des cycles à partir de la quarantaine (STRAW+10, Harlow et al. 2012). Ils décrivent vos saisies ; ce n’est pas une évaluation.",
+      "spread": "Vos {n} derniers cycles ont duré de {min} à {max} jours.",
+      "changes": "Cycles consécutifs avec un écart de 7 jours ou plus : {n}.",
+      "long": "Cycles de 60 jours ou plus : {n}.",
+      "since_one": "{n} jour depuis le début de vos dernières règles.",
+      "since_many": "{n} jours depuis le début de vos dernières règles.",
+      "since_other": "{n} jours depuis le début de vos dernières règles.",
+      "symptomsTitle": "Jours notés",
+      "symptomLine": "{name} : {w4} sur les 4 dernières semaines, {w12} sur les 12 dernières.",
+      "symptomsNote": "Les symptômes ne changent jamais une estimation.",
+      "none": "Notez les débuts de vos règles pour voir ici le profil de votre cycle."
+    },
+    "title": "Tendances",
+    "segments": {
+      "history": "Historique",
+      "charts": "Graphiques",
+      "accuracy": "Précision",
+      "thisCycle": "Ce cycle"
+    },
+    "thisCycle": {
+      "heading": "Ce cycle : début {start} · jour {day}",
+      "intro": "Ce que veulent dire les estimations de ce cycle, comment elles ont été calculées, et l’alimentation et l’activité pour le moment où vous en êtes.",
+      "empty": "Notez des règles pour voir les estimations de ce cycle et ce qu’elles veulent dire.",
+      "more": "En savoir plus sur ce cycle",
+      "moreA11y": "En savoir plus sur ce cycle : estimations expliquées, alimentation et activité, sources. Ouvre Tendances, Ce cycle"
+    },
+    "empty": "Les tendances apparaissent après deux cycles complets.",
+    "row": "{start} · {length} jours · saignement : {bleed} j",
+    "lengthDays_one": "{n} jour",
+    "lengthDays_many": "{n} jours",
+    "lengthDays_other": "{n} jours",
+    "bleedDays": "Jours de saignement : {n}",
+    "ovulation": {
+      "uncertain": "Estimation de l’ovulation incertaine",
+      "pastUncertain": "Estimation de l’ovulation incertaine, fourchette possible : {range}"
+    },
+    "quality": {
+      "valid": "typique",
+      "suspect_skip": "inhabituellement long",
+      "suspect_short": "très court",
+      "user_excluded": "exclu",
+      "life_state": "période en pause"
+    },
+    "missedLogPrompt": "Y a-t-il eu des règles entre les deux ?",
+    "wasPregnant": "J’étais enceinte",
+    "pregnancyOutcome": "Comment la grossesse s’est-elle terminée ?",
+    "outcome": {
+      "birth": "J’ai accouché",
+      "loss": "Perte de grossesse"
+    },
+    "charts": {
+      "cycleLength": "Durée du cycle",
+      "temperature": "Température",
+      "symptomsByPhase": "Symptômes par phase",
+      "coverline": "Ligne de référence",
+      "band": "Fourchette à 80 %"
+    },
+    "phases": {
+      "menstrual": "Menstruelle",
+      "follicular": "Folliculaire",
+      "ovulatory": "Ovulatoire",
+      "luteal": "Lutéale",
+      "late": "Fin de cycle"
+    },
+    "accuracy": {
+      "summary_one": "Vos fourchettes de règles à 80 % ont contenu la vraie date de début {hits} fois sur {total}.",
+      "summary_many": "Vos fourchettes de règles à 80 % ont contenu la vraie date de début {hits} fois sur {total}.",
+      "summary_other": "Vos fourchettes de règles à 80 % ont contenu la vraie date de début {hits} fois sur {total}.",
+      "averageMiss": "Écart moyen : {days} jours",
+      "explain": "Une fourchette est juste environ 8 fois sur 10. Quelques écarts sont attendus.",
+      "none": "Votre précision apparaît après votre premier cycle terminé avec une estimation.",
+      "rowActual": "Règles arrivées : {date}",
+      "rowIn": "dans la fourchette",
+      "rowOff_one": "{n} jour d’écart",
+      "rowOff_many": "{n} jours d’écart",
+      "rowOff_other": "{n} jours d’écart"
+    },
+    "current": "en cours",
+    "dayN": "jour {day} pour l’instant",
+    "confirmLong": "Non, ce cycle a vraiment duré ainsi",
+    "viewCycle": "Détails du cycle",
+    "needTwo": "Les tendances apparaissent après deux cycles complets.",
+    "excludedByYou": "exclu par vous",
+    "includeLabel": "Inclure dans vos estimations le cycle commencé : {date}",
+    "lengthSummary": {
+      "range": "{min}–{max} jours",
+      "lengths": "{list} jours · écart de {spread} jours.",
+      "scope": "Vos {n} derniers cycles terminés, y compris ceux que vous avez écartés des estimations. Le graphique de durée ne montre que les cycles typiques."
+    },
+    "chart": {
+      "yAxis": "jours",
+      "dayLabel": "Jour {n}",
+      "lengthA11y": "Graphique de durée des cycles : {list} jours.",
+      "tempA11y_one": "Graphique de température, {n} mesure.",
+      "tempA11y_many": "Graphique de température, {n} mesures.",
+      "tempA11y_other": "Graphique de température, {n} mesures.",
+      "tempA11yCoverline_one": "Graphique de température, {n} mesure, ligne de référence {value} {unit}.",
+      "tempA11yCoverline_many": "Graphique de température, {n} mesures, ligne de référence {value} {unit}.",
+      "tempA11yCoverline_other": "Graphique de température, {n} mesures, ligne de référence {value} {unit}.",
+      "readLengthSame": "Vos {n} derniers cycles typiques ont duré {len} jours.",
+      "readLengthRange": "Vos {n} derniers cycles typiques ont duré de {min} à {max} jours.",
+      "readTempAbove": "Les trois dernières mesures sont au-dessus de la ligne de référence.",
+      "readTempBelow": "Les trois dernières mesures sont en dessous de la ligne de référence.",
+      "readPhase": "{name} : noté le plus souvent {phaseIn}.",
+      "readPhaseIn": {
+        "menstrual": "pendant les saignements",
+        "follicular": "en phase folliculaire",
+        "luteal": "en phase lutéale"
+      },
+      "bandCaption": "Zone ombrée : où le prochain cycle tombera probablement (80 %).",
+      "noTemps": "Aucune température notée ce cycle-ci.",
+      "fewTemps": "Le graphique apparaît après six températures du matin dans ce cycle. Restantes : {n}.",
+      "fewLengths": "Le graphique apparaît après trois cycles typiques.",
+      "coverlineNote": "Tirets : ligne de référence calculée d’après vos températures.",
+      "phaseCaption": "Part des jours notés avec ce symptôme, par phase. C’est une régularité dans vos propres saisies ; elle ne change jamais une estimation.",
+      "noSymptoms": "Notez quelques symptômes pour voir comment ils se placent dans votre cycle."
+    },
+    "cycleDetail": {
+      "title": "Cycle",
+      "length": "Durée",
+      "bleed": "Saignement",
+      "started": "Début : {date}",
+      "ended": "Dernier jour de saignement : {date}",
+      "quality": "Statut",
+      "ovulation": "Ovulation",
+      "ovulationNone": "Estimée uniquement d’après la durée des cycles.",
+      "ovulationBasis": "Calculée {basis}.",
+      "luteal_one": "Seconde moitié : {days} jour",
+      "luteal_many": "Seconde moitié : {days} jours",
+      "luteal_other": "Seconde moitié : {days} jours",
+      "exclude": "Écarter des estimations",
+      "include": "Inclure dans les estimations",
+      "excluded": "Ce cycle est écarté de vos estimations.",
+      "conflict": "Les signes que vous avez notés ne concordaient pas : le plus précis a été utilisé.",
+      "timeline": "Chronologie",
+      "timelineBleeding": "{range} · Saignement",
+      "timelineLh": "{date} · Test LH positif",
+      "timelineRise": "{date} · Hausse de température",
+      "timelineReading": "{date} · {value} °{unit}",
+      "timelineNext": "{date} · Prochaines règles",
+      "missing": "Ce cycle ne figure plus dans votre historique."
+    }
+  },
+  "estimates": {
+    "title": "Estimations",
+    "legendLogged": "noté",
+    "legendEstimate": "estimation",
+    "periodEnd": {
+      "title": "Quand ces règles se terminent",
+      "line": "Fin probable : {range} ; le plus probable : {point}.",
+      "lineOne": "Fin la plus probable : {point}."
+    },
+    "nextPeriod": {
+      "title": "Prochaines règles",
+      "line": "Début probable : {range} ; le plus probable : {point}.",
+      "lineOne": "Début le plus probable : {point}.",
+      "legend80": "8 chances sur 10 qu’elles commencent ici",
+      "legend95": "Environ 19 sur 20 sur toute la barre",
+      "a11y": "8 chances sur 10 qu’elles commencent entre {lo80} et {hi80} ; environ 19 sur 20 entre {lo95} et {hi95}",
+      "thisDay": "ce jour",
+      "thisDayA11y": "Ce jour ({day}) est marqué sur la barre."
+    },
+    "ovulation": {
+      "title": "Ovulation et fenêtre de fertilité",
+      "titleWords": "Ovulation",
+      "line": "Ovulation probable : {range} ; le plus probable : {point}.",
+      "linePast": "Ovulation probablement survenue : {range} ; le plus probable : {point}.",
+      "lineOne": "Ovulation la plus probable : {point}.",
+      "linePastOne": "Ovulation probablement survenue : {point}.",
+      "curveLabel": "ovulation",
+      "curve": {
+        "lh": "LH",
+        "fsh": "FSH",
+        "temperature": "Température",
+        "band": "La bande ombrée est la fourchette probable de l’ovulation.",
+        "labelExtras": "La LH (hormone lutéinisante) culmine brièvement vers le milieu ; la FSH (hormone folliculo-stimulante) est au plus haut au début ; la température du corps monte un peu pendant la seconde moitié."
+      },
+      "stripStart": "Ce cycle depuis le jour 1",
+      "stripOvulation": "estimation de l’ovulation : jours {lo} à {hi}, jour {point} le plus probable",
+      "stripFertile": "estimation de la fenêtre de fertilité : du jour {lo} au jour {hi}",
+      "stripNext": "prochaines règles probables : jours {lo} à {hi}"
+    },
+    "how": {
+      "label": "COMMENT C’EST CALCULÉ",
+      "confidence": {
+        "high": "Solide",
+        "medium": "Estimation raisonnable",
+        "low": "Estimation approximative"
+      },
+      "days_one": "{n} jour",
+      "days_many": "{n} jours",
+      "days_other": "{n} jours",
+      "and": "et",
+      "periodEndLengths_one": "Vos dernières règles ont duré {list}.",
+      "periodEndLengths_many": "Vos {count} dernières périodes de règles ont duré {list}.",
+      "periodEndLengths_other": "Vos {count} dernières périodes de règles ont duré {list}.",
+      "periodEndNone": "Il n’y a pas encore de règles précédentes sur lesquelles s’appuyer : une durée typique est donc utilisée et la fourchette est large. Elle se resserre à mesure que vous notez.",
+      "periodEndFew": "Quelques règles, c’est peu pour s’appuyer : la fourchette est donc large. Elle se resserre à mesure que vous notez.",
+      "periodEndPicture": "Des règles durent typiquement jusqu’à 8 jours. Les vôtres : {list}.",
+      "periodEndYours": "les vôtres",
+      "periodEndShaded": "Zone ombrée : des règles allant jusqu’à 8 jours sont dans la fourchette typique utilisée par les gynécologues du monde entier.",
+      "nextPeriodNone": "Vous n’avez pas encore de cycle terminé : ceci repose donc sur une étude de 612 613 cycles, où les cycles duraient en moyenne 29,3 jours, et deux sur trois duraient de 25 à 30 jours.",
+      "nextPeriod": "Vos propres cycles ({count} utilisés) sont combinés avec une étude de 612 613 cycles, où les cycles duraient en moyenne 29,3 jours, et deux sur trois duraient de 25 à 30 jours. Ensemble, ils indiquent pour vous un cycle d’environ {mean} jours.",
+      "nextPeriodFew": "Avec seulement {count} de vos cycles, l’étude pèse encore beaucoup. Après environ six cycles réguliers, votre propre profil prend le relais et la confiance peut atteindre le niveau solide.",
+      "calendarOnly": "Calculé uniquement d’après les dates de vos règles : aucun test d’ovulation ni température ce cycle-ci",
+      "ovulationCalendar": "La phase après l’ovulation dure en moyenne environ 12,4 jours, et Sanguine prévoit une marge de 2,6 jours en plus ou en moins : l’ovulation est donc placée à cette distance avant vos prochaines règles attendues.",
+      "ovulationCalendarWide": "Les cycles varient surtout pendant la phase avant l’ovulation : une estimation fondée sur les seules dates des règles peut donc être décalée de plusieurs jours. Des tests d’ovulation positifs ou une hausse de température la resserreraient.",
+      "ovulationPast": "Ce cycle est terminé : l’estimation utilise donc sa durée connue au lieu d’une prévision.",
+      "fertile": "La fenêtre de fertilité correspond aux 6 jours qui se terminent le jour de l’ovulation.",
+      "fertileWide": "Comme l’ovulation elle-même est incertaine, la bande verte s’élargit, plus foncée les jours les plus probablement dans la fenêtre.",
+      "sources": "Sources",
+      "src1": "Munro et al. 2018, International Journal of Gynecology and Obstetrics (fourchettes de saignement FIGO).",
+      "src2": "Bull et al. 2019, npj Digital Medicine (612 613 cycles, 124 648 utilisatrices).",
+      "src3": "Wilcox et al. 1995, New England Journal of Medicine (221 femmes)."
+    }
+  },
+  "onboarding": {
+    "progress": "Étape {n} sur {total}",
+    "skipStep": "Passer cette question",
+    "s1": {
+      "title": "Suivez et comprenez votre cycle"
+    },
+    "s2": {
+      "title": "Quel âge avez-vous ?",
+      "dateLabel": "Date de naissance",
+      "menarcheLabel": "Année des premières règles (facultatif)",
+      "tooYoung": "Sanguine s’adresse aux personnes de 13 ans et plus.",
+      "ageHelp": "Votre âge fixe les fourchettes de départ des estimations. Votre date de naissance reste sur ce téléphone.",
+      "invalidYear": "Saisissez une année à quatre chiffres.",
+      "invalidDate": "Choisissez une date de naissance valide."
+    },
+    "s3": {
+      "title": "Quand vos dernières règles ont-elles commencé ?",
+      "dontKnow": "Je ne sais pas",
+      "usualLength": "Durée habituelle du cycle (facultatif)",
+      "usualLengthHelp": "Laissez vide en cas de doute",
+      "emptyNote": "Pas de souci. Notez vos prochaines règles pour commencer.",
+      "today": "Aujourd’hui",
+      "yesterday": "Hier",
+      "weekAgo": "Il y a une semaine",
+      "other": "Une autre date",
+      "chosen": "Début des dernières règles : {date}",
+      "startedLabel": "Début des dernières règles",
+      "usualLengthInvalid": "Saisissez un nombre de jours entre 15 et 90."
+    },
+    "s4": {
+      "title": "Quelque chose influence-t-il votre cycle en ce moment ?",
+      "options": {
+        "none": "Aucune (y compris DIU au cuivre)",
+        "hormonal": "Contraception hormonale",
+        "postHormonal": "Arrêt récent de la contraception",
+        "pregnant": "Enceinte",
+        "postpartum": "Accouchement récent",
+        "afterLoss": "Après une perte de grossesse",
+        "perimenopause": "Périménopause",
+        "irregular": "Cycles irréguliers"
+      },
+      "method": "Méthode",
+      "whenStopped": "Quand avez-vous arrêté ?",
+      "whenBirth": "Quand avez-vous accouché ?",
+      "whenLoss": "Quand la grossesse s’est-elle terminée ?",
+      "whenStarted": "Depuis quand ?"
+    },
+    "s5": {
+      "title": "Vos données restent chez vous",
+      "importIos": "Importer depuis l’app Santé",
+      "importAndroid": "Importer depuis Santé Connect",
+      "backup": "Configurer une sauvegarde chiffrée",
+      "consent": "Je comprends ce que Sanguine enregistre et où.",
+      "healthUnavailable": "L’import Santé arrivera dans une prochaine mise à jour. Rien n’est partagé.",
+      "healthLater": "La synchro Santé s’ouvre quand vous avez terminé. Rien n’est activé tant que vous ne l’avez pas choisi.",
+      "consentExplicit": "J’accepte que Sanguine enregistre mes données de santé sur ce téléphone, comme décrit ci-dessus.",
+      "backupHint": "Vous pouvez configurer une sauvegarde chiffrée dans Réglages, rubrique Confidentialité et données.",
+      "finishHint": "Cochez la case ci-dessus pour terminer.",
+      "finishHintBoth": "Cochez les deux cases ci-dessus pour terminer."
+    },
+    "teenNote": "Certaines fonctions sont masquées par défaut pour les moins de 18 ans. Vous pouvez changer cela dans Réglages."
+  },
+  "today": {
+    "shortCycle": {
+      "title": "S’agissait-il de règles ?",
+      "body_one": "Début des saignements : {date}, {days} jour après vos dernières règles. Vos cycles sont d’habitude bien plus longs. Un saignement entre les règles peut ressembler à des règles, et le compter comme tel décalerait vos estimations.",
+      "body_many": "Début des saignements : {date}, {days} jours après vos dernières règles. Vos cycles sont d’habitude bien plus longs. Un saignement entre les règles peut ressembler à des règles, et le compter comme tel décalerait vos estimations.",
+      "body_other": "Début des saignements : {date}, {days} jours après vos dernières règles. Vos cycles sont d’habitude bien plus longs. Un saignement entre les règles peut ressembler à des règles, et le compter comme tel décalerait vos estimations.",
+      "yes": "Oui, c’étaient des règles",
+      "no": "Non, c’était un saignement entre les règles"
+    },
+    "empty": {
+      "title": "Notez vos règles pour commencer",
+      "body": "Sanguine a besoin d’une date de règles pour commencer ; deux ou trois cycles rendent les estimations utiles."
+    },
+    "pregnancy": {
+      "week": "Semaine {week}, jour {day}",
+      "due": "Terme probable : {range}",
+      "fromDue": "Calculé à partir du terme que vous avez saisi.",
+      "fromPeriod": "Calculé à partir du début de vos dernières règles. Vous pouvez saisir un terme dans Réglages, Situation de vie.",
+      "none": "Saisissez un terme dans Réglages, Situation de vie, pour voir le décompte des semaines."
+    },
+    "symptomNote": {
+      "line_one": "Vous avez noté {name} vers ce jour lors de {hits} de vos {cycles} derniers cycles.",
+      "line_many": "Vous avez noté {name} vers ce jour lors de {hits} de vos {cycles} derniers cycles.",
+      "line_other": "Vous avez noté {name} vers ce jour lors de {hits} de vos {cycles} derniers cycles.",
+      "caption": "D’après vos propres saisies. Cela ne change aucune estimation."
+    },
+    "periodEndsLikely": "Fin probable des règles",
+    "nextPeriodLikely": "Prochaines règles probables",
+    "logsToday": "Noté aujourd’hui",
+    "closeSheet": "Fermer les notes alimentation et activité",
+    "periodInProgress": "Jour {day} de vos règles",
+    "periodLogged": "Noté : flux {flow}",
+    "periodLikely": "Règles probables dans {lo} à {hi} jours",
+    "periodExpectedBy": "Règles attendues au plus tard : {date}",
+    "periodLater": "Plus tard que d’habitude. Rien à faire pour l’instant.",
+    "mostLikely": "Le plus probable : {date}",
+    "ovulationUncertainShort": "Estimation de l’ovulation incertaine",
+    "ovulationTitle": "Ovulation : {confidence}",
+    "mostLikelyRange": "{range} · le plus probable : {date}",
+    "suspended": "Les estimations sont en pause tant que « {state} » est sélectionné.",
+    "quick": {
+      "log": "Noter aujourd’hui"
+    },
+    "dial": {
+      "kicker": "JOUR DU CYCLE",
+      "noDataKicker": "PAS ENCORE DE DONNÉES",
+      "noDataSub": "Notez des règles pour commencer",
+      "pillFertile": "Fenêtre de fertilité · estimation",
+      "likelyEnds": "Fin probable : {range}",
+      "ovulationLikely": "Ovulation probable : {range}",
+      "nextPeriod": "Prochaines règles : {range}",
+      "day": "Jour {day} du cycle.",
+      "periodLogged": "Règles notées du jour {from} au jour {to}.",
+      "periodLoggedOne": "Règles notées le jour {day}.",
+      "periodEnding": "Fin probable entre les jours {from} et {to}.",
+      "periodEndingOne": "Fin probable le jour {day}.",
+      "fertile": "Estimation de la fenêtre de fertilité, jours {from} à {to}.",
+      "ovulation": "Estimation de l’ovulation vers le jour {day}.",
+      "next": "Prochaines règles probables, jours {from} à {to}.",
+      "nextOne": "Prochaines règles probables le jour {day}.",
+      "legend": {
+        "period": "Règles",
+        "estimate": "Estimation",
+        "fertile": "Fenêtre de fertilité",
+        "ovulation": "Ovulation"
+      }
+    },
+    "legend": "plus foncé = plus probablement dans la fenêtre de fertilité",
+    "ring": {
+      "dayLabel": "Jour {day} de votre cycle",
+      "noData": "Pas encore de données de cycle"
+    },
+    "estimateBasis": {
+      "calendar": "D’après la durée de vos cycles.",
+      "bbt": "D’après votre température.",
+      "lh": "D’après votre test d’ovulation.",
+      "mucus": "D’après votre glaire cervicale.",
+      "combined": "D’après plusieurs signes que vous avez notés."
+    },
+    "legendFertile": "plus foncé = plus probablement dans la fenêtre de fertilité",
+    "expandEstimate": "Afficher les détails",
+    "collapseEstimate": "Masquer les détails",
+    "periodLateRange": "Attendues : {range}"
+  },
+  "log": {
+    "energy": "Énergie",
+    "energyLevels": {
+      "1": "Très basse",
+      "2": "Basse",
+      "3": "Correcte",
+      "4": "Bonne",
+      "5": "Élevée"
+    },
+    "energyNotLogged": "Non notée",
+    "energyHint": "Touchez un niveau pour noter",
+    "energyClear": "Effacer",
+    "energyClearLabel": "Effacer l’énergie",
+    "loggedOnDay": "Noté ce jour",
+    "removed": "Retiré : {label}",
+    "title": "Saisie",
+    "flow": "Flux",
+    "bleeding": "Saignement",
+    "symptoms": "Symptômes",
+    "more": "Plus",
+    "flowLevels": {
+      "spotting": "Petits saignements",
+      "light": "Léger",
+      "medium": "Moyen",
+      "heavy": "Abondant"
+    },
+    "newPeriod": "Cela enregistrera le début de nouvelles règles : {date}",
+    "withdrawalBleed": "Saignement de privation",
+    "otherBleed": "Autre",
+    "afterPregnancyBleed": "Saignement après grossesse",
+    "periodBleed": "Mes règles",
+    "strength": {
+      "1": "Légère",
+      "2": "Modérée",
+      "3": "Forte"
+    },
+    "temperature": "Température",
+    "ovulationTest": "Test d’ovulation",
+    "mucus": "Glaire cervicale",
+    "cervix": "Position du col",
+    "sex": "Rapport sexuel",
+    "sexCondom": "Préservatif utilisé",
+    "note": "Note",
+    "notePlaceholder": "Ajouter une note privée",
+    "temperatureSource": {
+      "oral": "Buccale",
+      "wrist": "Poignet",
+      "finger": "Doigt",
+      "vaginal": "Vaginale",
+      "other": "Autre"
+    },
+    "disturbed": "Perturbée (maladie, alcool, manque de sommeil)",
+    "lh": {
+      "negative": "Négatif",
+      "positive": "Positif",
+      "high": "Élevé",
+      "peak": "Pic",
+      "indeterminate": "Incertain"
+    },
+    "mucusLevels": {
+      "dry": "Sèche",
+      "sticky": "Collante",
+      "creamy": "Crémeuse",
+      "watery": "Aqueuse",
+      "eggwhite": "Blanc d’œuf"
+    },
+    "previousDay": "Jour précédent",
+    "nextDay": "Jour suivant",
+    "saved": "Enregistré",
+    "cervixValues": {
+      "position": {
+        "low": "Bas",
+        "mid": "Milieu",
+        "high": "Haut"
+      },
+      "firmness": {
+        "firm": "Ferme",
+        "medium": "Moyen",
+        "soft": "Souple"
+      },
+      "opening": {
+        "closed": "Fermé",
+        "partial": "Entrouvert",
+        "open": "Ouvert"
+      }
+    },
+    "add": "Ajouter",
+    "change": "Modifier",
+    "timeLabel": "Heure (24 h)",
+    "tempInvalid": "Saisissez une température entre 30 et 45 °C.",
+    "timeInvalid": "Saisissez une heure comme 06:40.",
+    "save": "Enregistrer",
+    "tapHint": "Touchez un symptôme pour légère, encore pour modérée, encore pour forte. Maintenez pour effacer.",
+    "condomYes": "Préservatif utilisé",
+    "condomNo": "Sans préservatif",
+    "conditionNone": "Rien de noté",
+    "tempSummary": "{value} · {time} · {source}",
+    "noteSaved": "Note enregistrée",
+    "noteLocked": "Les notes restent privées sur ce téléphone."
+  },
+  "day": {
+    "title": "{date}",
+    "nothingLogged": "Rien de noté pour ce jour.",
+    "estimates": {
+      "period": "Début probable des règles : {range}",
+      "period95": "Règles possibles : fourchette large {range}",
+      "ovulationPoint": "Estimation de l’ovulation : {range}, ce jour étant le plus probable",
+      "ovulation": "Estimation de l’ovulation : {range}",
+      "ovulationUncertain": "Estimation de l’ovulation incertaine, fourchette possible : {range}",
+      "periodEnd": "Fin probable des règles : {range}",
+      "ovulationPastPoint": "Estimation de l’ovulation : {range}, ce jour étant le plus probable · {basis}",
+      "ovulationPast": "Estimation de l’ovulation : {range} · {basis}",
+      "ovulationPastUncertain": "Estimation de l’ovulation incertaine, fourchette possible : {range} · {basis}",
+      "basis": {
+        "calendar": "calculée d’après la durée de vos cycles",
+        "lh": "d’après vos tests LH",
+        "bbt": "d’après vos mesures de température",
+        "mucus": "d’après vos notes sur la glaire cervicale",
+        "combined": "d’après vos tests et mesures",
+        "wearable": "d’après les températures de votre objet connecté",
+        "cervix": "d’après vos notes sur le col"
+      },
+      "fertile": "Fenêtre de fertilité : probabilité {word}",
+      "none": "Aucune estimation ne couvre ce jour.",
+      "note": "Les estimations sont des fourchettes calculées d’après vos propres saisies, pas des promesses.",
+      "title": "Estimations pour ce jour"
+    },
+    "notAPeriod": "Pas des règles",
+    "markSpotting": "Marquer comme petits saignements",
+    "provenance": {
+      "manual": "Noté ici",
+      "imported": "Importé",
+      "sensor": "D’un capteur"
+    },
+    "confirmImported": "Confirmer",
+    "joinPrompt": "Ce jour est à moins d’une semaine du début des règles précédentes ({date}). S’agit-il des mêmes règles ?",
+    "samePeriod": "Mêmes règles",
+    "newPeriod": "De nouvelles règles",
+    "subline": {
+      "cycleDay": "Jour {day} de votre cycle",
+      "period": "Règles",
+      "estimate": "estimation"
+    },
+    "entry": {
+      "energy": "Énergie : {level} ({n} sur 5)",
+      "flow": "Flux : {level}",
+      "flowKind": {
+        "withdrawal_bleed": " · saignement de privation",
+        "intermenstrual": " · entre les règles",
+        "on_contraception": " · autre saignement",
+        "post_pregnancy": " · après grossesse"
+      },
+      "symptom": "{name} ({level})",
+      "lh": "Test d’ovulation : {result}",
+      "mucus": "Glaire cervicale : {quality}",
+      "mucusAmount": "Glaire cervicale : {quality}, {amount}",
+      "mucusAmounts": {
+        "light": "peu abondante",
+        "medium": "moyenne",
+        "heavy": "abondante"
+      },
+      "pregTest": "Test de grossesse : {result}",
+      "cervix": "Position du col : {position}, {firmness}, {opening}",
+      "sex": "Rapport sexuel : {condom}",
+      "note": "Note privée",
+      "periodStart": "Début des règles",
+      "periodEnd": "Fin des règles",
+      "temp": "Température {value} {unit}"
+    }
+  }
+}

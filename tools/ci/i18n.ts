@@ -11,8 +11,9 @@ export const INDEX_PATH = join(ROOT, 'apps', 'mobile', 'src', 'i18n', 'translati
 export const CSV_PATH = join(ROOT, 'docs', 'i18n', 'strings-for-translation.csv');
 /** Rows covered by the regulatory wording table or the health-flag rules: translators may not paraphrase them, and a clinician checks them. */
 export const REGULATORY_PREFIXES = ['legal.', 'flags.', 'onboarding.s1.body'];
-/** The client's brand copy (the splash taglines, CLAUDE.md "Brand"): shown in English in every language, like the logotype, so never translated. */
-export const BRAND_PREFIXES = ['app.taglines.'];
+/** Never translated, shown in English in every language: the client's brand copy (the splash taglines, CLAUDE.md "Brand"), like the logotype, and the
+ *  discreet icon's name, which must match the launcher label the native build fixes as "Notes" (plugins/withDiscreetLabel.js, app.json) (D-165). */
+export const BRAND_PREFIXES = ['app.taglines.', 'app.discreetName'];
 /** Languages a copy/<tag>.json may be written for (apps/mobile/src/i18n/languages.ts: the 20 targets and the test language). */
 export const TRANSLATED_LOCALES: readonly string[] = TRANSLATABLE.map((l) => l.tag);
 

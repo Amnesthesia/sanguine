@@ -721,8 +721,7 @@
     "actionAvailable": "{message}, {label} tillgänglig"
   },
   "app": {
-    "name": "Sanguine",
-    "discreetName": "Anteckningar"
+    "name": "Sanguine"
   },
   "tabs": {
     "today": "Idag",
