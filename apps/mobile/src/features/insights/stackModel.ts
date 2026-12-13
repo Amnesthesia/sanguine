@@ -6,7 +6,7 @@ export const MAX_STACK_DAYS = 60; // the axis stops here; a longer cycle shows "
 export const MAX_STACK_SYMPTOMS = 3;
 const MAX_OPTIONS = 12;
 /** `endUnknown` (D-167): a one-day period whose end she never confirmed; draw the logged day only, not a guessed run to `end`. */
-export type StackCycle = CycleRecord & { endUnknown?: boolean };
+export type StackCycle = CycleRecord; // `endUnknown` (D-167) is on the record
 export type Alignment = 'start' | 'next';
 
 export interface StackOpts { align: Alignment; symptoms: readonly string[]; today: ISODate; energy?: ReadonlyArray<{ day: ISODate; level: number }> }

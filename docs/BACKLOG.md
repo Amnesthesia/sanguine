@@ -138,4 +138,26 @@ Glass redesign fix plan (docs/superpowers/plans/2026-11-18-glass-redesign-fix-pl
 - [ ] P8-43 Days around a wide ovulation range are placed; a day that can't be placed says why on the guidance card; the accuracy count is re-scored by the running engine (owner; D-162). Follow-up: ask whether an imported period within about two weeks of a logged one is the same period.
 - [ ] P8-44 A hormonal IUD changes no estimate (owner; D-163).
 - [ ] P8-45 Reminders that arrive while the ovulation range is wide, period reminders and Today's headline count to the most likely day, symptom patterns look ahead (coming-up line, usual-symptoms reminder) (owner, side by side with Clue; D-164). Done: unit tests. Open: `today.yaml` and `notifications.yaml` on the iOS simulator, screenshots, delivery on a phone.
-- [ ] P8-58 Stacked cycle history in Insights > History: every cycle a row lined up by cycle day or by next period, with period days, spotting, up to three chosen symptoms and energy (UX plan T3-1; D-NEW-P8-58). Done: `stackModel`, `StackedHistory`, the List/Stacked toggle, unit and component tests, the `insights.yaml` steps. Open: `insights.yaml` on the iOS simulator and screenshots, a look at 150% text on a device, the `endUnknown` flag on the engine's `CycleRecord` (D-167 is not on this branch; the model reads it when present).
+
+## UX plan (owner, 2026-12-13; issues #10, #11, #12; D-166 allows animation)
+
+Tier 1 (issue #10)
+- [ ] P8-46 The rest of a period: half-filled "probably still bleeding" days on the calendar, a one-tap "Still bleeding?" check-in on Today with her usual flow, a catch-up sheet for forgotten days; nothing logged for her. Done: (d) a period logged on its first day only no longer counts as a 1-day period (engine 0.6.0, D-167). Open: (a) to (c).
+- [ ] P8-47 "Why did my estimate change?": old range, new range and the reason after a log moves an estimate; a 7-day note on Today for background changes.
+- [ ] P8-48 "Has your period started?" on Today (Today / Yesterday / Not yet) and on the period reminder; discreet reminders get a neutral action. VERIFY expo-notifications action buttons.
+- [ ] P8-49 End-of-cycle recap: length, whether the period landed in the range shown, top symptoms, energy, how much the range narrowed.
+- [ ] P8-50 "Learning your cycle" stage under the dial, thresholds read from the engine (2 and 6 cycles).
+- [ ] P8-51 "Coming from another app?" import choices in onboarding, after the data-handling acknowledgement.
+- [ ] P8-52 Edit a whole period on the calendar by tapping or dragging across days; one Undo.
+
+Tier 2 (issue #11)
+- [ ] P8-53 Motion foundation `ui/motion.ts` and its use across the app; shared element transitions wait for the SDK 58 upgrade (Reanimated 4.8+).
+- [ ] P8-54 Haptic vocabulary `ui/haptics.ts` and a Settings switch.
+- [ ] P8-55 "Did you know?" tidbits: sourced, evidence-graded, teen-filtered; a Today card at most once a day, and during waits and on empty screens (relaxes §8.1 rule 1 for tidbits only: record it).
+- [ ] P8-56 Real progress for backup, import, sync, export and report; move the D-162 accuracy re-score out of the write transaction; measure the projection rebuild per write.
+- [ ] P8-57 Symptom pills ordered by use (last 90 days), stable while the sheet is open.
+
+Tier 3 (issue #12)
+- [ ] P8-58 Stacked cycle history in Insights > History: every cycle a row lined up by cycle day or by next period, with period days, spotting, up to three chosen symptoms and energy (UX plan T3-1; D-NEW-P8-58). Done: `stackModel`, `StackedHistory`, the List/Stacked toggle, unit and component tests, the `insights.yaml` steps. Open: `insights.yaml` on the iOS simulator and screenshots, a look at 150% text on a device, (the `endUnknown` case is unit-tested).
+- [ ] P8-59 Year in review (owner to choose: no sharing, PDF through expo-print, or an image with a new dependency).
+- [ ] P8-60 "Log period" widget button, Control Center control and Siri phrases; blocked on expo-app-intents (SDK 58, D-085).

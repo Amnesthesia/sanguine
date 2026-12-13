@@ -38,6 +38,11 @@ describe('buildReport (P8-6)', () => {
     expect(html).toContain('27 to 61 days, middle value 29');
     expect(html).not.toContain('25 Oct 2026</td>'); // the open cycle is not a closed cycle
   });
+  it('a closed period logged on its first day only shows its end as not logged, not as one bleeding day (D-167)', () => {
+    const evs: Ev[] = [...bleed('2026-08-01', 1), ...bleed('2026-08-29', 5), ...bleed('2026-09-26', 4)];
+    const html = buildReport(input({}, evs), DEFAULT_REPORT, t);
+    expect(html).toContain('<td>1 Aug 2026</td><td>28</td><td>End not logged</td>');
+  });
   it('carries the fixed flag wording, the intended purpose and the engine version, and names no condition', () => {
     const html = buildReport(input(), DEFAULT_REPORT, t);
     expect(html).toContain('A very long cycle');

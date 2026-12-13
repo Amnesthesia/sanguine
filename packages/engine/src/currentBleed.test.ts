@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { addDays } from './dates';
 import { FIXTURE_SETTINGS, historyFromLengths } from './fixtures';
 import { predict } from './predict';
+import type { CycleRecord } from './types';
 
 const history = (bleeds: Array<number | undefined> = [5, 4], end: string | undefined = '2026-11-02') => {
   const h = historyFromLengths(bleeds.map(() => 28), '2026-10-31');
@@ -17,6 +18,15 @@ const history = (bleeds: Array<number | undefined> = [5, 4], end: string | undef
 };
 
 describe('currentBleed', () => {
+  it('a closed period with an unknown end does not count towards her usual length (D-167)', () => {
+    const h = history([5, 1]);
+    (h.cycles[1] as CycleRecord).endUnknown = true;
+    // counted, the lengths would be 1 and 5 (middle 3, from day 1); left out, one length remains and the 5-day default applies
+    expect(predict(h, FIXTURE_SETTINGS, '2026-11-02').currentBleed).toEqual({
+      point: '2026-11-04', i80: { lo: '2026-11-03', hi: '2026-11-06' }, confidence: 'low',
+    });
+  });
+
   it('estimates from her median bleed length', () => {
     const bleed = predict(history(), FIXTURE_SETTINGS, '2026-11-02').currentBleed;
     expect(bleed?.point).toBe('2026-11-04');

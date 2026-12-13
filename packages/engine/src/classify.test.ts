@@ -16,6 +16,16 @@ describe('derived fields', () => {
     expect(c[0]?.bleedDays).toBe(5);
     expect(c[2]?.nextStart).toBeUndefined();
   });
+  it('a period whose end is unknown (only its first day logged, D-167) keeps its end but has no bleedDays', () => {
+    const h = historyFromLengths([28, 30]);
+    const first = h.cycles[0] as CycleRecord;
+    first.end = first.start;
+    first.endUnknown = true;
+    const c = classifyCycles(h.cycles, FIXTURE_SETTINGS);
+    expect(c[0]).toMatchObject({ end: first.start, endUnknown: true, length: 28 });
+    expect(c[0]?.bleedDays).toBeUndefined();
+    expect(c[1]?.bleedDays).toBe(5);
+  });
   it('sorts by start and does not mutate its input', () => {
     const h = historyFromLengths([28, 30, 29]);
     const shuffled: CycleRecord[] = [h.cycles[2], h.cycles[0], h.cycles[3], h.cycles[1]] as CycleRecord[];

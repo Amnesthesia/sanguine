@@ -9,6 +9,7 @@ export interface CycleRecord {
   nextStart?: ISODate; // derived: start of following cycle
   length?: number; // derived: nextStart - start, days
   bleedDays?: number;
+  endUnknown?: boolean; // added (D-167): only the first day of this period was logged and nothing confirms its end; it gets no bleedDays
   quality: 'valid' | 'suspect_skip' | 'suspect_short' | 'user_excluded' | 'life_state';
   ovulation?: OvulationEstimate; // retrospective, from biomarkers
 }
