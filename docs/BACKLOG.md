@@ -147,7 +147,7 @@ Tier 1 (issue #10)
 - [ ] P8-48 "Has your period started?" on Today (Today / Yesterday / Not yet) and on the period reminder; discreet reminders get a neutral action. VERIFY expo-notifications action buttons.
 - [ ] P8-49 End-of-cycle recap: length, whether the period landed in the range shown, top symptoms, energy, how much the range narrowed.
 - [ ] P8-50 "Learning your cycle" stage under the dial, thresholds read from the engine (2 and 6 cycles).
-- [ ] P8-51 "Coming from another app?" import choices in onboarding, after the data-handling acknowledgement.
+- [ ] P8-51 "Coming from another app?" in onboarding step 5 (T1-6, D-168). Done: rows for Apple Health / Health Connect, Clue (guide opens on finish), Natural Cycles, drip, a Sanguine file and a CSV, shown only after the acknowledgement; result with counts and "Your first estimate is ready"; component tests; Maestro flow `onboarding-import.yaml`. Open: flow not run (no simulator; needs the CSV fixture in Files); progress UI from the Tier 2 waits item.
 - [ ] P8-52 Edit a whole period on the calendar by tapping or dragging across days; one Undo.
 
 Tier 2 (issue #11)
