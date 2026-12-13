@@ -6,18 +6,20 @@ import { createBackup, restoreBackup } from '@/data/backup';
 import type { Database } from '@/data/database';
 import type { ImportResult } from '@/data/exportImport';
 import type { EventStore } from '@/data/store';
+import type { ProgressFn } from '@/data/progress';
 import { deviceClock, todayLocal } from './clock';
 import { removeTempFile } from './tempFiles';
 import { backupCrypto, nativeArgon2 } from './argon2';
 import { getOrCreateDeviceSecret } from './secrets';
 
-export async function shareBackup(db: Database, store: EventStore, passphrase: string, onProgress?: (f: number) => void): Promise<{ recoveryCreated: boolean; secret: Uint8Array }> {
+export async function shareBackup(db: Database, store: EventStore, passphrase: string, onProgress?: (f: number) => void, onStage?: ProgressFn): Promise<{ recoveryCreated: boolean; secret: Uint8Array }> {
   const { secret, created } = await getOrCreateDeviceSecret();
-  const bytes = await createBackup(db, store, { passphrase, deviceSecret: secret, clock: deviceClock, ...backupCrypto(), ...(onProgress ? { onProgress } : {}) });
+  const bytes = await createBackup(db, store, { passphrase, deviceSecret: secret, clock: deviceClock, ...backupCrypto(), ...(onProgress ? { onProgress } : {}), ...(onStage ? { onStage } : {}) });
   const file = new File(Paths.cache, `sanguine-backup-${todayLocal()}.sgb`);
   if (file.exists) file.delete();
   file.create();
   file.write(bytes);
+  onStage?.('sharing');
   try {
     await Sharing.shareAsync(file.uri, { mimeType: 'application/octet-stream', dialogTitle: 'Sanguine encrypted backup' });
   } finally {

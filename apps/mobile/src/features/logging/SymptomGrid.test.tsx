@@ -64,3 +64,18 @@ describe('SymptomGrid shape (frames: two-column pills, name left, dots right)', 
     }
   });
 });
+
+describe('SymptomGrid order (P8-57)', () => {
+  const names = () => screen.getAllByRole('checkbox').map((c) => c.getAttribute('data-testid'));
+  it('lists the most used first and keeps the order it opened with while it is open', () => {
+    const { rerender } = render(<SymptomGrid codes={['cramps', 'headache', 'bloating']} values={{}} counts={{ bloating: 4, headache: 1 }} onSet={() => {}} />);
+    expect(names()).toEqual(['symptom-bloating', 'symptom-headache', 'symptom-cramps']);
+    // logging more of one changes the counts she would get on the next open, never the order on screen
+    rerender(<SymptomGrid codes={['cramps', 'headache', 'bloating']} values={{ cramps: 1 }} counts={{ cramps: 9 }} onSet={() => {}} />);
+    expect(names()).toEqual(['symptom-bloating', 'symptom-headache', 'symptom-cramps']);
+  });
+  it('without counts it keeps the order it is given (the fixed setting)', () => {
+    render(<SymptomGrid codes={['cramps', 'headache', 'bloating']} values={{}} onSet={() => {}} />);
+    expect(names()).toEqual(['symptom-cramps', 'symptom-headache', 'symptom-bloating']);
+  });
+});

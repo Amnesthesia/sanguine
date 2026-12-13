@@ -11,8 +11,10 @@ export type ThemePref = 'system' | 'light' | 'dark';
 
 export interface Prefs {
   theme: ThemePref;
-  /** Symptom codes shown in the log sheet, in order (default: the 8 default-visible codes). */
+  /** Symptom codes shown in the log sheet, in catalogue order (default: the 8 default-visible codes). */
   symptoms: string[];
+  /** Order of those symptoms in the log sheet (P8-57): most logged in the last 90 days first, or the catalogue order. */
+  symptomOrder: 'used' | 'fixed';
   tempUnit: 'C' | 'F';
   tempSource: 'oral' | 'vaginal' | 'wrist' | 'finger' | 'other';
   sexLogging: boolean;
@@ -48,6 +50,7 @@ export const DEFAULT_SYMPTOMS: string[] = symptomCatalog.symptoms.filter((s) => 
 export const DEFAULT_PREFS: Prefs = {
   theme: 'system',
   symptoms: DEFAULT_SYMPTOMS,
+  symptomOrder: 'used',
   tempUnit: 'C',
   tempSource: 'oral',
   sexLogging: false,

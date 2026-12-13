@@ -6,6 +6,7 @@ import type { HealthType, PlatformDriver, SyncReport } from '@sanguine/health-ad
 import type { Database } from '@/data/database';
 import { activeHealthTypes, backfillWidened, mergeReports, runHealthSync, serialize, sinceFor } from '@/data/healthSync';
 import type { Prefs } from '@/data/prefs';
+import type { ProgressFn } from '@/data/progress';
 import type { EventStore } from '@/data/store';
 import { deviceClock, todayLocal } from '../clock';
 
@@ -34,15 +35,15 @@ export const healthPlatformName = () => (Platform.OS === 'ios' ? 'Apple Health' 
 
 /** One pass for the user's enabled types, after a backfill when the import window was widened. Null when nothing is enabled or no driver exists.
  *  A platform error comes back inside the report. Every caller (foreground, background task, window change) goes through one gate. */
-export function syncHealthOnce(db: Database, store: EventStore, prefs: Pick<Prefs, 'healthTypes' | 'healthWindow' | 'sexLogging'>, driverOverride?: PlatformDriver): Promise<SyncReport | null> {
+export function syncHealthOnce(db: Database, store: EventStore, prefs: Pick<Prefs, 'healthTypes' | 'healthWindow' | 'sexLogging'>, driverOverride?: PlatformDriver, onProgress?: ProgressFn): Promise<SyncReport | null> {
   return serialize(async () => {
     const types = activeHealthTypes(prefs);
     if (types.length === 0) return null;
     const driver = driverOverride ?? await getHealthDriver();
     if (!driver) return null;
     const o = { now: new Date(deviceClock.nowMs()).toISOString(), deviceZone: deviceClock.tz() };
-    const backfill = await backfillWidened(db, store, driver, types, prefs.healthWindow, { ...o, since: sinceFor(prefs.healthWindow, todayLocal()) });
-    const report = await runHealthSync(db, store, driver, types, { ...o, since: sinceFor(prefs.healthWindow, todayLocal()) });
+    const backfill = await backfillWidened(db, store, driver, types, prefs.healthWindow, { ...o, since: sinceFor(prefs.healthWindow, todayLocal()) }, onProgress);
+    const report = await runHealthSync(db, store, driver, types, { ...o, since: sinceFor(prefs.healthWindow, todayLocal()) }, onProgress);
     return backfill ? mergeReports([backfill, report]) : report;
   });
 }

@@ -15,6 +15,7 @@ import { describeEvent } from './describe';
 import { LoggedEntries } from './LoggedEntries';
 import { cycleDayOf } from '../calendar/calendarModel';
 import { visibleEntries } from './removeEntry';
+import { symptomCounts } from './symptomOrder';
 import { useApp } from '@/state/app';
 import { useTheme } from '@/theme';
 import { Button } from '@/ui/Button';
@@ -112,6 +113,11 @@ export function LogSheet() {
   }
 
   const symptomCodes = useMemo(() => prefs.symptoms, [prefs.symptoms]);
+  // P8-57: counted once when the sheet opens; the grid waits for it, so it never shuffles under her finger
+  const byUse = prefs.symptomOrder !== 'fixed';
+  const [counts, setCounts] = useState<Record<string, number> | undefined>();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: once per open; `today` is fixed for a sheet's life
+  useEffect(() => { if (byUse && db) void symptomCounts(db, today).then(setCounts).catch(() => setCounts({})); }, [db, byUse]);
   const isToday = day >= today;
   const heading = (key: string) => <Text variant="heading" accessibilityRole="header">{tr(key)}</Text>;
   const cardStyle = { gap: 12 } as const;
@@ -162,7 +168,7 @@ export function LogSheet() {
         </Card>
         <Card style={cardStyle}>
           {heading('log.symptoms')}
-          <SymptomGrid codes={symptomCodes} values={state.symptoms} onSet={(c, n) => void onSymptom(c, n)} />
+          {byUse && !counts ? null : <SymptomGrid codes={symptomCodes} values={state.symptoms} {...(byUse ? { counts } : {})} onSet={(c, n) => void onSymptom(c, n)} />}
         </Card>
         <Card style={cardStyle}>
           {heading('log.energy')}

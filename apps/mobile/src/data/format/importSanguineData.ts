@@ -6,6 +6,7 @@ import type { ISODate } from '@sanguine/engine';
 import type { Database } from '../database';
 import type { NewEvent } from '../events';
 import type { Clock } from '../ids';
+import type { ProgressFn } from '../progress';
 import { activeEvents } from '../project';
 import type { EventStore } from '../store';
 import type { SanguineData } from './sanguineData';
@@ -43,7 +44,7 @@ async function deviceHolds(store: EventStore, sourceApp: string): Promise<Map<st
 
 /** Writes the data as `imported` events in one transaction. Each event carries `external_id` `<source>:<day>:<field>`, so the same file twice adds nothing.
  *  Notes are sealed with the notes key; without a key they are left out and counted. */
-export async function importSanguineData(db: Database, store: EventStore, data: SanguineData, o: { sourceApp: string; today: ISODate; clock: Clock; noteKey?: Uint8Array }): Promise<SanguineImportResult> {
+export async function importSanguineData(db: Database, store: EventStore, data: SanguineData, o: { sourceApp: string; today: ISODate; clock: Clock; noteKey?: Uint8Array; onProgress?: ProgressFn }): Promise<SanguineImportResult> {
   const known = new Set((await db.all<{ external_id: string }>('SELECT external_id FROM event WHERE source_app = ? AND external_id IS NOT NULL', [o.sourceApp])).map((r) => r.external_id));
   const held = await deviceHolds(store, o.sourceApp);
   const events: NewEvent[] = [];
@@ -64,7 +65,11 @@ export async function importSanguineData(db: Database, store: EventStore, data: 
   };
   const cmp = (same: boolean, present: boolean) => (present ? (same ? 'same' : 'differs') : undefined);
 
-  for (const d of [...data.days].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))) {
+  const sorted = [...data.days].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  let n = 0;
+  for (const d of sorted) {
+    if (n % 50 === 0) o.onProgress?.('days', n, sorted.length);
+    n++;
     const day = d.date;
     const h = held.get(day);
     const id = (f: string) => `${day}:${f}`;
@@ -128,6 +133,7 @@ export async function importSanguineData(db: Database, store: EventStore, data: 
   }
 
   if (events.length > 0) {
+    o.onProgress?.('estimates');
     await store.appendMany([{ kind: 'import.batch', payload: { source: o.sourceApp, count: events.length }, effective_day: o.today, provenance: 'imported', source_app: o.sourceApp }, ...events]);
   }
   return { added: events.length, skipped, duplicates, notesDropped, kept: keptDays.size };
