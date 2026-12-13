@@ -1046,6 +1046,8 @@
       "themeSystem": "Match system",
       "themeLight": "Light",
       "themeDark": "Dark",
+      "haptics": "Haptics",
+      "hapticsDesc": "A small tap when you choose, save or remove something. Your phone's own setting still applies.",
       "motionNote": "Reduced motion follows your phone's setting.",
       "cycleDay": "Cycle day on calendar",
       "cycleDayDesc": "Show the day of your cycle above each date.",

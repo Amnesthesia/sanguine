@@ -1,5 +1,6 @@
 /** SVG arc path on a circle, angles in degrees clockwise from 12 o'clock. A full turn is drawn as two halves. */
 export function arcPath(cx: number, cy: number, r: number, fromDeg: number, toDeg: number): string {
+  'worklet'; // the dial's arcs are drawn from animated props on the UI thread (P8-53)
   const span = Math.max(0, Math.min(360, toDeg - fromDeg));
   if (span === 0) return '';
   const pt = (deg: number) => {

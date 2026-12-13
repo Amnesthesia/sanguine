@@ -21,6 +21,15 @@ describe('prefs', () => {
     expect(DEFAULT_PREFS.calendarCycleDay).toBe(true);
     expect(DEFAULT_PREFS.showUncertainEstimates).toBe(false);
   });
+  it('haptics are on by default, an old save gains the default and an explicit off is kept', async () => {
+    expect(DEFAULT_PREFS.haptics).toBe(true);
+    const db = openTestDb();
+    await migrate(db);
+    await setSetting(db, 'prefs', { theme: 'dark' });
+    expect((await loadPrefs(db)).haptics).toBe(true);
+    await savePrefs(db, { ...DEFAULT_PREFS, haptics: false });
+    expect((await loadPrefs(db)).haptics).toBe(false);
+  });
   it('adds new defaults to old saved prefs and preserves explicit choices', async () => {
     const db = openTestDb();
     await migrate(db);

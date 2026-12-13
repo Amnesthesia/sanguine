@@ -85,6 +85,9 @@ export default function AppearanceScreen() {
         <SwitchRow testID="appearance-cycle-day" title={t('settings.appearance.cycleDay')} description={t('settings.appearance.cycleDayDesc')} value={prefs.calendarCycleDay} onChange={(v) => void updatePrefs({ calendarCycleDay: v })} last />
         <CycleDayPreview />
       </Group>
+      <Group>
+        <SwitchRow testID="appearance-haptics" title={t('settings.appearance.haptics')} description={t('settings.appearance.hapticsDesc')} value={prefs.haptics} onChange={(v) => void updatePrefs({ haptics: v })} last />
+      </Group>
       <Text variant="bodySmall" color="textSecondary">{t('settings.appearance.motionNote')}</Text>
     </SubScreen>
   );

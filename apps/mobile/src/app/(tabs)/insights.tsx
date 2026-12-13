@@ -26,6 +26,7 @@ import { Card } from '@/ui/Card';
 import { Chips } from '@/ui/Chips';
 import { GlassBar } from '@/ui/GlassBar';
 import { Screen } from '@/ui/Screen';
+import { SegmentContent } from '@/ui/motion';
 import { Segmented } from '@/ui/Segmented';
 import { formatDay, formatRange } from '@/ui/format';
 import { Text } from '@/ui/Text';
@@ -90,6 +91,7 @@ export default function InsightsScreen() {
       <GlassBar title={tr('insights.title')} below={<Segmented inGlass testIDPrefix="insights-tab" value={tab} onChange={setTab} options={[{ value: 'history', label: tr('insights.segments.history') }, { value: 'charts', label: tr('insights.segments.charts') }, { value: 'accuracy', label: tr('insights.segments.accuracy') }, { value: 'this-cycle', label: tr('insights.segments.thisCycle') }]} />} />
     }>
 
+      <SegmentContent id={tab} style={{ gap: 20 }}>
       {tab === 'history' ? (
         rows.length === 0 || empty ? (
           <Card testID="insights-empty"><Text color="textSecondary">{tr('insights.needTwo')}</Text></Card>
@@ -242,6 +244,7 @@ export default function InsightsScreen() {
       ) : null}
 
       {tab === 'this-cycle' ? <ThisCycle /> : null}
+      </SegmentContent>
     </Screen>
   );
 }

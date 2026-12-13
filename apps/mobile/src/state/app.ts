@@ -6,6 +6,7 @@ import { flagContext, loadFlagState, muteFlag, recordRaised } from '@/data/flagS
 import { wipeAll } from '@/data/wipe';
 import { deleteDeviceSecret, deleteNoteKey } from '@/services/secrets';
 import { removeAllTempFiles } from '@/services/tempFiles';
+import { setHapticsEnabled } from '@/ui/haptics';
 import { effectivePrefs, loadPrefs, type Prefs, DEFAULT_PREFS, savePrefs } from '@/data/prefs';
 import { sqliteLinks } from '@/data/healthLinks';
 import { SyncGate } from '@/data/syncGate';
@@ -277,3 +278,6 @@ export const useApp = create<AppState>((set, get) => ({
     if (get().prefs.notifications.enabled) void ensurePermission().then(() => get().syncReminders()).catch(() => undefined);
   },
 }));
+
+// the haptic events read this switch (ui/haptics.ts), so it follows the pref through load, change and deleteEverything
+useApp.subscribe((s) => setHapticsEnabled(s.prefs.haptics));

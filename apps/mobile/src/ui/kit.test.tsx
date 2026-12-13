@@ -39,7 +39,8 @@ describe('content kit', () => {
     render(<Chips options={[{ value: 'a', label: 'A' }]} value="a" onChange={() => {}} />);
     const chip = screen.getByRole('radio', { name: 'A' });
     expect(chip.getAttribute('aria-selected')).toBe('true');
-    expect(chip.style.backgroundColor).toBe('rgb(244, 220, 224)');
+    // the selected tint is a fill that grows in behind the label (SelectFill), not the chip's own background
+    expect((chip.firstElementChild as HTMLElement).style.backgroundColor).toBe('rgb(244, 220, 224)');
   });
   it('reserves accent fill for primary buttons and supports an icon', () => {
     render((['primary', 'secondary', 'text', 'destructive'] as const).map(kind => <Button key={kind} kind={kind} label={kind} icon={<Text>+</Text>} />));
