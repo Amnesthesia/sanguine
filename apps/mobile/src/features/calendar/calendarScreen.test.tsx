@@ -24,6 +24,7 @@ vi.mock('react-native-svg', () => { const none = () => null; return { default: n
 vi.mock('@/state/app', () => ({ useApp: (sel?: (s: unknown) => unknown) => (sel ? sel(app.state) : app.state) }));
 vi.mock('expo-router', () => ({ useRouter: () => ({ push: spies.push, back: vi.fn() }), useLocalSearchParams: () => route.params }));
 vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }), SafeAreaView: ({ children }: { children: ReactNode }) => <div>{children}</div> }));
+vi.mock('./PaintGrid', () => ({ PaintGrid: ({ children }: { children: ReactNode }) => <div>{children}</div> }));
 vi.mock('./SwipeMonth', () => ({ SwipeMonth: ({ children }: { children: ReactNode }) => <div>{children}</div> }));
 // the movement runs on the UI thread (reanimated, gesture handler; its snapping is tested in sheetSnap.test.ts): here the sheet shows the detent it is at
 vi.mock('./SheetMotion', () => ({
