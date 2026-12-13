@@ -59,12 +59,41 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
+describe('Today, symptom patterns (D-164)', () => {
+  // five 28-day cycles, then the open one from 1 Oct: cramps the 2 days before every past period, headache on cycle day 12 of each
+  const base = hist([28, 28, 28, 28, 28]);
+  const starts = base.cycles.map((c) => c.start);
+  const logs = [
+    ...starts.slice(1).flatMap((s) => [addDays(s, -2), addDays(s, -1)].map((date) => ({ date, symptoms: [{ code: 'cramps' }] }))),
+    ...starts.slice(0, -1).map((s) => ({ date: addDays(s, 11), symptoms: [{ code: 'headache' }] })),
+  ];
+  const h = { ...base, logs } as History;
+
+  it('names what is coming up within a week, from her own logs', async () => {
+    await setup({ today: '2026-10-09', history: h });
+    view();
+    expect(screen.getByTestId('symptom-note-upcoming').textContent).toMatch(/^Coming up from 1[0-3] Oct: around then in past cycles you often logged headache\.$/);
+  });
+  it('in the week before the period, matches by days before it', async () => {
+    const p = predict(h, S, '2026-10-26');
+    expect(p.nextPeriod?.point).toBe('2026-10-29');
+    await setup({ today: '2026-10-27', history: h });
+    view();
+    expect(screen.getByTestId('symptom-note-cramps').textContent).toBe('In 5 of your last 5 cycles you logged cramps about 2 days before your period.');
+  });
+  it('the switch in Tracking options turns both off', async () => {
+    await setup({ today: '2026-10-27', history: h, prefs: { symptomNote: false } });
+    view();
+    expect(screen.queryByTestId('symptom-note')).toBeNull();
+  });
+});
+
 describe('Today, typical day', () => {
   it('shows the dial, glass estimate cards with a tag and meter, and the legend caption', async () => {
     await setup({ today: '2026-10-13' });
     view();
     expect(screen.getByTestId('cycle-dial')).toBeTruthy();
-    expect(screen.getByTestId('next-period-card').textContent).toMatch(/Period likely in/);
+    expect(screen.getByTestId('next-period-card').textContent).toMatch(/Period expected in \d+ days.*most likely/);
     expect(screen.getByTestId('estimate-card')).toBeTruthy();
     expect(screen.getAllByText('ESTIMATE').length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByTestId('meter-bar').length).toBeGreaterThanOrEqual(6);

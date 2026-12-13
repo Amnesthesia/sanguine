@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { effectivePrefs } from '@/data/prefs';
 import { getSetting, setSetting } from '@/data/settings';
-import { FERTILITY_EVENTS, MAX_RULES, MAX_TEXT, REMINDER_DAYS, REMINDER_EVENTS, type ReminderEvent, type ReminderPlan, type ReminderRule, cleanText, isPhaseEvent, reminderBody } from '@/features/notifications/plan';
+import { FERTILITY_EVENTS, MAX_RULES, MAX_TEXT, REMINDER_DAYS, REMINDER_EVENTS, type ReminderEvent, type ReminderPlan, type ReminderRule, cleanText, isCheckInEvent, isPhaseEvent, reminderBody } from '@/features/notifications/plan';
 import { ensurePermission, remindersSupported } from '@/services/notifications';
 import { widgetsSupported } from '@/services/widgets';
 import { useApp } from '@/state/app';
@@ -57,7 +57,7 @@ function RuleDot({ event, id }: { event: ReminderEvent; id: string }) {
 }
 
 export default function NotificationsScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const th = useTheme();
   const { db, prefs, profile, today, updatePrefs, nextReminder, refresh } = useApp();
   const [quick, setQuick] = useState(false);
@@ -81,6 +81,7 @@ export default function NotificationsScreen() {
   }
   const ruleText = (r: Pick<ReminderRule, 'days' | 'event'>) => {
     const what = t(`settings.notifications.event.${r.event}`);
+    if (r.days === 0 && (r.event === 'period' || r.event === 'symptoms')) return t(`settings.notifications.ruleOnDayFor.${r.event}`);
     return r.days === 0 ? t('settings.notifications.ruleOnDay', { event: what }) : t(r.days === 1 ? 'settings.notifications.ruleBefore1' : 'settings.notifications.ruleBefore', { n: r.days, event: what });
   };
   function add() {
@@ -104,12 +105,12 @@ export default function NotificationsScreen() {
   }
   const sample = shown[0];
   // fireDate is unused by reminderBody; the cast only satisfies the ISODate type
-  const builtIn = (event: ReminderEvent | 'late', days: number, descriptive: boolean) => reminderBody({ id: 'preview', event, fireDate: '' as ReminderPlan['fireDate'], hour: 9, descriptive, lo: Math.max(days, 0), hi: days + 5 }, (k, p) => t(k, p));
+  const builtIn = (event: ReminderEvent | 'late', days: number, descriptive: boolean) => reminderBody({ id: 'preview', event, fireDate: '' as ReminderPlan['fireDate'], hour: 9, descriptive, lo: Math.max(days, 0), hi: days + 5 }, (k, p) => t(k, p), i18n.language);
   /** What a reminder says when the user writes nothing: the text the field shows as its placeholder, following the Show details switch. */
   const placeholderFor = (event: ReminderEvent, days: number) => builtIn(event, days, n.descriptive);
   const offBody = builtIn(sample?.event ?? 'late', sample?.days ?? 0, false);
   const onBody = builtIn(sample?.event ?? 'late', sample?.days ?? 0, true);
-  const previewText = n.descriptive ? `${t('notifications.defaultTitle')}: ${onBody}` : sample && isPhaseEvent(sample.event) ? offBody : t('settings.notifications.defaultText');
+  const previewText = n.descriptive ? `${t('notifications.defaultTitle')}: ${onBody}` : sample && isCheckInEvent(sample.event) ? offBody : t('settings.notifications.defaultText');
   return (
     <SubScreen testID="screen-notifications" title={t('settings.notifications.title')}>
       <Group>

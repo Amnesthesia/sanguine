@@ -54,14 +54,16 @@ export function scenario(name: ScenarioName, today: ISODate): { profile: Profile
     return { profile, events: [...starts.flatMap((s) => period(s, 4)), { kind: 'life_state.set', payload: { kind: 'pregnant', detail: {}, day: addDays(today, -21) } }] };
   }
   if (name === 'lookback') {
-    // P8-11: day 2 today; cramps around day 2 in 3 of 4 past cycles; mood_low every cycle (excluded code, must not show); headache once
+    // P8-11: day 2 today; cramps around day 2 in 3 of 4 past cycles; happy every cycle (excluded code, must not show; mood_low is allowed since D-164); headache once
     const starts = startsFrom(addDays(today, -1), [28, 29, 27, 28]);
     const past = starts.slice(0, -1);
     return { profile, events: [
       ...past.flatMap((s) => period(s, 4)), ...period(starts.at(-1) as ISODate, 2),
       ...past.slice(0, 3).map((s): NewEvent => ({ kind: 'symptom', payload: { day: addDays(s, 1), code: 'cramps', intensity: 2 } })),
-      ...past.map((s): NewEvent => ({ kind: 'symptom', payload: { day: addDays(s, 1), code: 'mood_low', intensity: 2 } })),
+      ...past.map((s): NewEvent => ({ kind: 'symptom', payload: { day: addDays(s, 1), code: 'happy', intensity: 2 } })),
       { kind: 'symptom', payload: { day: addDays(past[0] as ISODate, 1), code: 'headache', intensity: 1 } },
+      // the fourth cycle was tracked (fatigue mid-cycle), so it counts in the share without cramps (D-164)
+      { kind: 'symptom', payload: { day: addDays(past[3] as ISODate, 14), code: 'fatigue', intensity: 1 } },
     ] };
   }
   if (name === 'inProgress') {

@@ -4,7 +4,7 @@ import symptomCatalog from '../../../../copy/symptoms.json';
 import type { HealthType } from '@sanguine/health-adapter';
 import type { Database } from './database';
 import type { HealthWindow } from './healthSync';
-import { DEFAULT_RULES, type ReminderRule } from '@/features/notifications/plan';
+import { ADDED_RULES_V2, DEFAULT_RULES, MAX_RULES, type ReminderRule, RULES_VERSION } from '@/features/notifications/plan';
 import { getSetting, setSetting } from './settings';
 
 export type ThemePref = 'system' | 'light' | 'dark';
@@ -28,7 +28,7 @@ export interface Prefs {
   /** Food, movement and supplement notes on Today and the day screen (P8-18, D-107). */
   cycleGuidance: boolean;
   /** Local reminders (D-090): on by default with the owner's three rules and the late-period reminder; text discreet unless `descriptive`. */
-  notifications: { enabled: boolean; late: boolean; descriptive: boolean; rules: ReminderRule[] };
+  notifications: { enabled: boolean; late: boolean; descriptive: boolean; rules: ReminderRule[]; /** D-164: which set of added default rules this list has had */ rulesVersion?: number };
   appLock: boolean;
   /** Widgets show the headline text only when on (PLAN.md §8.8): off = the ring and the day count. */
   widgetDetails: boolean;
@@ -57,7 +57,7 @@ export const DEFAULT_PREFS: Prefs = {
   teenUnlockEstimate: false,
   symptomNote: true,
   cycleGuidance: true,
-  notifications: { enabled: true, late: true, descriptive: false, rules: DEFAULT_RULES }, // owner, D-090 (was off, D-037)
+  notifications: { enabled: true, late: true, descriptive: false, rules: DEFAULT_RULES, rulesVersion: RULES_VERSION }, // owner, D-090 (was off, D-037), D-164
   appLock: false, // off until turned on in Settings, Privacy and data (owner, D-073)
   widgetDetails: false,
   discreetIcon: false,
@@ -72,7 +72,21 @@ export async function loadPrefs(db: Database): Promise<Prefs> {
   // before D-090 the one switch was `period`; a phone that saved it keeps its choice for the new master switch
   const n = (saved.notifications ?? {}) as Partial<Prefs['notifications']> & { period?: boolean };
   const { period, ...rest } = n;
-  return { ...DEFAULT_PREFS, ...saved, notifications: { ...DEFAULT_PREFS.notifications, ...rest, ...(rest.enabled === undefined && period !== undefined ? { enabled: period } : {}) } };
+  const notifications = { ...DEFAULT_PREFS.notifications, ...rest, ...(rest.enabled === undefined && period !== undefined ? { enabled: period } : {}) };
+  // a saved list without a version predates D-164; with no saved list the defaults (already current) apply
+  return { ...DEFAULT_PREFS, ...saved, notifications: withAddedRules({ ...notifications, rulesVersion: rest.rules ? rest.rulesVersion : RULES_VERSION }) };
+}
+
+/** D-164: a saved rule list gets the rules added since it was saved, once: one the user already has (same event and days) is not added twice,
+ *  and the list stays within MAX_RULES. A rule she later removes stays removed, because the version is then current. */
+export function withAddedRules(n: Prefs['notifications']): Prefs['notifications'] {
+  if ((n.rulesVersion ?? 1) >= RULES_VERSION) return n;
+  const rules = [...n.rules];
+  for (const r of ADDED_RULES_V2) {
+    if (rules.length >= MAX_RULES) break;
+    if (!rules.some((x) => x.event === r.event && x.days === r.days)) rules.push(r);
+  }
+  return { ...n, rules, rulesVersion: RULES_VERSION };
 }
 export async function savePrefs(db: Database, p: Prefs): Promise<void> {
   await setSetting(db, 'prefs', p);

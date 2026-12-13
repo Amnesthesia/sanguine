@@ -210,7 +210,7 @@ export const useApp = create<AppState>((set, get) => ({
       const showEstimate = effectivePrefs(prefs, profile, today).showOvulationEstimate;
       // phase reminders read the same phase rule as Today's phase card (D-107, D-152)
       const cycles = history && settings ? analyzeCycles(history, settings).map((c) => c.record) : [];
-      const plans = planReminders(prediction, n.rules, { enabled: n.enabled, late: n.late, descriptive: n.descriptive, fertility: showEstimate, today, nowHour: hour, phase: { cycles, showEstimate: SHOW_OVULATION_ESTIMATE && showEstimate } });
+      const plans = planReminders(prediction, n.rules, { enabled: n.enabled, late: n.late, descriptive: n.descriptive, fertility: showEstimate, today, nowHour: hour, phase: { cycles, showEstimate: SHOW_OVULATION_ESTIMATE && showEstimate, ...(prefs.symptomNote && history ? { logs: history.logs } : {}) } });
       set({ nextReminder: await syncReminders(plans, prefs.discreetIcon) });
     } catch {
       set({ nextReminder: undefined });
