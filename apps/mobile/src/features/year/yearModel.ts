@@ -1,6 +1,6 @@
 // Year in review (P8-59, T3-2): what her own logs say about one calendar year. Pure: the year, her history and the ledger come in as arguments, and
 // the clock is the caller's (`today`), never read here. Nothing in it reaches the engine, and no page names ovulation, a fertile window or a phase
-// of the cycle: the parts are her period, then the two halves of the cycle, so teen mode needs no page of its own (D-NEW-P8-59).
+// of the cycle: the parts are her period, then the two halves of the cycle, so teen mode needs no page of its own (D-181).
 import { type CycleRecord, type DailyLog, diffDays, type EngineSettings, type ISODate, lifeStateStart } from '@sanguine/engine';
 import type { LedgerRow } from '@/data/ledger';
 import { MIN_ENERGY_DAYS, MIN_PHASE_DAYS } from '@/features/insights/energyModel';
@@ -116,7 +116,7 @@ export function yearModel(year: number, history: YearHistory, ledger: LedgerRow[
     if (parts.length >= 2) pages.push({ kind: 'energy', parts });
   }
 
-  // life-state changes, in neutral words; not in teen mode (D-NEW-P8-59)
+  // life-state changes, in neutral words; not in teen mode (D-181)
   if (!prefs.teen) {
     const changes = history.lifeStates.flatMap((s) => {
       const state = LIFE_WORD(s);

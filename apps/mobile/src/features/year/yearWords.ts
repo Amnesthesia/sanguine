@@ -1,4 +1,4 @@
-// The words of each year-in-review page (P8-59): one place, so the page, its spoken summary and a later share action (D-NEW-P8-59: sharing waits
+// The words of each year-in-review page (P8-59): one place, so the page, its spoken summary and a later share action (D-181: sharing waits
 // for the owner) all read the same lines. Past tense and her own logs (D-087); the accuracy lines are the Insights ones.
 import type { YearPage } from './yearModel';
 import { formatDay } from '@/ui/format';

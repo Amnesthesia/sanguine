@@ -1,4 +1,4 @@
-// The "Edit period" mode of the calendar (P8-52, D-NEW-P8-52): the painted days, taps and drags, Done and Cancel. Nothing is written until Done.
+// The "Edit period" mode of the calendar (P8-52, D-180): the painted days, taps and drags, Done and Cancel. Nothing is written until Done.
 import type { ISODate } from '@sanguine/engine';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';

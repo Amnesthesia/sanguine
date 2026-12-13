@@ -1,4 +1,4 @@
-// Done in "Edit period" (P8-52, D-NEW-P8-52): every change of the edit in one `store.batch`, so one Undo (`undoRemoval`) returns all of it.
+// Done in "Edit period" (P8-52, D-180): every change of the edit in one `store.batch`, so one Undo (`undoRemoval`) returns all of it.
 // Append-only: an added day is a period flow (setFlow); an unpainted day is a no-flow write and the retraction of its period start/end marker, as the
 // day sheet's x does (D-113).
 import type { ISODate } from '@sanguine/engine';
