@@ -9,8 +9,9 @@ export interface TidbitState { seen: string[]; day?: ISODate; shown?: string; hi
 export const TIDBIT_SETTING = 'tidbits';
 export const EMPTY_STATE: TidbitState = { seen: [] };
 
+/** A store that cannot be read gives the empty state: a tidbit must never break the screen it sits on. */
 export async function loadTidbitState(db: Database): Promise<TidbitState> {
-  const s = await getSetting<Partial<TidbitState>>(db, TIDBIT_SETTING, {});
+  const s = await getSetting<Partial<TidbitState>>(db, TIDBIT_SETTING, {}).catch((): Partial<TidbitState> => ({}));
   return { seen: Array.isArray(s.seen) ? s.seen : [], ...(s.day ? { day: s.day } : {}), ...(s.shown ? { shown: s.shown } : {}), ...(s.hiddenOn ? { hiddenOn: s.hiddenOn } : {}) };
 }
 export const saveTidbitState = (db: Database, s: TidbitState): Promise<void> => setSetting(db, TIDBIT_SETTING, s);

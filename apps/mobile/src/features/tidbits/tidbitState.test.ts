@@ -36,6 +36,10 @@ describe('resolveToday', () => {
 });
 
 describe('the stored state', () => {
+  it('a store that cannot be read gives the empty state: a tidbit never breaks the screen it sits on', async () => {
+    const broken = { get: () => Promise.reject(new Error('locked')) } as never;
+    expect(await loadTidbitState(broken)).toEqual(EMPTY_STATE);
+  });
   it('round-trips, and an empty store reads as nothing seen', async () => {
     const db = openTestDb();
     await migrate(db);
