@@ -11,6 +11,10 @@ const on = { show: true, includeUncertain: false };
 const row: Row = { id: 'c1', start: '3 Aug', startISO: '2026-08-03', lengthDays: 56, dayOfCycle: undefined, bleedDays: 4, quality: 'suspect_skip', ovulation: { i80: { lo: '2026-08-20', hi: '2026-08-24' }, basis: 'calendar', past: true }, current: false, offerMissedLog: true, midDay: '2026-08-31', nextStartISO: '2026-09-28' } as Row;
 
 describe('HistoryRow', () => {
+  it('says the period end was not logged instead of a bleed-day count (D-167)', () => {
+    render(<HistoryRow r={{ ...row, bleedDays: undefined, bleedEndUnknown: true, quality: 'valid', offerMissedLog: false } as Row} estimates={on} onOpen={vi.fn()} />);
+    expect(screen.getByTestId('cycle-detail-link').getAttribute('aria-label')).toContain('Period end not logged');
+  });
   it('the open-cycle button carries the row text and holds none of the correction buttons', () => {
     render(<HistoryRow r={row} estimates={on} onOpen={vi.fn()} actions={<button type="button">I missed logging</button>} />);
     const open = screen.getByTestId('cycle-detail-link');

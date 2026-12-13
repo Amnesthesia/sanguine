@@ -1,4 +1,4 @@
-// Static accessibility checks (PLAN.md §8.9): every interactive element is labelled and is a 44 pt+ target; no custom animation.
+// Static accessibility checks (PLAN.md §8.9): every interactive element is labelled and is a 44 pt+ target; animation follows the system Reduce Motion setting.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -10,9 +10,6 @@ function files(dir: string): string[] {
   });
 }
 const SRC = files(__dirname);
-const SPLASH = join(__dirname, 'features/splash/BrandSplash.tsx');
-const SWIPE = join(__dirname, 'features/calendar/SwipeMonth.tsx');
-const SHEET = join(__dirname, 'features/calendar/SheetMotion.tsx');
 
 /** The text of a JSX opening tag starting at `from` (just after the tag name), up to its closing `>` or `/>`. */
 function tagBody(src: string, from: number): string {
@@ -58,32 +55,11 @@ describe('interactive elements are labelled', () => {
   });
 });
 
-describe('motion (§8.9: reduced motion degrades to cross-fades; the ring never animates)', () => {
-  it('the app has no custom animation: no Animated, reanimated or LayoutAnimation in screens or components', () => {
-    const hits = SRC.filter((f) => /react-native-reanimated|LayoutAnimation|Animated\.|from 'react-native'.*\bAnimated\b/.test(readFileSync(f, 'utf8')));
-    expect(hits.map((f) => f.replace(__dirname, '')).sort()).toEqual([SWIPE, SPLASH, SHEET].map((f) => f.replace(__dirname, '')).sort());
-  });
-  it('the third exception, the calendar day sheet (P8-23), follows the finger and under Reduce Motion settles with a short timing, never without animation', () => {
-    const src = readFileSync(SHEET, 'utf8');
-    expect(src).toContain('useReducedMotion');
-    expect(src).toContain('settle(reduce, velocityY)'); // the one place a release picks spring or timing (sheetSnap.test.ts covers both branches)
-    expect(src).toMatch(/m\.kind === 'timing' \? withTiming\(to, \{ duration: m\.duration \}\)/);
-    expect(src).not.toMatch(/scale|rotate|LayoutAnimation|withRepeat/);
-  });
-  it('the second exception, the calendar month swipe (D-092), follows the finger and cross-fades under Reduce Motion', () => {
-    const src = readFileSync(SWIPE, 'utf8');
-    expect(src).toContain('useReducedMotion');
-    expect(src).toMatch(/if \(reduce\) \{\s+x\.value = 0;/);
-    expect(src).not.toMatch(/scale|rotate|LayoutAnimation|withRepeat/);
-  });
-  it('the one exception, the brand splash (D-042, D-154), flips and zooms only when Reduce Motion is off; under it nothing moves', () => {
-    const src = readFileSync(SPLASH, 'utf8');
-    expect(src).toContain('isReduceMotionEnabled');
-    // the Reduce Motion branch only shows the lock-up and the tagline at once (duration 0), then waits
-    const reduced = src.slice(src.indexOf('anim = reduce'), src.indexOf(': Animated.sequence(['));
-    expect(reduced).toContain('reveal');
-    expect(reduced).not.toMatch(/flip|zoom|cover|duration: [^0]/);
-    expect(src).not.toMatch(/LayoutAnimation|reanimated|withRepeat/);
+describe('motion (§8.9, D-166: animation is welcome; it follows the system Reduce Motion setting)', () => {
+  it('every file that animates reads Reduce Motion (useReducedMotion, isReduceMotionEnabled or Reanimated\'s ReduceMotion)', () => {
+    const animates = SRC.filter((f) => /react-native-reanimated|LayoutAnimation|Animated\.|from 'react-native'.*\bAnimated\b/.test(readFileSync(f, 'utf8')));
+    const ignores = animates.filter((f) => !/useReducedMotion|isReduceMotionEnabled|ReduceMotion/.test(readFileSync(f, 'utf8')));
+    expect(ignores.map((f) => f.replace(__dirname, ''))).toEqual([]);
   });
 });
 

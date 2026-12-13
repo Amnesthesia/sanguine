@@ -47,7 +47,7 @@ export function cycleTimeline(c: CycleRecord, lh: Array<Pick<LhTest, 'date' | 'r
   const positive = fertilityTools ? lh.filter((x) => (x.result === 'positive' || x.result === 'peak') && inCycle(x.date)).map((x) => x.date).sort()[0] : undefined;
   const rise = fertilityTools && riseDay !== undefined && inCycle(riseDay) ? riseDay : undefined;
   const out: TimelineEntry[] = [{ kind: 'started', from: c.start }];
-  if (c.end) out.push({ kind: 'bleeding', from: c.start, to: c.end }, { kind: 'ended', from: c.end });
+  if (c.end && !c.endUnknown) out.push({ kind: 'bleeding', from: c.start, to: c.end }, { kind: 'ended', from: c.end }); // D-167: an unknown end has no range
   if (positive) out.push({ kind: 'lh', from: positive });
   if (rise) out.push({ kind: 'rise', from: rise });
   const reading = fertilityTools ? temperatures.filter((x) => inCycle(x.date)).sort((a, b) => (a.date < b.date ? -1 : 1)).at(-1) : undefined;

@@ -58,7 +58,8 @@ export default function CycleDetail() {
     <SubScreen testID="screen-cycle" backTestID="cycle-back" title={formatDayYear(c.start)} bottomInset={32}>
       <Card style={{ gap: 12 }}>
         <Text>{c.length ? `${tr('insights.cycleDetail.length')}: ${c.length} days` : `${tr('insights.cycleDetail.length')}: ${tr('insights.dayN', { day: diffDays(today, c.start) + 1 })}`}</Text>
-        {c.bleedDays ? <Text>{`${tr('insights.cycleDetail.bleed')}: ${c.bleedDays} days`}</Text> : null}
+        {c.bleedDays ? <Text>{`${tr('insights.cycleDetail.bleed')}: ${c.bleedDays} days`}</Text>
+          : c.endUnknown && c.nextStart ? <Text>{`${tr('insights.cycleDetail.bleed')}: ${tr('insights.cycleDetail.endUnknown')}`}</Text> : null}
         <Text>{`${tr('insights.cycleDetail.quality')}: ${tr(`insights.quality.${c.quality}`)}`}</Text>
         {entry?.reason ? <Text variant="bodySmall" color="textSecondary">{entry.reason}</Text> : null}
       </Card>

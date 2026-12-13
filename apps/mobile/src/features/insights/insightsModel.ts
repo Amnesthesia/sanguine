@@ -11,6 +11,8 @@ export interface HistoryRow {
   lengthDays: number | undefined;
   dayOfCycle: number | undefined;
   bleedDays: number | undefined;
+  /** D-167: only the first day of this period was logged; the row says its end was not logged instead of a bleed-day count. */
+  bleedEndUnknown?: boolean;
   /** The engine's ovulation estimate for this cycle, if it gives one; words and gates in ovulationWords. */
   ovulation: CycleOvulation | undefined;
   quality: CycleRecord['quality'];
@@ -48,7 +50,7 @@ export function ovulationWords(o: CycleOvulation | undefined, gate: { show: bool
 export function historyRows(cycles: CycleRecord[], today: ISODate, est: { pastOv: readonly PastOvulation[]; prediction: Prediction | undefined } = { pastOv: [], prediction: undefined }): HistoryRow[] {
   return [...cycles].sort((a, b) => (a.start < b.start ? 1 : -1)).map((c) => ({
     id: c.id, start: formatDay(c.start), startISO: c.start, lengthDays: c.length,
-    dayOfCycle: c.length === undefined ? diffDays(today, c.start) + 1 : undefined, bleedDays: c.bleedDays,
+    dayOfCycle: c.length === undefined ? diffDays(today, c.start) + 1 : undefined, bleedDays: c.bleedDays, ...(c.endUnknown ? { bleedEndUnknown: true } : {}),
     ovulation: cycleOvulation(c, est.pastOv, est.prediction), quality: c.quality,
     current: c.nextStart === undefined, nextStartISO: c.nextStart,
     offerMissedLog: c.quality === 'suspect_skip' && c.length !== undefined,
