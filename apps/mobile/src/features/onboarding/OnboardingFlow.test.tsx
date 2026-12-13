@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AccessibilityInfo, Keyboard } from 'react-native';
 import { colors } from '@sanguine/ui-tokens';
 import '@/i18n';
-const mocks = vi.hoisted(() => ({ replace: vi.fn(), push: vi.fn(), region: 'AU' as string | null, state: {} as Record<string, unknown> }));
+const mocks = vi.hoisted(() => ({ replace: vi.fn(), push: vi.fn(), region: 'AU' as string | null, state: {} as Record<string, unknown>, imp: { start: vi.fn(), busy: false, outcome: undefined as unknown, reset: vi.fn(), sheet: null, ready: true } }));
 vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 20, bottom: 10 }), SafeAreaView: ({ children }: { children: ReactNode }) => children }));
 vi.mock('expo-router', () => ({ useRouter: () => ({ back: vi.fn(), replace: mocks.replace, push: mocks.push }) }));
 vi.mock('react-native-svg', () => ({ default: () => null, Path: () => null, Circle: () => null, Rect: () => null }));
@@ -16,6 +16,7 @@ vi.mock('@/services/lockAuth', () => ({ deviceHasLock: () => Promise.resolve(tru
 vi.mock('@/services/locale', () => ({ deviceRegion: () => mocks.region }));
 vi.mock('@/data/consent', () => ({ consentRequirement: (r: string | null) => (r === 'DE' ? 'explicit' : 'standard'), recordConsent: vi.fn() }));
 vi.mock('@/state/app', () => ({ useApp: (sel: (s: unknown) => unknown) => sel(mocks.state) }));
+vi.mock('@/features/import/useImport', () => ({ useImport: () => mocks.imp }));
 import { OnboardingFlow } from './OnboardingFlow';
 
 const store = { setProfile: vi.fn(), appendMany: vi.fn() };
@@ -23,6 +24,8 @@ const tap = (id: string) => fireEvent.click(screen.getByTestId(id));
 const next = () => tap('onboarding-continue');
 beforeEach(() => {
   mocks.region = 'AU';
+  mocks.imp.busy = false;
+  mocks.imp.outcome = undefined;
   Object.assign(AccessibilityInfo, { isReduceTransparencyEnabled: vi.fn().mockResolvedValue(true), addEventListener: vi.fn(() => ({ remove: vi.fn() })) });
   mocks.state = { store, db: undefined, refresh: vi.fn().mockResolvedValue(undefined), completeOnboarding: vi.fn().mockResolvedValue(undefined) };
 });
@@ -99,6 +102,7 @@ describe('OnboardingFlow on the glass chrome', () => {
     expect(screen.getByTestId('state-date')).toBeTruthy();
     expect(screen.getByTestId('breastfeeding')).toBeTruthy();
     next();
+    tap('consent');
     tap('health-offer');
     expect(screen.getByTestId('health-note')).toBeTruthy();
     tap('backup-offer');
@@ -143,5 +147,82 @@ describe('OnboardingFlow on the glass chrome', () => {
     expect(bottom()).toBe('308px'); // keyboard 300 + 8: the safe-area term is inside the keyboard height
     act(() => (handlers.get('keyboardWillHide') ?? handlers.get('keyboardDidHide'))?.({ endCoordinates: { height: 0 } }));
     expect(bottom()).toBe('18px');
+  });
+
+  describe('Coming from another app? (P8-51)', () => {
+    const toLastStep = async () => { render(<OnboardingFlow />); await act(async () => {}); next(); next(); next(); next(); };
+    it('offers nothing, and reads nothing, before the acknowledgement', async () => {
+      await toLastStep();
+      expect(screen.queryByTestId('from-app')).toBeNull();
+      expect(screen.queryByTestId('from-csv')).toBeNull();
+      expect(mocks.imp.start).not.toHaveBeenCalled();
+    });
+    it('explicit-consent regions see the rows only after the second agreement too', async () => {
+      mocks.region = 'DE';
+      await toLastStep();
+      tap('consent');
+      expect(screen.queryByTestId('from-app')).toBeNull();
+      tap('consent-explicit');
+      expect(screen.getByTestId('from-app')).toBeTruthy();
+      expect(mocks.imp.start).not.toHaveBeenCalled();
+    });
+    it('after the acknowledgement: one row each for Health, Clue, Natural Cycles, drip, a Sanguine file and a CSV; Skip is still the step before', async () => {
+      await toLastStep();
+      tap('consent');
+      expect(screen.getByRole('heading', { name: 'Coming from another app?' })).toBeTruthy();
+      for (const id of ['health-offer', 'from-clue', 'from-natural-cycles', 'from-drip', 'from-sanguine', 'from-csv']) expect(screen.getByTestId(id)).toBeTruthy();
+      expect(screen.getByTestId('from-csv').getAttribute('aria-label')).toBe('A list of period start dates. A CSV file with one date on each row.');
+    });
+    it('Natural Cycles, drip, Sanguine and CSV rows each start the one picker, once per tap', async () => {
+      await toLastStep();
+      tap('consent');
+      for (const id of ['from-natural-cycles', 'from-drip', 'from-sanguine', 'from-csv']) tap(id);
+      expect(mocks.imp.start).toHaveBeenCalledTimes(4);
+      expect(mocks.push).not.toHaveBeenCalled();
+    });
+    it('Clue opens its guide when setup finishes, not before (Settings sits behind the onboarding gate)', async () => {
+      await toLastStep();
+      tap('consent');
+      tap('from-clue');
+      expect(screen.getByTestId('clue-note').textContent).toBe('The Clue guide opens when you finish.');
+      expect(mocks.push).not.toHaveBeenCalled();
+      expect(mocks.imp.start).not.toHaveBeenCalled();
+      await act(async () => { next(); });
+      expect(mocks.replace).toHaveBeenCalledWith('/today');
+      expect(mocks.push).toHaveBeenCalledWith('/settings/import-clue');
+    });
+    it('the rows are disabled and Continue waits while an import runs', async () => {
+      const view = render(<OnboardingFlow />);
+      await act(async () => {});
+      next(); next(); next(); next();
+      tap('consent');
+      mocks.imp.busy = true;
+      view.rerender(<OnboardingFlow />);
+      expect(screen.getByTestId('from-csv').getAttribute('aria-disabled')).toBe('true');
+      expect(screen.getByTestId('from-busy').textContent).toBe('Importing…');
+      expect(screen.getByTestId('onboarding-continue').getAttribute('aria-disabled')).toBe('true');
+    });
+    it('after an import: the counts and "Your first estimate is ready", then Finish lands on Today without adding the step 3 answer', async () => {
+      mocks.imp.outcome = { kind: 'done', parts: { paras: ['Imported 12 records.'], problems: [], more: undefined } };
+      render(<OnboardingFlow />);
+      await act(async () => {});
+      next(); next();
+      tap('last-today');
+      next(); next();
+      tap('consent');
+      const r = screen.getByTestId('from-result').textContent ?? '';
+      expect(r).toContain('Your first estimate is ready');
+      expect(r).toContain('Imported 12 records.');
+      await act(async () => { next(); });
+      expect(store.appendMany).not.toHaveBeenCalled();
+      expect(mocks.replace).toHaveBeenCalledWith('/today');
+    });
+    it('a failed import shows its message and leaves Finish available', async () => {
+      mocks.imp.outcome = { kind: 'failed', text: 'The import did not work.' };
+      await toLastStep();
+      tap('consent');
+      expect(screen.getByTestId('from-error').textContent).toBe('The import did not work.');
+      expect(screen.getByTestId('onboarding-continue').getAttribute('aria-disabled')).not.toBe('true');
+    });
   });
 });
