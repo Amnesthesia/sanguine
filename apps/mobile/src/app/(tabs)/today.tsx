@@ -22,6 +22,7 @@ import { useDevScroll } from '@/features/dev/devParams';
 import { TidbitCard } from '@/features/tidbits/TidbitCard';
 import { PeriodCheckCards } from '@/features/today/PeriodCards';
 import { TodayRecap } from '@/features/recap/TodayRecap';
+import { YearCard } from '@/features/year/YearCard';
 import { QuickLogRow } from '@/features/today/QuickLogRow';
 import { buildToday, SHOW_OVULATION_ESTIMATE } from '@/features/today/todayModel';
 import { dueRangeText, pregnancyModel } from '@/features/today/pregnancyModel';
@@ -168,6 +169,7 @@ export default function TodayScreen() {
         </View>
       ) : null}
       <PeriodCheckCards prediction={prediction} history={history} settings={settings} records={records} today={today} todayFlow={todayFlow} onSaved={saved} />
+      <YearCard />
       {pregnantSince ? (
         <HeroCard testID="pregnancy-card">
           {pregnancy ? (<>

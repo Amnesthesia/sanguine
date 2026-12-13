@@ -161,5 +161,5 @@ Tier 2 (issue #11)
 
 Tier 3 (issue #12)
 - [ ] P8-58 Stacked cycle history in Insights > History: every cycle a row lined up by cycle day or by next period, with period days, spotting, up to three chosen symptoms and energy (UX plan T3-1; D-169). Done: `stackModel`, `StackedHistory`, the List/Stacked toggle, unit and component tests, the `insights.yaml` steps. Open: `insights.yaml` on the iOS simulator and screenshots, a look at 150% text on a device, (the `endUnknown` case is unit-tested).
-- [ ] P8-59 Year in review (owner to choose: no sharing, PDF through expo-print, or an image with a new dependency).
+- [ ] P8-59 Year in review (owner to choose: no sharing, PDF through expo-print, or an image with a new dependency). Done: `yearModel` (pure, tested), paged pages with motion, Today card in season (dismissible per year), Insights entry, route `year/[year]`, dev scenario `yearReview`, Maestro `year.yaml` (not run: no simulator here). Open: sharing, waiting for the owner (the pages read from `pageWords`, and `YearPages` has a `footer` slot for one share action); a Maestro run.
 - [ ] P8-60 "Log period" widget button, Control Center control and Siri phrases; blocked on expo-app-intents (SDK 58, D-085).
