@@ -18,6 +18,7 @@ import { thisCycleHref } from '@/features/insights/ThisCycle';
 import { ovulationDrawable, shownFertileDays } from '@/features/today/fertileShown';
 import { useDevScroll } from '@/features/dev/devParams';
 import { PeriodCheckCards } from '@/features/today/PeriodCards';
+import { TodayRecap } from '@/features/recap/TodayRecap';
 import { QuickLogRow } from '@/features/today/QuickLogRow';
 import { buildToday, SHOW_OVULATION_ESTIMATE } from '@/features/today/todayModel';
 import { dueRangeText, pregnancyModel } from '@/features/today/pregnancyModel';
@@ -156,6 +157,7 @@ export default function TodayScreen() {
       {paused ? <PausedRing /> : <CycleDial model={dial} centre={centre} />}
       {dial.arcs.some((a) => a.kind === 'fertile') ? <Text variant="caption" color="textOnGlass" style={{ textAlign: 'center', marginTop: -8 }} testID="today-legend">{t('today.legend')}</Text> : null}
       {nextAsHero ? null : <HeadlineCard headline={msg(model.headline)} {...(model.subtitle ? { subtitle: msg(model.subtitle) } : {})} />}
+      <TodayRecap records={records} />
       {entries.length ? (
         <View testID="today-logs" accessibilityRole="list" accessibilityLabel={t('today.logsToday')}>
           <LoggedEntries entries={entries} onChanged={saved} />

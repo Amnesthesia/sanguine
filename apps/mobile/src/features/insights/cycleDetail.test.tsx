@@ -9,6 +9,7 @@ import { DEFAULT_PREFS } from '@/data/prefs';
 const app = vi.hoisted(() => ({ state: {} as Record<string, unknown>, cycle: {} as Record<string, unknown>, pastOv: [] as Array<Record<string, unknown>> }));
 vi.mock('@/state/app', () => ({ useApp: () => app.state }));
 vi.mock('expo-router', () => ({ useLocalSearchParams: () => ({ id: 'c1' }) }));
+vi.mock('react-native-svg', () => ({ default: () => null, Circle: () => null, Line: () => null, Polyline: () => null }));
 vi.mock('@/ui/SubScreen', () => ({ SubScreen: ({ children }: { children: ReactNode }) => <div>{children}</div> }));
 vi.mock('@sanguine/engine', async (orig) => ({ ...(await orig<typeof import('@sanguine/engine')>()), analyzeCycles: () => [{ record: app.cycle }], pastOvulations: () => app.pastOv }));
 const setExcluded = vi.hoisted(() => vi.fn(async () => {}));

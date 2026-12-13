@@ -45,7 +45,13 @@ describe('dev scenarios', () => {
       expect.objectContaining({ kind: 'highPhase', phase: 'follicular' }),
     ]));
   });
-  it('all names are covered', () => expect(SCENARIOS).toEqual(['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne']));
+  it('recap: the cycle that just closed has a length, bleed days, bleed days (P8-49)', async () => {
+    const today = '2026-10-10';
+    const { history, settings } = await load('recap', today);
+    const closed = analyzeCycles(history, settings).map((c) => c.record).filter((c) => c.nextStart !== undefined);
+    expect(closed.at(-1)).toMatchObject({ start: '2026-09-07', nextStart: '2026-10-08', length: 31, bleedDays: 5 });
+  });
+  it('all names are covered', () => expect(SCENARIOS).toEqual(['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne', 'recap']));
   it('typical: cycle day 11, cycles of 28 and 29 days, a fair-estimate next period', async () => {
     const { prediction: p, history } = await load('typical');
     expect(p.currentPhase?.dayOfCycle).toBe(11);

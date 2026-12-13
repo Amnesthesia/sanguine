@@ -3,8 +3,8 @@ import { addDays, diffDays, type ISODate } from '@sanguine/engine';
 import type { NewEvent } from '@/data/events';
 import type { Profile } from '@/data/project';
 
-export type ScenarioName = 'empty' | 'typical' | 'inProgress' | 'irregular' | 'skippedLog' | 'pattern' | 'pregnant' | 'lookback' | 'lunar' | 'shortCycle' | 'energy' | 'dayOne';
-export const SCENARIOS: ScenarioName[] = ['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne'];
+export type ScenarioName = 'empty' | 'typical' | 'inProgress' | 'irregular' | 'skippedLog' | 'pattern' | 'pregnant' | 'lookback' | 'lunar' | 'shortCycle' | 'energy' | 'dayOne' | 'recap';
+export const SCENARIOS: ScenarioName[] = ['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne', 'recap'];
 
 const period = (start: ISODate, bleed = 4, level: 'light' | 'medium' | 'heavy' = 'medium'): NewEvent[] =>
   Array.from({ length: bleed }, (_, i) => ({ kind: 'flow', payload: { day: addDays(start, i), level, flow_kind: 'period' } }));
@@ -70,6 +70,18 @@ export function scenario(name: ScenarioName, today: ISODate): { profile: Profile
     // P8-46: five regular periods of 5 days, then a period logged on its first day only, three days ago (Still bleeding? and the catch-up sheet)
     const starts = startsFrom(addDays(today, -3), [28, 29, 28, 28]);
     return { profile, events: [...starts.slice(0, -1).flatMap((s) => period(s, 5)), ...period(starts.at(-1) as ISODate, 1)] };
+  }
+  if (name === 'recap') {
+    // P8-49: five closed cycles (28, 29, 28, 30, 31 days) of 5-day periods, the last one started two days ago; cramps logged on days 2 and 3 of each
+    // closed cycle, energy logged through the cycle that just closed
+    const starts = startsFrom(addDays(today, -2), [28, 29, 28, 30, 31]);
+    const closed = starts.slice(0, -1);
+    const lastClosed = closed.at(-1) as ISODate;
+    return { profile, events: [
+      ...starts.slice(0, -1).flatMap((s) => period(s, 5)), ...period(starts.at(-1) as ISODate, 2),
+      ...closed.flatMap((s) => [1, 2].map((o): NewEvent => ({ kind: 'symptom', payload: { day: addDays(s, o), code: 'cramps', intensity: 2 } }))),
+      ...Array.from({ length: 12 }, (_, i): NewEvent => ({ kind: 'energy', payload: { day: addDays(lastClosed, i * 2), level: 2 + (i % 4) } })),
+    ] };
   }
   if (name === 'inProgress') {
     const starts = startsFrom(addDays(today, -1), [28, 29]);

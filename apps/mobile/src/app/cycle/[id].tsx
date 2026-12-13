@@ -8,6 +8,7 @@ import { fromC } from '@/features/logging/actions';
 import { setCycleExcluded } from '@/features/insights/cycleExclude';
 import { cycleOvulation, ovulationWords } from '@/features/insights/insightsModel';
 import { cycleTimeline } from '@/features/insights/readings';
+import { RecapCard } from '@/features/recap/RecapCard';
 import { SHOW_OVULATION_ESTIMATE } from '@/features/today/todayModel';
 import { useApp } from '@/state/app';
 import { Button } from '@/ui/Button';
@@ -56,6 +57,7 @@ export default function CycleDetail() {
   };
   return (
     <SubScreen testID="screen-cycle" backTestID="cycle-back" title={formatDayYear(c.start)} bottomInset={32}>
+      {c.nextStart && c.length ? <RecapCard cycle={c} records={classified.map((x) => x.record)} /> : null}
       <Card style={{ gap: 12 }}>
         <Text>{c.length ? `${tr('insights.cycleDetail.length')}: ${c.length} days` : `${tr('insights.cycleDetail.length')}: ${tr('insights.dayN', { day: diffDays(today, c.start) + 1 })}`}</Text>
         {c.bleedDays ? <Text>{`${tr('insights.cycleDetail.bleed')}: ${c.bleedDays} days`}</Text>

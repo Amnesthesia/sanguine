@@ -129,3 +129,9 @@ describe('food and movement notes (P8-18)', () => {
     expect(words(Object.fromEntries(Object.entries(g).filter(([k]) => !skip.has(k))))).not.toMatch(/ovulat|fertil|pregnan/i);
   });
 });
+
+describe('end-of-cycle recap (P8-49)', () => {
+  it('has no ovulation or fertility wording in any of its copy, so a teen sees the same recap as an adult', () => {
+    expect(JSON.stringify((en as unknown as { recap: object }).recap)).not.toMatch(/ovulat|fertil|conce|pregnan/i);
+  });
+});
