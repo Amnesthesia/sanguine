@@ -27,6 +27,7 @@ import { Chips } from '@/ui/Chips';
 import { GlassBar } from '@/ui/GlassBar';
 import { Screen } from '@/ui/Screen';
 import { SegmentContent } from '@/ui/motion';
+import { TidbitFooter } from '@/features/tidbits/TidbitFooter';
 import { Segmented } from '@/ui/Segmented';
 import { formatDay, formatRange } from '@/ui/format';
 import { Text } from '@/ui/Text';
@@ -94,7 +95,7 @@ export default function InsightsScreen() {
       <SegmentContent id={tab} style={{ gap: 20 }}>
       {tab === 'history' ? (
         rows.length === 0 || empty ? (
-          <Card testID="insights-empty"><Text color="textSecondary">{tr('insights.needTwo')}</Text></Card>
+          <Card testID="insights-empty"><Text color="textSecondary">{tr('insights.needTwo')}</Text><TidbitFooter salt="insights" /></Card>
         ) : (<>
           <Chips testIDPrefix="history-view" value={historyView} onChange={setHistoryView} options={[{ value: 'list', label: tr('insights.stack.list') }, { value: 'stacked', label: tr('insights.stack.stacked') }]} />
           {historyView === 'stacked' ? <StackedHistory cycles={cycles} logs={history?.logs ?? []} energy={energyPoints} today={today} /> : null}
@@ -137,7 +138,7 @@ export default function InsightsScreen() {
 
       {tab === 'charts' ? (
         empty ? (
-          <Card testID="insights-empty"><Text color="textSecondary">{tr('insights.needTwo')}</Text></Card>
+          <Card testID="insights-empty"><Text color="textSecondary">{tr('insights.needTwo')}</Text><TidbitFooter salt="insights" /></Card>
         ) : (<>
           <Card testID="card-length" style={{ gap: 12 }}>
             <Text variant="heading" accessibilityRole="header">{tr('insights.charts.cycleLength')}</Text>

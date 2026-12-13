@@ -15,6 +15,7 @@ import { CautionPanel } from '@/ui/CautionPanel';
 import { Chips } from '@/ui/Chips';
 import { Group, SwitchRow } from '@/ui/SettingsRow';
 import { SubScreen } from '@/ui/SubScreen';
+import { TidbitFooter } from '@/features/tidbits/TidbitFooter';
 import { StageProgress } from '@/ui/Progress';
 import { Text } from '@/ui/Text';
 import { useProgress } from '@/ui/useProgress';
@@ -75,7 +76,7 @@ export default function ReportScreen() {
         </Group>
       </View>
       <Text variant="bodySmall" color="textSecondary" style={{ marginHorizontal: 4 }}>{t('report.alwaysIncluded')}</Text>
-      {progress.state ? <Card><StageProgress testID="report-progress" state={progress.state} complete={progress.complete} /></Card> : null}
+      {progress.state ? <Card><StageProgress testID="report-progress" state={progress.state} complete={progress.complete} footer={<TidbitFooter salt="report" />} /></Card> : null}
       {msg ? <View testID="report-message" accessibilityLiveRegion="polite"><CautionPanel>{msg}</CautionPanel></View> : null}
       <Button testID="report-share" label={t('report.share')} disabled={busy || !history || !settings} onPress={() => void share()} />
     </SubScreen>

@@ -7,6 +7,7 @@ import { Pressable, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import type { ImportOutcome } from '@/features/import/useImport';
 import { useTheme } from '@/theme';
+import { TidbitFooter } from '@/features/tidbits/TidbitFooter';
 import { Text } from '@/ui/Text';
 
 export type FromAppRow = 'health' | 'clue' | 'naturalCycles' | 'drip' | 'sanguine' | 'csv';
@@ -50,6 +51,7 @@ export function ComingFromAnotherApp({ healthLabel, healthNote, clueNote, busy, 
         ))}
       </View>
       {busy ? <Text variant="bodySmall" color="textSecondary" testID="from-busy" accessibilityLiveRegion="polite">{tr('onboarding.s5.fromApp.busy')}</Text> : null}
+      {busy ? <TidbitFooter salt="onboarding" teenSafeOnly /> : null}
       {healthNote ? note('health-note', tr('onboarding.s5.healthLater')) : null}
       {clueNote ? note('clue-note', tr('onboarding.s5.fromApp.clueNote')) : null}
       {outcome?.kind === 'done' ? (

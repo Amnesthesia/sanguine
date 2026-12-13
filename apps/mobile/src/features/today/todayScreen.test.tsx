@@ -326,3 +326,24 @@ describe('Today, the period check-ins (P8-46 b, P8-48)', () => {
     expect(screen.queryByTestId('catch-up-card')).toBeNull();
   });
 });
+
+describe('"Did you know?" card (P8-55)', () => {
+  it('sits under the estimate card, hides with its cross, and is gone with the Appearance switch', async () => {
+    await setup({ today: '2026-10-12' });
+    view();
+    const card = await screen.findByTestId('tidbit-card');
+    expect(screen.getByTestId('next-period-card').compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.click(screen.getByTestId('tidbit-hide'));
+    expect(screen.queryByTestId('tidbit-card')).toBeNull();
+    cleanup();
+    await setup({ today: '2026-10-12', prefs: { didYouKnow: false } });
+    view();
+    await new Promise((r) => setTimeout(r, 30));
+    expect(screen.queryByTestId('tidbit-card')).toBeNull();
+  });
+  it('still shows with no data yet', async () => {
+    await setup({ today: '2026-10-12', history: EMPTY });
+    view();
+    expect(await screen.findByTestId('tidbit-card')).toBeTruthy();
+  });
+});

@@ -1,0 +1,515 @@
+{
+  "_note": "Short, sourced facts for the Did you know? card and the wait screens (P8-55). Every fact traces to a source cited in docs/PLAN.md section 3 or in the guidance notes (copy/en-AU.json guidance.*). grade: strong = large datasets or consensus guidelines agree; some = one sizeable study or a few small ones; early = one small study or low-certainty evidence. teenSafe: no fertility language, and not specific to adults. hideIn: life-state kinds where the fact would be wrong.",
+  "sources": [
+    {
+      "id": "bull2019",
+      "citation": "Bull and others 2019, Natural Cycles users: 612,613 cycles from 124,648 users (npj Digital Medicine).",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6710244"
+    },
+    {
+      "id": "fehring2006",
+      "citation": "Fehring, Schneider and Raviele 2006: 1,060 cycles from 141 healthy, regularly cycling women.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16700687/"
+    },
+    {
+      "id": "li2022",
+      "citation": "Li and others 2022, Clue users: more than 2 million cycles from 186,106 users.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8714275"
+    },
+    {
+      "id": "li2020",
+      "citation": "Li and others 2020, Clue users: 4.9 million cycles, a model of missed period logs.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7250828/"
+    },
+    {
+      "id": "wilcox2000",
+      "citation": "Wilcox, Dunson and Baird 2000, BMJ 321:1259: 696 cycles from 221 women.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11082086/"
+    },
+    {
+      "id": "ecochard2001",
+      "citation": "Ecochard and others 2001: 326 ultrasound-dated cycles compared with LH tests, temperature and cervical mucus.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11510707/"
+    },
+    {
+      "id": "zhu2021",
+      "citation": "Zhu and others 2021, JMIR: 193 cycles from 57 women wearing a wrist sensor, compared with LH tests.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8238491/"
+    },
+    {
+      "id": "kim2025",
+      "citation": "Kim and others (Sungkyunkwan University) 2025: 225 cycles from 85 women wearing a smartwatch, compared with progesterone tests.",
+      "url": "https://scholarx.skku.edu/item/c076f260-522c-43cb-a0fd-3d330decb736"
+    },
+    {
+      "id": "figo2018",
+      "citation": "Munro and others 2018, FIGO consensus on uterine bleeding parameters (5th to 95th centiles).",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952771/"
+    },
+    {
+      "id": "straw2012",
+      "citation": "Harlow and others 2012, STRAW+10: staging the menopausal transition.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3232023/"
+    },
+    {
+      "id": "draper2018",
+      "citation": "Draper and others 2018, Scientific Reports 8:14568: 397 substances in the blood and urine of 34 women across the cycle.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6167362/"
+    },
+    {
+      "id": "nhmrc",
+      "citation": "NHMRC Nutrient Reference Values for Australia and New Zealand: iron."
+    },
+    {
+      "id": "singh2023",
+      "citation": "Singh and others 2023, British Journal of Sports Medicine 57:1203: an umbrella review of 97 reviews and 1,039 trials."
+    },
+    {
+      "id": "armour2019",
+      "citation": "Armour and others 2019, Cochrane review CD004142: exercise for period pain, 12 trials, low certainty."
+    },
+    {
+      "id": "bertone2005",
+      "citation": "Bertone-Johnson and others 2005, Archives of Internal Medicine: calcium and vitamin D from food and premenstrual symptoms in more than 3,000 nurses, followed for 10 years."
+    },
+    {
+      "id": "webster2018",
+      "citation": "Webster and Hewett 2018, Journal of Orthopaedic Research: a review of cycle phase and knee ligament injury."
+    }
+  ],
+  "tidbits": [
+    {
+      "id": "median-29",
+      "text": "The median cycle is closer to 29 days than 28. That is what more than 2 million logged cycles show.",
+      "grade": "strong",
+      "source": "li2022",
+      "teenSafe": true,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "one-in-eight-28",
+      "text": "Only about 1 in 8 cycles is exactly 28 days. Most fall between 25 and 30.",
+      "grade": "strong",
+      "source": "bull2019",
+      "teenSafe": false,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "regular-range",
+      "text": "In a study of regularly cycling women, 95% of cycles lasted between 22 and 36 days.",
+      "grade": "some",
+      "source": "fehring2006",
+      "teenSafe": true,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "regular-swings",
+      "text": "Even regular cyclers swing: in one study, 4 in 10 women varied by more than 7 days from their shortest to longest cycle.",
+      "grade": "some",
+      "source": "fehring2006",
+      "teenSafe": true,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "own-variation",
+      "text": "On average, a person's cycle length varies by about 2.6 days around her own average.",
+      "grade": "strong",
+      "source": "bull2019",
+      "teenSafe": false,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "shorter-with-age",
+      "text": "Cycles get a little shorter with age: about 30 days at 18 to 24, and about 27 at 40 to 45.",
+      "grade": "strong",
+      "source": "bull2019",
+      "teenSafe": false,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "shorter-per-year",
+      "text": "From age 25, cycles get about 1 day shorter every 6 years, on average.",
+      "grade": "strong",
+      "source": "bull2019",
+      "teenSafe": false,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "variation-before",
+      "text": "Most of the variation in cycle length comes before ovulation, not after it.",
+      "grade": "strong",
+      "source": "bull2019",
+      "teenSafe": false,
+      "phases": [
+        "follicular",
+        "general"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "after-steadier",
+      "text": "The time from ovulation to the next period is steadier: about 12 days, give or take 2.",
+      "grade": "strong",
+      "source": "bull2019",
+      "teenSafe": false,
+      "phases": [
+        "luteal",
+        "premenstrual"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "not-day-14",
+      "text": "Ovulation tends to come later than day 14: about 17 days after a period starts, on average.",
+      "grade": "strong",
+      "source": "bull2019",
+      "teenSafe": false,
+      "phases": [
+        "follicular",
+        "ovulatory"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "by-cycle-length",
+      "text": "In a 21 to 24 day cycle, ovulation comes about 12 days in. In a 31 to 35 day cycle, about 19 days in.",
+      "grade": "strong",
+      "source": "bull2019",
+      "teenSafe": false,
+      "phases": [
+        "follicular",
+        "general"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "window-days",
+      "text": "Only about 3 in 10 women have their fertile window wholly within days 10 to 17 of the cycle.",
+      "grade": "some",
+      "source": "wilcox2000",
+      "teenSafe": false,
+      "phases": [
+        "follicular",
+        "ovulatory"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "window-wide",
+      "text": "In one study, each day from day 6 to day 21 fell in the fertile window in at least 1 in 10 cycles.",
+      "grade": "some",
+      "source": "wilcox2000",
+      "teenSafe": false,
+      "phases": [
+        "follicular",
+        "ovulatory"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "counting-misses",
+      "text": "Counting days alone misses the fertile window in a large minority of cycles, so estimates are ranges.",
+      "grade": "some",
+      "source": "wilcox2000",
+      "teenSafe": false,
+      "phases": [
+        "follicular",
+        "ovulatory",
+        "general"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "temp-after",
+      "text": "A temperature rise confirms ovulation after the fact. It can't predict it.",
+      "grade": "some",
+      "source": "ecochard2001",
+      "teenSafe": false,
+      "phases": [
+        "luteal",
+        "general"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "lh-timing",
+      "text": "The LH surge that ovulation tests pick up comes about 28 to 48 hours before the egg is released.",
+      "grade": "some",
+      "source": "bull2019",
+      "teenSafe": false,
+      "phases": [
+        "ovulatory"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "mucus-peak",
+      "text": "Cervical mucus peaks within a day of ovulation in nearly 70% of cycles.",
+      "grade": "some",
+      "source": "ecochard2001",
+      "teenSafe": false,
+      "phases": [
+        "ovulatory"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "second-half-temp",
+      "text": "In the second half of the cycle, resting body temperature runs about 0.2 to 0.3 °C higher.",
+      "grade": "some",
+      "source": "bull2019",
+      "teenSafe": true,
+      "phases": [
+        "luteal"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "wrist-bigger",
+      "text": "Wrist skin temperature rises about 0.5 °C after ovulation, against 0.2 °C for oral readings, but it is noisier.",
+      "grade": "early",
+      "source": "zhu2021",
+      "teenSafe": false,
+      "phases": [
+        "luteal"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "watch-range",
+      "text": "In a study of 225 cycles, a smartwatch placed ovulation within 3 days in 78% of cycles.",
+      "grade": "early",
+      "source": "kim2025",
+      "teenSafe": false,
+      "phases": [
+        "luteal",
+        "general"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "period-length",
+      "text": "Periods lasting up to 8 days are within the typical range, according to FIGO's consensus.",
+      "grade": "strong",
+      "source": "figo2018",
+      "teenSafe": true,
+      "phases": [
+        "menstrual"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "cycle-range",
+      "text": "FIGO's consensus puts the typical range for the time between periods at 24 to 38 days.",
+      "grade": "strong",
+      "source": "figo2018",
+      "teenSafe": true,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "regular-defined",
+      "text": "FIGO counts cycles as regular when the shortest and longest differ by 7 to 9 days or less.",
+      "grade": "strong",
+      "source": "figo2018",
+      "teenSafe": true,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "transition-staging",
+      "text": "Staging criteria for the menopausal transition begin with cycle lengths that keep differing by 7 days or more.",
+      "grade": "strong",
+      "source": "straw2012",
+      "teenSafe": false,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "missed-log",
+      "text": "A missed period log makes one cycle look much longer than it was, which skews averages and estimates.",
+      "grade": "strong",
+      "source": "li2020",
+      "teenSafe": true,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "symptoms-timing",
+      "text": "Symptoms such as cramps or mood have not been shown to predict when your period will start.",
+      "grade": "early",
+      "source": "li2020",
+      "teenSafe": true,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "symptoms-ovulation",
+      "text": "Symptoms such as cramps or mood have not been shown to predict ovulation.",
+      "grade": "early",
+      "source": "li2020",
+      "teenSafe": false,
+      "phases": [
+        "follicular",
+        "ovulatory",
+        "luteal"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "many-changes",
+      "text": "In a study of 34 women, 208 of the 397 substances measured in blood and urine changed across the cycle.",
+      "grade": "early",
+      "source": "draper2018",
+      "teenSafe": true,
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "period-vitamin-d",
+      "text": "In one study of 34 women, vitamin D and amino acids in the blood were higher during the period than in the second half.",
+      "grade": "early",
+      "source": "draper2018",
+      "teenSafe": true,
+      "phases": [
+        "menstrual"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "serotonin",
+      "text": "In one study of 34 women, serotonin in the blood was lower in the second half of the cycle.",
+      "grade": "early",
+      "source": "draper2018",
+      "teenSafe": true,
+      "phases": [
+        "luteal",
+        "premenstrual"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "iron-need",
+      "text": "Women aged 19 to 50 need 18 mg of iron a day, against 8 mg for men, because of monthly bleeding.",
+      "grade": "strong",
+      "source": "nhmrc",
+      "teenSafe": true,
+      "phases": [
+        "menstrual",
+        "general"
+      ]
+    },
+    {
+      "id": "vitamin-c-iron",
+      "text": "Vitamin C in the same meal helps your body absorb iron from plant foods such as lentils and spinach.",
+      "grade": "strong",
+      "source": "nhmrc",
+      "teenSafe": true,
+      "phases": [
+        "menstrual",
+        "follicular",
+        "general"
+      ]
+    },
+    {
+      "id": "exercise-mood",
+      "text": "Reviews of more than 1,000 trials find that exercise improves mood and energy.",
+      "grade": "strong",
+      "source": "singh2023",
+      "teenSafe": true,
+      "phases": [
+        "follicular",
+        "luteal",
+        "premenstrual",
+        "general"
+      ]
+    },
+    {
+      "id": "exercise-pain",
+      "text": "In 12 small trials, exercise eased period pain, though the certainty of the evidence is low.",
+      "grade": "early",
+      "source": "armour2019",
+      "teenSafe": true,
+      "phases": [
+        "menstrual"
+      ]
+    },
+    {
+      "id": "knee-phase",
+      "text": "Knee ligaments loosen slightly around ovulation in some studies, but reviews find no phase with clearly more knee injuries.",
+      "grade": "early",
+      "source": "webster2018",
+      "teenSafe": false,
+      "phases": [
+        "ovulatory"
+      ],
+      "hideIn": [
+        "pregnant"
+      ]
+    },
+    {
+      "id": "calcium-food",
+      "text": "In a 10-year study of more than 3,000 nurses, those eating the most calcium were about 40% less likely to report premenstrual symptoms.",
+      "grade": "early",
+      "source": "bertone2005",
+      "teenSafe": true,
+      "phases": [
+        "premenstrual"
+      ]
+    }
+  ]
+}

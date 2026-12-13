@@ -26,6 +26,15 @@ describe('prefs', () => {
     await savePrefs(db, { ...DEFAULT_PREFS, symptomOrder: 'fixed' });
     expect((await loadPrefs(db)).symptomOrder).toBe('fixed');
   });
+  it('turns "Did you know?" on by default, and an older save gets it on (P8-55)', async () => {
+    const db = openTestDb();
+    await migrate(db);
+    expect(DEFAULT_PREFS.didYouKnow).toBe(true);
+    await setSetting(db, 'prefs', { theme: 'dark' });
+    expect((await loadPrefs(db)).didYouKnow).toBe(true);
+    await savePrefs(db, { ...DEFAULT_PREFS, didYouKnow: false });
+    expect((await loadPrefs(db)).didYouKnow).toBe(false);
+  });
   it('defaults to cycle-day numbers on and uncertain estimates off', () => {
     expect(DEFAULT_PREFS.calendarCycleDay).toBe(true);
     expect(DEFAULT_PREFS.showUncertainEstimates).toBe(false);

@@ -36,6 +36,18 @@ async function show(confidence: 'low' | 'high', refresh = vi.fn(async () => {}),
 }
 
 describe('Insights history', () => {
+  it('shows a Did you know? line in the empty state, until the setting is off (P8-55)', async () => {
+    app.cycles = [];
+    app.pastOv = [];
+    app.state = { history: { logs: [], temperatures: [], lh: [] }, settings: { lifeStates: [] }, prediction: undefined, store: {}, refresh: vi.fn(), prefs: DEFAULT_PREFS, profile: {}, today: '2026-04-10', version: 0, db: undefined };
+    render(<InsightsScreen />);
+    expect(await screen.findByTestId('tidbit-insights')).toBeTruthy();
+    cleanup();
+    app.state = { ...app.state, prefs: { ...DEFAULT_PREFS, didYouKnow: false } };
+    render(<InsightsScreen />);
+    expect(screen.getByTestId('insights-empty')).toBeTruthy();
+    expect(screen.queryByTestId('tidbit-insights')).toBeNull();
+  });
   it('puts the segmented control in the glass toolbar (one glass surface), without its own surface', async () => {
     await show('high');
     const tabs = screen.getByTestId('insights-tab');

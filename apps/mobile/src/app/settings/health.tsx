@@ -15,6 +15,7 @@ import { CautionPanel } from '@/ui/CautionPanel';
 import { Chips } from '@/ui/Chips';
 import { Group, SwitchRow } from '@/ui/SettingsRow';
 import { SubScreen } from '@/ui/SubScreen';
+import { TidbitFooter } from '@/features/tidbits/TidbitFooter';
 import { StageProgress } from '@/ui/Progress';
 import { Text } from '@/ui/Text';
 
@@ -88,7 +89,7 @@ export default function HealthScreen() {
             <Button testID="health-open-settings" kind="secondary" label={t('settings.health.openSettings')} onPress={() => void Linking.openSettings()} />
           </View>
         ) : null}
-        {health.running && health.progress ? <StageProgress testID="health-progress" state={health.progress} /> : null}
+        {health.running && health.progress ? <StageProgress testID="health-progress" state={health.progress} footer={<TidbitFooter salt="health" />} /> : null}
         <Button testID="health-sync-now" label={health.running ? t('settings.health.syncing') : t('settings.health.syncNow')} disabled={health.running || prefs.healthTypes.length === 0} onPress={() => void syncHealth({ force: true })} />
       </Card>
 

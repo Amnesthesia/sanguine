@@ -704,7 +704,7 @@ Sanguine has four tabs (Today, Calendar, Insights, Settings) and one logging she
 
 ### 8.1 Design principles
 
-1. Calm by default: one primary fact per screen, generous whitespace, no streaks, badges, articles or prompts to "engage".
+1. Calm by default: one primary fact per screen, generous whitespace, no streaks, badges, articles or prompts to "engage". One exception, for short sourced facts only (owner-approved plan, issue #11, D-NEW-P8-55): a quiet "Did you know?" card on Today, at most once a day, and a line under waits and on empty screens; each is one fact of 140 characters or less with its evidence grade and source, can be hidden for the day, and is switched off in Settings > Appearance. Nothing else in this rule relaxes: no streaks, badges, article feed or engagement prompts.
 2. Ranges, not points: every predicted date is shown with its 80% range and a confidence word; the point date is secondary.
 3. Evidence-based, neutral tone: short sentences, no emoji in copy, no "your body is telling you"; the Clue register.
 4. Audience wording: the app addresses women (client decision, D-050), alongside "period" and "bleeding"; no "ladies", "girls", "feminine" or "womanhood" (§8.7); the brand (splash, icon, About band) is soft and feminine by the client's direction (blush splash field, the single-line uterus emblem) while the interface inside the app stays neutral (§9.2, D-051); sexual activity logging is optional and off by default.
