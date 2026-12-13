@@ -55,7 +55,7 @@ describe('interactive elements are labelled', () => {
   });
 });
 
-describe('motion (§8.9, D-165: animation is welcome; it follows the system Reduce Motion setting)', () => {
+describe('motion (§8.9, D-166: animation is welcome; it follows the system Reduce Motion setting)', () => {
   it('every file that animates reads Reduce Motion (useReducedMotion, isReduceMotionEnabled or Reanimated\'s ReduceMotion)', () => {
     const animates = SRC.filter((f) => /react-native-reanimated|LayoutAnimation|Animated\.|from 'react-native'.*\bAnimated\b/.test(readFileSync(f, 'utf8')));
     const ignores = animates.filter((f) => !/useReducedMotion|isReduceMotionEnabled|ReduceMotion/.test(readFileSync(f, 'utf8')));

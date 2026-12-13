@@ -1,0 +1,40 @@
+# Production over-the-air update (EAS Update, PLAN.md §6.6, D-110, D-165). Started by hand only (workflow_dispatch), only from main, after the
+# same verify job as a store build: publication stays a human decision. JS-only changes reach installed builds whose runtime matches
+# (`runtimeVersionFor`, pinned in tools/ci/updates.test.ts); a native change needs a store build instead.
+# Owner-supplied: the EXPO_TOKEN secret (the same one release.yml uses).
+name: ota
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: 'Update message: backlog id and decision, e.g. "P8-45 Reminders and symptom patterns (D-164)"'
+        required: true
+        type: string
+permissions: { contents: read }
+concurrency: { group: ota-production, cancel-in-progress: false }
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version-file: .tool-versions, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test   # includes the pinned runtime version, so an OTA never targets a runtime the installed builds lack
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version-file: .tool-versions, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: npx eas-cli update --channel production --environment production --non-interactive --message "$UPDATE_MESSAGE"
+        working-directory: apps/mobile
+        env: { EXPO_TOKEN: '${{ secrets.EXPO_TOKEN }}', UPDATE_MESSAGE: '${{ inputs.message }}' }
