@@ -16,7 +16,17 @@ const dismiss = () => useToast.setState({ message: null, action: undefined });
 
 // the toast rises in and fades out (P8-53, motion.ts); under Reduce Motion it only fades
 /** Shows a short message at the top of the screen for a few seconds; a tap dismisses it. One at a time: a new one replaces it. */
-export const showToast = (message: string, action?: ToastAction) => useToast.setState((s) => ({ message, action, seq: s.seq + 1 }));
+const put = (message: string, action?: ToastAction) => useToast.setState((s) => ({ message, action, seq: s.seq + 1 }));
+// P8-47: "Next period now ... (was ...)" is shown the moment the estimate is recomputed, just before the write's own toast; that one would replace it,
+// so a toast with an action that follows within a moment carries the change line after its own words (its Undo undoes the same write).
+let change: { message: string; at: number } | undefined;
+export const showToast = (message: string, action?: ToastAction) => {
+  const joined = action && change && Date.now() - change.at < 1500 ? `${message} ${change.message}` : message;
+  change = undefined;
+  put(joined, action);
+};
+/** The estimate-change toast (features/estimate/changeNote.ts): shown at once, and folded into a toast that follows it at once. */
+export const showChangeToast = (message: string, action: ToastAction) => { change = { message, at: Date.now() }; put(message, action); };
 
 /** Mounted once in the root layout. A message queued before it mounts (at launch, under the splash) shows when it does.
  *  `modal`: mount one inside a native modal screen, which covers the root host; only the modal host shows and announces while it exists.

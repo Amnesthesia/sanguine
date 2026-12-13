@@ -6,6 +6,7 @@ import { addDays, type EngineSettings, type History, predict } from '@sanguine/e
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_PREFS, effectivePrefs } from '@/data/prefs';
 import { GUIDANCE, GUIDE_PHASES } from '@/features/guidance/guidance';
+import { explainChange } from '@/features/estimate/explainChange';
 import { dialModel } from '@/features/today/dialModel';
 import { buildToday } from '@/features/today/todayModel';
 import { calendarLegend } from '@/features/calendar/calendarModel';
@@ -81,6 +82,14 @@ describe('period check-ins (P8-46, P8-48)', () => {
   it('the check-in, catch-up and period-start cards, the reminder buttons and the rest-of-period legend use no fertility language, so teens see them', () => {
     const t = en as unknown as { today: Record<string, unknown>; notifications: { actions: unknown }; calendar: { legend: Record<string, string>; sheet: Record<string, string>; a11y: Record<string, string> } };
     for (const text of [...strings(t.today.checkIn), ...strings(t.today.catchUp), ...strings(t.today.periodStart), ...strings(t.notifications.actions), t.calendar.legend.periodRest as string, t.calendar.sheet.fillIn as string, t.calendar.a11y.periodRest as string]) expect(text).not.toMatch(FERTILITY);
+  });
+  it('the estimate-change lines and the learning stage use no fertility language, and an ovulation change is never explained to a teen (P8-47, P8-50)', () => {
+    const e = en as unknown as { estimateChange: { what: Record<string, string>; reason: Record<string, string> }; learning: unknown };
+    const { ovulation: _hidden, ...shown } = e.estimateChange.what;
+    for (const text of [...strings(e.learning), ...strings(shown), ...Object.entries(e.estimateChange.reason).filter(([k]) => !k.startsWith('ovulation')).map(([, v]) => v)]) expect(text).not.toMatch(FERTILITY);
+    const snap = (point: string, basis: string) => ({ key: point, suspended: false, closed: 3, setAside: {}, lifeKey: '', ovulation: { point, lo: point, hi: point, basis } });
+    expect(explainChange(snap('2026-10-20', 'calendar'), snap('2026-10-24', 'lh'), { showOvulation: eff(teenProfile).showOvulationEstimate })).toBeNull();
+    expect(explainChange(snap('2026-10-20', 'calendar'), snap('2026-10-24', 'lh'), { showOvulation: eff(adultProfile).showOvulationEstimate })).not.toBeNull();
   });
 });
 

@@ -1,13 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { addDays } from './dates';
 import { FIXTURE_SETTINGS, historyFromLengths, LAST_START, TODAY } from './fixtures';
-import { predict } from './predict';
+import { NEXT_HIGH_MIN_CYCLES, NEXT_MEDIUM_MIN_CYCLES, predict } from './predict';
 import { ENGINE_VERSION } from './params';
 import type { EngineSettings } from './types';
 
 const A = () => historyFromLengths([28, 30, 29]);
 
 describe('predict', () => {
+  it('exports the cycle counts the UI shows as stages (P8-50) and the confidence follows them', () => {
+    expect([NEXT_MEDIUM_MIN_CYCLES, NEXT_HIGH_MIN_CYCLES]).toEqual([2, 6]);
+    const below = predict(historyFromLengths([28]), FIXTURE_SETTINGS, TODAY);
+    expect(below.cycleLength.nCyclesUsed).toBeLessThan(NEXT_MEDIUM_MIN_CYCLES);
+    expect(below.nextPeriod?.confidence).toBe('low');
+    const long = predict(historyFromLengths(Array.from({ length: NEXT_HIGH_MIN_CYCLES }, () => 28)), FIXTURE_SETTINGS, TODAY);
+    expect(long.cycleLength.nCyclesUsed).toBe(NEXT_HIGH_MIN_CYCLES);
+    expect(long.nextPeriod?.confidence).toBe('high');
+  });
+
   it('a hormonal IUD changes no estimate (D-163): same ranges, confidence and ovulation as without it; only cycle flags stay off', () => {
     const h = A();
     h.lh = [{ date: addDays(LAST_START, 12), result: 'positive', provenance: 'manual' }];

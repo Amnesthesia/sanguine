@@ -1513,6 +1513,32 @@
     "remove": "Remove: {label}",
     "source": "Source {n}"
   },
+  "estimateChange": {
+    "what": {
+      "next": "Next period now {after} (was {before}).",
+      "end": "This period now likely ends {after} (was {before}).",
+      "ovulation": "Ovulation estimate now {after} (was {before})."
+    },
+    "reason": {
+      "cycleClosed": "a cycle closed at {days} days",
+      "narrowed": "your range narrowed from {from} to {to} days",
+      "setAside": "a cycle was set aside as {quality}",
+      "lifeState": "your life state changed",
+      "ovulation_bbt": "your temperature readings now place ovulation",
+      "ovulation_lh": "your LH tests now place ovulation",
+      "ovulation_other": "your logs now place ovulation",
+      "imported_one": "{count} cycle was imported",
+      "imported_other": "{count} cycles were imported",
+      "fallback": "your recent logs changed the estimate"
+    },
+    "line": "Changed {date}: {reason}.",
+    "lineA11y": "{what} Changed {date}: {reason}."
+  },
+  "learning": {
+    "learning": "Learning your cycle · {n} of {of} cycles",
+    "sharper": "Getting sharper · {n} of {of} cycles",
+    "hint": "Estimates get sharper as you log."
+  },
   "progress": {
     "stage": {
       "deriving": "Deriving your key",
