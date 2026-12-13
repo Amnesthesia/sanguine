@@ -56,6 +56,9 @@ export const REVIEWED: ReadonlySet<string> = new Set<string>([]);
 /** Draft translations are listed in Settings during the beta so the owner and testers can try them (D-164). Set false at public launch (BACKLOG P8-45). */
 export const SHOW_DRAFT_LANGUAGES = true;
 
+/** Right-to-left layout is not switched on yet (BACKLOG P8-45 (b)): until it is, a right-to-left language is not offered, even with a file. */
+export const RTL_READY = false;
+
 export const languageOf = (tag: string): Language | undefined => (tag === SOURCE.tag ? SOURCE : TRANSLATABLE.find((l) => l.tag === tag));
 
 /** The user's choice: follow the phone, or one language tag. */
@@ -64,8 +67,8 @@ export type LanguagePref = 'system' | string;
 export interface LanguageOption { tag: string; name: string; draft: boolean }
 
 /** The picker's rows after "Phone language": English, then each language that has a file, reviewed ones first, by name within each group. */
-export function languageOptions(available: readonly string[], showDrafts = SHOW_DRAFT_LANGUAGES): LanguageOption[] {
-  const rows = TRANSLATABLE.filter((l) => available.includes(l.tag))
+export function languageOptions(available: readonly string[], showDrafts = SHOW_DRAFT_LANGUAGES, rtlReady = RTL_READY): LanguageOption[] {
+  const rows = TRANSLATABLE.filter((l) => available.includes(l.tag) && (rtlReady || l.dir === 'ltr'))
     .map((l) => ({ tag: l.tag, name: l.name, draft: !REVIEWED.has(l.tag) }))
     .filter((o) => showDrafts || !o.draft)
     .sort((a, b) => Number(a.draft) - Number(b.draft) || a.name.localeCompare(b.name));
@@ -95,9 +98,10 @@ export function pickTranslated(tags: readonly string[], available: readonly stri
 }
 
 /** The language the app shows: the stored choice when it still has copy, else the phone's reviewed language, else English. */
-export function resolveLanguage(pref: LanguagePref, deviceTags: readonly string[], available: readonly string[]): string {
-  if (pref !== 'system') return pref === SOURCE.tag || available.includes(pref) ? pref : SOURCE.tag;
-  return pickTranslated(deviceTags, available.filter((t) => REVIEWED.has(t))) ?? SOURCE.tag;
+export function resolveLanguage(pref: LanguagePref, deviceTags: readonly string[], available: readonly string[], rtlReady = RTL_READY): string {
+  const usable = available.filter((t) => rtlReady || directionOf(t) === 'ltr');
+  if (pref !== 'system') return pref === SOURCE.tag || usable.includes(pref) ? pref : SOURCE.tag;
+  return pickTranslated(deviceTags, usable.filter((t) => REVIEWED.has(t))) ?? SOURCE.tag;
 }
 
 export const directionOf = (tag: string): Direction => languageOf(tag)?.dir ?? 'ltr';

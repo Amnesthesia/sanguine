@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { TRANSLATABLE } from '../apps/mobile/src/i18n/languages';
 
 const files = readdirSync(__dirname).filter((f) => f.endsWith('.json'));
 const load = (f: string) => JSON.parse(readFileSync(join(__dirname, f), 'utf8'));
@@ -15,20 +16,21 @@ const FORBIDDEN: Array<[string, RegExp]> = [
   ['ladies', /\bladies\b/i], ['girls', /\bgirls?\b/i], ['feminine', /\bfeminine\b/i], ['womanhood', /\bwomanhood\b/i],
   ['should', /\bshould\b/i], ['normal', /\bnormal\b/i],
 ];
-/** The same list in Swedish for copy/sv.json (D-164), as whole words: "säkerhetskopia" (backup) and "Börja" are fine, "säker" and "bör" are not. */
-const word = (w: string) => new RegExp(`(?<!\\p{L})(?:${w})(?!\\p{L})`, 'iu');
-const FORBIDDEN_SV: Array<[string, RegExp]> = [
-  ['säker', word('o?säker|o?säkra|o?säkert|säkerhet')], ['trygg', word('o?trygg|o?trygga|o?tryggt')], ['skyddad', word('o?skyddad|o?skyddade|o?skyddat')],
-  ['preventivmedel', word('preventiv\\p{L}*')], ['bli gravid', word('bli gravid')], ['befruktning', word('befrukt\\p{L}*')],
-  ['risk', word('risk\\p{L}*')], ['diagnos', word('diagnos\\p{L}*')], ['PCOS', word('PCOS')], ['endometrios', word('endometrios\\p{L}*')],
-  ['perimenopaus', word('perimenopaus\\p{L}*')], ['normal', word('o?normal\\p{L}*')],
-  ['bör', word('bör|borde')], ['tjejer', word('tjej\\p{L}*')], ['flickor', word('flick\\p{L}*')], ['damer', word('damer|damerna')], ['feminin', word('feminin\\p{L}*|kvinnlighet')],
-];
-const FORBIDDEN_BY_FILE: Record<string, Array<[string, RegExp]>> = { 'sv.json': FORBIDDEN_SV };
+/**
+ * The same list in each translated language: copy/forbidden/<tag>.json (D-164, D-165). `wholeWords` wraps each pattern so it matches
+ * only a whole word (languages written with spaces); `optionWords` may appear in the life-state labels she picks.
+ */
+interface LocalList { wholeWords: boolean; words: Array<{ name: string; pattern: string }>; optionWords?: string[] }
+const word = (w: string, whole: boolean) => new RegExp(whole ? `(?<!\\p{L})(?:${w})(?!\\p{L})` : w, 'iu');
+const listDir = join(__dirname, 'forbidden');
+const LISTS: Record<string, LocalList> = Object.fromEntries(readdirSync(listDir).filter((f) => f.endsWith('.json')).map((f) => [f, JSON.parse(readFileSync(join(listDir, f), 'utf8')) as LocalList]));
+const FORBIDDEN_BY_FILE: Record<string, Array<[string, RegExp]>> = Object.fromEntries(Object.entries(LISTS).map(([f, l]) => [f, l.words.map((w) => [w.name, word(w.pattern, l.wholeWords)] as [string, RegExp])]));
 /** Category labels the user picks for themselves (life-state options) may name the state. Nothing else may. */
 const OPTION_LABELS = ['onboarding.s4.options.', 'settings.lifeState.options.'];
-const ALLOWED: Record<string, string[]> = { 'en-AU.json': OPTION_LABELS, 'sv.json': OPTION_LABELS };
-const ALLOWED_WORDS = ['contraception', 'perimenopause', 'preventivmedel', 'perimenopaus'];
+const ALLOWED: Record<string, string[]> = { 'en-AU.json': OPTION_LABELS, ...Object.fromEntries(Object.keys(LISTS).map((f) => [f, OPTION_LABELS])) };
+const ALLOWED_WORDS = ['contraception', 'perimenopause', ...Object.values(LISTS).flatMap((l) => l.optionWords ?? [])];
+/** Translation files: every copy/<tag>.json for a language in the registry. */
+const TRANSLATED = files.filter((f) => TRANSLATABLE.some((l) => `${l.tag}.json` === f));
 
 function strings(node: unknown, path = ''): Array<[string, string]> {
   if (typeof node === 'string') return [[path, node]];
@@ -58,6 +60,10 @@ describe('forbidden-word list (PLAN.md §2.3, §8.7)', () => {
     expect(violations('x.json', { a: 'You should rest' })).toHaveLength(1);
     expect(violations('en-AU.json', { onboarding: { s4: { options: { h: 'Hormonal contraception' } } } })).toEqual([]);
     expect(violations('en-AU.json', { elsewhere: 'Hormonal contraception' })).toHaveLength(1);
+  });
+  it('each translation has its own forbidden-word list', () => {
+    expect(TRANSLATED.length).toBeGreaterThan(0);
+    for (const f of TRANSLATED) expect(LISTS[f]?.words.length ?? 0, `copy/forbidden/${f} is missing or empty`).toBeGreaterThanOrEqual(10);
   });
   it('the Swedish list matches whole words only', () => {
     expect(violations('sv.json', { a: 'Det här är säkert.' })).toHaveLength(1);

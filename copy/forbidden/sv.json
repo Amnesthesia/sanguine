@@ -1,0 +1,24 @@
+{
+  "_note": "Swedish equivalents of the PLAN.md §2.3/§8.7 forbidden words, checked over copy/sv.json by copy/copy.test.ts. Whole words: \"säkerhetskopia\" (backup) and \"Börja\" pass, \"säker\" and \"bör\" do not.",
+  "wholeWords": true,
+  "words": [
+    { "name": "säker", "pattern": "o?säker|o?säkra|o?säkert|säkerhet" },
+    { "name": "trygg", "pattern": "o?trygg|o?trygga|o?tryggt" },
+    { "name": "skyddad", "pattern": "o?skyddad|o?skyddade|o?skyddat" },
+    { "name": "preventivmedel", "pattern": "preventiv\\p{L}*" },
+    { "name": "bli gravid", "pattern": "bli gravid" },
+    { "name": "befruktning", "pattern": "befrukt\\p{L}*" },
+    { "name": "risk", "pattern": "risk\\p{L}*" },
+    { "name": "diagnos", "pattern": "diagnos\\p{L}*" },
+    { "name": "PCOS", "pattern": "PCOS" },
+    { "name": "endometrios", "pattern": "endometrios\\p{L}*" },
+    { "name": "perimenopaus", "pattern": "perimenopaus\\p{L}*" },
+    { "name": "normal", "pattern": "o?normal\\p{L}*" },
+    { "name": "bör", "pattern": "bör|borde" },
+    { "name": "tjejer", "pattern": "tjej\\p{L}*" },
+    { "name": "flickor", "pattern": "flick\\p{L}*" },
+    { "name": "damer", "pattern": "damer|damerna" },
+    { "name": "feminin", "pattern": "feminin\\p{L}*|kvinnlighet" }
+  ],
+  "optionWords": ["preventivmedel", "perimenopaus"]
+}

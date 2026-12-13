@@ -66,5 +66,10 @@ describe('languageOptions', () => {
     expect(languageOptions(['en', 'sv'], true)).toEqual([{ tag: 'en', name: 'English', draft: false }, { tag: 'sv', name: 'Svenska', draft: true }]);
   });
   it('hides drafts when drafts are switched off', () => expect(languageOptions(['en', 'sv'], false)).toEqual([{ tag: 'en', name: 'English', draft: false }]));
+  it('leaves Arabic out until right-to-left layout works', () => {
+    expect(languageOptions(['en', 'ar', 'sv'], true).map((o) => o.tag)).toEqual(['en', 'sv']);
+    expect(languageOptions(['en', 'ar'], true, true).map((o) => o.tag)).toEqual(['en', 'ar']);
+    expect(resolveLanguage('ar', ['ar-EG'], ['en', 'ar'])).toBe('en');
+  });
   it('ignores a file for a language outside the registry', () => expect(languageOptions(['en', 'xx'], true).map((o) => o.tag)).toEqual(['en']));
 });

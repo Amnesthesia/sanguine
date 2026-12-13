@@ -74,12 +74,10 @@ describe('translation pipeline (PLAN.md §6.4)', () => {
     it.each(Object.keys(TRANSLATIONS))('copy/%s.json passes the checks', (locale) => expect(validateTranslation(copyFileRows(locale), locale, { draft: isDraft(locale) })).toEqual([]));
   });
   describe('translations index', () => {
-    it('lists nothing while no translated file exists, and one import per file that does', () => {
-      expect(renderTranslationsIndex(() => false)).toContain('export const TRANSLATIONS: Record<string, Record<string, unknown>> = { };');
+    it('lists nothing while no translated file exists, and one loader per file that does', () => {
+      expect(renderTranslationsIndex(() => false)).toContain('export const TRANSLATIONS: Record<string, () => Promise<Tree>> = { };');
       const out = renderTranslationsIndex((l) => l === 'de' || l === 'pt-BR');
-      expect(out).toContain("import de from '../../../../copy/de.json';");
-      expect(out).toContain("import pt_BR from '../../../../copy/pt-BR.json';");
-      expect(out).toContain("'de': de, 'pt-BR': pt_BR,");
+      expect(out).toContain("  'de': () => import('../../../../copy/de.json').then(load),\n  'pt-BR': () => import('../../../../copy/pt-BR.json').then(load),");
     });
     it('the generated file is current (run `pnpm i18n:index`)', () => expect(readFileSync(INDEX_PATH, 'utf8')).toBe(renderTranslationsIndex()));
   });
