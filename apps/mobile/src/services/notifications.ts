@@ -6,6 +6,7 @@ import { Platform } from 'react-native';
 import i18n from '@/i18n';
 import { displayName } from './discreet';
 import { type ReminderPlan, reminderBody } from '@/features/notifications/plan';
+import { serial } from '@/state/serial';
 
 const CHANNEL = 'reminders';
 
@@ -33,8 +34,10 @@ export async function ensurePermission(): Promise<boolean> {
   return (await Notifications.requestPermissionsAsync()).granted;
 }
 
-/** Replaces every scheduled reminder with `plans`. Returns the earliest fire date, or undefined. */
-export async function syncReminders(plans: ReminderPlan[], discreet = false): Promise<string | undefined> {
+/** Replaces every scheduled reminder with `plans`. Returns the earliest fire date, or undefined. Serialised (D-164): a refresh and a settings
+ *  change used to run two passes at once, and one pass's cancel-all could land between the other's schedules. */
+export const syncReminders = serial(syncRemindersOnce);
+async function syncRemindersOnce(plans: ReminderPlan[], discreet = false): Promise<string | undefined> {
   if (!remindersSupported) return undefined;
   const Notifications = lib();
   // only Sanguine's own reminders exist (local, no push), so clearing all is clearing ours, including the one-id reminder before D-090
@@ -49,7 +52,7 @@ export async function syncReminders(plans: ReminderPlan[], discreet = false): Pr
       content: {
         title: displayName(discreet),
         // discreet by default: no health words on the lock screen unless the user turned the details on or wrote the text themselves (§8.8, D-152)
-        body: reminderBody(plan, (key, params) => i18n.t(key, params)),
+        body: reminderBody(plan, (key, params) => i18n.t(key, params), i18n.language),
         // a tap opens today's log sheet (D-152)
         data: { url: '/log' },
       },
