@@ -440,6 +440,7 @@
     "colStart": "Start",
     "colLength": "Length (days)",
     "colBleed": "Bleeding days",
+    "endUnknown": "End not logged",
     "colHeaviest": "Heaviest flow",
     "colTemps": "Temperatures logged",
     "colOvulation": "Ovulation estimate",
@@ -522,6 +523,7 @@
     "row": "{start} · {length} days · {bleed} bleed days",
     "lengthDays": "{n} days",
     "bleedDays": "{n} bleed days",
+    "bleedEndUnknown": "Period end not logged",
     "ovulation": {
       "uncertain": "Ovulation estimate uncertain",
       "pastUncertain": "Ovulation estimate uncertain: could have fallen {range}"
@@ -599,6 +601,7 @@
       "title": "Cycle",
       "length": "Length",
       "bleed": "Bleeding",
+      "endUnknown": "end not logged",
       "started": "Started {date}",
       "ended": "Last bleeding day {date}",
       "quality": "Status",
