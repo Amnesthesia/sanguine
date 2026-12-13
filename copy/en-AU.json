@@ -406,6 +406,14 @@
     "nextMonth": "Next month",
     "today": "Today",
     "goToday": "Go to today",
+    "editPeriod": {
+      "button": "Edit period",
+      "hint": "Tap or drag across days to mark your period.",
+      "dayOn": "{date}, period day",
+      "dayOff": "{date}, not a period day",
+      "dayFuture": "{date}, a future day, cannot be edited",
+      "saved": "Period updated"
+    },
     "moonNote": "Moon phases are shown because your recent cycles have been close to a lunar month (29.5 days). The moon does not change any estimate.",
     "legend": {
       "cycleDay": "Day of cycle",
