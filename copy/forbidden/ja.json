@@ -1,0 +1,86 @@
+{
+  "_note": "Forbidden-word equivalents for copy/ja.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": false,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "安全|安心|セーフ"
+    },
+    {
+      "name": "unsafe",
+      "pattern": "危険日|安全でない|不安全"
+    },
+    {
+      "name": "protected",
+      "pattern": "保護され|保護なし|無防備|防護"
+    },
+    {
+      "name": "contraception",
+      "pattern": "避妊|ピルなどの避妊|バースコントロール|受胎調節"
+    },
+    {
+      "name": "conception",
+      "pattern": "受胎|受精|妊活|子作り|子づくり|妊娠を(?:望|希望|目指)|妊娠しやす"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "(?:今日|本日)(?:は|が)?(?:妊娠|妊よう|妊孕)"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "妊娠(?:する)?(?:の)?(?:確率|可能性|率)"
+    },
+    {
+      "name": "risk",
+      "pattern": "リスク|危険"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "診断"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "PCOS|多嚢胞性卵巣|多のう胞性卵巣"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "子宮内膜症"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "更年期|閉経周辺期|周閉経期|閉経移行期"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "異常|不正出血"
+    },
+    {
+      "name": "normal",
+      "pattern": "正常|普通|ふつう|フツウ"
+    },
+    {
+      "name": "should",
+      "pattern": "べき|なければ(?:なり|なら|いけ|だめ)|なくては(?:なり|なら|いけ)|ないと(?:いけ|だめ|ダメ)|ねばなら|必ず"
+    },
+    {
+      "name": "girls",
+      "pattern": "女の子|少女|ガール|女子"
+    },
+    {
+      "name": "ladies",
+      "pattern": "レディ|婦女|ご婦人"
+    },
+    {
+      "name": "feminine",
+      "pattern": "女性らし|女らし|フェミニン|女性的"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "女性性|女性らしさ|女らしさ"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}
