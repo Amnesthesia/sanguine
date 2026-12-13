@@ -1,0 +1,1666 @@
+{
+  "settings": {
+    "title": "Ustawienia",
+    "summary": {
+      "healthN_one": "{n} typ",
+      "healthN_few": "{n} typy",
+      "healthN_many": "{n} typów",
+      "healthN_other": "{n} typu",
+      "lockOn": "Blokada włączona",
+      "lockOff": "Blokada wyłączona",
+      "backupOn": "Kopia włączona",
+      "backupOff": "Kopia wyłączona",
+      "reminderOn": "Przypomnienia włączone",
+      "reminderOff": "Przypomnienia wyłączone",
+      "symptomsN_one": "{n} objaw",
+      "symptomsN_few": "{n} objawy",
+      "symptomsN_many": "{n} objawów",
+      "symptomsN_other": "{n} objawu"
+    },
+    "lifeState": {
+      "title": "Etap życia",
+      "current": "Obecnie",
+      "sinceLabel": "Od",
+      "history": "Wcześniejsze etapy",
+      "options": {
+        "none": "Brak (w tym wkładka miedziana)",
+        "hormonal": "Antykoncepcja hormonalna",
+        "postHormonal": "Niedawno odstawiona antykoncepcja",
+        "pregnant": "W ciąży",
+        "postpartum": "Niedawny poród",
+        "afterLoss": "Po utracie ciąży",
+        "perimenopause": "Perimenopauza",
+        "irregular": "Nieregularne cykle"
+      },
+      "methods": {
+        "combined_pill": "Tabletka dwuskładnikowa",
+        "pop": "Tabletka progestagenna",
+        "implant": "Implant",
+        "injection": "Zastrzyk",
+        "hormonal_iud": "Wkładka hormonalna",
+        "ring": "Krążek",
+        "patch": "Plaster"
+      },
+      "knowDue": "Znam termin porodu",
+      "dueDate": "Termin porodu: {date}",
+      "patternSymptoms": "Uderzenia gorąca, nocne poty i problemy ze snem zostaną dodane do panelu wpisów.",
+      "breastfeeding": "Karmienie piersią",
+      "pregnancyEnded": "Jeśli ciąża się zakończyła, wybierz „Niedawny poród” lub „Po utracie ciąży”.",
+      "effect": {
+        "paused": "Gdy to ustawienie jest aktywne, oszacowania są wstrzymane. Twoje wpisy zostają zachowane.",
+        "iud": "Oszacowania nadal opierają się na zanotowanych miesiączkach, jak w każdym cyklu, łącznie z oszacowaniem owulacji. Wkładka hormonalna może zmienić lub zatrzymać krwawienie, dlatego powiadomienia o wzorcu cyklu są wstrzymane.",
+        "warmup": "Przez pierwsze trzy cykle oszacowania korzystają z ogólnych zakresów początkowych.",
+        "wider": "Gdy to ustawienie jest aktywne, zakresy są szersze."
+      }
+    },
+    "health": {
+      "title": "Synchronizacja zdrowia",
+      "unavailable": "Synchronizacja zdrowia nie jest dostępna na tym telefonie.",
+      "intro": "Wybierz, co udostępniać w {platform}. Nic nie zostanie włączone, dopóki o to nie poprosisz, a każdy typ wybierasz osobno.",
+      "shared": "Wszystko, co trafi do {platform}, podlega jego zasadom prywatności i jest widoczne dla innych aplikacji, którym udzieliłaś dostępu.",
+      "readWrite": "Odczyt i zapis",
+      "readOnly": "Tylko odczyt",
+      "types": {
+        "period_flow": {
+          "title": "Krwawienie miesiączkowe",
+          "body": "Sanguine importuje miesiączki zanotowane w {platform} i zapisuje tam te, które notujesz tutaj, więc oba miejsca są zgodne."
+        },
+        "intermenstrual": {
+          "title": "Plamienie między miesiączkami",
+          "body": "Krwawienie między miesiączkami jest importowane i zapisywane w ten sam sposób."
+        },
+        "bbt": {
+          "title": "Podstawowa temperatura ciała",
+          "body": "Poranne pomiary temperatury są importowane i zapisywane w °C."
+        },
+        "skin_temp": {
+          "title": "Temperatura nadgarstka",
+          "body": "Nocna temperatura nadgarstka jest odczytywana, aby pomóc oszacować owulację po fakcie. Nigdy nie jest zapisywana z powrotem.",
+          "bodyTeen": "Nocna temperatura nadgarstka jest odczytywana, aby poprawić oszacowania cyklu. Nigdy nie jest zapisywana z powrotem."
+        },
+        "lh": {
+          "title": "Testy owulacyjne",
+          "body": "Wyniki testów są importowane i zapisywane."
+        },
+        "mucus": {
+          "title": "Śluz szyjkowy",
+          "body": "Obserwacje są importowane i zapisywane."
+        },
+        "sex": {
+          "title": "Aktywność seksualna",
+          "body": "Importowana i zapisywana z informacją, czy użyto zabezpieczenia. Wpisy bez tej informacji nie są importowane."
+        }
+      },
+      "since": "Importuj od",
+      "window": {
+        "30d": "30 dni",
+        "1y": "1 rok",
+        "2y": "2 lata",
+        "all": "Cała historia"
+      },
+      "otherApps": "Przechodzisz z Flo lub Natural Cycles? Obie aplikacje mogą udostępniać dane w {platform}. Wybierz „Cała historia”, a dane zostaną stamtąd przeniesione.",
+      "windowNote": "Dotyczy następnego włączenia typu.",
+      "offNote": "Wyłączenie typu zatrzymuje synchronizację. Już zaimportowane wpisy zostają w Sanguine.",
+      "syncNow": "Synchronizuj teraz",
+      "syncing": "Synchronizowanie…",
+      "lastSync": "Ostatnia synchronizacja: {when}",
+      "never": "Jeszcze nie synchronizowano",
+      "result": "Dodano: {imported}, dopasowano do istniejących: {duplicates}, usunięto: {retracted}, zapisano: {written}.",
+      "failed": "Nie udało się zsynchronizować: {n}.",
+      "emptyHint": "Nic nie zostało zwrócone. Jeśli spodziewałaś się danych, sprawdź dostęp Sanguine w ustawieniach Zdrowia.",
+      "openSettings": "Otwórz ustawienia Zdrowia",
+      "denied": "Nie udało się poprosić o dostęp.",
+      "ask": {
+        "title": "Usunięto w {platform}",
+        "body": "W {platform} usunięto wpis z dnia {day}, który dodałaś sama. Usunąć go także tutaj?",
+        "remove": "Usuń go tutaj",
+        "keep": "Zachowaj"
+      }
+    },
+    "how": {
+      "title": "Jak Sanguine szacuje",
+      "rowDesc": "Jak wyznaczane są zakresy, co znaczą oceny pewności i co je zmienia.",
+      "rangeTitle": "Skąd bierze się zakres miesiączki",
+      "rangeBody": "Sanguine analizuje długości twoich ostatnich 36 cykli. Zanim zanotujesz kilka, zaczyna od opublikowanych średnich dla twojej grupy wiekowej (Bull et al. 2019) i w miarę dodawania cykli przesuwa się w stronę twojego własnego wzorca. W większości etapów życia nowsze i starsze cykle liczą się tak samo. Cykl, który wygląda na pominięty wpis albo przypada na ustawioną przez ciebie zmianę życiową (taką jak ciąża lub miesiące po odstawieniu metody hormonalnej), jest pomijany lub liczy się mniej. Wynikiem jest zakres dni, w którym z prawdopodobieństwem 80% przypadnie początek następnej miesiączki; kalendarz pokazuje też szerszy zakres 95%.",
+      "confidenceTitle": "Co znaczą oceny pewności",
+      "confidence": {
+        "high": {
+          "word": "Solidne",
+          "rule": "Co najmniej sześć cykli i zakres miesiączki nie szerszy niż około tydzień."
+        },
+        "medium": {
+          "word": "Umiarkowane oszacowanie",
+          "rule": "Co najmniej dwa cykle i zakres miesiączki do około 11 dni."
+        },
+        "low": {
+          "word": "Orientacyjne oszacowanie",
+          "rule": "Mniej niż dwa cykle albo cykle tak zmienne, że zakres jest szerszy niż około 11 dni. Szeroki zakres jest celowy."
+        },
+        "none": {
+          "word": "Brak oszacowania",
+          "rule": "Za mało danych albo ustawiona przez ciebie zmiana życiowa wstrzymuje oszacowania."
+        }
+      },
+      "narrowTitle": "Co zawęża zakres",
+      "narrowBody": "Najważniejsze jest notowanie początku każdej miesiączki, łącznie z pierwszym dniem. Poranna temperatura, testy owulacyjne, śluz szyjkowy i położenie szyjki macicy pozwalają po fakcie ustalić datę owulacji w danym cyklu, co precyzuje oszacowanie następnej miesiączki i oszacowanie okna płodnego.",
+      "narrowBodyTeen": "Najważniejsze jest notowanie początku każdej miesiączki, łącznie z pierwszym dniem. Im więcej cykli zanotujesz, tym węższy staje się zakres.",
+      "symptomsTitle": "Co nie zmienia oszacowań",
+      "symptomsBody": "Objawy, nastrój i notatki nigdy nie zmieniają oszacowania. Pojawiają się w Analizach, żebyś mogła zobaczyć własne wzorce, ale nie ma opublikowanych dowodów, że pozwalają przewidzieć początek miesiączki.",
+      "signals": {
+        "period": "Początek każdej miesiączki",
+        "temperature": "Poranna temperatura",
+        "ovulationTest": "Testy owulacyjne",
+        "mucus": "Śluz szyjkowy",
+        "position": "Położenie szyjki macicy"
+      },
+      "notChange": {
+        "symptoms": "Objawy",
+        "mood": "Nastrój",
+        "notes": "Notatki"
+      },
+      "accuracyTitle": "Jak sprawdza się u ciebie",
+      "accuracyBody": "Gdy cykl się kończy, Sanguine sprawdza, czy zakres podany na początku tego cyklu, oparty tylko na tym, co było wtedy zanotowane, objął faktyczną datę początku. Gdy aktualizacja zmienia sposób wyznaczania oszacowań, wcześniejsze cykle są sprawdzane ponownie w ten sam sposób. Wynik pokazuje sekcja Analizy, Twoja trafność.",
+      "draw": {
+        "blendLabel": "Przy dwóch zanotowanych cyklach oszacowanie wciąż opiera się na opublikowanych średnich; w miarę dodawania cykli przesuwa się w stronę twojego własnego wzorca, aż do ostatnich 36.",
+        "blendLeft": "Opublikowane średnie",
+        "blendRight": "Twój własny wzorzec",
+        "blendZero": "0 cykli",
+        "blendYou": "ty: 2",
+        "blendMax": "12",
+        "rangeHeading": "Twoja następna miesiączka jako zakres",
+        "rangeLabel": "Z prawdopodobieństwem 80% następna miesiączka zacznie się między 26 a 30 listopada; szerszy zakres 95% to od 24 listopada do 2 grudnia.",
+        "rangeFrom95": "24 lis",
+        "rangeFrom80": "26",
+        "rangeTo80": "30",
+        "rangeTo95": "2 gru",
+        "range80": "Zakres 80%",
+        "range95": "Zakres 95%",
+        "accuracyLabel": "Rysunek: trzy wcześniejsze cykle. Dla każdego zakres podany na początku cyklu i faktyczna data początku: dwa razy w zakresie, raz tuż poza nim.",
+        "narrowLabel": "Notowanie początku każdej miesiączki, a do tego porannej temperatury, testów owulacyjnych, śluzu szyjkowego i położenia szyjki macicy zmienia szeroki zakres w węższy.",
+        "narrowLabelTeen": "Notowanie początku każdej miesiączki zmienia szeroki zakres w węższy.",
+        "notChangeLabel": "Objawy, nastrój i notatki trafiają do Analiz, nigdy do oszacowań.",
+        "notChangeInsights": "Analizy",
+        "notChangeEstimates": "Oszacowania",
+        "sampleNote": "Rysunek poglądowy, nie twoje dane."
+      }
+    },
+    "calendar": {
+      "title": "Dodaj do czyjegoś kalendarza",
+      "rowDesc": "Wyślij przewidywany zakres miesiączki jako plik kalendarza.",
+      "intro": "Tworzy plik kalendarza z przewidywaną miesiączką jako zakresem dni. Wysyłasz go przez arkusz udostępniania, na przykład partnerowi, który dodaje go do swojego kalendarza. Nic nie zostanie wysłane, dopóki sama tego nie wyślesz.",
+      "period": "Miesiączka prawdopodobnie {range}",
+      "fertile": "Oszacowanie okna płodnego: {range}",
+      "none": "Nie ma jeszcze oszacowania miesiączki. Zanotuj miesiączkę, aby je utworzyć.",
+      "eventTitle": "Tytuł wydarzenia",
+      "eventTitleHelp": "To, co pokaże drugi kalendarz. Pojedyncza litera zachowa prywatność.",
+      "includeFertile": "Uwzględnij oszacowanie okna płodnego",
+      "includeFertileDesc": "Dodawane jako zakres dni, nigdy jako pojedynczy dzień. To tylko oszacowanie.",
+      "fertileTitle": "Tytuł wydarzenia okna płodnego",
+      "share": "Udostępnij plik kalendarza",
+      "resend": "Aby później zaktualizować daty, wyślij nowy plik. Kalendarze, które rozpoznają wydarzenie, zastąpią je; w innych najpierw usuń wcześniejsze wydarzenie.",
+      "failed": "Nie udało się udostępnić pliku kalendarza."
+    },
+    "importClue": {
+      "row": "Importuj z Clue",
+      "rowDesc": "Instrukcja krok po kroku, jak przenieść historię z Clue.",
+      "title": "Importuj z Clue",
+      "intro": "Przenieś historię z Clue do Sanguine w czterech krokach. Kroki 1–3 wykonujesz w Clue i w poczcie e-mail; krok 4 tutaj.",
+      "stepA11y": "Krok {n}:",
+      "crumbsA11y": "Gdzie stuknąć: {path}",
+      "crumbsJoin": ", potem",
+      "step1": {
+        "title": "Poproś Clue o swoje dane",
+        "body": "W Clue otwórz Więcej, potem Ustawienia, potem Pobierz moje dane.",
+        "crumbs": {
+          "more": "Więcej",
+          "settings": "Ustawienia",
+          "download": "Pobierz moje dane"
+        }
+      },
+      "step2": {
+        "title": "Zanotuj hasło",
+        "body": "Clue pokazuje hasło. Zapisz je lub zostaw ten ekran otwarty: wpiszesz je w kroku 4. Jeśli Clue informuje, że dane zostały już wysłane, to samo hasło nadal jest na tym ekranie.",
+        "drawing": "Hasło z Clue do kroku 4"
+      },
+      "step3": {
+        "title": "Zapisz plik z e-maila od Clue",
+        "body": "Clue wyśle ci e-mailem link. Otwórz go na tym telefonie w ciągu 72 godzin i zapisz plik w aplikacji Pliki.",
+        "bodyAndroid": "Clue wyśle ci e-mailem link. Otwórz go na tym telefonie w ciągu 72 godzin i zapisz plik w folderze Pobrane.",
+        "crumbs": {
+          "email": "E-mail od Clue",
+          "link": "Otwórz link",
+          "save": "Zapisz w Plikach",
+          "saveAndroid": "Zapisz w Pobranych"
+        },
+        "fileLabel": "Nazwa pliku zaczyna się od",
+        "fileName": "ClueDataDownload"
+      },
+      "step4": {
+        "title": "Wybierz plik tutaj",
+        "body": "Sanguine poprosi o hasło, a potem pokaże, co zostało przeniesione.",
+        "button": "Wybierz plik z Clue",
+        "ownEntries": "Dni, które już zanotowałaś w Sanguine, zachowują twój własny wpis."
+      },
+      "unzipped": "Rozpakowałaś go na komputerze? Wybierz zamiast tego plik measurements.json z folderu. Nie wymaga hasła.",
+      "privacy": "Plik jest odczytywany na tym telefonie. Nic nie jest nigdzie wysyłane, a hasło nie jest przechowywane.",
+      "sheet": {
+        "title": "Wpisz hasło z Clue",
+        "body": "To, które Clue pokazało na ekranie Pobierz moje dane. Możesz je wkleić.",
+        "label": "Hasło",
+        "a11yLabel": "Hasło z Clue",
+        "placeholder": "Wklej lub wpisz hasło",
+        "show": "Pokaż hasło",
+        "hide": "Ukryj hasło",
+        "wrong": "To hasło nie otwiera tego pliku. Porównaj je z hasłem na ekranie Pobierz moje dane w Clue; wielkość liter ma znaczenie.",
+        "open": "Otwórz"
+      },
+      "result": {
+        "notImported": "Nie zaimportowano",
+        "notImportedNote": "Pozostają w twoim pliku z Clue."
+      },
+      "cannotOpen": {
+        "title": "Sanguine nie może otworzyć tego pliku zip",
+        "body": "Clue zablokowało go rodzajem szyfrowania, którego ta aplikacja nie potrafi odczytać. Na komputerze rozpakuj go za pomocą hasła, przenieś plik measurements.json na ten telefon (na przykład e-mailem) i wybierz go tutaj.",
+        "button": "Wybierz measurements.json"
+      }
+    },
+    "privacy": {
+      "title": "Prywatność i dane",
+      "intro": "Twoje dane są przechowywane tylko na tym telefonie, w zaszyfrowanej bazie danych. Sanguine nie ma konta ani serwera.",
+      "export": "Eksportuj moje dane",
+      "exportDesc": "Plik zip z plikami JSON i CSV.",
+      "import": "Importuj",
+      "importDesc": "Eksport z Clue, Natural Cycles lub drip, eksport z Sanguine albo plik CSV z datami początku miesiączek.",
+      "backup": "Zaszyfrowana kopia zapasowa",
+      "backupDesc": "Zapisuje zaszyfrowany plik, który możesz przechowywać w dowolnym miejscu.",
+      "backupOff": "Kopia zapasowa jest wyłączona",
+      "backedUp": "Kopia zapasowa: {date}",
+      "appLock": "Blokada aplikacji",
+      "appLockDesc": "Używaj Face ID, odcisku palca lub kodu, aby otworzyć Sanguine.",
+      "discreetIcon": "Dyskretna ikona aplikacji",
+      "discreetIconDesc": "Pokazuje ikonę liścia na ekranie głównym. Przypomnienia i widżety mają nazwę Notatki.",
+      "discreetIconDescAndroid": "Pokazuje aplikację jako Notatki, z ikoną liścia, na ekranie głównym. Po tej zmianie aplikacja się zamknie; otwórz ją ponownie z ekranu głównego.",
+      "discreetIconUnavailable": "Niedostępne na tym telefonie.",
+      "screenProtection": "Ukrywaj aplikację na zrzutach ekranu i w ostatnich aplikacjach",
+      "screenProtectionDesc": "Włączone: zrzuty ekranu i podgląd w ostatnich aplikacjach są blokowane. Ekran kodu odzyskiwania zawsze je blokuje.",
+      "consentTitle": "Twoja zgoda",
+      "consentGiven": "Wyrażona: {date}. Aby ją wycofać, usuń swoje dane.",
+      "consentNone": "Na tym telefonie nie zapisano żadnej zgody.",
+      "deleteAll": "Usuń wszystko",
+      "deleteConfirmTitle": "Usunąć wszystko?",
+      "deleteConfirmBody": "To usunie z tego telefonu wszystkie wpisy, ustawienia i klucze kopii zapasowej. Nie można tego cofnąć. Kopie zapasowe zapisane w iCloud Drive, na Dysku Google lub w Plikach oraz wpisy zapisane w Apple Health lub Health Connect pozostaną tam, dopóki ich tam nie usuniesz.",
+      "deleteConfirmAction": "Usuń wszystkie moje dane",
+      "deleted": "Wszystko zostało usunięte.",
+      "exportDone": "Eksport gotowy.",
+      "exportFailed": "Nie udało się utworzyć eksportu.",
+      "importDone_one": "Zaimportowano {n} wpis.",
+      "importDone_few": "Zaimportowano {n} wpisy.",
+      "importDone_many": "Zaimportowano {n} wpisów.",
+      "importDone_other": "Zaimportowano {n} wpisu.",
+      "importNotesDropped_one": "Pominięto {n} notatkę, bo plik nie ma kolumny notatek.",
+      "importNotesDropped_few": "Pominięto {n} notatki, bo plik nie ma kolumny notatek.",
+      "importNotesDropped_many": "Pominięto {n} notatek, bo plik nie ma kolumny notatek.",
+      "importNotesDropped_other": "Pominięto {n} notatki, bo plik nie ma kolumny notatek.",
+      "importSkipped": "Nie wszystko udało się zaimportować:",
+      "importMore": "i jeszcze {n}.",
+      "importFailed": "Nie udało się odczytać tego pliku.",
+      "importKept_one": "Zachowano twój wpis z {n} dnia, dla którego plik zawierał coś innego.",
+      "importKept_few": "Zachowano twoje wpisy z {n} dni, dla których plik zawierał coś innego.",
+      "importKept_many": "Zachowano twoje wpisy z {n} dni, dla których plik zawierał coś innego.",
+      "importKept_other": "Zachowano twoje wpisy z {n} dnia, dla których plik zawierał coś innego.",
+      "importSymptomsOn": "Włączono w Opcjach śledzenia, więc pojawią się podczas notowania: {list}.",
+      "recoveryCode": {
+        "title": "Kod odzyskiwania",
+        "body": "Zapisz go. Bez niego i bez tego telefonu kopii zapasowej celowo nie da się otworzyć.",
+        "saved": "Zapisałam go",
+        "words": "Twoje 24 słowa odzyskiwania"
+      },
+      "passphrase": "Hasło kopii zapasowej",
+      "passphraseConfirm": "Powtórz hasło",
+      "passphraseMismatch": "Hasła się nie zgadzają.",
+      "backupCreate": "Utwórz zaszyfrowaną kopię zapasową",
+      "backupModeCreate": "Utwórz kopię",
+      "backupRestore": "Przywróć",
+      "backupWorking": "Szyfrowanie… {pct}%",
+      "backupReady": "Kopia zapasowa gotowa. Wybierz, gdzie ją przechowywać.",
+      "restoreTitle": "Przywracanie",
+      "restorePick": "Wybierz plik kopii zapasowej",
+      "restoreCodeLabel": "Kod odzyskiwania (potrzebny na nowym telefonie)",
+      "restoreWrongPassphrase": "To hasło lub kod odzyskiwania nie otwiera tej kopii zapasowej.",
+      "restoreNeedCode": "Ten telefon nie ma klucza odzyskiwania. Wpisz kod odzyskiwania.",
+      "restoreBadCode": "Ten kod odzyskiwania jest błędny. Sprawdź każde słowo.",
+      "passphraseTooShort": "Użyj co najmniej 8 znaków.",
+      "cloud": {
+        "otherPhone": "W {service} jest już kopia z innego telefonu, utworzona z innym kodem odzyskiwania lub hasłem. Nic nie zostało zastąpione. Aby oba telefony były zgodne, wpisz kod odzyskiwania i hasło tamtego telefonu, a potem włącz to ponownie.",
+        "linkFailed": "Ten kod odzyskiwania i hasło nie otwierają kopii w {service}. Nic nie zostało zmienione.",
+        "linkCode": "Kod odzyskiwania z drugiego telefonu",
+        "linkHelp": "Ten telefon będzie wtedy używać tego samego kodu, a oba telefony scalą swoje wpisy przez kopię.",
+        "title": "Kopia w chmurze",
+        "switch": "Przechowuj kopię w {service}",
+        "switchDesc": "Przesyła zaszyfrowaną kopię po zmianach, przez Wi-Fi, najwyżej raz na godzinę. Włączenie tej opcji zapisuje klucz utworzony z twojego hasła w magazynie kluczy tego telefonu. Na więcej niż jednym telefonie każdy telefon najpierw scala z kopii wpisy z pozostałych.",
+        "needPass": "Najpierw wpisz powyżej hasło kopii zapasowej.",
+        "working": "Konfigurowanie…",
+        "uploadNow": "Prześlij teraz",
+        "uploaded": "Przesłano do {service}.",
+        "waitingWifi": "Zapisano. Pierwsze przesłanie nastąpi, gdy telefon połączy się z Wi-Fi.",
+        "lastUpload": "Ostatnie przesłanie: {when}",
+        "failed": "Brak połączenia z {service}. Sanguine spróbuje ponownie.",
+        "unavailable": "Usługa {service} nie jest dostępna na tym telefonie.",
+        "restore": "Przywróć z {service}",
+        "none": "W {service} nie ma jeszcze kopii zapasowej.",
+        "off": "Kopia w chmurze jest wyłączona. Klucz został usunięty z tego telefonu; plik w {service} pozostanie, dopóki go tam nie usuniesz."
+      },
+      "backupNote": "Przechowuj hasło i kod odzyskiwania w prywatnym miejscu. Bez nich kopii zapasowej celowo nie da się otworzyć.",
+      "discreetSoon": "Dostępne w jednej z kolejnych aktualizacji.",
+      "appLockOnly": "Najpierw włącz blokadę ekranu na tym telefonie.",
+      "deleteDone": "Wszystko zostało usunięte.",
+      "exportBusy": "Przygotowywanie…"
+    },
+    "notifications": {
+      "title": "Powiadomienia i widżety",
+      "reminders": "Przypomnienia",
+      "remindersDesc": "Lokalne przypomnienia na tym telefonie o 9:00. Nic nie jest nigdzie wysyłane.",
+      "late": "Gdy miesiączka wypada po prawdopodobnym zakresie",
+      "lateDesc": "Jedno przypomnienie rano po zakończeniu prawdopodobnego zakresu, jeśli nie zanotowano miesiączki.",
+      "yourReminders": "Twoje przypomnienia",
+      "noRules": "Nie ma jeszcze przypomnień. Dodaj je poniżej.",
+      "ruleBefore_one": "{n} dzień przed początkiem {event}",
+      "ruleBefore_few": "{n} dni przed początkiem {event}",
+      "ruleBefore_many": "{n} dni przed początkiem {event}",
+      "ruleBefore_other": "{n} dnia przed początkiem {event}",
+      "ruleOnDay": "W dniu, w którym zaczyna się zakres {event}",
+      "event": {
+        "period": "miesiączki",
+        "ovulation": "oszacowania owulacji",
+        "fertile": "oszacowania okna płodnego",
+        "follicularEarly": "wczesnej fazy folikularnej",
+        "follicularLate": "późnej fazy folikularnej",
+        "lutealEarly": "wczesnej fazy lutealnej",
+        "lutealLate": "późnej fazy lutealnej"
+      },
+      "eventLabel": {
+        "period": "Miesiączka",
+        "ovulation": "Owulacja",
+        "fertile": "Okno płodne",
+        "follicularEarly": "Wczesna faza folikularna",
+        "follicularLate": "Późna faza folikularna",
+        "lutealEarly": "Wczesna faza lutealna",
+        "lutealLate": "Późna faza lutealna"
+      },
+      "ownText": "Własny tekst (opcjonalnie)",
+      "ownTextHelper": "Zostaw puste, aby wysłać pokazany tekst. Twój własny tekst pojawi się dokładnie tak, jak go wpiszesz, również na ekranie blokady, nawet przy wyłączonych szczegółach.",
+      "editText": "Edytuj tekst",
+      "saveText": "Zapisz",
+      "clearText": "Użyj tekstu domyślnego",
+      "ownTextOn": "Twój tekst: {text}",
+      "notifyMe": "Powiadom mnie",
+      "onTheDay": "Tego samego dnia",
+      "daysN_one": "{n} dzień",
+      "daysN_few": "{n} dni",
+      "daysN_many": "{n} dni",
+      "daysN_other": "{n} dnia",
+      "beforeThe": "przed prawdopodobnym początkiem:",
+      "add": "Dodaj powiadomienie",
+      "remove": "Usuń",
+      "duplicate": "To przypomnienie jest już na liście.",
+      "maxRules_one": "Maksymalnie {n} przypomnienie.",
+      "maxRules_few": "Maksymalnie {n} przypomnienia.",
+      "maxRules_many": "Maksymalnie {n} przypomnień.",
+      "maxRules_other": "Maksymalnie {n} przypomnienia.",
+      "descriptive": "Pokazuj szczegóły w powiadomieniach",
+      "descriptiveDesc": "Powiadomienia będą brzmieć: „{text}”.",
+      "defaultText": "Sanguine: przypomnienie",
+      "widgets": "Widżety",
+      "widgetsDesc": "Widżety są na razie dostępne na iPhonie.",
+      "quickActions": "Skróty na ekranie głównym",
+      "quickActionsDesc": "Przytrzymaj ikonę aplikacji, aby zobaczyć Zanotuj miesiączkę i Zanotuj temperaturę. Nazwy są widoczne pod ikoną.",
+      "quickActionsDiscreet": "Wyłączone, gdy dyskretna ikona jest włączona: nazwy byłyby widoczne pod nią.",
+      "quickPeriod": "Zanotuj miesiączkę",
+      "quickTemperature": "Zanotuj temperaturę",
+      "widgetDetails": "Pokazuj szczegóły w widżetach",
+      "widgetDetailsDesc": "Wyłączone: widżety pokazują tylko dzień cyklu.",
+      "next": "Następne przypomnienie: {date}",
+      "pairLabel": "{setting}. Gdy wyłączone: {off}. Gdy włączone: {on}.",
+      "none": "Żadne przypomnienie nie jest jeszcze zaplanowane. Przypomnienia będą zgodne z oszacowaniami, gdy zanotujesz miesiączkę.",
+      "denied": "Powiadomienia dla Sanguine są wyłączone w ustawieniach telefonu.",
+      "permissionTitle": "Przypomnienie Sanguine",
+      "androidLater": "Przypomnienia na Androidzie pojawią się w jednej z kolejnych aktualizacji."
+    },
+    "language": {
+      "title": "Język",
+      "phone": "Język telefonu",
+      "phoneDesc": "Zgodnie z telefonem: {name}",
+      "draft": "Wstępne tłumaczenie",
+      "draftNote": "Wstępne tłumaczenie nie zostało jeszcze sprawdzone. Do tego czasu komunikaty zdrowotne i stałe teksty ostrzegawcze pozostają po angielsku."
+    },
+    "appearance": {
+      "title": "Wygląd",
+      "theme": "Motyw",
+      "themeSystem": "Zgodnie z systemem",
+      "themeLight": "Jasny",
+      "themeDark": "Ciemny",
+      "motionNote": "Ograniczenie ruchu jest zgodne z ustawieniem telefonu.",
+      "cycleDay": "Dzień cyklu w kalendarzu",
+      "cycleDayDesc": "Pokazuj dzień cyklu nad każdą datą.",
+      "cycleDayPreview": "Podgląd: 1, 2 i 3 listopada, z dniami cyklu 2, 3 i 4 nad datami"
+    },
+    "tracking": {
+      "title": "Opcje śledzenia",
+      "symptoms": "Objawy widoczne w panelu wpisów",
+      "temperatureUnit": "Jednostka temperatury",
+      "celsius": "°C",
+      "fahrenheit": "°F",
+      "temperatureSource": "Zwykłe miejsce pomiaru temperatury",
+      "sexLogging": "Notuj aktywność seksualną",
+      "sexLoggingDesc": "Opcjonalne, domyślnie wyłączone.",
+      "symptomNote": "Pokazuj, co notowałaś w okolicach tego dnia",
+      "symptomNoteDesc": "Na ekranie Dziś: notatka o objawach zanotowanych w okolicach tego samego dnia we wcześniejszych cyklach.",
+      "guidance": "Pokazuj notatki o jedzeniu i ruchu",
+      "guidanceDesc": "Na ekranie Dziś i ekranie dnia: notatki o jedzeniu, ćwiczeniach i suplementach dla każdej części cyklu, z badaniami, na których się opierają, i siłą dowodów.",
+      "ovulationEstimate": "Pokazuj oszacowanie owulacji",
+      "ovulationEstimateDesc": "Wyłącz, aby ukryć oszacowania owulacji i okna płodnego.",
+      "teenLocked": "Domyślnie ukryte dla osób poniżej 18 lat. Możesz to włączyć tutaj.",
+      "uncertainEstimates": "Pokazuj niepewne oszacowania",
+      "uncertainEstimatesDesc": "Rysuj oszacowania owulacji i okna płodnego nawet wtedy, gdy dane są zbyt nieregularne na solidny zakres. Są oznaczone jako niepewne."
+    },
+    "about": {
+      "title": "O aplikacji",
+      "version": "Wersja {v}",
+      "builtIn": "Wersja zainstalowana ze sklepu",
+      "devBuild": "Wersja deweloperska",
+      "updated": "Zaktualizowano {d}",
+      "checkHint": "Stuknij, aby sprawdzić aktualizacje",
+      "checkAction": "Sprawdź aktualizacje",
+      "checking": "Sprawdzanie aktualizacji…",
+      "check": {
+        "off": "Aktualizacje są wyłączone w tej wersji.",
+        "latest": "Masz najnowszą wersję Sanguine.",
+        "failed": "Nie udało się sprawdzić aktualizacji. Spróbuj ponownie, gdy będziesz online."
+      },
+      "justUpdated": "Zainstalowano aktualizację Sanguine.",
+      "engine": "Silnik oszacowań {v}",
+      "engineHash": "Skrót silnika {h}",
+      "privacyPolicy": "Polityka prywatności",
+      "consumerHealthPolicy": "Polityka danych zdrowotnych konsumentów",
+      "sources": "Źródła",
+      "sourcesDesc": "Opublikowane badania, na których opierają się oszacowania.",
+      "licences": "Licencje",
+      "wording": "Jak czytać oszacowania"
+    }
+  },
+  "guidance": {
+    "title": "Twój cykl",
+    "phaseLine": "{phase} · oszacowanie",
+    "phaseExpected": "{phase} · przewidywana",
+    "foodLabel": "Jedzenie",
+    "moveLabel": "Ruch",
+    "bodyLabel": "Co się zmienia",
+    "sourcesLabel": "Źródła",
+    "suppLabel": "Suplementy z pewnymi badaniami",
+    "suppCaveat": "Suplementy nie są badane tak jak leki i mogą wchodzić z nimi w interakcje. Farmaceuta lub lekarz może sprawdzić dany suplement razem z tobą, zanim zaczniesz, zwłaszcza jeśli przyjmujesz inne leki.",
+    "moreA11y": "Przeczytaj uzasadnienie, dowody i źródła tych notatek",
+    "readMore": "Czytaj dalej",
+    "summary": {
+      "menstrual": {
+        "food": "Produkty bogate w żelazo z witaminą C, na przykład dal z soczewicy z odrobiną soku z cytryny.",
+        "move": "Każdy ruch, który ci odpowiada, może poprawić nastrój i dodać energii. Odpoczynek też jest w porządku."
+      },
+      "follicular": {
+        "food": "Witamina C, witaminy z grupy B i cynk, na przykład musli z kiwi i jogurtem.",
+        "move": "Ćwiczenia poprawiają nastrój i dodają energii. Spróbuj cięższych treningów, jeśli czujesz się na siłach."
+      },
+      "ovulatory": {
+        "food": "Produkty bogate w błonnik, na przykład owsianka na noc z owocami jagodowymi.",
+        "move": "Trenuj jak zwykle i dobrze się rozgrzej przed skokami i szybkimi zwrotami."
+      },
+      "luteal": {
+        "food": "Białko, magnez i B12, na przykład jajka na grzance lub garść migdałów.",
+        "move": "Ruszaj się: ćwiczenia poprawiają nastrój. W ciepłe dni pij regularnie."
+      },
+      "premenstrual": {
+        "food": "Produkty bogate w wapń, na przykład jogurt z owocami lub kanapka z serem i sałatą.",
+        "move": "Spacer, pływanie lub joga mogą poprawić obniżony nastrój lub dodać energii."
+      },
+      "general": {
+        "food": "Żelazo i wapń: sałatka z soczewicą albo jogurt z owocami.",
+        "move": "Regularna aktywność poprawia nastrój i dodaje energii. Pomaga nawet krótki spacer."
+      }
+    },
+    "energyLow": "Według twoich wpisów energię miałaś najniższą w tej części cyklu. U większości osób ruch dodaje energii, nawet krótki spacer.",
+    "caveat": "Badania nad jedzeniem i treningiem według faz cyklu są młode, a twoje samopoczucie jest lepszą wskazówką niż kalendarz. To ogólne informacje, a nie porada medyczna.",
+    "phase": {
+      "menstrual": "Miesiączka",
+      "follicular": "Faza folikularna",
+      "ovulatory": "Okolice owulacji",
+      "luteal": "Faza lutealna",
+      "premenstrual": "Dni przed miesiączką",
+      "general": "Dowolny dzień cyklu"
+    },
+    "phaseIn": {
+      "menstrual": "podczas miesiączki",
+      "follicular": "w fazie folikularnej",
+      "ovulatory": "w okolicach owulacji",
+      "luteal": "w fazie lutealnej",
+      "premenstrual": "w dniach przed miesiączką",
+      "general": "w dniach, których nie dało się przypisać do fazy"
+    },
+    "evidence": {
+      "strong": "Mocne dowody",
+      "some": "Pewne dowody",
+      "early": "Wstępne dowody",
+      "general": "Ogólne zalecenie, niezwiązane z tą fazą"
+    },
+    "evidenceKey": {
+      "title": "Jak czytać paski dowodów",
+      "strong": {
+        "word": "Mocne",
+        "def": "duże przeglądy lub krajowe wytyczne są zgodne."
+      },
+      "some": {
+        "word": "Pewne",
+        "def": "kilka małych badań wskazuje w tę samą stronę, wyniki się różnią."
+      },
+      "early": {
+        "word": "Wstępne",
+        "def": "jedno badanie, prace laboratoryjne lub prawdopodobny związek niezbadany u ludzi."
+      },
+      "general": {
+        "word": "Ogólne",
+        "def": "dobra rada na każdy dzień, niezwiązana z tą fazą."
+      },
+      "note": "Oszacowania używają takich samych pasków dla pewności: jak bardzo aplikacja jest pewna daty na podstawie twoich danych."
+    },
+    "curve": {
+      "label": "Ilustracja typowego cyklu: estrogen rośnie w pierwszej połowie i ponownie nieco po połowie cyklu; progesteron rośnie w drugiej połowie; oba spadają przed następną miesiączką.",
+      "labelHere": "Jesteś w tej części cyklu: {phase}.",
+      "labelExpected": "Przewidywana faza: {phase}.",
+      "caption": "Typowy cykl, rysunek poglądowy. To nie są twoje poziomy hormonów.",
+      "period": "miesiączka",
+      "estrogen": "Estrogen",
+      "progesterone": "Progesteron",
+      "here": "jesteś tutaj",
+      "hereExpected": "przewidywane tutaj",
+      "day1": "Dzień 1",
+      "day28": "Dzień 28",
+      "dayN": "Dzień {n}",
+      "captionOwn": "Rysunek poglądowy na datach twojego cyklu. Typowy przebieg, nie twoje poziomy hormonów."
+    },
+    "foodName": {
+      "iron": "Żelazo z witaminą C",
+      "omega3": "Omega-3 z pożywienia",
+      "vitaminC": "Witamina C",
+      "bVitamins": "Witaminy z grupy B",
+      "zinc": "Cynk",
+      "fibre": "Błonnik",
+      "vitaminDB6": "Witamina D i B6",
+      "protein": "Białko",
+      "magnesium": "Magnez",
+      "b12": "Witamina B12",
+      "calcium": "Wapń",
+      "carbs": "Węglowodany"
+    },
+    "menstrual": {
+      "body": "Estrogen i progesteron są na najniższym poziomie, a krwawienie wyprowadza z organizmu żelazo. W badaniu, w którym śledzono 397 substancji we krwi i moczu 34 kobiet w trakcie cyklu, aminokwasy i witamina D były wyższe podczas miesiączki niż w drugiej połowie cyklu.",
+      "move": {
+        "tip": "Każdy ruch, który ci odpowiada, na przykład spacer, pływanie, joga lub zwykły trening, może poprawić nastrój i dodać energii. Odpoczynek też jest w porządku.",
+        "why": "Przeglądy ponad 1000 badań pokazują, że ćwiczenia poprawiają nastrój i dodają energii, a pojedynczy trening średnio poprawia nastrój. W mniejszych badaniach regularne ćwiczenia łagodziły też ból miesiączkowy."
+      },
+      "sources": "NHMRC Nutrient Reference Values: żelazo. Singh i in. 2023, British Journal of Sports Medicine. Weinstein i in. 2024, Psychosomatic Medicine. Armour i in. 2019, przegląd Cochrane dotyczący ćwiczeń przy bólu miesiączkowym. Daily i in. 2015, Pain Medicine (imbir). Przeglądy z 2024 r. dotyczące imbiru i omega-3 przy bólu miesiączkowym. Hsu i in. 2024, Nutrients (cynk). Draper i in. 2018, Scientific Reports."
+    },
+    "follicular": {
+      "body": "Po miesiączce estrogen rośnie, gdy w jajniku dojrzewa pęcherzyk. W tym samym badaniu aminokwasy i tłuszcze we krwi były w tej fazie wyższe niż w drugiej połowie cyklu.",
+      "move": {
+        "tip": "Ćwiczenia poprawiają nastrój i dodają energii. Jeśli masz dużo energii, to może być dobry czas na cięższe treningi.",
+        "why": "Przeglądy ponad 1000 badań pokazują, że ćwiczenia poprawiają nastrój i dodają energii. Sama wydolność niewiele różni się między fazami, więc o intensywności niech decyduje twoje samopoczucie."
+      },
+      "sources": "NHMRC Nutrient Reference Values (żelazo, cynk). Chocano-Bedoya i in. 2011, American Journal of Clinical Nutrition (witaminy z grupy B). Hsu i in. 2024, Nutrients (cynk). Singh i in. 2023, British Journal of Sports Medicine. Wender i in. 2022, Frontiers in Psychology. McNulty i in. 2020, Sports Medicine. Draper i in. 2018, Scientific Reports."
+    },
+    "ovulatory": {
+      "body": "Estrogen osiąga szczyt, a wyrzut hormonu luteinizującego wywołuje owulację. W tym samym badaniu witamina D i wskaźnik witaminy B6 były w okolicach owulacji niższe niż podczas miesiączki.",
+      "move": {
+        "tip": "Trenuj jak zwykle i dobrze się rozgrzej przed sportami ze skokami, lądowaniami i szybkimi zmianami kierunku.",
+        "why": "W niektórych badaniach więzadła kolana nieco się w tym czasie rozluźniają, ale przeglądy nie wskazują fazy z wyraźnie większą liczbą urazów kolana. Programy rozgrzewki zmniejszają o połowę liczbę urazów więzadeł kolana w każdej fazie cyklu."
+      },
+      "sources": "Draper i in. 2018, Scientific Reports. Gaskins i in. 2009, American Journal of Clinical Nutrition (błonnik). Przegląd systematyczny faz cyklu i wskaźników urazów kolana, 2022. Webster i Hewett 2018, Journal of Orthopaedic Research."
+    },
+    "luteal": {
+      "body": "Progesteron rośnie, a temperatura ciała wzrasta o kilka dziesiątych stopnia. W tym samym badaniu 39 aminokwasów i 18 tłuszczów we krwi było w tej fazie niższych, podobnie jak serotonina, przekaźnik związany z nastrojem. Autorzy sugerują, że organizm wykorzystuje aminokwasy i tłuszcze do budowy tkanek, w tym błony śluzowej macicy.",
+      "move": {
+        "tip": "Ruszaj się: ćwiczenia poprawiają nastrój i dodają energii. W ciepłe dni pij regularnie i daj sobie więcej czasu na ochłodzenie.",
+        "why": "Przeglądy ponad 1000 badań pokazują, że ćwiczenia poprawiają nastrój, a pojedynczy trening średnio go poprawia. Progesteron podnosi temperaturę wewnętrzną i temperaturę, przy której zaczyna się pocenie, o około pół stopnia."
+      },
+      "sources": "Draper i in. 2018, Scientific Reports. Kriengsinyos i in. 2004, American Journal of Physiology. NHMRC Nutrient Reference Values (magnez, B12). Tucker i in. 2024, Nutrition Reviews. Benton i in. 2020, PLoS ONE. Singh i in. 2023, British Journal of Sports Medicine. Weinstein i in. 2024, Psychosomatic Medicine. Przegląd Gatorade Sports Science Institute dotyczący nawodnienia aktywnych kobiet."
+    },
+    "premenstrual": {
+      "body": "W dniach przed miesiączką progesteron i estrogen spadają. Wiele kobiet zauważa w tych dniach gorszy nastrój, wzdęcia, zachcianki lub płytszy sen.",
+      "move": {
+        "tip": "Gdy nastrój lub energia są niskie, spacer, jazda na rowerze, pływanie, joga lub zajęcia taneczne mogą je poprawić. Regularne wyciszenie przed snem może pomóc zasnąć.",
+        "why": "Przeglądy ponad 1000 badań pokazują, że ćwiczenia poprawiają nastrój, a szczególnie dobrze wypadają spacery, joga i trening siłowy. W przeglądzie 15 badań kobiety, które ćwiczyły, zgłaszały też mniej objawów przedmiesiączkowych."
+      },
+      "sources": "Singh i in. 2023, British Journal of Sports Medicine. Noetel i in. 2024, BMJ. Pearce i in. 2020, BJGP Open. Bertone-Johnson i in. 2005, Archives of Internal Medicine (wapń z pożywienia). Thys-Jacobs i in. 1998, American Journal of Obstetrics and Gynecology. Wyatt i in. 1999, BMJ (witamina B6). Ostrzeżenie TGA dotyczące witaminy B6, 2023. Baker i Driver 2007, Sleep Medicine."
+    },
+    "general": {
+      "body": "Sanguine nie może z wystarczającą pewnością przypisać tego dnia do fazy, na przykład gdy cykle bardzo się różnią albo miesiączka jest później, niż się spodziewano. Te notatki dotyczą każdego dnia cyklu.",
+      "anyDay": "Te notatki dotyczą każdego dnia cyklu.",
+      "reason": {
+        "late": "Twoja miesiączka wypada później niż zakres oczekiwany przez Sanguine (do {date}), więc nie da się przypisać tego dnia do fazy.",
+        "wide": "W ostatnich cyklach (liczba: {n}) długości wahały się od {min} do {max} dni, więc środek cyklu można zawęzić tylko do {width} dni. Ten dzień wypada w tym przedziale, więc nie jest przypisany do fazy.",
+        "wideNoRange": "Środek twojego cyklu można na razie zawęzić tylko do {width} dni. Ten dzień wypada w tym przedziale, więc nie jest przypisany do fazy.",
+        "paused": "Gdy ustawiony jest etap „{state}”, Sanguine nie szacuje środka cyklu, więc nie da się przypisać tego dnia do fazy.",
+        "pausedUnnamed": "Etap życia ustawiony w Ustawieniach wstrzymuje oszacowanie środka cyklu, więc Sanguine nie może przypisać tego dnia do fazy.",
+        "setAside": "Ten cykl został pominięty w oszacowaniach ({quality}), więc jego dni nie są przypisane do faz."
+      },
+      "move": {
+        "tip": "Regularna aktywność w większość dni, z ćwiczeniami wzmacniającymi mięśnie co najmniej dwa razy w tygodniu. W słabsze dni pomaga nawet krótki spacer.",
+        "why": "To australijskie wytyczne dotyczące aktywności fizycznej. Przeglądy ponad 1000 badań pokazują, że ćwiczenia poprawiają nastrój i dodają energii."
+      },
+      "sources": "Australian Dietary Guidelines 2013. NHMRC Nutrient Reference Values. Australia's Physical Activity and Sedentary Behaviour Guidelines. Singh i in. 2023, British Journal of Sports Medicine. Wender i in. 2022, Frontiers in Psychology."
+    },
+    "food": {
+      "iron": {
+        "tip": "Produkty bogate w żelazo, takie jak czerwone mięso, kurczak, ryby, soczewica, tofu lub zielone warzywa liściaste, z witaminą C z cytrusów, papryki lub pomidorów w tym samym posiłku. Na przykład: wołowina z brokułami z woka, dal z soczewicy z odrobiną soku z cytryny albo curry ze szpinakiem, ciecierzycą i pomidorami.",
+        "why": "Comiesięczne krwawienie sprawia, że kobiety w wieku od 19 do 50 lat potrzebują 18 mg żelaza dziennie, a mężczyźni 8 mg. Witamina C w tym samym posiłku pomaga organizmowi wchłaniać żelazo z produktów roślinnych."
+      },
+      "omega3": {
+        "tip": "Tłuszcze omega-3 z tłustych ryb, takich jak łosoś, sardynki czy makrela, albo z orzechów włoskich, chia i siemienia lnianego. Na przykład: sardynki na pełnoziarnistej grzance albo łosoś z warzywami i ryżem.",
+        "why": "Omega-3 to tłuszcz badany w próbach dotyczących bólu miesiączkowego, przyjmowany jako suplement (zob. niżej). Nie zbadano, czy jedzenie go łagodzi ból; ryba dwa razy w tygodniu jest zgodna z ogólnymi zaleceniami dla zdrowia serca."
+      },
+      "vitaminC": {
+        "tip": "Witamina C z kiwi, pomarańczy, truskawek, papryki lub brokułów, razem z posiłkami bogatymi w żelazo. Na przykład: musli z kiwi i jogurtem albo kurczak z papryką z woka.",
+        "why": "Witamina C pomaga organizmowi wchłaniać żelazo z produktów roślinnych, co pomaga uzupełnić to, co zużyła miesiączka. Żadne badanie nie pokazuje szczególnego zapotrzebowania na nią w tej fazie."
+      },
+      "bVitamins": {
+        "tip": "Produkty bogate w witaminy z grupy B, zwłaszcza ryboflawinę i tiaminę, takie jak mleko, jogurt, jajka, pełnoziarniste płatki, rośliny strączkowe, grzyby i zielone warzywa liściaste. Na przykład: owsianka na mleku albo jajka z pieczarkami na pełnoziarnistej grzance.",
+        "why": "W 10-letnim badaniu ponad 3000 pielęgniarek kobiety, które przyjmowały z pożywieniem najwięcej ryboflawiny (B2) i tiaminy (B1), miały o 25–35% mniejszą szansę na pojawienie się objawów przedmiesiączkowych. Witaminy B z tabletek nie wykazały takiego związku, badanie było tylko obserwacyjne i nikt nie sprawdził, czy ma znaczenie moment w cyklu."
+      },
+      "zinc": {
+        "tip": "Cynk z wołowiny, kurczaka, ostryg, pestek dyni, ciecierzycy lub nerkowców. Na przykład: sałatka z kurczakiem i ciecierzycą posypana pestkami dyni albo miska burrito z wołowiną.",
+        "why": "Cynk pomaga komórkom rosnąć i się regenerować, a kobiety potrzebują 8 mg dziennie. W 6 małych badaniach suplementy cynku łagodziły ból miesiączkowy. Nikt nie sprawdził, czy jedzenie więcej cynku w tej części cyklu pomaga."
+      },
+      "fibre": {
+        "tip": "Produkty bogate w błonnik, takie jak owies, rośliny strączkowe, warzywa, produkty pełnoziarniste i owoce ze skórką. Na przykład: owsianka na noc z owocami jagodowymi albo zupa z fasolą i warzywami.",
+        "why": "Błonnik pomaga organizmowi usuwać estrogen przez jelita i stąd pomysł, by jeść go więcej w okolicach szczytu estrogenu. Jednak w badaniu 250 kobiet te, które jadły najwięcej błonnika, miały niższe poziomy hormonów i więcej cykli bez owulacji, więc więcej nie zawsze znaczy lepiej. Codzienne korzyści błonnika dla jelit są dobrze potwierdzone."
+      },
+      "vitaminDB6": {
+        "tip": "Produkty z witaminą D i witaminą B6, takie jak tłuste ryby, jajka, ciecierzyca, ziemniaki i banany. Na przykład: łosoś pieczony z ziemniakami albo curry z ciecierzycą, a po nim banan.",
+        "why": "Jedno małe badanie wykazało niższe wskaźniki witaminy D i witaminy B6 w okolicach owulacji. Nikt jeszcze nie sprawdził, czy jedzenie ich więcej w tym czasie pomaga."
+      },
+      "protein": {
+        "tip": "Źródło białka w każdym posiłku, takie jak jajka, jogurt grecki, ryby, mięso, tofu lub rośliny strączkowe. Na przykład: jajka na grzance, jogurt grecki z orzechami albo sałatka z soczewicą i fetą. Większy głód w tej fazie jest częsty.",
+        "why": "Aminokwasy, z których zbudowane jest białko, były w tej fazie niższe, a małe badanie wykazało większe zapotrzebowanie na jeden z nich. Średnio kobiety jedzą teraz trochę więcej, w parze z niewielkim wzrostem energii zużywanej przez organizm w spoczynku."
+      },
+      "magnesium": {
+        "tip": "Magnez z zielonych warzyw liściastych, orzechów, nasion, roślin strączkowych, produktów pełnoziarnistych i gorzkiej czekolady. Na przykład: garść migdałów, brązowy ryż z czarną fasolą albo sałatka ze szpinakiem i pestkami dyni.",
+        "why": "Kobiety potrzebują 310–320 mg dziennie. Małe badania suplementów magnezu wykazały mniej objawów przedmiesiączkowych, ale wyniki badań magnezu z pożywienia są niejednoznaczne."
+      },
+      "b12": {
+        "tip": "Witamina B12 z mięsa, ryb, jajek i nabiału albo ze wzbogacanych napojów roślinnych i płatków drożdżowych, jeśli jesz roślinnie. Na przykład: kanapka z tuńczykiem albo koktajl na wzbogacanym napoju sojowym.",
+        "why": "B12 jest potrzebna do wytwarzania czerwonych krwinek, a jej niedobór powoduje zmęczenie. Żadne badanie nie wiąże zapotrzebowania na B12 z tą fazą; jest tutaj, bo łatwo jej zabraknąć bez produktów zwierzęcych."
+      },
+      "calcium": {
+        "tip": "Produkty bogate w wapń, takie jak mleko, jogurt, ser, napoje sojowe wzbogacane wapniem, tofu ścinane wapniem lub łosoś z puszki z ośćmi. Na przykład: jogurt z owocami, kanapka z serem i sałatą albo tofu z woka.",
+        "why": "W 10-letnim badaniu ponad 3000 pielęgniarek kobiety, które przyjmowały z pożywieniem najwięcej wapnia, miały o około 40% mniejszą szansę na pojawienie się objawów przedmiesiączkowych, a w badaniu z udziałem 466 kobiet wapń łagodził je bardziej niż placebo. Wapń wspiera też zdrowie kości w każdym wieku."
+      },
+      "carbs": {
+        "tip": "Regularne posiłki z wolno trawionymi węglowodanami, takimi jak owies, brązowy ryż, pełnoziarnisty chleb, bataty lub rośliny strączkowe. Na przykład: miska z batatem i czarną fasolą albo pełnoziarnista grzanka z masłem orzechowym.",
+        "why": "Ochota na węglowodany jest częsta przed miesiączką. Regularne pełnoziarniste posiłki są często proponowane dla stabilniejszej energii i nastroju, ale niewiele badań to sprawdziło."
+      }
+    },
+    "supp": {
+      "zinc": {
+        "tip": "Cynk: w 6 małych badaniach z udziałem 739 kobiet suplementy cynku łagodziły ból miesiączkowy.",
+        "why": "Przegląd z 2024 r. połączył wyniki tych badań. Dawki bardzo się różniły; w jednym badaniu 103 uczennicom szkół średnich podawano 40 mg siarczanu cynku dziennie. Ponad 40 mg dziennie przez długi czas może obniżać poziom miedzi."
+      },
+      "ginger": {
+        "tip": "Imbir: w małych badaniach sproszkowany imbir przyjmowany w pierwszych 3–4 dniach miesiączki łagodził ból miesiączkowy.",
+        "why": "Przegląd 24 badań z 2024 r. wykazał mniejszy ból niż przy placebo i brak wyraźnej różnicy w porównaniu z przeciwzapalnymi lekami przeciwbólowymi. W badaniach stosowano 750–2000 mg sproszkowanego imbiru dziennie. Badania były małe, a ich wyniki się różniły."
+      },
+      "omega3": {
+        "tip": "Omega-3 (olej rybi): przyjmowane codziennie przez 2–3 miesiące łagodziło ból miesiączkowy w małych badaniach.",
+        "why": "Przegląd 12 badań z 2024 r. z udziałem 881 kobiet wykazał mniejszy ból miesiączkowy przy 300–1800 mg omega-3 dziennie. Przeglądy różnią się co do wielkości tego efektu."
+      },
+      "calcium": {
+        "tip": "Wapń: w jednym dużym badaniu codzienny suplement wapnia łagodził objawy przedmiesiączkowe. Produkty bogate w wapń wliczają się do tej samej ilości.",
+        "why": "W badaniu 466 kobiet przez trzy cykle podawano 1200 mg wapnia dziennie. Punktacja objawów spadła bardziej niż przy placebo, choć w grupie placebo też nastąpiła poprawa, a badanie było częściowo finansowane przez producenta preparatów wapnia."
+      },
+      "b6": {
+        "tip": "Witamina B6: małe badania dotyczące objawów przedmiesiączkowych dają niejednoznaczne wyniki. B6 może uszkadzać nerwy, czasem przy dawkach poniżej 50 mg dziennie: przerwij i zgłoś się do lekarza, jeśli czujesz mrowienie, pieczenie lub drętwienie.",
+        "why": "Przegląd 9 badań wykazał pewną korzyść, ale badania były niskiej jakości. Od 2023 r. TGA wymaga ostrzeżenia o wpływie na nerwy na produktach z ponad 10 mg dziennie. Kilka produktów może zawierać B6, podawaną też jako pirydoksyna, więc sprawdzaj każdą etykietę."
+      },
+      "magnesium": {
+        "tip": "Magnez: kilka małych, starszych badań wykazało mniej objawów przedmiesiączkowych; przeglądy określają dowody jako ograniczone.",
+        "why": "W badaniach brało udział po 28–38 kobiet, a inne badanie nie wykazało korzyści. Badania porównujące poziom magnezu we krwi u kobiet z objawami przedmiesiączkowymi i bez nich nie dają jednoznacznych wyników."
+      }
+    }
+  },
+  "chrome": {
+    "actionAvailable": "{message}, dostępne: {label}"
+  },
+  "app": {
+    "name": "Sanguine"
+  },
+  "tabs": {
+    "today": "Dziś",
+    "calendar": "Kalendarz",
+    "insights": "Analizy",
+    "settings": "Ustawienia"
+  },
+  "common": {
+    "continue": "Dalej",
+    "skip": "Pomiń",
+    "done": "Gotowe",
+    "cancel": "Anuluj",
+    "save": "Zapisz",
+    "edit": "Edytuj",
+    "delete": "Usuń",
+    "undo": "Cofnij",
+    "close": "Zamknij",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "finish": "Zakończ",
+    "on": "Wł.",
+    "off": "Wył.",
+    "yes": "Tak",
+    "no": "Nie",
+    "learnMore": "Więcej informacji",
+    "mute": "Wycisz",
+    "optional": "Opcjonalnie",
+    "openSettings": "Otwórz Ustawienia",
+    "tryAgain": "Spróbuj ponownie",
+    "range": "{lo} – {hi}",
+    "dayOfCycle": "dzień cyklu"
+  },
+  "confidence": {
+    "high": "solidne",
+    "medium": "umiarkowane oszacowanie",
+    "low": "orientacyjne oszacowanie"
+  },
+  "calendar": {
+    "title": "Kalendarz",
+    "prevMonth": "Poprzedni miesiąc",
+    "nextMonth": "Następny miesiąc",
+    "today": "Dziś",
+    "goToday": "Przejdź do dzisiaj",
+    "moonNote": "Fazy księżyca są widoczne, bo twoje ostatnie cykle były zbliżone do miesiąca księżycowego (29,5 dnia). Księżyc nie zmienia żadnego oszacowania.",
+    "legend": {
+      "cycleDay": "Dzień cyklu",
+      "period": "Miesiączka",
+      "predicted": "Miesiączka, oszacowanie",
+      "predicted95": "Miesiączka, szerszy zakres",
+      "fertile": "Okno płodne, oszacowanie",
+      "ovulation": "Owulacja, oszacowanie",
+      "symptoms": "Objawy",
+      "other": "Inny wpis",
+      "moon": "Faza księżyca"
+    },
+    "legendRule": "Linia ciągła: zanotowane. Przerywana, kropkowana lub świecąca: oszacowanie.",
+    "sheet": {
+      "open": "Otwórz panel dnia",
+      "showDetails": "Więcej",
+      "showDetailsA11y": "Pokaż szczegóły: jak to wyznaczono, jedzenie i ruch, źródła",
+      "hideDetailsA11y": "Ukryj szczegóły",
+      "closeA11y": "Zamknij panel dnia",
+      "logRound": "Zanotuj",
+      "openDay": "Otwórz dzień",
+      "openDayA11y": "Otwórz pełny ekran dnia"
+    },
+    "selectedSummary": "Dzień {day} · {items}",
+    "a11y": {
+      "moon": {
+        "new": "nów",
+        "first": "pierwsza kwadra",
+        "full": "pełnia",
+        "last": "ostatnia kwadra"
+      },
+      "today": "dzisiaj",
+      "cycleDay": "dzień cyklu {day}",
+      "period": "miesiączka",
+      "predicted": "przewidywana miesiączka, zakres 80%",
+      "predicted95": "przewidywana miesiączka, zakres 95%",
+      "fertile": "{word} prawdopodobieństwo, że to okno płodne",
+      "ovulation": "oszacowanie owulacji",
+      "logged": "jest wpis",
+      "symptoms": "zanotowano objawy",
+      "periodEstimate": "szacowany dzień miesiączki",
+      "periodEstimateEdge": "możliwy dzień miesiączki, oszacowanie",
+      "titleHint": "Przesuń w górę lub w dół, aby zmienić miesiąc. Stuknij dwukrotnie, aby przejść do dzisiaj."
+    },
+    "fertileWords": {
+      "low": "niskie",
+      "moderate": "umiarkowane",
+      "high": "wysokie"
+    },
+    "summaryDay": "Dzień {day}",
+    "summaryNothing": "Brak wpisów",
+    "edit": "Zanotuj ten dzień",
+    "futureNote": "Możesz zanotować ten dzień, gdy nadejdzie.",
+    "weekdays": [
+      "P",
+      "W",
+      "Ś",
+      "C",
+      "P",
+      "S",
+      "N"
+    ],
+    "ovulationUncertainCaption": "Niepewne oszacowanie owulacji",
+    "legendLogged": "Zanotowane",
+    "list": {
+      "periodDay": "Dzień miesiączki {day}",
+      "period": "Miesiączka",
+      "periodEnds": "Miesiączka prawdopodobnie się kończy · oszacowanie ze zwykłej długości",
+      "fertile": "Okno płodne, oszacowanie",
+      "fertileMost": "najprawdopodobniej {range}",
+      "ovulation": "Oszacowanie owulacji, zakres {range}",
+      "ovulationUncertain": "Niepewne oszacowanie owulacji, zakres {range}",
+      "nextPeriod": "Następna miesiączka prawdopodobnie",
+      "atMost": "co najwyżej {range}",
+      "confidence": {
+        "high": "solidne",
+        "medium": "umiarkowane oszacowanie",
+        "low": "orientacyjne oszacowanie"
+      },
+      "rowRange": "od {from} do {to}",
+      "empty": "W tym miesiącu nic nie zanotowano ani nie oszacowano."
+    }
+  },
+  "report": {
+    "title": "Podsumowanie cykli dla pracownika ochrony zdrowia",
+    "made": "Utworzono {date} w Sanguine (silnik oszacowań {version}) na podstawie wpisów tej osoby.",
+    "age": "Wiek: {age}",
+    "lifeState": "Etap życia ustawiony w aplikacji: {state}",
+    "noCycles": "Nie zanotowano jeszcze żadnego pełnego cyklu.",
+    "cyclesTitle": "Cykle",
+    "covered_one": "{n} cykl od {from} do {to}",
+    "covered_few": "{n} cykle od {from} do {to}",
+    "covered_many": "{n} cykli od {from} do {to}",
+    "covered_other": "{n} cyklu od {from} do {to}",
+    "lengths": "Długości cykli: od {min} do {max} dni, mediana {median}",
+    "chartNote": "Słupki: długość cyklu w dniach, od najstarszego. Linie przerywane: 21 i 35 dni, zakres, który FIGO 2018 opisuje jako typowy dla dorosłych.",
+    "colStart": "Początek",
+    "colLength": "Długość (dni)",
+    "colBleed": "Dni krwawienia",
+    "colHeaviest": "Najobfitsze krwawienie",
+    "colTemps": "Zanotowane temperatury",
+    "colOvulation": "Oszacowanie owulacji",
+    "colNote": "Notatka",
+    "ovulationAround": "około {date} ({basis})",
+    "basis": {
+      "calendar": "z długości cykli",
+      "bbt": "zmiana temperatury",
+      "wearable": "temperatura z urządzenia noszonego",
+      "lh": "test LH",
+      "mucus": "śluz szyjkowy",
+      "cervix": "położenie szyjki",
+      "combined": "kilka sygnałów"
+    },
+    "symptomsTitle": "Objawy zanotowane w tych cyklach",
+    "colSymptom": "Objaw",
+    "colDays": "Dni",
+    "noSymptoms": "W tych cyklach nie zanotowano objawów.",
+    "flagsTitle": "Wzorce wskazane przez aplikację",
+    "engine": "Silnik oszacowań {version}, kompilacja {hash}.",
+    "screenTitle": "Raport dla lekarza",
+    "rowDesc": "Podsumowanie cykli w PDF do udostępnienia pracownikowi ochrony zdrowia.",
+    "intro": "Tworzy PDF z wpisów na tym telefonie. Nic nie zostanie wysłane, dopóki sama tego nie wyślesz.",
+    "cyclesN": "Liczba cykli w raporcie",
+    "all": "Wszystkie",
+    "includeSymptoms": "Objawy",
+    "includeTemperatures": "Liczba pomiarów temperatury",
+    "includeFlags": "Wzorce wskazane przez aplikację",
+    "includeOvulation": "Oszacowania owulacji dla każdego cyklu",
+    "alsoInclude": "Uwzględnij też",
+    "alwaysIncluded": "Zawsze w PDF: tabela i wykres cykli, twój wiek, ustawiony etap życia i wersja silnika oszacowań.",
+    "share": "Utwórz i udostępnij PDF",
+    "failed": "Nie udało się utworzyć pliku PDF."
+  },
+  "share": {
+    "calendar": "Kalendarz",
+    "report": "Raport",
+    "export": "Eksport Sanguine",
+    "backup": "Zaszyfrowana kopia zapasowa Sanguine"
+  },
+  "widget": {
+    "day": "Dzień {n}",
+    "noCycle": "Brak cyklu"
+  },
+  "notifications": {
+    "channel": "Przypomnienia",
+    "defaultTitle": "Sanguine",
+    "defaultBody": "Przypomnienie",
+    "discreetBody": {
+      "phase": "Jak się dziś czujesz?"
+    },
+    "periodTitle": "Sanguine",
+    "periodBody": "Miesiączka prawdopodobnie za {lo}–{hi} dni",
+    "body": {
+      "period": "Miesiączka prawdopodobnie za {lo}–{hi} dni",
+      "periodNow": "Miesiączka prawdopodobnie od dziś do {hi}. dnia od teraz",
+      "ovulation": "Oszacowanie owulacji: prawdopodobnie za {lo}–{hi} dni",
+      "ovulationNow": "Oszacowanie owulacji: prawdopodobnie od dziś do {hi}. dnia od teraz",
+      "fertile": "Oszacowanie okna płodnego: prawdopodobnie od {lo}. do {hi}. dnia od teraz",
+      "fertileNow": "Oszacowanie okna płodnego: prawdopodobnie od dziś do {hi}. dnia od teraz",
+      "late": "Miesiączka nie została jeszcze zanotowana i wypada później niż prawdopodobny zakres. Zanotuj ją, gdy się zacznie.",
+      "follicularEarly": "Prawdopodobnie zaczęła się twoja faza folikularna. Jak się czujesz?",
+      "follicularLate": "Prawdopodobnie jesteś w późniejszej części fazy folikularnej. Jak się czujesz?",
+      "lutealEarly": "Prawdopodobnie zaczęła się twoja faza lutealna. Jak się czujesz?",
+      "lutealLate": "Prawdopodobnie jesteś w późniejszej części fazy lutealnej. Jak się czujesz?"
+    }
+  },
+  "lock": {
+    "title": "Aplikacja Sanguine jest zablokowana",
+    "unlock": "Odblokuj",
+    "reason": "Odblokuj Sanguine",
+    "unavailable": "Na tym telefonie nie ustawiono blokady ekranu.",
+    "failed": "Nie udało się odblokować. Spróbuj ponownie.",
+    "explain": "Możesz zablokować Sanguine za pomocą Face ID, odcisku palca lub kodu telefonu w Ustawieniach, w sekcji Prywatność i dane.",
+    "off": "Blokada aplikacji jest wyłączona, bo ten telefon nie ma blokady ekranu."
+  },
+  "errors": {
+    "generic": "Coś poszło nie tak. Nic nie zostało utracone.",
+    "saveFailed": "Nie udało się zapisać. Spróbuj ponownie.",
+    "loadFailed": "Nie udało się wczytać twoich danych.",
+    "openFailedBody": "Twoje dane nie zostały usunięte. Spróbuj ponownie albo zamknij Sanguine i otwórz ponownie.",
+    "migrationFailed": "Nie udało się zaktualizować lokalnej bazy danych.",
+    "keyMismatch": {
+      "title": "Nie można otworzyć twoich danych na tym telefonie",
+      "body": "Są zablokowane kluczem, który miał tylko telefon, na którym je utworzono. Dzieje się tak po przywróceniu telefonu z kopii zapasowej. Historię można odzyskać z kopii zapasowej Sanguine: zacznij od nowa, a potem przywróć ją w Ustawieniach za pomocą kodu odzyskiwania.",
+      "action": "Zacznij od nowa",
+      "confirmTitle": "Zacząć od nowa bez danych?",
+      "confirmBody": "Zablokowane dane na tym telefonie zostaną usunięte. Bez klucza nie można ich otworzyć, więc nie da się ich tu odzyskać.",
+      "confirm": "Usuń i zacznij od nowa"
+    }
+  },
+  "a11y": {
+    "closeSheet": "Zamknij panel wpisów",
+    "doneLog": "Gotowe, zamknij panel wpisów",
+    "openLog": "Otwórz wpis",
+    "flowSelected": "Wybrano krwawienie: {level}",
+    "symptomSelected": "{symptom}, {strength}, {n} z 3",
+    "symptomHint": "Stuknij dwukrotnie, aby zmienić nasilenie. Naciśnij i przytrzymaj, aby wyczyścić.",
+    "tab": "Karta {name}"
+  },
+  "date": {
+    "change": "Otwiera kalendarz, aby zmienić datę"
+  },
+  "contentKit": {
+    "estimate": "OSZACOWANIE",
+    "remove": "Usuń: {label}",
+    "source": "Źródło {n}"
+  },
+  "symptom": {
+    "cramps": "Skurcze",
+    "headache": "Ból głowy",
+    "bloating": "Wzdęcia",
+    "breast_tenderness": "Tkliwość piersi",
+    "mood_low": "Obniżony nastrój",
+    "acne": "Trądzik",
+    "fatigue": "Zmęczenie",
+    "midcycle_spotting": "Plamienie w środku cyklu",
+    "mid_cycle_pain": "Ból w środku cyklu",
+    "back_pain": "Ból pleców",
+    "joint_pain": "Ból stawów",
+    "pelvic_pain": "Ból miednicy",
+    "other_pain": "Inny ból",
+    "nausea": "Nudności",
+    "dizziness": "Zawroty głowy",
+    "irritability": "Drażliwość",
+    "anxiety": "Lęk",
+    "mood_swings": "Wahania nastroju",
+    "stressed": "Zestresowana",
+    "sensitive": "Wrażliwa",
+    "self_critical": "Krytyczna wobec siebie",
+    "numb": "Odrętwiała",
+    "unfocused": "Rozkojarzona",
+    "happy": "Szczęśliwa",
+    "calm": "Spokojna",
+    "confident": "Pewna siebie",
+    "energetic": "Pełna energii",
+    "excited": "Podekscytowana",
+    "insomnia": "Problemy ze snem",
+    "appetite_increase": "Zwiększony apetyt",
+    "food_cravings": "Zachcianki",
+    "diarrhoea": "Biegunka",
+    "constipation": "Zaparcia",
+    "hot_flushes": "Uderzenia gorąca",
+    "night_sweats": "Nocne poty",
+    "oily_skin": "Tłusta skóra",
+    "puffiness": "Opuchlizna",
+    "smell_sensitivity": "Wrażliwość na zapachy",
+    "not_in_control": "Brak kontroli",
+    "insecure": "Niepewna siebie",
+    "grateful": "Wdzięczna",
+    "indifferent": "Obojętna",
+    "pms": "PMS",
+    "low_libido": "Niskie libido",
+    "high_libido": "Wysokie libido",
+    "painful_sex": "Ból podczas seksu"
+  },
+  "aboutPage": {
+    "howToRead": "Każde oszacowanie to zakres z oceną pewności. Ciemniejsze pasmo okna płodnego oznacza większe prawdopodobieństwo, że to okno; nigdy nie wskazuje pojedynczego dnia. Oszacowania zmieniają się, gdy notujesz więcej. Objawy nigdy nie zmieniają oszacowania.",
+    "sourceUse": [
+      "Rozkład wyjściowy długości cyklu, długości fazy folikularnej i lutealnej, grupy wiekowe",
+      "Kontrola średniej długości cyklu",
+      "Sześciodniowe okno płodne i dlaczego się zmienia",
+      "Czas testów owulacyjnych, wzrostu temperatury i śluzu szyjkowego",
+      "Temperatura nadgarstka w porównaniu z temperaturą w jamie ustnej",
+      "Typowe zakresy długości cyklu, regularności i krwawienia",
+      "Progi w pierwszych latach po pierwszej miesiączce",
+      "Zmiany wzorca cyklu od 40. roku życia",
+      "Jak pominięte wpisy zniekształcają długości cykli"
+    ]
+  },
+  "glossary": {
+    "period": {
+      "term": "miesiączka",
+      "def": "Dni krwawienia miesiączkowego."
+    },
+    "bleeding": {
+      "term": "krwawienie",
+      "def": "Każda zanotowana utrata krwi, w tym plamienie i krwawienie poza miesiączką."
+    },
+    "spotting": {
+      "term": "plamienie",
+      "def": "Bardzo słabe krwawienie, mniejsze niż miesiączka."
+    },
+    "cycle": {
+      "term": "cykl",
+      "def": "Od pierwszego dnia jednej miesiączki do dnia przed następną."
+    },
+    "estimate": {
+      "term": "oszacowanie",
+      "def": "Obliczone przybliżenie pokazywane z zakresem, nigdy pewność."
+    },
+    "range": {
+      "term": "zakres",
+      "def": "Przedział dni, w którym prawdopodobnie wypadnie oszacowanie."
+    },
+    "ovulation": {
+      "term": "owulacja",
+      "def": "Uwolnienie komórki jajowej. Sanguine szacuje ten dzień i pokazuje zakres."
+    },
+    "fertile_window": {
+      "term": "okno płodne",
+      "def": "Dni wokół owulacji pokazywane z prawdopodobieństwem. Ciemniejszy kolor oznacza większe prawdopodobieństwo, że to okno."
+    },
+    "biomarker": {
+      "term": "biomarker",
+      "def": "Mierzalny wskaźnik, taki jak temperatura, test owulacyjny lub śluz szyjkowy."
+    }
+  },
+  "insights": {
+    "energy": {
+      "title": "Energia",
+      "few": "Aby zobaczyć wykres, zanotuj energię w kolejnych dniach. Pozostało: {n}.",
+      "none": "Notuj energię w panelu wpisów, aby zobaczyć tu jej zmiany w czasie.",
+      "chartCaption": "Ostatnie 12 tygodni. Linie przerywane oznaczają początek każdej miesiączki.",
+      "chartA11y_one": "Wykres energii: {n} zanotowany dzień w ostatnich 12 tygodniach, średnio {mean} na 5.",
+      "chartA11y_few": "Wykres energii: {n} zanotowane dni w ostatnich 12 tygodniach, średnio {mean} na 5.",
+      "chartA11y_many": "Wykres energii: {n} zanotowanych dni w ostatnich 12 tygodniach, średnio {mean} na 5.",
+      "chartA11y_other": "Wykres energii: {n} zanotowanego dnia w ostatnich 12 tygodniach, średnio {mean} na 5.",
+      "byPhaseTitle": "Średnia według części cyklu",
+      "meanLine_one": "{mean} z 5 · {n} dzień",
+      "meanLine_few": "{mean} z 5 · {n} dni",
+      "meanLine_many": "{mean} z 5 · {n} dni",
+      "meanLine_other": "{mean} z 5 · {n} dnia",
+      "suggestionsTitle": "Co pokazują twoje wpisy",
+      "lowPhase_one": "Twoja energia była najniższa {phaseIn}: średnio {mean} na 5, wobec {overall} ogółem, na podstawie {n} zanotowanego dnia.",
+      "lowPhase_few": "Twoja energia była najniższa {phaseIn}: średnio {mean} na 5, wobec {overall} ogółem, na podstawie {n} zanotowanych dni.",
+      "lowPhase_many": "Twoja energia była najniższa {phaseIn}: średnio {mean} na 5, wobec {overall} ogółem, na podstawie {n} zanotowanych dni.",
+      "lowPhase_other": "Twoja energia była najniższa {phaseIn}: średnio {mean} na 5, wobec {overall} ogółem, na podstawie {n} zanotowanego dnia.",
+      "lowPhaseTip": "U większości osób ćwiczenia poprawiają nastrój i dodają energii, a nawet jeden trening średnio pomaga. W takie dni spacer, joga lub lżejszy trening też się liczą.",
+      "highPhase": "Twoja energia była najwyższa {phaseIn}: średnio {mean} na 5. Jeśli lubisz cięższe treningi, to właśnie wtedy zwykle czułaś się na nie na siłach.",
+      "lowOverall_one": "W ostatnich 4 tygodniach twoja energia była niska w większość zanotowanych dni: średnio {mean} na 5 na podstawie {n} dnia. Zmęczenie trwające tygodniami może mieć wiele przyczyn. Lekarz może pomóc ci sprawdzić, co się dzieje.",
+      "lowOverall_few": "W ostatnich 4 tygodniach twoja energia była niska w większość zanotowanych dni: średnio {mean} na 5 na podstawie {n} dni. Zmęczenie trwające tygodniami może mieć wiele przyczyn. Lekarz może pomóc ci sprawdzić, co się dzieje.",
+      "lowOverall_many": "W ostatnich 4 tygodniach twoja energia była niska w większość zanotowanych dni: średnio {mean} na 5 na podstawie {n} dni. Zmęczenie trwające tygodniami może mieć wiele przyczyn. Lekarz może pomóc ci sprawdzić, co się dzieje.",
+      "lowOverall_other": "W ostatnich 4 tygodniach twoja energia była niska w większość zanotowanych dni: średnio {mean} na 5 na podstawie {n} dnia. Zmęczenie trwające tygodniami może mieć wiele przyczyn. Lekarz może pomóc ci sprawdzić, co się dzieje.",
+      "caption": "Na podstawie twoich wpisów. Energia nie zmienia żadnego oszacowania.",
+      "reading": "Średnia energia: {mean} na 5. Zanotowane dni: {n}.",
+      "axis": "Energia · 1–5"
+    },
+    "pattern": {
+      "title": "Wzorzec twojego cyklu",
+      "intro": "Liczby z twoich wpisów porównane z dwoma wskaźnikami używanymi w opublikowanych opisach zmian cyklu od 40. roku życia (STRAW+10, Harlow et al. 2012). Opisują twoje wpisy; nie są oceną.",
+      "spread": "Twoje ostatnie cykle (liczba: {n}) trwały od {min} do {max} dni.",
+      "changes": "Kolejne cykle różniące się o 7 dni lub więcej: {n}.",
+      "long": "Cykle trwające 60 dni lub dłużej: {n}.",
+      "since_one": "{n} dzień od początku ostatniej miesiączki.",
+      "since_few": "{n} dni od początku ostatniej miesiączki.",
+      "since_many": "{n} dni od początku ostatniej miesiączki.",
+      "since_other": "{n} dnia od początku ostatniej miesiączki.",
+      "symptomsTitle": "Zanotowane dni",
+      "symptomLine": "{name}: {w4} w ostatnich 4 tygodniach, {w12} w ostatnich 12.",
+      "symptomsNote": "Objawy nigdy nie zmieniają oszacowania.",
+      "none": "Notuj początki miesiączek, aby zobaczyć tu wzorzec swojego cyklu."
+    },
+    "title": "Analizy",
+    "segments": {
+      "history": "Historia",
+      "charts": "Wykresy",
+      "accuracy": "Trafność",
+      "thisCycle": "Ten cykl"
+    },
+    "thisCycle": {
+      "heading": "Ten cykl, od {start} · dzień {day}",
+      "intro": "Co oznaczają oszacowania dla tego cyklu, jak je wyznaczono oraz jedzenie i ruch na obecnym etapie cyklu.",
+      "empty": "Zanotuj miesiączkę, aby zobaczyć oszacowania dla tego cyklu i ich znaczenie.",
+      "more": "Więcej o tym cyklu",
+      "moreA11y": "Więcej o tym cyklu: objaśnienie oszacowań, jedzenie i ruch, źródła. Otwiera Analizy, Ten cykl"
+    },
+    "empty": "Analizy pojawią się po dwóch pełnych cyklach.",
+    "row": "{start} · {length} dni · dni krwawienia: {bleed}",
+    "lengthDays_one": "{n} dzień",
+    "lengthDays_few": "{n} dni",
+    "lengthDays_many": "{n} dni",
+    "lengthDays_other": "{n} dnia",
+    "bleedDays": "Dni krwawienia: {n}",
+    "ovulation": {
+      "uncertain": "Niepewne oszacowanie owulacji",
+      "pastUncertain": "Niepewne oszacowanie owulacji: mogła wypaść {range}"
+    },
+    "quality": {
+      "valid": "typowy",
+      "suspect_skip": "nietypowo długi",
+      "suspect_short": "bardzo krótki",
+      "user_excluded": "wykluczony",
+      "life_state": "wstrzymany"
+    },
+    "missedLogPrompt": "Czy w międzyczasie była miesiączka?",
+    "wasPregnant": "Byłam w ciąży",
+    "pregnancyOutcome": "Jak zakończyła się ciąża?",
+    "outcome": {
+      "birth": "Urodziłam",
+      "loss": "Utrata ciąży"
+    },
+    "charts": {
+      "cycleLength": "Długość cyklu",
+      "temperature": "Temperatura",
+      "symptomsByPhase": "Objawy według fazy",
+      "coverline": "Linia pokrycia",
+      "band": "Zakres 80%"
+    },
+    "phases": {
+      "menstrual": "Miesiączkowa",
+      "follicular": "Folikularna",
+      "ovulatory": "Owulacyjna",
+      "luteal": "Lutealna",
+      "late": "Późna"
+    },
+    "accuracy": {
+      "summary_one": "Trafienia twoich zakresów 80% w faktyczną datę początku miesiączki: {hits} z {total}.",
+      "summary_few": "Trafienia twoich zakresów 80% w faktyczną datę początku miesiączki: {hits} z {total}.",
+      "summary_many": "Trafienia twoich zakresów 80% w faktyczną datę początku miesiączki: {hits} z {total}.",
+      "summary_other": "Trafienia twoich zakresów 80% w faktyczną datę początku miesiączki: {hits} z {total}.",
+      "averageMiss": "Średnie odchylenie (dni): {days}",
+      "explain": "Zakres trafia mniej więcej 8 razy na 10. Kilka chybień jest spodziewanych.",
+      "none": "Trafność pojawi się po pierwszym zakończonym cyklu z oszacowaniem.",
+      "rowActual": "Miesiączka przyszła {date}",
+      "rowIn": "w zakresie",
+      "rowOff_one": "{n} dzień różnicy",
+      "rowOff_few": "{n} dni różnicy",
+      "rowOff_many": "{n} dni różnicy",
+      "rowOff_other": "{n} dnia różnicy"
+    },
+    "current": "bieżący",
+    "dayN": "na razie dzień {day}",
+    "confirmLong": "Nie, ten cykl naprawdę był tak długi",
+    "viewCycle": "Szczegóły cyklu",
+    "needTwo": "Analizy pojawią się po dwóch pełnych cyklach.",
+    "excludedByYou": "wykluczony przez ciebie",
+    "includeLabel": "Uwzględniaj w oszacowaniach cykl zaczynający się {date}",
+    "lengthSummary": {
+      "range": "{min}–{max} dni",
+      "lengths": "{list} dni · rozrzut (dni): {spread}.",
+      "scope": "Twoje ostatnie zakończone cykle (liczba: {n}), w tym pominięte w oszacowaniach. Wykres długości cyklu pokazuje tylko typowe cykle."
+    },
+    "chart": {
+      "yAxis": "dni",
+      "dayLabel": "Dzień {n}",
+      "lengthA11y": "Wykres długości cyklu (dni): {list}.",
+      "tempA11y_one": "Wykres temperatury, {n} odczyt.",
+      "tempA11y_few": "Wykres temperatury, {n} odczyty.",
+      "tempA11y_many": "Wykres temperatury, {n} odczytów.",
+      "tempA11y_other": "Wykres temperatury, {n} odczytu.",
+      "tempA11yCoverline_one": "Wykres temperatury, {n} odczyt, linia pokrycia {value} {unit}.",
+      "tempA11yCoverline_few": "Wykres temperatury, {n} odczyty, linia pokrycia {value} {unit}.",
+      "tempA11yCoverline_many": "Wykres temperatury, {n} odczytów, linia pokrycia {value} {unit}.",
+      "tempA11yCoverline_other": "Wykres temperatury, {n} odczytu, linia pokrycia {value} {unit}.",
+      "readLengthSame": "Twoje ostatnie typowe cykle (liczba: {n}) trwały po {len} dni.",
+      "readLengthRange": "Twoje ostatnie typowe cykle (liczba: {n}) trwały od {min} do {max} dni.",
+      "readTempAbove": "Ostatnie trzy odczyty są powyżej linii pokrycia.",
+      "readTempBelow": "Ostatnie trzy odczyty są poniżej linii pokrycia.",
+      "readPhase": "{name}: najczęściej notowane {phaseIn}.",
+      "readPhaseIn": {
+        "menstrual": "podczas krwawienia",
+        "follicular": "w fazie folikularnej",
+        "luteal": "w fazie lutealnej"
+      },
+      "bandCaption": "Zacieniowane: gdzie prawdopodobnie wypadnie następny cykl (80%).",
+      "noTemps": "W tym cyklu nie zanotowano temperatury.",
+      "fewTemps": "Wykres pojawi się po sześciu porannych pomiarach temperatury w tym cyklu. Pozostało: {n}.",
+      "fewLengths": "Wykres pojawi się po trzech typowych cyklach.",
+      "coverlineNote": "Linia przerywana: linia pokrycia wyznaczona z twoich temperatur.",
+      "phaseCaption": "Odsetek zanotowanych dni z danym objawem, według fazy. To wzorzec w twoich wpisach; nigdy nie zmienia oszacowania.",
+      "noSymptoms": "Zanotuj kilka objawów, aby zobaczyć, jak układają się w twoim cyklu."
+    },
+    "cycleDetail": {
+      "title": "Cykl",
+      "length": "Długość",
+      "bleed": "Krwawienie",
+      "started": "Początek: {date}",
+      "ended": "Ostatni dzień krwawienia: {date}",
+      "quality": "Status",
+      "ovulation": "Owulacja",
+      "ovulationNone": "Oszacowana tylko na podstawie długości cykli.",
+      "ovulationBasis": "Wyznaczono: {basis}.",
+      "luteal_one": "Druga połowa: {days} dzień",
+      "luteal_few": "Druga połowa: {days} dni",
+      "luteal_many": "Druga połowa: {days} dni",
+      "luteal_other": "Druga połowa: {days} dnia",
+      "exclude": "Pomiń w oszacowaniach",
+      "include": "Uwzględnij w oszacowaniach",
+      "excluded": "Ten cykl jest pominięty w twoich oszacowaniach.",
+      "conflict": "Zanotowane sygnały nie były zgodne, więc użyto najdokładniejszego.",
+      "timeline": "Oś czasu",
+      "timelineBleeding": "{range} · Krwawienie",
+      "timelineLh": "{date} · Pozytywny test LH",
+      "timelineRise": "{date} · Wzrost temperatury",
+      "timelineReading": "{date} · {value} °{unit}",
+      "timelineNext": "{date} · Następna miesiączka",
+      "missing": "Tego cyklu nie ma już w twojej historii."
+    }
+  },
+  "estimates": {
+    "title": "Oszacowania",
+    "legendLogged": "zanotowane",
+    "legendEstimate": "oszacowanie",
+    "periodEnd": {
+      "title": "Kiedy skończy się ta miesiączka",
+      "line": "Najprawdopodobniej skończy się {range}, około {point}.",
+      "lineOne": "Najprawdopodobniej skończy się {point}."
+    },
+    "nextPeriod": {
+      "title": "Następna miesiączka",
+      "line": "Najprawdopodobniej zacznie się {range}, około {point}.",
+      "lineOne": "Najprawdopodobniej zacznie się {point}.",
+      "legend80": "8 na 10 szans, że zacznie się tutaj",
+      "legend95": "Około 19 na 20 w obrębie całego paska",
+      "a11y": "8 na 10 szans, że zacznie się między {lo80} a {hi80}; około 19 na 20 między {lo95} a {hi95}",
+      "thisDay": "ten dzień",
+      "thisDayA11y": "Ten dzień, {day}, jest zaznaczony na pasku."
+    },
+    "ovulation": {
+      "title": "Owulacja i okno płodne",
+      "titleWords": "Owulacja",
+      "line": "Owulacja najprawdopodobniej {range}, około {point}.",
+      "linePast": "Owulacja najprawdopodobniej nastąpiła {range}, około {point}.",
+      "lineOne": "Owulacja najprawdopodobniej {point}.",
+      "linePastOne": "Owulacja najprawdopodobniej nastąpiła {point}.",
+      "curveLabel": "owulacja",
+      "curve": {
+        "lh": "LH",
+        "fsh": "FSH",
+        "temperature": "Temperatura",
+        "band": "Zacieniowane pasmo to prawdopodobny zakres owulacji.",
+        "labelExtras": "LH (hormon luteinizujący) krótko osiąga szczyt około połowy cyklu; FSH (hormon folikulotropowy) jest najwyższy na początku; temperatura ciała nieco wzrasta w drugiej połowie."
+      },
+      "stripStart": "Ten cykl od dnia 1",
+      "stripOvulation": "oszacowanie owulacji: dni od {lo} do {hi}, najprawdopodobniej dzień {point}",
+      "stripFertile": "oszacowanie okna płodnego: od dnia {lo} do dnia {hi}",
+      "stripNext": "następna miesiączka prawdopodobnie w dniach od {lo} do {hi}"
+    },
+    "how": {
+      "label": "JAK TO WYZNACZONO",
+      "confidence": {
+        "high": "Solidne",
+        "medium": "Umiarkowane oszacowanie",
+        "low": "Orientacyjne oszacowanie"
+      },
+      "days_one": "{n} dzień",
+      "days_few": "{n} dni",
+      "days_many": "{n} dni",
+      "days_other": "{n} dnia",
+      "and": "i",
+      "periodEndLengths_one": "Twoja ostatnia miesiączka trwała {list}.",
+      "periodEndLengths_few": "Twoje ostatnie {count} miesiączki trwały {list}.",
+      "periodEndLengths_many": "Twoich ostatnich {count} miesiączek trwało {list}.",
+      "periodEndLengths_other": "Twoje ostatnie miesiączki ({count}) trwały {list}.",
+      "periodEndNone": "Nie ma jeszcze wcześniejszych miesiączek, na których można się oprzeć, więc używana jest typowa długość, a zakres jest szeroki. Zawęzi się, gdy zanotujesz więcej.",
+      "periodEndFew": "Kilka miesiączek to niewiele danych, więc zakres jest szeroki. Zawęzi się, gdy zanotujesz więcej.",
+      "periodEndPicture": "Typowa długość miesiączki to do 8 dni. Twoje: {list}.",
+      "periodEndYours": "twoje",
+      "periodEndShaded": "Zacieniowane: miesiączki trwające do 8 dni mieszczą się w typowym zakresie stosowanym przez ginekologów na całym świecie.",
+      "nextPeriodNone": "Nie masz jeszcze zakończonych cykli, więc to oszacowanie opiera się na wynikach badania 612 613 cykli: cykle trwały średnio 29,3 dnia, a dwa na trzy trwały od 25 do 30 dni.",
+      "nextPeriod": "Twoje własne cykle (użyte: {count}) są łączone z wynikami badania 612 613 cykli: cykle trwały średnio 29,3 dnia, a dwa na trzy trwały od 25 do 30 dni. Razem wskazują u ciebie długość cyklu (w dniach) około {mean}.",
+      "nextPeriodFew": "Przy tak małej liczbie twoich cykli ({count}) badanie wciąż waży bardzo dużo. Po około sześciu regularnych cyklach przeważa twój własny wzorzec, a ocena pewności może osiągnąć najwyższy poziom.",
+      "calendarOnly": "Wyznaczone tylko na podstawie dat miesiączek: brak testów owulacyjnych i temperatur w tym cyklu",
+      "ovulationCalendar": "Faza po owulacji trwa średnio około 12,4 dnia, a Sanguine przyjmuje dla niej margines plus minus 2,6 dnia, więc owulacja jest umieszczana tyle dni przed spodziewaną następną miesiączką.",
+      "ovulationCalendarWide": "Cykle różnią się głównie fazą przed owulacją, więc oszacowanie oparte tylko na datach miesiączek może się mylić o kilka dni. Pozytywne testy owulacyjne lub wzrost temperatury by je zawęziły.",
+      "ovulationPast": "Ten cykl się zakończył, więc oszacowanie korzysta z jego znanej długości zamiast z prognozy.",
+      "fertile": "Okno płodne to 6 dni kończących się w dniu owulacji.",
+      "fertileWide": "Ponieważ sama owulacja jest niepewna, zielone pasmo jest szersze, ciemniejsze w dniach, które najprawdopodobniej są w oknie.",
+      "sources": "Źródła",
+      "src1": "Munro i in. 2018, International Journal of Gynecology and Obstetrics (zakresy krwawienia FIGO).",
+      "src2": "Bull i in. 2019, npj Digital Medicine (612 613 cykli, 124 648 użytkowniczek).",
+      "src3": "Wilcox i in. 1995, New England Journal of Medicine (221 kobiet)."
+    }
+  },
+  "onboarding": {
+    "progress": "Krok {n} z {total}",
+    "skipStep": "Pomiń to pytanie",
+    "s1": {
+      "title": "Śledź i poznawaj swój cykl"
+    },
+    "s2": {
+      "title": "Ile masz lat?",
+      "dateLabel": "Data urodzenia",
+      "menarcheLabel": "Rok pierwszej miesiączki (opcjonalnie)",
+      "tooYoung": "Sanguine jest dla osób w wieku od 13 lat.",
+      "ageHelp": "Twój wiek ustala początkowe zakresy oszacowań. Data urodzenia zostaje na tym telefonie.",
+      "invalidYear": "Wpisz rok w postaci czterech cyfr.",
+      "invalidDate": "Wybierz istniejącą datę urodzenia."
+    },
+    "s3": {
+      "title": "Kiedy zaczęła się twoja ostatnia miesiączka?",
+      "dontKnow": "Nie wiem",
+      "usualLength": "Zwykła długość cyklu (opcjonalnie)",
+      "usualLengthHelp": "Zostaw puste, jeśli nie wiesz",
+      "emptyNote": "Nie szkodzi. Zanotuj następną miesiączkę, aby zacząć.",
+      "today": "Dziś",
+      "yesterday": "Wczoraj",
+      "weekAgo": "Tydzień temu",
+      "other": "Inna data",
+      "chosen": "Ostatnia miesiączka zaczęła się {date}",
+      "startedLabel": "Ostatnia miesiączka zaczęła się",
+      "usualLengthInvalid": "Wpisz liczbę dni od 15 do 90."
+    },
+    "s4": {
+      "title": "Czy coś wpływa teraz na twój cykl?",
+      "options": {
+        "none": "Brak (w tym wkładka miedziana)",
+        "hormonal": "Antykoncepcja hormonalna",
+        "postHormonal": "Niedawno odstawiona antykoncepcja",
+        "pregnant": "W ciąży",
+        "postpartum": "Niedawny poród",
+        "afterLoss": "Po utracie ciąży",
+        "perimenopause": "Perimenopauza",
+        "irregular": "Nieregularne cykle"
+      },
+      "method": "Metoda",
+      "whenStopped": "Kiedy przestałaś?",
+      "whenBirth": "Kiedy urodziłaś?",
+      "whenLoss": "Kiedy zakończyła się ciąża?",
+      "whenStarted": "Od kiedy?"
+    },
+    "s5": {
+      "title": "Twoje dane zostają przy tobie",
+      "importIos": "Importuj z Apple Health",
+      "importAndroid": "Importuj z Health Connect",
+      "backup": "Skonfiguruj zaszyfrowaną kopię zapasową",
+      "consent": "Rozumiem, co Sanguine przechowuje i gdzie.",
+      "healthUnavailable": "Import danych zdrowotnych pojawi się w jednej z kolejnych aktualizacji. Nic nie jest udostępniane.",
+      "healthLater": "Synchronizacja zdrowia otworzy się po zakończeniu. Nic nie zostanie włączone, dopóki tego nie wybierzesz.",
+      "consentExplicit": "Zgadzam się na przechowywanie przez Sanguine moich danych o zdrowiu na tym telefonie, jak opisano powyżej.",
+      "backupHint": "Zaszyfrowaną kopię zapasową możesz skonfigurować w Ustawieniach, w sekcji Prywatność i dane.",
+      "finishHint": "Zaznacz pole powyżej, aby zakończyć.",
+      "finishHintBoth": "Zaznacz oba pola powyżej, aby zakończyć."
+    },
+    "teenNote": "Niektóre funkcje są domyślnie ukryte dla osób poniżej 18 lat. Możesz to zmienić w Ustawieniach."
+  },
+  "today": {
+    "shortCycle": {
+      "title": "Czy to była miesiączka?",
+      "body_one": "Krwawienie zaczęło się {date}, {days} dzień po ostatniej miesiączce. Twoje cykle są zwykle znacznie dłuższe. Krwawienie między miesiączkami może wyglądać jak miesiączka, a policzenie go jako miesiączki przesunęłoby twoje oszacowania.",
+      "body_few": "Krwawienie zaczęło się {date}, {days} dni po ostatniej miesiączce. Twoje cykle są zwykle znacznie dłuższe. Krwawienie między miesiączkami może wyglądać jak miesiączka, a policzenie go jako miesiączki przesunęłoby twoje oszacowania.",
+      "body_many": "Krwawienie zaczęło się {date}, {days} dni po ostatniej miesiączce. Twoje cykle są zwykle znacznie dłuższe. Krwawienie między miesiączkami może wyglądać jak miesiączka, a policzenie go jako miesiączki przesunęłoby twoje oszacowania.",
+      "body_other": "Krwawienie zaczęło się {date}, {days} dnia po ostatniej miesiączce. Twoje cykle są zwykle znacznie dłuższe. Krwawienie między miesiączkami może wyglądać jak miesiączka, a policzenie go jako miesiączki przesunęłoby twoje oszacowania.",
+      "yes": "Tak, to była miesiączka",
+      "no": "Nie, to było krwawienie między miesiączkami"
+    },
+    "empty": {
+      "title": "Zanotuj miesiączkę, aby zacząć",
+      "body": "Sanguine potrzebuje jednej daty miesiączki, aby zacząć; po dwóch lub trzech cyklach oszacowania stają się przydatne."
+    },
+    "pregnancy": {
+      "week": "Tydzień {week}, dzień {day}",
+      "due": "Termin porodu prawdopodobnie {range}",
+      "fromDue": "Liczone od wpisanego terminu porodu.",
+      "fromPeriod": "Liczone od początku ostatniej miesiączki. Termin porodu możesz wpisać w Ustawieniach, Etap życia.",
+      "none": "Wpisz termin porodu w Ustawieniach, Etap życia, aby zobaczyć liczbę tygodni."
+    },
+    "symptomNote": {
+      "line_one": "Ostatnie cykle: {cycles}. W {hits} z nich około tego dnia zanotowałaś: {name}.",
+      "line_few": "Ostatnie cykle: {cycles}. W {hits} z nich około tego dnia zanotowałaś: {name}.",
+      "line_many": "Ostatnie cykle: {cycles}. W {hits} z nich około tego dnia zanotowałaś: {name}.",
+      "line_other": "Ostatnie cykle: {cycles}. W {hits} z nich około tego dnia zanotowałaś: {name}.",
+      "caption": "Na podstawie twoich wpisów. Nie zmienia żadnego oszacowania."
+    },
+    "periodEndsLikely": "Miesiączka prawdopodobnie się kończy",
+    "nextPeriodLikely": "Następna miesiączka prawdopodobnie",
+    "logsToday": "Zanotowane dziś",
+    "closeSheet": "Zamknij notatki o jedzeniu i ruchu",
+    "periodInProgress": "Dzień {day} miesiączki",
+    "periodLogged": "Zanotowano krwawienie: {flow}",
+    "periodLikely": "Miesiączka prawdopodobnie za {lo}–{hi} dni",
+    "periodExpectedBy": "Miesiączka spodziewana do {date}",
+    "periodLater": "Później niż zwykle. Na razie nie ma nic do zrobienia.",
+    "mostLikely": "Najprawdopodobniej {date}",
+    "ovulationUncertainShort": "Niepewne oszacowanie owulacji",
+    "ovulationTitle": "Owulacja: {confidence}",
+    "mostLikelyRange": "{range} · najprawdopodobniej {date}",
+    "suspended": "Gdy ustawiony jest etap „{state}”, oszacowania są wstrzymane.",
+    "quick": {
+      "log": "Zanotuj dziś"
+    },
+    "dial": {
+      "kicker": "DZIEŃ CYKLU",
+      "noDataKicker": "BRAK DANYCH",
+      "noDataSub": "Zanotuj miesiączkę, aby zacząć",
+      "pillFertile": "Okno płodne · oszacowanie",
+      "likelyEnds": "Prawdopodobny koniec {range}",
+      "ovulationLikely": "Owulacja prawdopodobnie {range}",
+      "nextPeriod": "Następna miesiączka {range}",
+      "day": "Dzień cyklu {day}.",
+      "periodLogged": "Miesiączka zanotowana w dniach od {from} do {to}.",
+      "periodLoggedOne": "Miesiączka zanotowana w dniu {day}.",
+      "periodEnding": "Prawdopodobny koniec w dniach od {from} do {to}.",
+      "periodEndingOne": "Prawdopodobny koniec w dniu {day}.",
+      "fertile": "Oszacowanie okna płodnego, dni od {from} do {to}.",
+      "ovulation": "Oszacowanie owulacji około dnia {day}.",
+      "next": "Następna miesiączka prawdopodobnie w dniach od {from} do {to}.",
+      "nextOne": "Następna miesiączka prawdopodobnie w dniu {day}.",
+      "legend": {
+        "period": "Miesiączka",
+        "estimate": "Oszacowanie",
+        "fertile": "Okno płodne",
+        "ovulation": "Owulacja"
+      }
+    },
+    "legend": "ciemniej = większe prawdopodobieństwo okna płodnego",
+    "ring": {
+      "dayLabel": "Dzień {day} cyklu",
+      "noData": "Brak danych o cyklu"
+    },
+    "estimateBasis": {
+      "calendar": "Na podstawie długości twoich cykli.",
+      "bbt": "Na podstawie twojej temperatury.",
+      "lh": "Na podstawie twojego testu owulacyjnego.",
+      "mucus": "Na podstawie twojego śluzu szyjkowego.",
+      "combined": "Na podstawie kilku zanotowanych sygnałów."
+    },
+    "legendFertile": "ciemniej = większe prawdopodobieństwo okna płodnego",
+    "expandEstimate": "Pokaż szczegóły",
+    "collapseEstimate": "Ukryj szczegóły",
+    "periodLateRange": "Spodziewana {range}"
+  },
+  "log": {
+    "energy": "Energia",
+    "energyLevels": {
+      "1": "Bardzo niska",
+      "2": "Niska",
+      "3": "W porządku",
+      "4": "Dobra",
+      "5": "Wysoka"
+    },
+    "energyNotLogged": "Nie zanotowano",
+    "energyHint": "Stuknij poziom, aby zanotować",
+    "energyClear": "Wyczyść",
+    "energyClearLabel": "Wyczyść energię",
+    "loggedOnDay": "Zanotowane tego dnia",
+    "removed": "Usunięto: {label}",
+    "title": "Wpis",
+    "flow": "Obfitość",
+    "bleeding": "Krwawienie",
+    "symptoms": "Objawy",
+    "more": "Więcej",
+    "flowLevels": {
+      "spotting": "Plamienie",
+      "light": "Słabe",
+      "medium": "Średnie",
+      "heavy": "Obfite"
+    },
+    "newPeriod": "To rozpocznie nową miesiączkę {date}",
+    "withdrawalBleed": "Krwawienie z odstawienia",
+    "otherBleed": "Inne",
+    "afterPregnancyBleed": "Krwawienie po ciąży",
+    "periodBleed": "Moja miesiączka",
+    "strength": {
+      "1": "Łagodne",
+      "2": "Umiarkowane",
+      "3": "Silne"
+    },
+    "temperature": "Temperatura",
+    "ovulationTest": "Test owulacyjny",
+    "mucus": "Śluz szyjkowy",
+    "cervix": "Położenie szyjki macicy",
+    "sex": "Seks",
+    "sexCondom": "Użyto prezerwatywy",
+    "note": "Notatka",
+    "notePlaceholder": "Dodaj prywatną notatkę",
+    "temperatureSource": {
+      "oral": "Usta",
+      "wrist": "Nadgarstek",
+      "finger": "Palec",
+      "vaginal": "Pochwa",
+      "other": "Inne"
+    },
+    "disturbed": "Zakłócony (choroba, alkohol, mało snu)",
+    "lh": {
+      "negative": "Negatywny",
+      "positive": "Pozytywny",
+      "high": "Wysoki",
+      "peak": "Szczyt",
+      "indeterminate": "Niejasny"
+    },
+    "mucusLevels": {
+      "dry": "Suchy",
+      "sticky": "Lepki",
+      "creamy": "Kremowy",
+      "watery": "Wodnisty",
+      "eggwhite": "Jak białko jaja"
+    },
+    "previousDay": "Poprzedni dzień",
+    "nextDay": "Następny dzień",
+    "saved": "Zapisano",
+    "cervixValues": {
+      "position": {
+        "low": "Nisko",
+        "mid": "Średnio",
+        "high": "Wysoko"
+      },
+      "firmness": {
+        "firm": "Twarda",
+        "medium": "Średnia",
+        "soft": "Miękka"
+      },
+      "opening": {
+        "closed": "Zamknięta",
+        "partial": "Częściowo otwarta",
+        "open": "Otwarta"
+      }
+    },
+    "add": "Dodaj",
+    "change": "Zmień",
+    "timeLabel": "Godzina (24 h)",
+    "tempInvalid": "Wpisz temperaturę od 30 do 45 °C.",
+    "timeInvalid": "Wpisz godzinę, np. 06:40.",
+    "save": "Zapisz",
+    "tapHint": "Stuknij objaw raz: łagodny, drugi raz: umiarkowany, trzeci raz: silny. Naciśnij i przytrzymaj, aby wyczyścić.",
+    "condomYes": "Z prezerwatywą",
+    "condomNo": "Bez prezerwatywy",
+    "conditionNone": "Brak wpisów",
+    "tempSummary": "{value} · {time} · {source}",
+    "noteSaved": "Notatka zapisana",
+    "noteLocked": "Notatki są prywatne i zostają na tym telefonie."
+  },
+  "day": {
+    "title": "{date}",
+    "nothingLogged": "Brak wpisów w tym dniu.",
+    "estimates": {
+      "period": "Miesiączka prawdopodobnie zacznie się {range}",
+      "period95": "Miesiączka możliwa: szerszy zakres to {range}",
+      "ovulationPoint": "Oszacowanie owulacji {range}, najprawdopodobniej tego dnia",
+      "ovulation": "Oszacowanie owulacji {range}",
+      "ovulationUncertain": "Niepewne oszacowanie owulacji: może wypaść {range}",
+      "periodEnd": "Miesiączka prawdopodobnie skończy się {range}",
+      "ovulationPastPoint": "Oszacowanie owulacji {range}, najprawdopodobniej tego dnia · {basis}",
+      "ovulationPast": "Oszacowanie owulacji {range} · {basis}",
+      "ovulationPastUncertain": "Niepewne oszacowanie owulacji: mogła wypaść {range} · {basis}",
+      "basis": {
+        "calendar": "wyznaczone z długości twoich cykli",
+        "lh": "z twoich testów LH",
+        "bbt": "z twoich pomiarów temperatury",
+        "mucus": "z twoich obserwacji śluzu szyjkowego",
+        "combined": "z twoich testów i pomiarów",
+        "wearable": "z pomiarów temperatury twojego urządzenia noszonego",
+        "cervix": "z twoich obserwacji szyjki macicy"
+      },
+      "fertile": "Okno płodne: {word} prawdopodobieństwo",
+      "none": "Żadne oszacowanie nie obejmuje tego dnia.",
+      "note": "Oszacowania to zakresy wyznaczone z twoich wpisów, a nie obietnice.",
+      "title": "Oszacowania dla tego dnia"
+    },
+    "notAPeriod": "To nie miesiączka",
+    "markSpotting": "Oznacz jako plamienie",
+    "provenance": {
+      "manual": "Zanotowane tutaj",
+      "imported": "Zaimportowane",
+      "sensor": "Z czujnika"
+    },
+    "confirmImported": "Potwierdź",
+    "joinPrompt": "To mniej niż tydzień od miesiączki, która zaczęła się {date}. Czy to ta sama miesiączka?",
+    "samePeriod": "Ta sama miesiączka",
+    "newPeriod": "Nowa miesiączka",
+    "subline": {
+      "cycleDay": "Dzień {day} cyklu",
+      "period": "Miesiączka",
+      "estimate": "oszacowanie"
+    },
+    "entry": {
+      "energy": "Energia: {level} ({n} z 5)",
+      "flow": "Krwawienie: {level}",
+      "flowKind": {
+        "withdrawal_bleed": " · krwawienie z odstawienia",
+        "intermenstrual": " · między miesiączkami",
+        "on_contraception": " · inne krwawienie",
+        "post_pregnancy": " · po ciąży"
+      },
+      "symptom": "{name} ({level})",
+      "lh": "Test owulacyjny: {result}",
+      "mucus": "Śluz szyjkowy: {quality}",
+      "mucusAmount": "Śluz szyjkowy: {quality}, {amount}",
+      "mucusAmounts": {
+        "light": "mało",
+        "medium": "średnio",
+        "heavy": "dużo"
+      },
+      "pregTest": "Test ciążowy: {result}",
+      "cervix": "Położenie szyjki macicy: {position}, {firmness}, {opening}",
+      "sex": "Seks: {condom}",
+      "note": "Prywatna notatka",
+      "periodStart": "Początek miesiączki",
+      "periodEnd": "Koniec miesiączki",
+      "temp": "Temperatura {value} {unit}"
+    }
+  }
+}

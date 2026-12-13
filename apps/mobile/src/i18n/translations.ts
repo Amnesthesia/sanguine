@@ -12,6 +12,7 @@ export const TRANSLATIONS: Record<string, () => Promise<Tree>> = {
   'ja': () => import('../../../../copy/ja.json').then(load),
   'ko': () => import('../../../../copy/ko.json').then(load),
   'nl': () => import('../../../../copy/nl.json').then(load),
+  'pl': () => import('../../../../copy/pl.json').then(load),
   'pt-BR': () => import('../../../../copy/pt-BR.json').then(load),
   'sv': () => import('../../../../copy/sv.json').then(load),
   'tr': () => import('../../../../copy/tr.json').then(load),

@@ -1,0 +1,98 @@
+{
+  "_note": "Forbidden-word equivalents for copy/pl.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "bezpiecz\\p{L}*"
+    },
+    {
+      "name": "unsafe",
+      "pattern": "niebezpiecz\\p{L}*"
+    },
+    {
+      "name": "protected",
+      "pattern": "chronion\\p{L}*|zabezpieczon\\p{L}*"
+    },
+    {
+      "name": "unprotected",
+      "pattern": "niechronion\\p{L}*|niezabezpieczon\\p{L}*|bez\\s+zabezpieczeni\\p{L}*"
+    },
+    {
+      "name": "contraception",
+      "pattern": "antykoncepc\\p{L}*|antykoncepcyjn\\p{L}*"
+    },
+    {
+      "name": "birth control",
+      "pattern": "kontrol\\p{L}*\\s+urodze\\p{L}*|regulacj\\p{L}*\\s+urodze\\p{L}*"
+    },
+    {
+      "name": "conceive",
+      "pattern": "pocz(?:ęci|ęt|ąć|nie|niesz|ną|nę)\\p{L}*|zapłodnieni\\p{L}*"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "(?:dziś|dzisiaj)\\s+(?:jesteś\\s+|są\\s+|jest\\s+)?płodn\\p{L}*|płodn\\p{L}*\\s+(?:dziś|dzisiaj)|dzień\\s+płodn\\p{L}*"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "(?:szans\\p{L}*|prawdopodobieństw\\p{L}*|ryzyk\\p{L}*)\\s+(?:na\\s+)?(?:zajści\\p{L}*\\s+w\\s+)?ciąż\\p{L}*"
+    },
+    {
+      "name": "risk",
+      "pattern": "ryzyk\\p{L}*|ryzykown\\p{L}*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "diagno\\p{L}*|zdiagnoz\\p{L}*|rozpozna(?:nie|nia|niu|niem|ń|nia)"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "PCOS|policystyczn\\p{L}*"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "endometrioz\\p{L}*"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "perimenopauz\\p{L}*|perimenopauzaln\\p{L}*|okołomenopauz\\p{L}*|okołomenopauzaln\\p{L}*"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "nieprawidłow\\p{L}*|anormaln\\p{L}*|nienormaln\\p{L}*"
+    },
+    {
+      "name": "normal",
+      "pattern": "normaln\\p{L}*|prawidłow\\p{L}*"
+    },
+    {
+      "name": "should",
+      "pattern": "powin(?:ien|na|no|ni|nam|naś|nyśmy|nyście|nnaś|nny|nni)\\p{L}*|powinn\\p{L}*|należy|nie\\s+należy"
+    },
+    {
+      "name": "must",
+      "pattern": "musi\\p{L}*|musz\\p{L}*|musieć|trzeba"
+    },
+    {
+      "name": "girls",
+      "pattern": "dziewczyn\\p{L}*|dziewczęt\\p{L}*|dziewczę|dziewczynk\\p{L}*"
+    },
+    {
+      "name": "ladies",
+      "pattern": "panie|paniom|paniami|paniach|damy|damom|damami|damach|damsk\\p{L}*"
+    },
+    {
+      "name": "feminine",
+      "pattern": "kobiec\\p{L}*|żeńskoś\\p{L}*"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "kobiecoś\\p{L}*"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}
