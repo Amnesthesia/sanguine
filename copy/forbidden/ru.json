@@ -1,0 +1,82 @@
+{
+  "_note": "Forbidden-word equivalents for copy/ru.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "безопасн\\p{L}*|небезопасн\\p{L}*|надёжн\\p{L}*|надежн\\p{L}*|ненадёжн\\p{L}*|ненадежн\\p{L}*"
+    },
+    {
+      "name": "protected",
+      "pattern": "защищ[её]нн\\p{L}*|незащищ[её]нн\\p{L}*|защищ[её]н[аоы]?"
+    },
+    {
+      "name": "contraception",
+      "pattern": "контрацеп\\p{L}*|противозачаточн\\p{L}*|предохран\\p{L}*"
+    },
+    {
+      "name": "conceive",
+      "pattern": "зачат\\p{L}*|зачал\\p{L}*|зачин\\p{L}*"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "фертильн\\p{L}*\\s+сегодня|сегодня\\s+(?:\\p{L}+\\s+)?фертильн\\p{L}*"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "(?:шанс\\p{L}*|вероятност\\p{L}*|возможност\\p{L}*)\\s+(?:\\p{L}+\\s+)?(?:беременност\\p{L}*|забеременеть)"
+    },
+    {
+      "name": "risk",
+      "pattern": "риск\\p{L}*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "диагноз\\p{L}*|диагност\\p{L}*"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "СПКЯ|PCOS|поликистоз\\p{L}*"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "эндометриоз\\p{L}*"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "перименопауз\\p{L}*"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "аномальн\\p{L}*|ненормальн\\p{L}*|патологическ\\p{L}*"
+    },
+    {
+      "name": "normal",
+      "pattern": "нормальн\\p{L}*|норм(?:а|ы|е|у|ой|ам|ами|ах)?"
+    },
+    {
+      "name": "should",
+      "pattern": "должн\\p{L}*|следует|следовало|надо|обязан\\p{L}*"
+    },
+    {
+      "name": "girls",
+      "pattern": "девочк\\p{L}*|девушк\\p{L}*|девчонк\\p{L}*"
+    },
+    {
+      "name": "ladies",
+      "pattern": "дам(?:а|ы|е|у|ой|ам|ами|ах)"
+    },
+    {
+      "name": "feminine",
+      "pattern": "женственн\\p{L}*"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "женственност\\p{L}*|женск\\p{L}*\\s+природ\\p{L}*|женск\\p{L}*\\s+сущност\\p{L}*"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}
