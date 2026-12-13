@@ -18,6 +18,7 @@ vi.mock('@/features/insights/ThisCycle', () => ({ ThisCycle: () => <div data-tes
 vi.mock('@/ui/Screen', () => ({ Screen: ({ children, chrome }: { children: ReactNode; chrome?: ReactNode }) => <div>{chrome}{children}</div> }));
 vi.mock('@/ui/GlassBar', () => ({ GlassBar: ({ title, below }: { title: string; below?: ReactNode }) => <header><h1>{title}</h1>{below}</header> }));
 vi.mock('@/ui/Segmented', () => ({ Segmented: ({ onChange }: { onChange: (v: string) => void }) => <button type="button" onClick={() => onChange('charts')}>Charts</button> }));
+vi.mock('@/features/insights/StackedHistory', () => ({ StackedHistory: () => null }));
 vi.mock('@/features/insights/charts', () => ({
   EnergyChart: ({ label }: { label: string }) => <div data-testid="chart-energy" role="img" aria-label={label} />,
   LengthChart: () => null,

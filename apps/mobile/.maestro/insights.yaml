@@ -21,6 +21,15 @@ name: Insights - history, charts, accuracy, long-cycle prompt, cycle detail
 # the row is one button whose label reads the whole row (D-093), so match inside it
 - assertVisible: ".*current.*"
 - takeScreenshot: history
+# P8-58: the stacked view, one row per cycle, and the second alignment
+- tapOn: "Stacked"
+- assertVisible:
+    id: stacked-history
+- assertVisible: "Symptoms never change an estimate."
+- takeScreenshot: history-stacked
+- tapOn: "Align by next period"
+- assertVisible: "Days before the next period"
+- tapOn: "List"
 - tapOn: "Charts"
 - assertVisible: "Cycle length"
 # two typical cycles are one line segment, not a trend: the chart waits for a third (D-093)
