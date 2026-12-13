@@ -17,6 +17,7 @@ import { EstimateCard, FlagCard, HeadlineCard, HeroCard, HeroWash, PausedRing, R
 import { thisCycleHref } from '@/features/insights/ThisCycle';
 import { ovulationDrawable, shownFertileDays } from '@/features/today/fertileShown';
 import { useDevScroll } from '@/features/dev/devParams';
+import { PeriodCheckCards } from '@/features/today/PeriodCards';
 import { QuickLogRow } from '@/features/today/QuickLogRow';
 import { buildToday, SHOW_OVULATION_ESTIMATE } from '@/features/today/todayModel';
 import { dueRangeText, pregnancyModel } from '@/features/today/pregnancyModel';
@@ -160,6 +161,7 @@ export default function TodayScreen() {
           <LoggedEntries entries={entries} onChanged={saved} />
         </View>
       ) : null}
+      <PeriodCheckCards prediction={prediction} history={history} settings={settings} records={records} today={today} todayFlow={todayFlow} onSaved={saved} />
       {pregnantSince ? (
         <HeroCard testID="pregnancy-card">
           {pregnancy ? (<>

@@ -147,3 +147,35 @@ export function reminderBody(r: ReminderPlan, t: (key: string, params?: Record<s
   }
   return t(isCheckInEvent(r.event) ? 'notifications.discreetBody.phase' : 'notifications.defaultBody');
 }
+
+// ---- the reminder's action buttons (P8-48) ----
+/** Category ids carry no ":" or "-" (expo-notifications warns they may not work). `descriptive`: the period reminder with details on; `discreet`: the same one with them off. */
+export const REMINDER_CATEGORY = { descriptive: 'periodStarted', discreet: 'reminderOpen' } as const;
+export const REMINDER_ACTION = { startedToday: 'startedToday', notYet: 'notYet', open: 'open' } as const;
+/** expo-notifications' `DEFAULT_ACTION_IDENTIFIER`: the user tapped the notification itself. */
+export const DEFAULT_ACTION = 'expo.modules.notifications.actions.DEFAULT';
+
+/** The category a reminder carries: the period reminder on its most likely day and the late reminder, where "has it started?" is a fair question. Details off (the
+ *  default, §8.8): one neutral Open, since "Started today" on a lock screen would name a period. Every other reminder has no buttons. */
+export function reminderCategory(r: Pick<ReminderPlan, 'event' | 'lo' | 'descriptive'>): string | undefined {
+  if (!((r.event === 'period' && r.lo <= 0) || r.event === 'late')) return undefined;
+  return r.descriptive ? REMINDER_CATEGORY.descriptive : REMINDER_CATEGORY.discreet;
+}
+
+/** The buttons of each category. Not yet only dismisses (the app is not opened for it); the others open the app. */
+export function reminderActions(descriptive: boolean, t: (key: string) => string): Array<{ identifier: string; buttonTitle: string; options: { opensAppToForeground: boolean } }> {
+  return descriptive
+    ? [
+      { identifier: REMINDER_ACTION.startedToday, buttonTitle: t('notifications.actions.startedToday'), options: { opensAppToForeground: true } },
+      { identifier: REMINDER_ACTION.notYet, buttonTitle: t('notifications.actions.notYet'), options: { opensAppToForeground: false } },
+    ]
+    : [{ identifier: REMINDER_ACTION.open, buttonTitle: t('notifications.actions.open'), options: { opensAppToForeground: true } }];
+}
+
+/** Where a tap on a reminder or one of its buttons goes. Started today opens Today with the flow buttons showing and writes nothing (a guessed flow level is not
+ *  logged for her); Open and a plain tap open the log sheet (D-152); Not yet goes nowhere. Only the one known route is followed, whatever the data says. */
+export function reminderActionRoute(action: string, url: unknown): { pathname: '/log' } | { pathname: '/today'; params: { start: 'today' } } | undefined {
+  if (url !== '/log') return undefined;
+  if (action === REMINDER_ACTION.startedToday) return { pathname: '/today', params: { start: 'today' } };
+  return action === REMINDER_ACTION.open || action === DEFAULT_ACTION ? { pathname: '/log' } : undefined;
+}

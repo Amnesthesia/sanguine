@@ -284,25 +284,41 @@ const octMonth = (over: Partial<Parameters<typeof buildMonth>[0]> = {}) => build
 // days of the shown month only: the spill-over days of November legitimately carry the current cycle's band
 const marked = (m: ReturnType<typeof buildMonth>) => m.cells.filter((c) => c.inMonth && (c.ovulation !== undefined || c.fertile !== undefined));
 
-describe('rest of a period in progress (currentBleed)', () => {
-  it('core up to the point, edge to i80.hi, never over a logged day', () => {
-    expect(novCell({}, '2026-11-02').periodEstimate).toBeUndefined();
-    expect(novCell({}, '2026-11-03').periodEstimate).toBe('core');
-    expect(novCell({}, '2026-11-04').periodEstimate).toBe('core');
-    expect(novCell({}, '2026-11-05').periodEstimate).toBe('edge');
-    expect(novCell({}, '2026-11-06').periodEstimate).toBeUndefined();
-    expect(novCell({}, '2026-11-01').periodEstimate).toBeUndefined();
+describe('rest of a period in progress (currentBleed, P8-46)', () => {
+  it('a half-filled disc up to the likely last day, a dotted ring to the end of the 80% range, never over a logged day', () => {
+    expect(novCell({}, '2026-11-02').periodRest).toBeUndefined();
+    expect(novCell({}, '2026-11-03').periodRest).toBe('half');
+    expect(novCell({}, '2026-11-04').periodRest).toBe('half');
+    expect(novCell({}, '2026-11-05').periodRest).toBe('ring');
+    expect(novCell({}, '2026-11-06').periodRest).toBeUndefined();
+    expect(novCell({}, '2026-11-01').periodRest).toBeUndefined();
+  });
+  it('is its own mark: the next-period estimate keeps its dashed ring and the rest of this period is not one', () => {
+    for (const d of ['2026-11-03', '2026-11-04', '2026-11-05'] as ISODate[]) expect(novCell({}, d).periodEstimate).toBeUndefined();
+    expect(novCell({}, '2026-11-27').periodEstimate).toBe('core');
+    expect(novCell({}, '2026-11-27').periodRest).toBeUndefined();
+  });
+  it('starts the day after the last logged period day, so a day logged later in the run is not marked', () => {
+    // 1 and 2 Nov logged, today 3 Nov: the half starts on the 3rd; with the 3rd logged it starts on the 4th
+    const logged3 = new Set<ISODate>([...novPeriod, '2026-11-03']);
+    expect(novCell({ periodDays: logged3 }, '2026-11-03').periodRest).toBeUndefined();
+    expect(novCell({ periodDays: logged3 }, '2026-11-04').periodRest).toBe('half');
+  });
+  it('the legend names it, and the rule line says half-filled is an estimate', () => {
+    const cells = buildMonth({ ...novArgs, loggedDays: new Set() }).cells;
+    expect(legendKinds(cells, { showEstimate: true, cycleDays: true })).toContain('periodRest');
+    expect(legendKinds(cells, { showEstimate: false, cycleDays: true })).toContain('periodRest'); // a period mark, not a fertility one: teens see it too
   });
   it('a past month keeps no estimated period days once today passes the range', () => {
     // without the stale guard the range would be counted back from today (6 Nov, cycle day 3) and still mark 4 and 5 Nov
     const stale = { ...novPrediction, asOf: '2026-11-06' as ISODate };
     for (const d of ['2026-11-03', '2026-11-04', '2026-11-05'] as ISODate[]) {
-      expect(novCell({ today: '2026-11-06', prediction: stale }, d).periodEstimate).toBeUndefined();
+      expect(novCell({ today: '2026-11-06', prediction: stale }, d).periodRest).toBeUndefined();
       const lines = dayEstimates(d, { prediction: stale, pastOv: [], showEstimate: true, includeUncertain: false, period: false });
       expect(lines.some((l) => l.startsWith('Period likely to end'))).toBe(false);
     }
     const m = buildMonth({ ...novArgs, today: '2026-11-06', prediction: stale, loggedDays: new Set() });
-    expect(m.cells.filter((c) => c.date < '2026-11-23' && c.periodEstimate !== undefined)).toEqual([]);
+    expect(m.cells.filter((c) => c.date < '2026-11-23' && (c.periodEstimate !== undefined || c.periodRest !== undefined))).toEqual([]);
   });
   it('dayEstimates counts the period end against the `today` it is given, and against asOf when it is not given one', () => {
     const at = (today?: ISODate) => dayEstimates('2026-11-04', { prediction: { ...novPrediction, asOf: '2026-11-02' }, pastOv: [], showEstimate: true, includeUncertain: false, period: false, ...(today ? { today } : {}) });
@@ -311,25 +327,27 @@ describe('rest of a period in progress (currentBleed)', () => {
     expect(at('2026-11-06' as ISODate).some((l) => l.startsWith('Period likely to end'))).toBe(false);
   });
   it('nothing while suspended', () => {
-    expect(novCell({ prediction: { ...novPrediction, suspended: { reason: 'pregnant' } } }, '2026-11-03').periodEstimate).toBeUndefined();
+    expect(novCell({ prediction: { ...novPrediction, suspended: { reason: 'pregnant' } } }, '2026-11-03').periodRest).toBeUndefined();
   });
   it('is worded as an estimate with the range of its last day', () => {
     const lines = dayEstimates('2026-11-03', { prediction: novPrediction, pastOv: [], showEstimate: true, includeUncertain: false, period: false });
     expect(lines).toContain('Period likely to end 3–5 Nov · fair estimate');
-    expect(novCell({}, '2026-11-03').label).toContain('estimated period day');
+    expect(novCell({}, '2026-11-03').label).toContain('probably still your period, estimate');
   });
 });
 
 describe('the spoken label follows the drawn mark', () => {
-  // the next period's 80% range starts on 5 Nov, inside the unlikely tail of the period in progress: the mark is core, so the words say estimated, not possible
+  // the next period's 80% range starts on 5 Nov, inside the unlikely tail of the period in progress: the rest of this period is the mark drawn (it wins), so the words follow it
   const overlap = { ...novPrediction, nextPeriod: { ...(novPrediction.nextPeriod as NonNullable<Prediction['nextPeriod']>), i80: { lo: '2026-11-05', hi: '2026-11-09' }, i95: { lo: '2026-11-03', hi: '2026-11-11' } } } as Prediction;
-  it('a day that is both an edge bleed day and in the next 80% range is core and labelled estimated', () => {
+  it('a day that is both in the tail of this period and in the next 80% range keeps both marks in the model, and says the drawn one', () => {
     const c = novCell({ prediction: overlap }, '2026-11-05');
     expect(c.periodEstimate).toBe('core');
-    expect(c.label).toContain('estimated period day');
-    expect(c.label).not.toContain('possible period day');
+    expect(c.periodRest).toBe('ring');
+    expect(c.label).toContain('possible period day, estimate');
+    expect(c.label).not.toContain('predicted period');
   });
-  it('a plain edge day still says possible, a plain next-period day says predicted', () => {
+  it('a half-filled day says probably still, a ring day says possible, a plain next-period day says predicted', () => {
+    expect(novCell({}, '2026-11-04').label).toContain('probably still your period, estimate');
     expect(novCell({}, '2026-11-05').label).toContain('possible period day, estimate');
     expect(novCell({}, '2026-11-27').label).toContain('predicted period, 80% range');
   });
@@ -505,16 +523,16 @@ describe('paused estimates (pregnancy, suspended): no cycle days (fix plan C5)',
 describe('legendKinds: the legend names only the marks drawn in the shown grid (D-118, fix plan C3, C5)', () => {
   const kinds = (over: Partial<Parameters<typeof buildMonth>[0]> = {}, cycleDays = true) => legendKinds(buildMonth({ ...novArgs, loggedDays: new Set(), ...over }).cells, { showEstimate: over.showEstimate ?? true, cycleDays });
   it('every drawn mark, in legend order, with the wider range as its own entry', () => {
-    expect(kinds()).toEqual(['period', 'predicted', 'predicted95', 'fertile', 'ovulation', 'cycleDay']);
+    expect(kinds()).toEqual(['period', 'periodRest', 'predicted', 'predicted95', 'fertile', 'ovulation', 'cycleDay']);
   });
   it('paused: the logged period only; no cycle days, no estimate or fertility entries', () => {
     expect(kinds({ prediction: { ...novPrediction, suspended: { reason: 'pregnant' } } })).toEqual(['period']);
   });
   it('the cycle-day setting off drops its entry; logged marks name symptoms and other logs', () => {
-    expect(kinds({ symptomDays: new Set(['2026-11-10']), loggedDays: new Set(['2026-11-10', '2026-11-11']) }, false)).toEqual(['period', 'predicted', 'predicted95', 'fertile', 'ovulation', 'symptoms', 'other']);
+    expect(kinds({ symptomDays: new Set(['2026-11-10']), loggedDays: new Set(['2026-11-10', '2026-11-11']) }, false)).toEqual(['period', 'periodRest', 'predicted', 'predicted95', 'fertile', 'ovulation', 'symptoms', 'other']);
   });
   it('the estimate gate (teen) outranks what the cells say', () => {
-    expect(kinds({ showEstimate: false })).toEqual(['period', 'predicted', 'predicted95', 'cycleDay']);
+    expect(kinds({ showEstimate: false })).toEqual(['period', 'periodRest', 'predicted', 'predicted95', 'cycleDay']);
   });
   it('no 95% entry when no wider-range day is drawn', () => {
     const tight = base({ nextPeriod: { point: '2026-11-28', i80: { lo: '2026-11-26', hi: '2026-11-30' }, i95: { lo: '2026-11-26', hi: '2026-11-30' }, confidence: 'high', daysOfDataUsed: 90 } });

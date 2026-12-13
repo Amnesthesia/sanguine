@@ -32,6 +32,8 @@ function Swatch({ kind, southern }: { kind: LegendKind; southern: boolean }) {
   if (kind === 'cycleDay') return <Text variant="caption" tabular style={{ fontSize: 10, lineHeight: 14, fontWeight: '600', color: t.c.textSecondary }}>12</Text>;
   if (kind === 'moon') return <MoonGlyph phase="first" southern={southern} size={14} color={t.c.textSecondary} />;
   if (kind === 'period') return <View style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: t.c.period }} />;
+  // half the disc filled, the number's half empty: the unlogged rest of a period in progress (P8-46)
+  if (kind === 'periodRest') return <View style={{ width: 16, height: 16, borderRadius: 8, borderWidth: 1, borderColor: t.c.period, overflow: 'hidden', justifyContent: 'flex-end' }}><View style={{ height: 7, backgroundColor: t.c.period }} /></View>;
   if (kind === 'predicted') return <View style={{ width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderStyle: 'dashed', borderColor: t.c.period }} />;
   if (kind === 'predicted95') return <View style={{ width: 16, height: 16, borderRadius: 8, borderWidth: 1, borderStyle: 'dotted', borderColor: t.c.period }} />;
   // the band's solid lower edge is kept (the frame's swatch has none): it is the grid's 3:1 mark for the fertile window (D-093)
@@ -110,6 +112,7 @@ export default function CalendarScreen() {
       detent={detent} onDetent={setDetent} onInset={setSheetH} isFuture={isFuture}
       entries={events} onChanged={refresh} estimates={estimateLines}
       onLog={() => router.push({ pathname: '/log', params: { day: selected } })}
+      onFillIn={selectedCell?.periodRest && selected <= today ? () => router.push({ pathname: '/catch-up', params: { to: selected } }) : undefined}
       onDetails={() => router.push({ pathname: '/day/[date]', params: { date: selected } })}
       detail={() => <SheetDetail day={selected} pastOv={pastOv} cycleStarts={cycleStarts} periodDays={periodDays} showEstimate={showEstimate} includeUncertain={includeUncertain} teen={eff.teen} records={records} />}
     />

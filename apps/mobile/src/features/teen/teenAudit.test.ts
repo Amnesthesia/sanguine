@@ -75,6 +75,15 @@ describe('surfaces', () => {
   });
 });
 
+describe('period check-ins (P8-46, P8-48)', () => {
+  const FERTILITY = /fertil|ovulat|conce|pregnan|chance/i;
+  const strings = (o: unknown): string[] => (typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flatMap(strings) : []);
+  it('the check-in, catch-up and period-start cards, the reminder buttons and the rest-of-period legend use no fertility language, so teens see them', () => {
+    const t = en as unknown as { today: Record<string, unknown>; notifications: { actions: unknown }; calendar: { legend: Record<string, string>; sheet: Record<string, string>; a11y: Record<string, string> } };
+    for (const text of [...strings(t.today.checkIn), ...strings(t.today.catchUp), ...strings(t.today.periodStart), ...strings(t.notifications.actions), t.calendar.legend.periodRest as string, t.calendar.sheet.fillIn as string, t.calendar.a11y.periodRest as string]) expect(text).not.toMatch(FERTILITY);
+  });
+});
+
 describe('calendar export (P8-2, D-079)', () => {
   it('offers no fertile range when the estimate is hidden (teen until unlocked), even if asked', () => {
     const S: EngineSettings = { lifeStates: [], recencyLambda: 1, window: 12 };

@@ -52,6 +52,8 @@ export interface DaySheetProps {
   estimates: string[];
   isFuture: boolean;
   onLog: () => void;
+  /** "Fill in to here" (P8-46 c): given on a half-filled day that has arrived, opens the catch-up sheet up to this day. */
+  onFillIn?: (() => void) | undefined;
   /** Opens the full day screen (the large detent's Open day). */
   onDetails: () => void;
   /** The large detent's sections (estimates, food and movement), built only once the sheet shows them. */
@@ -97,6 +99,7 @@ export function DaySheet(p: DaySheetProps) {
       <Text variant="bodySmall" testID="sheet-estimate" style={{ ...onGlass, flex: 1 }}>{l}</Text>
     </View>
   ));
+  const fillIn = p.onFillIn && !p.isFuture ? <Button testID="day-fill-in" kind="secondary" label={tr('calendar.sheet.fillIn')} accessibilityLabel={tr('calendar.sheet.fillInA11y', { date: title })} onPress={p.onFillIn} /> : null;
   const log = p.isFuture ? null : <Button testID="day-log" label={tr('calendar.edit')} accessibilityLabel={`${tr('calendar.edit')}: ${title}`} icon={<Plus color={t.c.onAccent} />} onPress={p.onLog} style={{ flex: 2 }} />;
   const grabber = (color: string) => <View style={{ width: 36, height: 5, borderRadius: 3, backgroundColor: color }} />;
 
@@ -152,6 +155,7 @@ export function DaySheet(p: DaySheetProps) {
           {chips ?? nothing}
           {lines(p.estimates)}
           {futureNote}
+          {fillIn}
         </ScrollView>
         <View onLayout={(e) => setFootH(e.nativeEvent.layout.height)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <Pressable testID="sheet-expand" accessibilityRole="button" accessibilityLabel={tr('calendar.sheet.showDetailsA11y')} onPress={() => p.onDetent('large')} style={{ flex: 1, minHeight: 52, paddingHorizontal: 12, borderRadius: 26, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: t.cardBg, borderWidth: 1, borderColor: t.hairline }}>

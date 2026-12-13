@@ -3,8 +3,8 @@ import { addDays, diffDays, type ISODate } from '@sanguine/engine';
 import type { NewEvent } from '@/data/events';
 import type { Profile } from '@/data/project';
 
-export type ScenarioName = 'empty' | 'typical' | 'inProgress' | 'irregular' | 'skippedLog' | 'pattern' | 'pregnant' | 'lookback' | 'lunar' | 'shortCycle' | 'energy';
-export const SCENARIOS: ScenarioName[] = ['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy'];
+export type ScenarioName = 'empty' | 'typical' | 'inProgress' | 'irregular' | 'skippedLog' | 'pattern' | 'pregnant' | 'lookback' | 'lunar' | 'shortCycle' | 'energy' | 'dayOne';
+export const SCENARIOS: ScenarioName[] = ['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne'];
 
 const period = (start: ISODate, bleed = 4, level: 'light' | 'medium' | 'heavy' = 'medium'): NewEvent[] =>
   Array.from({ length: bleed }, (_, i) => ({ kind: 'flow', payload: { day: addDays(start, i), level, flow_kind: 'period' } }));
@@ -65,6 +65,11 @@ export function scenario(name: ScenarioName, today: ISODate): { profile: Profile
       // the fourth cycle was tracked (fatigue mid-cycle), so it counts in the share without cramps (D-164)
       { kind: 'symptom', payload: { day: addDays(past[3] as ISODate, 14), code: 'fatigue', intensity: 1 } },
     ] };
+  }
+  if (name === 'dayOne') {
+    // P8-46: five regular periods of 5 days, then a period logged on its first day only, three days ago (Still bleeding? and the catch-up sheet)
+    const starts = startsFrom(addDays(today, -3), [28, 29, 28, 28]);
+    return { profile, events: [...starts.slice(0, -1).flatMap((s) => period(s, 5)), ...period(starts.at(-1) as ISODate, 1)] };
   }
   if (name === 'inProgress') {
     const starts = startsFrom(addDays(today, -1), [28, 29]);
