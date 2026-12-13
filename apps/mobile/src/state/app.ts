@@ -2,6 +2,7 @@
 import { analyzeCycles, type EngineSettings, type FlagCode, type History, type ISODate, type Prediction, predict } from '@sanguine/engine';
 import { create } from 'zustand';
 import type { Database } from '@/data/database';
+import { type ProgressState, toState } from '@/data/progress';
 import { flagContext, loadFlagState, muteFlag, recordRaised } from '@/data/flagState';
 import { wipeAll } from '@/data/wipe';
 import { deleteDeviceSecret, deleteNoteKey } from '@/services/secrets';
@@ -36,7 +37,7 @@ import { syncWidget, widgetSnapshot } from '@/services/widgets';
 import { todayLocal } from '@/services/clock';
 
 export type HealthAsk = SyncReport['asks'][number] & { platform: 'healthkit' | 'healthconnect' };
-export interface HealthState { running: boolean; lastAt?: string; last?: SyncReport; asks: HealthAsk[] }
+export interface HealthState { running: boolean; lastAt?: string; last?: SyncReport; asks: HealthAsk[]; /** Where the running pass is (P8-56); gone when it ends. */ progress?: ProgressState }
 const HEALTH_MIN_GAP_MS = 60_000;
 const healthGate = new SyncGate();
 let healthTimer: ReturnType<typeof setTimeout> | undefined;
@@ -167,7 +168,7 @@ export const useApp = create<AppState>((set, get) => ({
       set({ health: { ...get().health, running: true } });
       let report: SyncReport | null = null;
       try {
-        report = await syncHealthOnce(db, store, prefs);
+        report = await syncHealthOnce(db, store, prefs, undefined, toState((progress) => set({ health: { ...get().health, progress } })));
       } catch (e) {
         report = { ...mergeReports([]), failed: [{ op: 'read', error: (e as Error).message }] };
       }

@@ -44,10 +44,11 @@ export const runOnJS = <F,>(f: F) => f;
 export const withTiming = <T,>(v: T, _cfg?: unknown, cb?: (done: boolean) => void) => { cb?.(true); return v; };
 export const withSpring = withTiming;
 export const withDelay = <T,>(_ms: number, v: T) => v;
+export const withRepeat = <T,>(v: T, _n?: number, _reverse?: boolean) => v;
 export const withSequence = <T,>(...v: T[]) => v[v.length - 1] as T;
 export const interpolate = (x: number, [a0, a1]: number[], [b0, b1]: number[]) => (b0 as number) + (((x - (a0 as number)) / ((a1 as number) - (a0 as number))) * ((b1 as number) - (b0 as number)));
 const ease = (f?: unknown) => (typeof f === 'function' ? f : (t: number) => t);
-export const Easing = { out: ease, in: ease, inOut: ease, cubic: (t: number) => t, quad: (t: number) => t, ease: (t: number) => t, bezier: () => (t: number) => t };
+export const Easing = { out: ease, in: ease, inOut: ease, linear: (t: number) => t, cubic: (t: number) => t, quad: (t: number) => t, ease: (t: number) => t, bezier: () => (t: number) => t };
 export const ReducedMotionConfig = () => null;
 
 export function createAnimatedComponent<P extends object>(Comp: React.ComponentType<P>) {

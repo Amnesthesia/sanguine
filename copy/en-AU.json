@@ -1070,7 +1070,11 @@
       "ovulationEstimateDesc": "Turn off to hide ovulation and fertile window estimates.",
       "teenLocked": "Hidden by default for under 18s. You can turn it on here.",
       "uncertainEstimates": "Show uncertain estimates",
-      "uncertainEstimatesDesc": "Draw ovulation and fertile estimates even when your data is too irregular for a confident range. They are marked uncertain."
+      "uncertainEstimatesDesc": "Draw ovulation and fertile estimates even when your data is too irregular for a confident range. They are marked uncertain.",
+      "symptomOrder": "Order of symptoms",
+      "symptomOrderUsed": "Most used first",
+      "symptomOrderFixed": "Fixed",
+      "symptomOrderDesc": "Most used first puts the symptoms you logged most in the last 90 days at the top when the log opens. It is worked out once when the log opens, so nothing moves while you use it."
     },
     "about": {
       "title": "About",
@@ -1465,5 +1469,23 @@
     "estimate": "ESTIMATE",
     "remove": "Remove: {label}",
     "source": "Source {n}"
+  },
+  "progress": {
+    "stage": {
+      "deriving": "Deriving your key",
+      "encrypting": "Encrypting",
+      "uploading": "Uploading",
+      "sharing": "Opening the share sheet",
+      "done": "Done",
+      "reading": "Reading the file",
+      "days": "Day {done} of {total}",
+      "events": "Record {done} of {total}",
+      "estimates": "Working out estimates",
+      "types": "{done} of {total} types",
+      "collecting": "Gathering your entries",
+      "packing": "Packing the file",
+      "building": "Building the PDF",
+      "working": "Working"
+    }
   }
 }

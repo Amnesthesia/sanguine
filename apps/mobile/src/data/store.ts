@@ -1,13 +1,39 @@
 // Append-only event store with retract semantics and full projection rebuilds (PLAN.md §5.3-5.4).
 import type { Database } from './database';
 import { ENGINE_VERSION } from '@sanguine/engine';
-import { updateLedger } from './ledger';
+import { rescoreLedger, updateLedger } from './ledger';
 import { type EventRow, type NewEvent, validateEvent } from './events';
 import { type Clock, uuidv7 } from './ids';
 import { type Profile, project, type Projection } from './project';
 
+/** Runs the re-score pass a moment after the write that wanted it, off the path of the tap (P8-56). Tests pass their own. */
+export type Defer = (fn: () => void) => void;
+const DEFAULT_DEFER: Defer = (fn) => { setTimeout(fn, 150); };
+
 export class EventStore {
-  constructor(private readonly db: Database, private readonly clock: Clock) {}
+  constructor(private readonly db: Database, private readonly clock: Clock, private readonly defer: Defer = DEFAULT_DEFER) {}
+
+  /** Rows an older engine scored that the last rebuild left for `rescoreLedger`. */
+  private stale = 0;
+  private pass: Promise<void> | undefined;
+
+  /** Called after a write has committed: schedules one re-score pass, in its own transaction. At most one is waiting at a time. */
+  private afterWrite(): void {
+    if (this.stale === 0 || this.pass) return;
+    this.pass = new Promise<void>((resolve) => {
+      this.defer(() => {
+        void (async () => {
+          try {
+            const p = project(await this.events(), await this.profile());
+            this.stale = await this.db.transaction((tx) => rescoreLedger(tx, p, ENGINE_VERSION));
+          } catch { /* derived data: the next write schedules it again */ } finally { this.pass = undefined; resolve(); }
+        })();
+      });
+    });
+  }
+
+  /** Resolves when the scheduled re-score pass (if any) has finished. For tests and the dev tools. */
+  async ledgerSettled(): Promise<void> { await this.pass; }
 
   private async deviceId(tx: Database): Promise<string> {
     const row = await tx.get<{ value: string }>("SELECT value FROM setting WHERE key = 'device_id'");
@@ -42,13 +68,15 @@ export class EventStore {
 
   /** Writes events atomically and rebuilds the projections once (or once at the end of the enclosing `batch`). */
   async appendMany(events: NewEvent[]): Promise<EventRow[]> {
-    return this.db.transaction(async (tx) => {
+    const out = await this.db.transaction(async (tx) => {
       const rows: EventRow[] = [];
       for (const e of events) rows.push(await this.insert(tx, e));
       if (this.deferred > 0) this.dirty = true;
       else await this.rebuildIn(tx);
       return rows;
     });
+    this.afterWrite();
+    return out;
   }
 
   /** Many appends, one projection rebuild at the end (a health import appends hundreds of events; the log is always current, only the projection tables lag inside the batch). */
@@ -91,6 +119,7 @@ export class EventStore {
       await tx.run("INSERT INTO setting (key, value) VALUES ('profile', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", [JSON.stringify(p)]);
       await this.rebuildIn(tx);
     });
+    this.afterWrite();
   }
 
   /** Engine inputs computed from the log (not from the projection tables), so they are always current. */
@@ -100,13 +129,15 @@ export class EventStore {
   }
 
   /** Rebuild inside an already open transaction (used by import). */
-  rebuildWithin(tx: Database): Promise<void> {
-    return this.rebuildIn(tx);
+  async rebuildWithin(tx: Database): Promise<void> {
+    await this.rebuildIn(tx);
+    this.afterWrite();
   }
 
   /** Drops and replays every projection from the log. Idempotent. */
   async rebuild(): Promise<void> {
     await this.db.transaction((tx) => this.rebuildIn(tx));
+    this.afterWrite();
   }
 
   private async rebuildIn(tx: Database): Promise<void> {
@@ -125,6 +156,6 @@ export class EventStore {
         [b.id, b.day, b.type, b.value, b.measured_at, b.source, b.provenance, b.disturbed, b.event_id]);
     for (const l of p.lifeStates)
       await tx.run('INSERT INTO life_state (id,kind,detail,from_day,until_day,event_id) VALUES (?,?,?,?,?,?)', [l.id, l.kind, l.detail, l.from_day, l.until_day, l.event_id]);
-    await updateLedger(tx, p, ENGINE_VERSION);
+    this.stale = await updateLedger(tx, p, ENGINE_VERSION);
   }
 }

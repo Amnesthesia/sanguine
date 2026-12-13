@@ -267,15 +267,15 @@ describe('encrypted backup', () => {
   });
   const typePass = (v = 'correct horse') => fireEvent.change(screen.getByTestId('backup-pass'), { target: { value: v } });
   const restoreTab = () => fireEvent.click(screen.getByText('Restore'));
-  it('shows "Encrypting… n%" in a panel while the backup is made', async () => {
+  it('shows a progress bar with the stage and its value while the backup is made (P8-56)', async () => {
     vi.mocked(getOrCreateDeviceSecret).mockResolvedValue({ secret: new Uint8Array(32), created: false } as never);
-    vi.mocked(createBackup).mockImplementationOnce((async (_d: unknown, _s: unknown, o: { onProgress: (f: number) => void }) => { o.onProgress(0.5); return new Promise(() => {}); }) as never);
+    vi.mocked(createBackup).mockImplementationOnce((async (_d: unknown, _s: unknown, o: { onProgress: (f: number) => void; onStage: (s: string, d?: number, t?: number) => void }) => { o.onProgress(0.5); o.onStage('deriving', 50, 100); return new Promise(() => {}); }) as never);
     render(<BackupScreen />);
     typePass();
     fireEvent.change(screen.getByTestId('backup-pass2'), { target: { value: 'correct horse' } });
     fireEvent.click(screen.getByTestId('backup-create'));
-    await waitFor(() => expect(screen.getByTestId('backup-progress').textContent).toContain('Encrypting… 50%'));
-    expect(hasCaution('backup-progress')).toBe(true);
+    await waitFor(() => expect(screen.getByTestId('backup-progress-label').textContent).toBe('Deriving your key'));
+    expect(screen.getByRole('progressbar', { name: 'Deriving your key' }).getAttribute('aria-valuenow')).toBe('50');
   });
   it('keeps "Imported n records." after a restore in a panel that stays, not a toast', async () => {
     vi.mocked(getDeviceSecret).mockResolvedValue(new Uint8Array(32));

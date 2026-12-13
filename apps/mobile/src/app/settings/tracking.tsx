@@ -49,6 +49,11 @@ export default function TrackingScreen() {
         </View>
       </Card>
       <Card style={{ gap: 12 }}>
+        <Text variant="heading" accessibilityRole="header">{t('settings.tracking.symptomOrder')}</Text>
+        <Chips testIDPrefix="symptom-order" value={prefs.symptomOrder} onChange={(v) => void updatePrefs({ symptomOrder: v })} options={[{ value: 'used', label: t('settings.tracking.symptomOrderUsed') }, { value: 'fixed', label: t('settings.tracking.symptomOrderFixed') }]} />
+        <Text variant="bodySmall" color="textSecondary">{t('settings.tracking.symptomOrderDesc')}</Text>
+      </Card>
+      <Card style={{ gap: 12 }}>
         <Text variant="heading" accessibilityRole="header">{t('settings.tracking.temperatureUnit')}</Text>
         <Chips testIDPrefix="unit" value={prefs.tempUnit} onChange={(v) => void updatePrefs({ tempUnit: v })} options={[{ value: 'C', label: t('settings.tracking.celsius') }, { value: 'F', label: t('settings.tracking.fahrenheit') }]} />
         <Text variant="heading" accessibilityRole="header">{t('settings.tracking.temperatureSource')}</Text>

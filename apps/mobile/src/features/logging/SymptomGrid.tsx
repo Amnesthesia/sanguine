@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
+import { useMemo, useState } from 'react';
 import { View } from 'react-native';
+import { symptomOrder } from './symptomOrder';
 import { useTheme } from '@/theme';
 import { useFontScale } from '@/ui/useFontScale';
 import { haptic } from '@/ui/haptics';
@@ -7,7 +9,10 @@ import { PressScale } from '@/ui/motion';
 import { Text } from '@/ui/Text';
 
 /** Each tap steps the strength: off, mild, moderate, strong, off; press and hold clears (D-097). A selected pill names it (D-088). Frames: two columns of pills, name left, dots right. */
-export function SymptomGrid({ codes, values, onSet }: { codes: string[]; values: Record<string, number>; onSet: (code: string, intensity: 0 | 1 | 2 | 3) => void }) {
+export function SymptomGrid({ codes: visible, values, onSet, counts }: { codes: string[]; values: Record<string, number>; onSet: (code: string, intensity: 0 | 1 | 2 | 3) => void; counts?: Record<string, number> }) {
+  // P8-57: the order is taken from the counts the grid opened with and never changes while it is on screen
+  const [opened] = useState(counts);
+  const codes = useMemo(() => (opened ? symptomOrder(visible, opened) : visible), [visible, opened]);
   const t = useTheme();
   const { t: tr } = useTranslation();
   const scale = useFontScale();

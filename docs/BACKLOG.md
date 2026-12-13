@@ -156,8 +156,8 @@ Tier 2 (issue #11)
 - [ ] P8-53 Motion foundation `ui/motion.ts` and its use across the app; shared element transitions wait for the SDK 58 upgrade (Reanimated 4.8+).
 - [ ] P8-54 Haptic vocabulary `ui/haptics.ts` and a Settings switch.
 - [ ] P8-55 "Did you know?" tidbits: sourced, evidence-graded, teen-filtered; a Today card at most once a day, and during waits and on empty screens (relaxes §8.1 rule 1 for tidbits only: record it).
-- [ ] P8-56 Real progress for backup, import, sync, export and report; move the D-162 accuracy re-score out of the write transaction; measure the projection rebuild per write.
-- [ ] P8-57 Symptom pills ordered by use (last 90 days), stable while the sheet is open.
+- [x] P8-56 Real progress for backup, import, sync, export and report; move the D-162 accuracy re-score out of the write transaction; measure the projection rebuild per write. Done (D-172): `ui/Progress`, `onProgress` stage reports on all five, re-score after commit, rebuild measured at 26 ms on Node (no optimistic UI). Not run here: the backup Maestro flow (no simulator); not done: a bar on the update check.
+- [x] P8-57 Symptom pills ordered by use (last 90 days), stable while the sheet is open. Done (D-173), with the Settings > Tracking order setting; no Maestro flow run here.
 
 Tier 3 (issue #12)
 - [ ] P8-58 Stacked cycle history in Insights > History: every cycle a row lined up by cycle day or by next period, with period days, spotting, up to three chosen symptoms and energy (UX plan T3-1; D-169). Done: `stackModel`, `StackedHistory`, the List/Stacked toggle, unit and component tests, the `insights.yaml` steps. Open: `insights.yaml` on the iOS simulator and screenshots, a look at 150% text on a device, (the `endUnknown` case is unit-tested).

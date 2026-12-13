@@ -21,6 +21,8 @@ import { useTheme } from '@/theme';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { CautionPanel } from '@/ui/CautionPanel';
+import { StageProgress } from '@/ui/Progress';
+import { useProgress } from '@/ui/useProgress';
 import { Segmented } from '@/ui/Segmented';
 import { SubScreen } from '@/ui/SubScreen';
 import { Text } from '@/ui/Text';
@@ -64,6 +66,7 @@ export default function BackupScreen() {
   /** A copy made by another phone is in the cloud: ask for that phone's recovery code to link this one (P8-7). */
   const [link, setLink] = useState(false);
   const [pct, setPct] = useState<number | undefined>();
+  const progress = useProgress();
   /** What went wrong, needs doing, or what a finished action produced (backup ready, uploaded, records imported): one panel that stays until the next action, so she can read it. */
   const [msg, setMsg] = useState<string | undefined>();
   const [pending, setPending] = useState<{ words: string; next: () => Promise<void> } | undefined>();
@@ -83,20 +86,22 @@ export default function BackupScreen() {
     if (pass !== pass2) return setMsg(t('settings.privacy.passphraseMismatch'));
     setMsg(undefined);
     setPct(0);
+    progress.reset();
     try {
       const started = Date.now();
       const { secret, created } = await getOrCreateDeviceSecret();
-      const bytes = await createBackup(db, store, { passphrase: pass, deviceSecret: secret, clock: deviceClock, ...backupCrypto(), onProgress: (f) => setPct(Math.round(f * 100)) });
+      const bytes = await createBackup(db, store, { passphrase: pass, deviceSecret: secret, clock: deviceClock, ...backupCrypto(), onProgress: (f) => setPct(Math.round(f * 100)), onStage: progress.report });
       if (__DEV__) console.log(`[backup] sealed ${bytes.length} bytes in ${Date.now() - started} ms`);
-      const share = async () => { await shareFile(bytes, `sanguine-backup-${todayLocal()}.sgb`, 'application/octet-stream'); setMsg(t('settings.privacy.backupReady')); };
+      const share = async () => { progress.report('sharing'); await shareFile(bytes, `sanguine-backup-${todayLocal()}.sgb`, 'application/octet-stream'); progress.finish(); setMsg(t('settings.privacy.backupReady')); };
       // the code is shown until the person has confirmed they saved it, even if they left this screen the first time
       if (created || !(await getSetting(db, 'recoveryShown', false))) setPending({ words: recoveryCodeFor(secret), next: share });
       else await share();
-    } catch (e) { setMsg((e as Error).message); } finally { setPct(undefined); setPass(''); setPass2(''); }
+    } catch (e) { progress.reset(); setMsg((e as Error).message); } finally { setPct(undefined); setPass(''); setPass2(''); }
   }
   async function restoreWith(getBytes: () => Promise<Uint8Array | null>, fromCloud = false) {
     if (!db || !store) return;
     setMsg(undefined);
+    progress.reset();
     try {
       let secret = await getDeviceSecret();
       if (code.trim()) {
@@ -108,10 +113,12 @@ export default function BackupScreen() {
       setPct(0);
       const bytes = await getBytes();
       if (!bytes) return fromCloud ? setMsg(t('settings.privacy.cloud.none', { service })) : undefined;
-      const r = await restoreBackup(db, store, bytes, pass, secret, (f) => setPct(Math.round(f * 100)), nativeArgon2() ?? undefined);
+      const r = await restoreBackup(db, store, bytes, pass, secret, (f) => setPct(Math.round(f * 100)), nativeArgon2() ?? undefined, progress.report);
       await refresh();
+      progress.finish();
       setMsg(t('settings.privacy.importDone', { n: r.imported }));
     } catch (e) {
+      progress.reset();
       setMsg(e instanceof BackupError && e.code === 'auth' ? t('settings.privacy.restoreWrongPassphrase') : (e as Error).message);
     } finally { setPct(undefined); setPass(''); setCode(''); }
   }
@@ -135,18 +142,21 @@ export default function BackupScreen() {
     const enable = async (secret: Uint8Array) => {
       try {
         setPct(0);
-        if ((await enableAutoBackup(pass, secret, (f) => setPct(Math.round(f * 100)))) === 'otherPhone') {
+        progress.reset();
+        if ((await enableAutoBackup(pass, secret, (f) => { setPct(Math.round(f * 100)); progress.report('deriving', Math.round(f * 100), 100); })) === 'otherPhone') {
           setLink(true);
           return setMsg(t(linking ? 'settings.privacy.cloud.linkFailed' : 'settings.privacy.cloud.otherPhone', { service }));
         }
         if (linking) { await setDeviceSecret(linking); await setSetting(db, 'recoveryShown', true); setLink(false); }
         await updatePrefs({ cloudBackup: true });
+        progress.report('uploading');
         const r = await uploadCloudIfDue(db, store, true);
         if (r.merged > 0) await refresh();
         if (r.status === 'conflict') setLink(true);
         afterUpload(r.status);
         reloadLast();
-      } catch (e) { setMsg((e as Error).message); } finally { setPct(undefined); setPass(''); setPass2(''); setCode(''); }
+        progress.finish();
+      } catch (e) { progress.reset(); setMsg((e as Error).message); } finally { setPct(undefined); setPass(''); setPass2(''); setCode(''); }
     };
     if (linking) return enable(linking);
     const { secret, created } = await getOrCreateDeviceSecret();
@@ -157,14 +167,17 @@ export default function BackupScreen() {
     if (!db || !store || !cloud) return;
     if (pass.length < MIN_PASSPHRASE) return setMsg(t('settings.privacy.cloud.needPass'));
     setMsg(undefined);
+    progress.reset();
     try {
       setPct(0);
       if (prefs.cloudBackup) {
         // the automatic copy is on: the same merge-then-upload as the automatic pass, without the hourly wait (P8-7)
+        progress.report('uploading');
         const r = await uploadCloudIfDue(db, store, true, true);
         if (r.merged > 0) await refresh();
         if (r.status === 'conflict') setLink(true);
         afterUpload(r.status);
+        progress.finish();
         return reloadLast();
       }
       const { secret } = await getOrCreateDeviceSecret();
@@ -178,13 +191,15 @@ export default function BackupScreen() {
         }
         if ((await importBundle(db, store, zip)).imported > 0) await refresh();
       }
-      const bytes = await createBackup(db, store, { passphrase: pass, deviceSecret: secret, clock: deviceClock, ...backupCrypto(), onProgress: (f) => setPct(Math.round(f * 100)) });
+      const bytes = await createBackup(db, store, { passphrase: pass, deviceSecret: secret, clock: deviceClock, ...backupCrypto(), onProgress: (f) => setPct(Math.round(f * 100)), onStage: progress.report });
+      progress.report('uploading');
       if (previous) await cloud.put(BACKUP_PREV, previous);
       await cloud.put(BACKUP_NAME, bytes);
       await setSetting(db, 'cloud.lastUploadAt', new Date().toISOString());
       setMsg(t('settings.privacy.cloud.uploaded', { service }));
+      progress.finish();
       reloadLast();
-    } catch { setMsg(t('settings.privacy.cloud.failed', { service })); } finally { setPct(undefined); setPass(''); setPass2(''); }
+    } catch { progress.reset(); setMsg(t('settings.privacy.cloud.failed', { service })); } finally { setPct(undefined); setPass(''); setPass2(''); }
   }
 
   if (pending) {
@@ -212,7 +227,7 @@ export default function BackupScreen() {
     <SubScreen testID="screen-backup" title={t('settings.privacy.backup')} below={<Segmented inGlass testIDPrefix="backup-mode" value={mode} onChange={(m) => { setMode(m); setMsg(undefined); }} options={[{ value: 'create', label: t('settings.privacy.backupModeCreate') }, { value: 'restore', label: t('settings.privacy.backupRestore') }]} />}>
       <Text variant="bodySmall" color="textSecondary" style={{ marginHorizontal: 4 }}>{t('settings.privacy.backupNote')}</Text>
       {msg ? <View testID="backup-message" accessibilityLiveRegion="polite"><CautionPanel>{msg}</CautionPanel></View> : null}
-      {pct !== undefined ? <View testID="backup-progress" accessibilityLiveRegion="polite"><CautionPanel>{t('settings.privacy.backupWorking', { pct })}</CautionPanel></View> : null}
+      {pct !== undefined || progress.state ? <Card><StageProgress testID="backup-progress" state={progress.state ?? { stage: 'deriving', ...(pct !== undefined ? { done: pct, total: 100 } : {}) }} complete={progress.complete} /></Card> : null}
       <TextField testID="backup-pass" label={t('settings.privacy.passphrase')} value={pass} onChangeText={setPass} />
       {mode === 'create' ? <TextField testID="backup-pass2" label={t('settings.privacy.passphraseConfirm')} value={pass2} onChangeText={setPass2} /> : <TextField testID="restore-code" label={t('settings.privacy.restoreCodeLabel')} value={code} onChangeText={setCode} />}
       <Button testID={mode === 'create' ? 'backup-create' : 'backup-restore'} icon={mode === 'create' ? <Shield /> : undefined} label={mode === 'create' ? t('settings.privacy.backupCreate') : t('settings.privacy.restorePick')} disabled={pct !== undefined || pass.length === 0} onPress={() => void (mode === 'create' ? create() : restore())} />
