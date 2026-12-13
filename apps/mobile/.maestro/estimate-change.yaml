@@ -1,0 +1,41 @@
+appId: ${APP_ID}
+name: Why did my estimate change? and the learning stage (P8-47, P8-50). Written on a machine without a simulator; not run yet.
+---
+# scenario learning: one closed cycle, the next period a week late
+- runFlow:
+    file: _open.yaml
+    env:
+      LINK: ${LINKBASE}dev/seed?scenario=learning
+- extendedWaitUntil:
+    visible:
+      id: screen-today
+    timeout: 90000
+- assertVisible: "Learning your cycle · 1 of 2 cycles"
+- assertVisible: "Estimates get sharper as you log."
+- takeScreenshot: learning-stage
+# logging the period closes a 36-day cycle: the toast gives the old range, the new one and why, with Undo
+- openLink: ${LINKBASE}today?start=today
+- extendedWaitUntil:
+    visible:
+      id: start-flow-medium
+    timeout: 10000
+- tapOn:
+    id: start-flow-medium
+- extendedWaitUntil:
+    visible: ".*was .*A cycle closed at 36 days.*"
+    timeout: 10000
+- takeScreenshot: estimate-change-toast
+# two cycles now: the stage moves on, and Today keeps the line for a week
+- assertVisible: "Getting sharper · 2 of 6 cycles"
+- assertVisible: "Changed .*: a cycle closed at 36 days."
+# a long history skips the stage
+- runFlow:
+    file: _open.yaml
+    env:
+      LINK: ${LINKBASE}dev/seed?scenario=lunar
+- extendedWaitUntil:
+    visible:
+      id: screen-today
+    timeout: 90000
+- assertNotVisible:
+    id: learning-stage

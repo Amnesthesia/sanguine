@@ -51,7 +51,12 @@ describe('dev scenarios', () => {
     const closed = analyzeCycles(history, settings).map((c) => c.record).filter((c) => c.nextStart !== undefined);
     expect(closed.at(-1)).toMatchObject({ start: '2026-09-07', nextStart: '2026-10-08', length: 31, bleedDays: 5 });
   });
-  it('all names are covered', () => expect(SCENARIOS).toEqual(['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne', 'recap']));
+  it('learning: one closed cycle, so the stage reads 1 of 2 (P8-50), and the period is late (P8-47)', async () => {
+    const { prediction: p, history } = await load('learning', '2026-10-10');
+    expect(history.cycles).toHaveLength(2);
+    expect(p.cycleLength.nCyclesUsed).toBe(1);
+  });
+  it('all names are covered', () => expect(SCENARIOS).toEqual(['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne', 'recap', 'learning']));
   it('typical: cycle day 11, cycles of 28 and 29 days, a fair-estimate next period', async () => {
     const { prediction: p, history } = await load('typical');
     expect(p.currentPhase?.dayOfCycle).toBe(11);

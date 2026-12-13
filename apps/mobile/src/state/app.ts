@@ -26,6 +26,8 @@ import { AppState as RNAppState, Platform } from 'react-native';
 import type { Profile } from '@/data/project';
 import { getSetting, setSetting } from '@/data/settings';
 import type { EventStore } from '@/data/store';
+import { noteEstimateChange } from '@/features/estimate/changeNote';
+import { snapshotOf } from '@/features/estimate/explainChange';
 import { planReminders } from '@/features/notifications/plan';
 import { SHOW_OVULATION_ESTIMATE } from '@/features/today/todayModel';
 import { appData, startFreshDatabase } from '@/services/appData';
@@ -147,7 +149,10 @@ export const useApp = create<AppState>((set, get) => ({
     const history: History = { ...inputs.history, ...flagContext(flagState) };
     const prediction = predict(history, inputs.settings, today);
     await recordRaised(db, prediction.flags, flagState);
+    const was = snapshotOf(get().prediction, get().history, get().settings);
     set((s) => ({ today, history, settings: inputs.settings, profile, prediction, version: s.version + 1 }));
+    // P8-47: say what moved and why (a toast for her own write, a line on Today otherwise)
+    await noteEstimateChange({ db, store, before: was, after: snapshotOf(prediction, history, inputs.settings), today, refresh: get().refresh, showOvulation: SHOW_OVULATION_ESTIMATE && effectivePrefs(get().prefs, profile, today).showOvulationEstimate });
     void get().syncReminders();
     void get().syncWidgets();
     void get().syncHealth();

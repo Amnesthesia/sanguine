@@ -3,8 +3,8 @@ import { addDays, diffDays, type ISODate } from '@sanguine/engine';
 import type { NewEvent } from '@/data/events';
 import type { Profile } from '@/data/project';
 
-export type ScenarioName = 'empty' | 'typical' | 'inProgress' | 'irregular' | 'skippedLog' | 'pattern' | 'pregnant' | 'lookback' | 'lunar' | 'shortCycle' | 'energy' | 'dayOne' | 'recap';
-export const SCENARIOS: ScenarioName[] = ['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne', 'recap'];
+export type ScenarioName = 'empty' | 'typical' | 'inProgress' | 'irregular' | 'skippedLog' | 'pattern' | 'pregnant' | 'lookback' | 'lunar' | 'shortCycle' | 'energy' | 'dayOne' | 'recap' | 'learning';
+export const SCENARIOS: ScenarioName[] = ['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne', 'recap', 'learning'];
 
 const period = (start: ISODate, bleed = 4, level: 'light' | 'medium' | 'heavy' = 'medium'): NewEvent[] =>
   Array.from({ length: bleed }, (_, i) => ({ kind: 'flow', payload: { day: addDays(start, i), level, flow_kind: 'period' } }));
@@ -82,6 +82,11 @@ export function scenario(name: ScenarioName, today: ISODate): { profile: Profile
       ...closed.flatMap((s) => [1, 2].map((o): NewEvent => ({ kind: 'symptom', payload: { day: addDays(s, o), code: 'cramps', intensity: 2 } }))),
       ...Array.from({ length: 12 }, (_, i): NewEvent => ({ kind: 'energy', payload: { day: addDays(lastClosed, i * 2), level: 2 + (i % 4) } })),
     ] };
+  }
+  if (name === 'learning') {
+    // P8-47, P8-50: one closed cycle (29 days) and the next period a week late, so Today shows "Learning your cycle · 1 of 2" and the period-start card; logging today closes a 36-day cycle and moves the estimate
+    const starts = startsFrom(addDays(today, -36), [29]);
+    return { profile, events: starts.flatMap((s) => period(s, 5)) };
   }
   if (name === 'inProgress') {
     const starts = startsFrom(addDays(today, -1), [28, 29]);
