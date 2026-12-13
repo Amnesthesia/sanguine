@@ -154,8 +154,8 @@ Tier 2 (issue #11)
 - [ ] P8-53 Motion foundation `ui/motion.ts` and its use across the app; shared element transitions wait for the SDK 58 upgrade (Reanimated 4.8+).
 - [ ] P8-54 Haptic vocabulary `ui/haptics.ts` and a Settings switch.
 - [ ] P8-55 "Did you know?" tidbits: sourced, evidence-graded, teen-filtered; a Today card at most once a day, and during waits and on empty screens (relaxes §8.1 rule 1 for tidbits only: record it).
-- [ ] P8-56 Real progress for backup, import, sync, export and report; move the D-162 accuracy re-score out of the write transaction; measure the projection rebuild per write.
-- [ ] P8-57 Symptom pills ordered by use (last 90 days), stable while the sheet is open.
+- [x] P8-56 Real progress for backup, import, sync, export and report; move the D-162 accuracy re-score out of the write transaction; measure the projection rebuild per write. Done (D-NEW-P8-56): `ui/Progress`, `onProgress` stage reports on all five, re-score after commit, rebuild measured at 26 ms on Node (no optimistic UI). Not run here: the backup Maestro flow (no simulator); not done: a bar on the update check.
+- [x] P8-57 Symptom pills ordered by use (last 90 days), stable while the sheet is open. Done (D-NEW-P8-57), with the Settings > Tracking order setting; no Maestro flow run here.
 
 Tier 3 (issue #12)
 - [ ] P8-58 Stacked cycle history in Insights.
