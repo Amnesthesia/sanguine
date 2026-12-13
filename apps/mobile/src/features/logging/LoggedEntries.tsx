@@ -1,9 +1,8 @@
 // "Logged on this day": one removable chip per entry (D-113). Removal is a retraction; the toast's Undo retracts what it wrote.
 import { useTranslation } from 'react-i18next';
-import Animated from 'react-native-reanimated';
 import { useApp } from '@/state/app';
 import { LoggedChip } from '@/ui/LoggedChip';
-import { useListLayout } from '@/ui/motion';
+import { AnimatedView, useListLayout } from '@/ui/motion';
 import { Text } from '@/ui/Text';
 import { showToast } from '@/ui/Toast';
 import type { DayEvent } from './actions';
@@ -30,8 +29,8 @@ export function LoggedEntries({ entries, onChanged, labelFor }: {
     showToast(tr('log.removed', { label }), { label: tr('common.undo'), onPress: () => void undoRemoval(store, written).then(onChanged) });
   }
   return (
-    <Animated.View layout={layout} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+    <AnimatedView layout={layout} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
       {entries.map((e) => <LoggedChip key={e.id} label={labelFor ? labelFor(e) : describeEvent(e, tr, prefs.tempUnit)} mark={e.kind === 'flow' ? 'flow' : e.kind === 'symptom' ? 'symptom' : 'other'} onRemove={() => void remove(e)} />)}
-    </Animated.View>
+    </AnimatedView>
   );
 }

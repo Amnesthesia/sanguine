@@ -157,3 +157,6 @@ export function Roll({ id, children, style }: { id: string; children?: ReactNode
   const reduce = useReducedMotion();
   return createElement(Animated.View, { key: id, style, entering: rollIn(reduce), exiting: rollOut(reduce) }, children);
 }
+
+/** Animated.View for call sites that only need a view with entering/exiting/layout props; they import it from here so reanimated stays behind this module. */
+export const AnimatedView = Animated.View;

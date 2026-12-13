@@ -54,7 +54,7 @@ export function classifyDetailed(cycles: CycleRecord[], settings: EngineSettings
     const out: CycleRecord = { ...c };
     delete out.nextStart; delete out.length; delete out.bleedDays;
     if (next) { out.nextStart = next.start; out.length = diffDays(next.start, c.start); }
-    if (c.end) out.bleedDays = diffDays(c.end, c.start) + 1;
+    if (c.end && !c.endUnknown) out.bleedDays = diffDays(c.end, c.start) + 1; // D-167: an unknown end is not a 1-day period
     return out;
   });
   const excluded = new Set(opts.excluded ?? []);

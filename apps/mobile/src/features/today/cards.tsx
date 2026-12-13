@@ -1,7 +1,6 @@
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, type ViewProps } from 'react-native';
-import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, Ellipse, G, RadialGradient, Stop } from 'react-native-svg';
 import type { Confidence, FlagCode } from '@sanguine/engine';
@@ -11,7 +10,7 @@ import { Card } from '@/ui/Card';
 import { EstimateTag } from '@/ui/EstimateTag';
 import { GlassSurface } from '@/ui/GlassBar';
 import { Meter, confidenceLevel } from '@/ui/Meter';
-import { crossFade, exitCard, PressScale, useEnterCard, useListLayout } from '@/ui/motion';
+import { AnimatedView, crossFade, exitCard, PressScale, useEnterCard, useListLayout } from '@/ui/motion';
 import { GUTTER } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import type { EstimateModel, FlagCardModel, Msg } from './todayModel';
@@ -72,7 +71,7 @@ export function HeroCard({ children, enter, ...rest }: ViewProps & { children: R
   const layout = useListLayout();
   if (glass) {
     const surface = <GlassSurface flat {...rest}><View style={{ padding: 16, gap: 10 }}>{children}</View></GlassSurface>;
-    return enter === undefined ? surface : <Animated.View entering={entering} layout={layout}>{surface}</Animated.View>;
+    return enter === undefined ? surface : <AnimatedView entering={entering} layout={layout}>{surface}</AnimatedView>;
   }
   return <Card {...rest} {...(enter === undefined ? {} : { enter })} style={{ gap: 10 }}>{children}</Card>;
 }
@@ -127,7 +126,7 @@ export function EstimateCard({ m }: { m: EstimateModel }) {
       <Text variant="heading" accessibilityRole="header">{title}</Text>
       <ConfidenceMeter confidence={m.confidence} />
       <Text variant="bodySmall" color="textOnGlass" testID="estimate-legal">{msg(m.legal)}</Text>
-      {open ? <Animated.View entering={crossFade()} exiting={exitCard()}><Text variant="bodySmall" color="textOnGlass">{t(m.basisKey)}</Text></Animated.View> : null}
+      {open ? <AnimatedView entering={crossFade()} exiting={exitCard()}><Text variant="bodySmall" color="textOnGlass">{t(m.basisKey)}</Text></AnimatedView> : null}
       <GlassLink testID="estimate-details" label={t(open ? 'today.collapseEstimate' : 'today.expandEstimate')} accessibilityLabel={`${title}. ${t(open ? 'today.collapseEstimate' : 'today.expandEstimate')}`} expanded={open} onPress={() => setOpen(!open)} />
     </HeroCard>
   );
@@ -153,7 +152,7 @@ export function FlagCard({ f, onMute }: { f: FlagCardModel; onMute: (code: FlagC
       <Text variant="heading">{tr(f.titleKey)}</Text>
       <Text variant="bodySmall">{msg(f.body)}</Text>
       {f.extraKey ? <Text variant="bodySmall">{tr(f.extraKey)}</Text> : null}
-      {more ? <Animated.View entering={crossFade()} exiting={exitCard()}><Text variant="bodySmall" color="textSecondary">{`${tr('legal.aboutDisclaimer')} ${tr('flags.doctorLine')}`}</Text></Animated.View> : null}
+      {more ? <AnimatedView entering={crossFade()} exiting={exitCard()}><Text variant="bodySmall" color="textSecondary">{`${tr('legal.aboutDisclaimer')} ${tr('flags.doctorLine')}`}</Text></AnimatedView> : null}
       <View style={{ flexDirection: 'row', gap: 4, marginTop: 4 }}>
         <Button kind="text" label={tr('flags.actions.learnMore')} onPress={() => setMore(!more)} testID={`flag-${f.code}-learn`} />
         {f.insightOnly ? null : <Button kind="text" label={tr('flags.actions.mute')} onPress={() => onMute(f.code as FlagCode)} testID={`flag-${f.code}-mute`} />}

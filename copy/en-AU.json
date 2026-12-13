@@ -101,7 +101,22 @@
       "consentExplicit": "I agree that Sanguine stores my health information on this phone, as described above.",
       "backupHint": "You can set up an encrypted backup in Settings, under Privacy and data.",
       "finishHint": "Tick the box above to finish.",
-      "finishHintBoth": "Tick both boxes above to finish."
+      "finishHintBoth": "Tick both boxes above to finish.",
+      "fromApp": {
+        "title": "Coming from another app?",
+        "body": "Bring your history across and your first estimate is ready straight away. Nothing is read until you choose a file.",
+        "clue": { "title": "Clue", "desc": "A four-step guide to bring your history across." },
+        "naturalCycles": { "title": "Natural Cycles", "desc": "Choose its daily-entries export (.xlsx or .csv)." },
+        "drip": { "title": "drip", "desc": "Choose its CSV export." },
+        "sanguine": { "title": "A Sanguine backup or export", "desc": "Choose a .zip made by Sanguine." },
+        "csv": { "title": "A list of period start dates", "desc": "A CSV file with one date on each row." },
+        "clueNote": "The Clue guide opens when you finish.",
+        "busy": "Importing…",
+        "ready": "Your first estimate is ready",
+        "readyBody": "It will get closer as you log more. You can finish setup now.",
+        "noPeriods": "No period dates came in",
+        "noPeriodsBody": "Your answer about your last period is kept. You can try another file, or finish setup now."
+      }
     },
     "teenNote": "Some features are hidden by default for under 18s. You can change this in Settings."
   },
@@ -440,6 +455,7 @@
     "colStart": "Start",
     "colLength": "Length (days)",
     "colBleed": "Bleeding days",
+    "endUnknown": "End not logged",
     "colHeaviest": "Heaviest flow",
     "colTemps": "Temperatures logged",
     "colOvulation": "Ovulation estimate",
@@ -522,6 +538,7 @@
     "row": "{start} · {length} days · {bleed} bleed days",
     "lengthDays": "{n} days",
     "bleedDays": "{n} bleed days",
+    "bleedEndUnknown": "Period end not logged",
     "ovulation": {
       "uncertain": "Ovulation estimate uncertain",
       "pastUncertain": "Ovulation estimate uncertain: could have fallen {range}"
@@ -599,6 +616,7 @@
       "title": "Cycle",
       "length": "Length",
       "bleed": "Bleeding",
+      "endUnknown": "end not logged",
       "started": "Started {date}",
       "ended": "Last bleeding day {date}",
       "quality": "Status",

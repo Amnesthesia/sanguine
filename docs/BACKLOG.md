@@ -140,3 +140,26 @@ Glass redesign fix plan (docs/superpowers/plans/2026-11-18-glass-redesign-fix-pl
 - [ ] P8-45 Reminders that arrive while the ovulation range is wide, period reminders and Today's headline count to the most likely day, symptom patterns look ahead (coming-up line, usual-symptoms reminder) (owner, side by side with Clue; D-164). Done: unit tests. Open: `today.yaml` and `notifications.yaml` on the iOS simulator, screenshots, delivery on a phone.
 - [ ] P8-53 Motion foundation (T2-1): Done: `ui/motion.ts` (tokens, enterCard, PressScale, listLayout, useCountUp, crossFade, Roll, SelectFill, SegmentContent) with Reduce Motion tests; applied to Button, Chips, LoggedChip, OptionList, SettingsRow, Card, Toast, Segmented content (Insights), CycleDial (fill, knob glide, arc morph, rolling numeral), the estimate card and flag card expand, LoggedEntries, FlowSelector, SymptomGrid (press and pop only). Open: the calendar `periodRest` grow-in and Tier 1 card entrances (those items are built elsewhere; use `Card enter={n}` and `useEnterCard`); shared element transitions (Reanimated 4.8 at the SDK 58 upgrade); simulator tuning and the frame-rate check (no simulator here).
 - [x] P8-54 Haptic vocabulary (T2-2): `ui/haptics.ts` (select, success, remove, warn), Settings > Appearance "Haptics" switch, every `expo-haptics` call routed through it with a test. Wired: select (flow, chips, option list, symptoms, segmented, Log today), remove (chip x, cleared symptom). `success` and `warn` are defined and tested but have no caller yet: the screens named for them (Edit period, check-in, import and backup results) are Tier 1 or P8-56 work; add `haptic('success')` there.
+
+## UX plan (owner, 2026-12-13; issues #10, #11, #12; D-166 allows animation)
+
+Tier 1 (issue #10)
+- [ ] P8-46 The rest of a period: half-filled "probably still bleeding" days on the calendar, a one-tap "Still bleeding?" check-in on Today with her usual flow, a catch-up sheet for forgotten days; nothing logged for her. Done: (d) a period logged on its first day only no longer counts as a 1-day period (engine 0.6.0, D-167). Open: (a) to (c).
+- [ ] P8-47 "Why did my estimate change?": old range, new range and the reason after a log moves an estimate; a 7-day note on Today for background changes.
+- [ ] P8-48 "Has your period started?" on Today (Today / Yesterday / Not yet) and on the period reminder; discreet reminders get a neutral action. VERIFY expo-notifications action buttons.
+- [ ] P8-49 End-of-cycle recap: length, whether the period landed in the range shown, top symptoms, energy, how much the range narrowed.
+- [ ] P8-50 "Learning your cycle" stage under the dial, thresholds read from the engine (2 and 6 cycles).
+- [ ] P8-51 "Coming from another app?" in onboarding step 5 (T1-6, D-168). Done: rows for Apple Health / Health Connect, Clue (guide opens on finish), Natural Cycles, drip, a Sanguine file and a CSV, shown only after the acknowledgement; result with counts and "Your first estimate is ready"; component tests; Maestro flow `onboarding-import.yaml`. Open: flow not run (no simulator; needs the CSV fixture in Files); progress UI from the Tier 2 waits item.
+- [ ] P8-52 Edit a whole period on the calendar by tapping or dragging across days; one Undo.
+
+Tier 2 (issue #11)
+- [ ] P8-53 Motion foundation `ui/motion.ts` and its use across the app; shared element transitions wait for the SDK 58 upgrade (Reanimated 4.8+).
+- [ ] P8-54 Haptic vocabulary `ui/haptics.ts` and a Settings switch.
+- [ ] P8-55 "Did you know?" tidbits: sourced, evidence-graded, teen-filtered; a Today card at most once a day, and during waits and on empty screens (relaxes §8.1 rule 1 for tidbits only: record it).
+- [ ] P8-56 Real progress for backup, import, sync, export and report; move the D-162 accuracy re-score out of the write transaction; measure the projection rebuild per write.
+- [ ] P8-57 Symptom pills ordered by use (last 90 days), stable while the sheet is open.
+
+Tier 3 (issue #12)
+- [ ] P8-58 Stacked cycle history in Insights.
+- [ ] P8-59 Year in review (owner to choose: no sharing, PDF through expo-print, or an image with a new dependency).
+- [ ] P8-60 "Log period" widget button, Control Center control and Siri phrases; blocked on expo-app-intents (SDK 58, D-085).

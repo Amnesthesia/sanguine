@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
 import { AccessibilityInfo, View } from 'react-native';
-import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { create } from 'zustand';
 import { GlassSurface, useChromeBottom } from './GlassBar';
 import { useTheme } from '@/theme';
 import { useTranslation } from 'react-i18next';
-import { exitCard, PressScale, useEnterCard } from './motion';
+import { AnimatedView, exitCard, PressScale, useEnterCard } from './motion';
 import { Text } from './Text';
 
 type ToastAction = { label: string; onPress: () => void };
@@ -48,7 +47,7 @@ export function ToastHost({ modal, top }: { modal?: boolean; top?: number } = {}
   // the host stays mounted while empty so the toast has a parent to fade out of
   return (
     <View pointerEvents="box-none" style={{ position: 'absolute', top: top ?? (chromeBottom || insets.top + theme.glass.inset + 60) + 8, left: theme.glass.inset, right: theme.glass.inset }}>
-      {message ? <Animated.View entering={entering} exiting={exitCard()}><GlassSurface><View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 4, gap: 12 }}>
+      {message ? <AnimatedView entering={entering} exiting={exitCard()}><GlassSurface><View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 4, gap: 12 }}>
         <PressScale testID="toast" accessibilityRole="button" accessibilityLabel={message} onPress={dismiss} style={{ flex: 1, minHeight: 44, justifyContent: 'center' }}>
           <Text variant="bodySmall" color="textOnGlass">{message}</Text>
         </PressScale>
@@ -57,7 +56,7 @@ export function ToastHost({ modal, top }: { modal?: boolean; top?: number } = {}
           dismiss();
           action.onPress();
         }}><Text color="textOnGlass" style={{ fontWeight: '600', textDecorationLine: 'underline' }}>{action.label}</Text></PressScale> : null}
-      </View></GlassSurface></Animated.View> : null}
+      </View></GlassSurface></AnimatedView> : null}
     </View>
   );
 }

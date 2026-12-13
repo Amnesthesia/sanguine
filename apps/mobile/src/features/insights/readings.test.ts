@@ -66,4 +66,8 @@ describe('cycleTimeline', () => {
     expect(tl(rec, lh, '2026-10-18', false).map((e) => e.kind)).toEqual(['started', 'bleeding', 'ended', 'next']);
     expect(tl(c('2026-10-31', undefined), [], undefined, true, []).map((e) => e.kind)).toEqual(['started']);
   });
+  it('a period whose end is unknown shows its start but no bleeding range or last bleeding day (D-167)', () => {
+    const one = c('2026-10-03', 28, { end: '2026-10-03', endUnknown: true, nextStart: '2026-10-31' });
+    expect(tl(one, [], undefined, false, []).map((e) => e.kind)).toEqual(['started', 'next']);
+  });
 });
