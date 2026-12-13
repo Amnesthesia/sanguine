@@ -786,7 +786,7 @@ A glossary file (`copy/glossary.en-AU.json`) fixes terms: period, bleeding, spot
 - Contrast ≥ 4.5:1 for text and 3:1 for the fertile band against the day cell in both themes; all tokens checked in CI.
 - Dynamic Type / font scaling up to 200% without clipping; the ring collapses to a text header above 150%.
 - Every interactive element has an accessibility label and role; the calendar announces "Wednesday 14 October, predicted period, 80% range" style strings; the fertile band is announced as a probability word, not an opacity.
-- Reduced motion: all transitions degrade to cross-fades; the ring does not animate.
+- Reduced motion: all transitions degrade to cross-fades when the system Reduce Motion setting (Android: animation scale 0) is on. Animation is otherwise welcome throughout the app (owner, D-164).
 - Target size ≥ 44×44 pt; focus order follows reading order; no colour-only meaning (period days also carry a solid-fill pattern).
 - Haptics are optional and never the only feedback.
 
@@ -804,7 +804,7 @@ Sanguine has one content language and two native chrome languages: on iOS the na
 
 **Android: Material 3 Expressive.** The app is wrapped in `MaterialExpressiveTheme` through `@expo/ui/jetpack-compose` with `MotionScheme.expressive()`, which means spring physics rather than tweens, shape morphing on press and selection, emphasised typography and a tonal colour scheme. Sanguine uses: the M3 navigation bar with pill indicators; one filled primary Log today button (D-097); the expressive loading indicator (morphing polygon) in place of a spinner; large-radius containers (28 dp for cards, 24 dp for the sheet); Roboto Flex with an emphasised Display for the cycle-day numeral; 8 dp spacing grid and 48 × 48 dp targets. Colour comes from a seed-derived tonal palette (seed `#BC4560`), with Material You dynamic colour available as a Settings toggle (off by default so period, fertile and ovulation colours stay stable and meaningful). Reduced motion follows the system animation scale: at 0 the springs become instant transitions.
 
-**Shared rule for both.** Spend the expressiveness in one place: the cycle dial (D-121, replaces the PhaseRing). On iOS the glass quick-log pill floats above the tab bar, within thumb reach (D-099); on Android the ring's phase change is a shape morph with a single expressive spring. Everything else is quiet.
+**Shared rule for both.** The cycle dial (D-121, replaces the PhaseRing) carries the most expressive motion; motion elsewhere (cards, presses, lists, sheets, toasts, progress) is welcome too and follows the system Reduce Motion setting (owner, D-164, which replaced "spend the expressiveness in one place; everything else is quiet").
 
 ### 9.2 Colour tokens
 
