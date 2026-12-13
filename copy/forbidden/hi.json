@@ -1,0 +1,86 @@
+{
+  "_note": "Forbidden-word equivalents for copy/hi.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "अ?सुरक्षित[\\p{L}\\p{M}]*|सुरक्षा[\\p{L}\\p{M}]*|सेफ\\u093C?[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "protected",
+      "pattern": "अ?संरक्षित[\\p{L}\\p{M}]*|प्रोटेक्ट[\\p{L}\\p{M}]*|अनप्रोटेक्ट[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "contraception",
+      "pattern": "गर्भ\\s*-?\\s*निरोध[\\p{L}\\p{M}]*|कॉन्ट्रासेप्[\\p{L}\\p{M}]*|कान्ट्रासेप्[\\p{L}\\p{M}]*|बर्थ\\s+कंट्रोल[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "conceive",
+      "pattern": "गर्भ\\s*-?\\s*धारण[\\p{L}\\p{M}]*|गर्भ\\s+ठहर[\\p{L}\\p{M}]*|कंसीव[\\p{L}\\p{M}]*|कन्सीव[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "आज\\s+(?:आप\\s+)?(?:फ\\u093C?र्टाइल|उपजाऊ|उर्वर)[\\p{L}\\p{M}]*|(?:फ\\u093C?र्टाइल|उपजाऊ|उर्वर)\\s+(?:हैं\\s+|है\\s+)?आज"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "(?:गर्भ[\\p{L}\\p{M}]*|प्रेग्न[\\p{L}\\p{M}]*|प्रेगन[\\p{L}\\p{M}]*)(?:\\s+\\S+)?\\s+(?:की|का|के)\\s+(?:संभावना|चांस|चान्स|मौक)[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "risk",
+      "pattern": "जोखिम[\\p{L}\\p{M}]*|(?:ख\\u093C?|\\u0959)तर[\\p{L}\\p{M}]*|रिस्क[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "निदान[\\p{L}\\p{M}]*|डायग्नो[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "पीसीओ[\\p{L}\\p{M}]*|पॉलीसिस्टिक[\\p{L}\\p{M}]*|PCOD"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "एं?न?डोमेट्रियो[\\p{L}\\p{M}]*|एन्डोमेट्रियो[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "पेर[िी]मेनोप[\\p{L}\\p{M}]*|रजोनिवृत्ति\\s*-?\\s*(?:से\\s+)?पूर्व[\\p{L}\\p{M}]*|रजोनिवृत्ति\\s+के\\s+(?:पहले|आसपास)"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "असामान्य[\\p{L}\\p{M}]*|एबनॉर्मल[\\p{L}\\p{M}]*|अबनॉर्मल[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "normal",
+      "pattern": "सामान्य[\\p{L}\\p{M}]*|नॉर्मल[\\p{L}\\p{M}]*|नार्मल[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "should",
+      "pattern": "चाहि[एये][\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "must",
+      "pattern": "अवश्य[\\p{L}\\p{M}]*|(?:ज\\u093C?|\\u095B)रूर(?:ी)?(?!\\p{M})|हर\\s+हाल\\s+में"
+    },
+    {
+      "name": "girls",
+      "pattern": "ल(?:ड\\u093C?|\\u095C)क[ीि][\\p{L}\\p{M}]*|गर्ल[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "ladies",
+      "pattern": "लेडी[\\p{L}\\p{M}]*|देविय[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "feminine",
+      "pattern": "स्त्रैण[\\p{L}\\p{M}]*|फ\\u093C?ेमिनि[\\p{L}\\p{M}]*|ज\\u093C?नाना[\\p{L}\\p{M}]*|स्त्रीलिंग[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "नारीत्व[\\p{L}\\p{M}]*|स्त्रीत्व[\\p{L}\\p{M}]*|वुमनहुड[\\p{L}\\p{M}]*"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}

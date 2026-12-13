@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: Settings - Language (D-164) - phone language, Swedish draft, back to English
+name: Settings - Language (D-164, D-165) - phone language, Swedish draft, back to English
 ---
 - runFlow:
     file: _open.yaml
@@ -21,15 +21,20 @@ name: Settings - Language (D-164) - phone language, Swedish draft, back to Engli
       id: screen-language
     timeout: 10000
 - assertVisible: Phone language
-- assertVisible: Svenska
 - assertVisible: Draft translation
 - takeScreenshot: language
-# Swedish: the screen re-renders in Swedish and explains the draft
+# Swedish (about the 12th of 22 rows since D-165): the screen re-renders in Swedish and explains the draft
+- scrollUntilVisible:
+    element:
+      id: language-sv
+    direction: DOWN
 - tapOn:
     id: language-sv
 - assertVisible: Språk
-- assertVisible:
-    id: language-draft-note
+- scrollUntilVisible:
+    element:
+      id: language-draft-note
+    direction: UP
 - takeScreenshot: language-sv
 - tapOn:
     id: back

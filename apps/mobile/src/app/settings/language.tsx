@@ -24,6 +24,8 @@ export default function LanguageScreen() {
   const chosenDraft = options.find((o) => o.value === prefs.language)?.draft ?? false;
   return (
     <SubScreen testID="screen-language" title={t('settings.language.title')}>
+      {/* above the list: with 22 rows a note below it would be off screen when a draft is chosen (D-165) */}
+      {chosenDraft ? <Text testID="language-draft-note" variant="bodySmall" color="textSecondary">{t('settings.language.draftNote')}</Text> : null}
       <Card style={{ padding: 0, gap: 0, overflow: 'hidden' }}>
         <View accessibilityRole="radiogroup">
           {options.map((o, i) => {
@@ -44,7 +46,6 @@ export default function LanguageScreen() {
           })}
         </View>
       </Card>
-      {chosenDraft ? <Text testID="language-draft-note" variant="bodySmall" color="textSecondary">{t('settings.language.draftNote')}</Text> : null}
     </SubScreen>
   );
 }

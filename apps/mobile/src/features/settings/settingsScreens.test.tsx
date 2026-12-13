@@ -59,9 +59,14 @@ describe('language (D-164)', () => {
     render(<SettingsRoot />);
     expect(screen.getByTestId('settings-language').textContent).toContain('Svenska');
   });
-  it('offers the phone language, English and Swedish as a labelled draft, and writes the choice', () => {
+  it('offers the phone language, English and the drafted languages as labelled drafts, and writes the choice', () => {
     render(<LanguageScreen />);
-    expect(screen.getAllByRole('radio').map((r) => r.getAttribute('aria-label'))).toEqual(['Phone language. Follows your phone: English', 'English', 'Svenska. Draft translation']);
+    const labels = screen.getAllByRole('radio').map((r) => r.getAttribute('aria-label'));
+    expect(labels.slice(0, 2)).toEqual(['Phone language. Follows your phone: English', 'English']);
+    expect(labels).toContain('Svenska. Draft translation');
+    expect(labels).toContain('Deutsch. Draft translation');
+    expect(labels).toHaveLength(2 + 20); // 19 drafted targets and Swedish; Arabic waits for right-to-left layout
+    expect(labels.some((l) => l?.startsWith('العربية'))).toBe(false);
     expect(screen.getByTestId('language-system').getAttribute('aria-checked')).toBe('true');
     expect(screen.queryByTestId('language-draft-note')).toBeNull();
     fireEvent.click(screen.getByTestId('language-sv'));
