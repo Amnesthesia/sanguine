@@ -1,0 +1,82 @@
+{
+  "_note": "Forbidden-word equivalents for copy/it.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "(?:in)?sicur\\p{L}*"
+    },
+    {
+      "name": "protected",
+      "pattern": "(?:non\\s+)?protett\\p{L}*"
+    },
+    {
+      "name": "contraception",
+      "pattern": "contracce(?:zion|ttiv)\\p{L}*|anticoncezional\\p{L}*|controllo\\s+delle\\s+nascite"
+    },
+    {
+      "name": "conceive",
+      "pattern": "concep\\p{L}*"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "fertil[ei]\\s+oggi|oggi\\s+(?:sei\\s+)?fertil[ei]"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "(?:probabilit[àa]|possibilit[àa]|rischio)\\s+(?:di|d[ie]\\s+una)\\s+gravidanz\\p{L}*|(?:probabilit[àa]|possibilit[àa])\\s+di\\s+rimanere\\s+incinta"
+    },
+    {
+      "name": "risk",
+      "pattern": "rischi\\p{L}*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "diagnos\\p{L}*|diagnostic\\p{L}*"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "PCOS|ovai[oe]\\s+policistic\\p{L}*"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "endometriosi"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "perimenopaus\\p{L}*"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "anormal\\p{L}*|anomal\\p{L}*"
+    },
+    {
+      "name": "normal",
+      "pattern": "normal\\p{L}*|nella\\s+norma"
+    },
+    {
+      "name": "should",
+      "pattern": "dev[eio]|devono|dovr\\p{L}*|bisogna|occorre"
+    },
+    {
+      "name": "girls",
+      "pattern": "ragazz[ae]|ragazzin[ae]"
+    },
+    {
+      "name": "ladies",
+      "pattern": "signor[ae]|signorin[ae]"
+    },
+    {
+      "name": "feminine",
+      "pattern": "femminil\\p{L}*"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "femminilit[àa]|essere\\s+donna"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}
