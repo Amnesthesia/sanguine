@@ -17,7 +17,7 @@ describe('language registry (D-164)', () => {
     expect(directionOf('sv')).toBe('ltr');
     expect(directionOf('xx')).toBe('ltr');
   });
-  it('no translation is reviewed yet, so none is picked from the phone', () => expect(REVIEWED.size).toBe(0));
+  it('no translation is reviewed yet', () => expect(REVIEWED.size).toBe(0));
   it('names languages in themselves', () => {
     expect(languageOf('sv')?.name).toBe('Svenska');
     expect(languageOf('en')?.name).toBe('English');
@@ -55,9 +55,15 @@ describe('resolveLanguage', () => {
     expect(resolveLanguage('en', ['sv-SE'], available)).toBe('en');
     expect(resolveLanguage('pl', ['pl-PL'], available)).toBe('en');
   });
-  it('follows the phone only into a reviewed language: a draft is never picked for her', () => {
-    expect(resolveLanguage('system', ['sv-SE'], available)).toBe('en');
+  it('follows the phone into any offered language, drafts included (owner, D-166)', () => {
+    expect(resolveLanguage('system', ['sv-SE'], available)).toBe('sv');
+    expect(resolveLanguage('system', ['de-DE', 'sv-SE'], available)).toBe('sv');
     expect(resolveLanguage('system', ['en-GB'], available)).toBe('en');
+    expect(resolveLanguage('system', ['pl-PL'], available)).toBe('en');
+  });
+  it('does not pick a hidden draft or a right-to-left language before its layout works', () => {
+    expect(resolveLanguage('system', ['sv-SE'], available, false, false)).toBe('en');
+    expect(resolveLanguage('system', ['ar-EG'], ['en', 'ar'])).toBe('en');
   });
 });
 

@@ -47,8 +47,8 @@ export const TEST_LANGUAGES: readonly Language[] = [{ tag: 'sv', name: 'Svenska'
 export const TRANSLATABLE: readonly Language[] = [...TARGET_LANGUAGES, ...TEST_LANGUAGES];
 
 /**
- * Translations that a human translator wrote and the clinician check passed (PLAN.md §6.4). Only these are chosen from the
- * phone's language. Any other file is a draft: it is offered in Settings labelled as a draft, never chosen automatically, and its
+ * Translations that a human translator wrote and the clinician check passed (PLAN.md §6.4). Any other file is a draft: it is
+ * labelled as a draft in Settings, is chosen from the phone's language like any other while drafts are shown (owner, D-166), and its
  * regulatory rows (tools/ci/i18n.ts REGULATORY_PREFIXES) are left out so the fixed English wording shows.
  */
 export const REVIEWED: ReadonlySet<string> = new Set<string>([]);
@@ -97,11 +97,12 @@ export function pickTranslated(tags: readonly string[], available: readonly stri
   return null;
 }
 
-/** The language the app shows: the stored choice when it still has copy, else the phone's reviewed language, else English. */
-export function resolveLanguage(pref: LanguagePref, deviceTags: readonly string[], available: readonly string[], rtlReady = RTL_READY): string {
+/** The language the app shows: the stored choice when it still has copy, else the phone's language when the app offers it
+ *  (drafts included while they are shown, owner D-166), else English. */
+export function resolveLanguage(pref: LanguagePref, deviceTags: readonly string[], available: readonly string[], rtlReady = RTL_READY, showDrafts = SHOW_DRAFT_LANGUAGES): string {
   const usable = available.filter((t) => rtlReady || directionOf(t) === 'ltr');
   if (pref !== 'system') return pref === SOURCE.tag || usable.includes(pref) ? pref : SOURCE.tag;
-  return pickTranslated(deviceTags, usable.filter((t) => REVIEWED.has(t))) ?? SOURCE.tag;
+  return pickTranslated(deviceTags, usable.filter((t) => showDrafts || REVIEWED.has(t))) ?? SOURCE.tag;
 }
 
 export const directionOf = (tag: string): Direction => languageOf(tag)?.dir ?? 'ltr';

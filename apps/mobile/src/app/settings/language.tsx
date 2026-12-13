@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import { phoneLanguageName } from '@/features/settings/language';
+import { phoneLanguage, phoneLanguageName } from '@/features/settings/language';
 import { availableLanguages } from '@/i18n';
 import { languageOptions, type LanguagePref } from '@/i18n/languages';
 import { useApp } from '@/state/app';
@@ -21,7 +21,9 @@ export default function LanguageScreen() {
     { value: 'system', label: t('settings.language.phone'), sub: t('settings.language.phoneDesc', { name: phoneLanguageName() }), draft: false },
     ...languageOptions(availableLanguages()).map((o) => ({ value: o.tag, label: o.name, lang: o.tag, draft: o.draft, ...(o.draft ? { sub: t('settings.language.draft') } : {}) })),
   ];
-  const chosenDraft = options.find((o) => o.value === prefs.language)?.draft ?? false;
+  // the language on screen, whether she chose it or the phone did (D-166): a draft is explained either way
+  const shown = prefs.language === 'system' ? phoneLanguage() : prefs.language;
+  const chosenDraft = options.find((o) => o.value === shown)?.draft ?? false;
   return (
     <SubScreen testID="screen-language" title={t('settings.language.title')}>
       {/* above the list: with 22 rows a note below it would be off screen when a draft is chosen (D-165) */}

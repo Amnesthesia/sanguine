@@ -19,7 +19,8 @@ vi.mock('@/features/settings/lifeState', () => ({ lifeStateHistory: async () => 
 vi.mock('@/data/settings', () => ({ getSetting: async (_db: unknown, _k: string, d: unknown) => d, setSetting: async () => undefined }));
 vi.mock('@/services/notifications', () => ({ ensurePermission: async () => true, remindersSupported: true }));
 vi.mock('@/services/widgets', () => ({ widgetsSupported: true }));
-vi.mock('@/services/locale', () => ({ deviceLanguageTags: () => ['en-AU'], deviceLocale: () => 'en-AU' }));
+const phone = vi.hoisted(() => ({ tags: ['en-AU'] }));
+vi.mock('@/services/locale', () => ({ deviceLanguageTags: () => phone.tags, deviceLocale: () => 'en-AU' }));
 import SettingsRoot from '@/app/(tabs)/settings';
 import AppearanceScreen from '@/app/settings/appearance';
 import HowScreen from '@/app/settings/how';
@@ -77,6 +78,14 @@ describe('language (D-164)', () => {
     render(<LanguageScreen />);
     expect(screen.getByTestId('language-sv').getAttribute('aria-checked')).toBe('true');
     expect(screen.getByTestId('language-draft-note').textContent).toContain('stay in English');
+  });
+  it('follows a phone set to a drafted language and explains the draft (D-166)', () => {
+    phone.tags = ['sv-SE'];
+    try {
+      render(<LanguageScreen />);
+      expect(screen.getByTestId('language-system').getAttribute('aria-label')).toContain('Svenska');
+      expect(screen.getByTestId('language-draft-note')).toBeTruthy();
+    } finally { phone.tags = ['en-AU']; }
   });
 });
 
