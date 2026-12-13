@@ -58,10 +58,15 @@ describe('interactive elements are labelled', () => {
   });
 });
 
-describe('motion (§8.9: reduced motion degrades to cross-fades; the ring never animates)', () => {
-  it('the app has no custom animation: no Animated, reanimated or LayoutAnimation in screens or components', () => {
-    const hits = SRC.filter((f) => /react-native-reanimated|LayoutAnimation|Animated\.|from 'react-native'.*\bAnimated\b/.test(readFileSync(f, 'utf8')));
-    expect(hits.map((f) => f.replace(__dirname, '')).sort()).toEqual([SWIPE, SPLASH, SHEET].map((f) => f.replace(__dirname, '')).sort());
+describe('motion (§8.9: reduced motion degrades to cross-fades)', () => {
+  it('animation is welcome (D-165), and every file that animates reads Reduce Motion, itself or through ui/motion.ts; nothing loops forever', () => {
+    const all = [...SRC, join(__dirname, 'ui/motion.ts')];
+    const animating = all.filter((f) => /react-native-reanimated|LayoutAnimation|Animated\.|from 'react-native'.*\bAnimated\b/.test(readFileSync(f, 'utf8')));
+    expect(animating.length).toBeGreaterThan(5);
+    const unreading = animating.filter((f) => !/useReducedMotion|isReduceMotionEnabled|ReduceMotion|from '(\.|@\/ui)\/motion'/.test(readFileSync(f, 'utf8')));
+    expect(unreading.map((f) => f.replace(__dirname, ''))).toEqual([]);
+    expect(readFileSync(join(__dirname, 'ui/motion.ts'), 'utf8')).toContain('useReducedMotion');
+    expect(all.filter((f) => /withRepeat/.test(readFileSync(f, 'utf8'))).map((f) => f.replace(__dirname, ''))).toEqual([]);
   });
   it('the third exception, the calendar day sheet (P8-23), follows the finger and under Reduce Motion settles with a short timing, never without animation', () => {
     const src = readFileSync(SHEET, 'utf8');

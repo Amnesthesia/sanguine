@@ -2,13 +2,13 @@
 // surface, older-iOS blur, opaque elsewhere) holding the kit primary Button, the same solid accent capsule as the Calendar day sheet's Log button. Never a
 // tinted glass inside the glass: on a device that drew black (owner, iPhone, 2026-11-18). Android: QuickLogRow.android.tsx.
 import type { ISODate } from '@sanguine/engine';
-import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme';
 import { Button } from '@/ui/Button';
+import { haptic } from '@/ui/haptics';
 import { GlassSurface } from '@/ui/GlassBar';
 import { Text } from '@/ui/Text';
 
@@ -24,7 +24,7 @@ export function QuickLogRow({ day, label: shown, accessibilityLabel, title, subt
 
   // one door to the log sheet: every section lives there (D-097)
   const go = () => {
-    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    haptic('select');
     router.push(day ? { pathname: '/log', params: { day } } : '/log');
   };
   return (

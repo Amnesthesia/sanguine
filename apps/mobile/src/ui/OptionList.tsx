@@ -1,6 +1,8 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme';
+import { haptic } from './haptics';
+import { PressScale } from './motion';
 import { Text } from './Text';
 
 export interface Option<T extends string> { value: T; label: string; hint?: string }
@@ -13,13 +15,14 @@ export function OptionList<T extends string>({ options, value, onChange, testIDP
       {options.map((o, i) => {
         const on = o.value === value;
         return (
-          <Pressable
+          <PressScale
+            pressedScale={0.99}
             key={o.value}
             testID={testIDPrefix ? `${testIDPrefix}-${o.value}` : undefined}
             accessibilityRole="radio"
             accessibilityLabel={o.label}
             aria-checked={on}
-            onPress={() => onChange(o.value)}
+            onPress={() => { haptic('select'); onChange(o.value); }}
             style={{ minHeight: 52, paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: t.hairline, backgroundColor: on ? t.c.accentSoft : undefined }}>
             <View style={{ flex: 1 }}>
               <Text variant="body" style={{ fontSize: 17, lineHeight: 22, fontWeight: on ? '600' : '400' }}>{o.label}</Text>
@@ -30,7 +33,7 @@ export function OptionList<T extends string>({ options, value, onChange, testIDP
                 <Svg width={18} height={18} viewBox="0 0 14 14"><Path d="M2.5 7.5L5.5 10.5L11.5 3.5" fill="none" stroke={t.c.accent} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" /></Svg>
               </View>
             ) : null}
-          </Pressable>
+          </PressScale>
         );
       })}
     </View>

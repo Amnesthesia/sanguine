@@ -18,6 +18,8 @@ export interface Prefs {
   sexLogging: boolean;
   /** User override of the ovulation estimate card; teen mode forces it off until unlocked. */
   showOvulationEstimate: boolean;
+  /** Haptic feedback on selections, saves and removals (P8-54): on by default; the phone's own setting still applies. */
+  haptics: boolean;
   /** Cycle-day numbers on the calendar (D-114). */
   calendarCycleDay: boolean;
   /** In-app opt-in for wide ovulation and fertile estimates (D-115). */
@@ -52,6 +54,7 @@ export const DEFAULT_PREFS: Prefs = {
   tempSource: 'oral',
   sexLogging: false,
   showOvulationEstimate: true,
+  haptics: true,
   calendarCycleDay: true,
   showUncertainEstimates: false,
   teenUnlockEstimate: false,
