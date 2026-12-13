@@ -32,18 +32,25 @@ describe('headline states', () => {
     expect(v.headline).toEqual({ key: 'today.periodInProgress', params: { day: 2 } });
     expect(v.subtitle).toEqual({ key: 'today.periodLogged', params: { flow: 'medium' } });
   });
-  it('predicted: range in days until, most-likely date and a confidence word', () => {
+  it('predicted: days to the most likely date, with the 80% range and a confidence word under it (D-164)', () => {
     const v = view(hist([28, 30, 29]), '2026-10-10');
     expect(v.state).toBe('predicted');
-    // A: next 27 Oct - 2 Nov, today 10 Oct -> 17 to 23 days
-    expect(v.headline).toEqual({ key: 'today.periodLikely', params: { lo: 17, hi: 23 } });
+    // A: next 27 Oct - 2 Nov, most likely 30 Oct, today 10 Oct -> 20 days
+    expect(v.headline).toEqual({ key: 'today.periodIn', params: { n: 20 } });
     expect(v.subtitle).toEqual({ key: 'today.mostLikelyRange', params: { range: '27 Oct – 2 Nov', date: '30 Oct' } });
     expect(v.confidence).toBe('medium');
   });
-  it('inside the 80% window the headline switches to "expected by"', () => {
-    const v = view(hist([28, 30, 29]), '2026-10-29');
-    expect(v.headline.key).toBe('today.periodExpectedBy');
-    expect(v.headline.params).toEqual({ date: '2 Nov' });
+  it('near and on the most likely day: tomorrow, today, then any day now with the range end (D-164)', () => {
+    const h = hist([28, 30, 29]);
+    expect(view(h, '2026-10-28').headline).toEqual({ key: 'today.periodIn', params: { n: 2 } });
+    expect(view(h, '2026-10-29').headline).toEqual({ key: 'today.periodTomorrow' });
+    const on = view(h, '2026-10-30');
+    expect(on.headline).toEqual({ key: 'today.periodToday' });
+    expect(on.subtitle).toEqual({ key: 'today.likelyBy', params: { date: '2 Nov' } });
+    expect(on.confidence).toBe('medium'); // still a range with a grade
+    expect(view(h, '2026-11-01').headline).toEqual({ key: 'today.periodAnyDay' });
+    expect(view(h, '2026-11-02').state).toBe('predicted');
+    expect(view(h, '2026-11-03').state).toBe('late');
   });
   it('after the window: later than usual, nothing to do yet', () => {
     const v = view(hist([28, 30, 29]), '2026-11-10');

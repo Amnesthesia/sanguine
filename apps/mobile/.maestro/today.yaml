@@ -31,8 +31,8 @@ name: Today screen states (sample-data scenarios from PLAN.md §9.6)
     id: cycle-dial
 - assertVisible:
     id: next-period-card
-- assertVisible: "Period likely in .* days"
-- assertVisible: ".*[Mm]ost likely .*"
+- assertVisible: "(Period expected in .* days|Your period could start .*|You might get your period today)"
+- assertVisible: ".*([Mm]ost likely|[Ll]ikely by) .*"
 - assertVisible: "fair estimate"
 - assertVisible:
     id: estimate-card
@@ -142,7 +142,7 @@ name: Today screen states (sample-data scenarios from PLAN.md §9.6)
     visible:
       id: screen-today
     timeout: 90000
-- assertVisible: ".*[Mm]ost likely .*"
+- assertVisible: ".*([Mm]ost likely|[Ll]ikely by) .*"
 - assertVisible: "rough estimate"
 - scrollUntilVisible:
     element:
@@ -189,8 +189,8 @@ name: Today screen states (sample-data scenarios from PLAN.md §9.6)
 - assertVisible:
     id: symptom-note
 - assertVisible: "In 3 of your last 4 cycles you logged cramps around this day."
-- assertVisible: "From your own logs. It does not change any estimate."
-- assertNotVisible: ".*mood low.*"
+- assertVisible: "From your own logs, counting the cycles in which you logged symptoms. It does not change any estimate."
+- assertNotVisible: ".*happy.*"
 - assertNotVisible: ".*headache.*"
 - waitForAnimationToEnd
 - takeScreenshot: lookback

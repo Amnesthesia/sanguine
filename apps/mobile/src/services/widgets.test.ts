@@ -22,7 +22,7 @@ describe('widget snapshot (P3-5, §8.8 discreet by default)', () => {
   });
   it('details on: the Today headline and subtitle text', () => {
     const s = snap(hist([28, 30, 29]), '2026-10-10', true);
-    expect(s.headline).toBe('Period likely in 17–23 days');
+    expect(s.headline).toBe('Period expected in 20 days'); // D-164: counts to the most likely day; the range stays in the detail
     expect(s.detail).toBe('27 Oct – 2 Nov · most likely 30 Oct');
   });
   it('no cycle yet: day 0 and an empty ring, even with details on', () => {

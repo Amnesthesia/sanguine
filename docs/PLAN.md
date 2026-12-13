@@ -736,7 +736,7 @@ Tabs
 | Screen | Contents | Rationale |
 | --- | --- | --- |
 | Onboarding (5 steps) | 1 purpose and non-medical statement; 2 age and (optional) year of menarche; 3 last period start and usual length (optional, "I don't know" is fine); 4 life state picker; 5 privacy statement with Health import offer and backup offer, both skippable | Collects only what the engine's prior needs; works with zero data (step 3 skippable → Today shows "log your next period to start") |
-| Today | Cycle dial with day of cycle (D-121, replaces the phase ring); one headline ("Period likely in 3–8 days", or "Day 2 of your period"); the fertility estimate card (collapsed by default outside days with p ≥ 0.2); one Log today button that opens the logging sheet (D-097); any active health flag as a quiet card; a look-back symptom note when the user's own past cycles show one (D-087) | One glance answers "where am I"; logging never more than two taps |
+| Today | Cycle dial with day of cycle (D-121, replaces the phase ring); one headline ("Period expected in 5 days" with the 80% range and most likely date under it, "You might get your period today", or "Day 2 of your period"; D-164); the fertility estimate card (collapsed by default outside days with p ≥ 0.2); one Log today button that opens the logging sheet (D-097); any active health flag as a quiet card; a look-back symptom note when the user's own past cycles show one, aligned by days before the period in the week before it, with a coming-up line (D-087, D-164) | One glance answers "where am I"; logging never more than two taps |
 | Logging sheet | Bottom sheet, opens on the current day: flow selector (spotting/light/medium/heavy) first as four circles, then the user's chosen symptoms (default 8) as two columns of pills with intensity dots (D-138), then temperature and tests under "More"; save is implicit on dismiss | Period start = tap Period, tap flow level; symptom = tap Symptoms, tap symptom |
 | Day detail | Everything logged that day, provenance chips, edit and delete, "not a period" and "mark as spotting" actions | Corrections live where the data is |
 | Calendar | Month grid of 36 pt circles; period days solid, the next period's 80% range a 2 pt dashed ring and its 95% edge a 1 pt dotted ring (D-136); fertile band graded by p(d), also for past cycles (D-145); ovulation estimate as a white disc with a blue glow, the rest of its range as dots; cycle day above each day, none while estimates are paused; a legend that lists only the marks drawn; a month list under the grid; tap a day for a compact bar above the tab bar that opens a small and a large detent by tap or drag (D-144); the large detent holds short estimate rows, a compact hormone curve and "More about this cycle ›" (D-134) | Uncertainty is visible in the drawing, not in a footnote |
@@ -774,7 +774,7 @@ A glossary file (`copy/glossary.en-AU.json`) fixes terms: period, bleeding, spot
 
 ### 8.8 Discretion
 
-- Notifications default to "Sanguine: a reminder"; a Settings toggle enables descriptive text ("Period likely in 3–8 days").
+- Notifications default to "Sanguine: a reminder"; a Settings toggle enables descriptive text ("Period expected in about 3 days"; D-164).
 - A reminder may carry its own text (up to 120 characters), shown exactly as written even with the Settings toggle off, because the user wrote it; the field says it also shows on the lock screen. Phase reminders use "How are you feeling today?" as their discreet default (D-152).
 - Widgets default to the ring and day count; health words appear only if the user opts in.
 - App lock: Face ID / fingerprint / device passcode, on by default after onboarding with an explanation; auto-lock after 1 minute in background; notes are double-encrypted (6.1).
@@ -786,7 +786,7 @@ A glossary file (`copy/glossary.en-AU.json`) fixes terms: period, bleeding, spot
 - Contrast ≥ 4.5:1 for text and 3:1 for the fertile band against the day cell in both themes; all tokens checked in CI.
 - Dynamic Type / font scaling up to 200% without clipping; the ring collapses to a text header above 150%.
 - Every interactive element has an accessibility label and role; the calendar announces "Wednesday 14 October, predicted period, 80% range" style strings; the fertile band is announced as a probability word, not an opacity.
-- Reduced motion: all transitions degrade to cross-fades when the system Reduce Motion setting (Android: animation scale 0) is on. Animation is otherwise welcome throughout the app (owner, D-164).
+- Reduced motion: all transitions degrade to cross-fades when the system Reduce Motion setting (Android: animation scale 0) is on. Animation is otherwise welcome throughout the app (owner, D-165).
 - Target size ≥ 44×44 pt; focus order follows reading order; no colour-only meaning (period days also carry a solid-fill pattern).
 - Haptics are optional and never the only feedback.
 
@@ -804,7 +804,7 @@ Sanguine has one content language and two native chrome languages: on iOS the na
 
 **Android: Material 3 Expressive.** The app is wrapped in `MaterialExpressiveTheme` through `@expo/ui/jetpack-compose` with `MotionScheme.expressive()`, which means spring physics rather than tweens, shape morphing on press and selection, emphasised typography and a tonal colour scheme. Sanguine uses: the M3 navigation bar with pill indicators; one filled primary Log today button (D-097); the expressive loading indicator (morphing polygon) in place of a spinner; large-radius containers (28 dp for cards, 24 dp for the sheet); Roboto Flex with an emphasised Display for the cycle-day numeral; 8 dp spacing grid and 48 × 48 dp targets. Colour comes from a seed-derived tonal palette (seed `#BC4560`), with Material You dynamic colour available as a Settings toggle (off by default so period, fertile and ovulation colours stay stable and meaningful). Reduced motion follows the system animation scale: at 0 the springs become instant transitions.
 
-**Shared rule for both.** The cycle dial (D-121, replaces the PhaseRing) carries the most expressive motion; motion elsewhere (cards, presses, lists, sheets, toasts, progress) is welcome too and follows the system Reduce Motion setting (owner, D-164, which replaced "spend the expressiveness in one place; everything else is quiet").
+**Shared rule for both.** The cycle dial (D-121, replaces the PhaseRing) carries the most expressive motion; motion elsewhere (cards, presses, lists, sheets, toasts, progress) is welcome too and follows the system Reduce Motion setting (owner, D-165, which replaced "spend the expressiveness in one place; everything else is quiet").
 
 ### 9.2 Colour tokens
 
@@ -1001,7 +1001,7 @@ No external clinician or regulatory review is assumed. Every decision that would
 | Post-contraception | 3-cycle warm-up at prior-only, weight 0.5 | Immediate full weighting: early cycles unrepresentative (Girum 2018) | `engine/lifestate.ts` |
 | Post-pregnancy bleeding window | 42 d after a birth, 14 d after a loss: bleeding defaults to post-pregnancy, the user can choose "My period" | Treating every bleed as a period: counts lochia and loss bleeding as menses and starts false cycles | `features/logging/actions.ts: POST_PREGNANCY_BLEED_DAYS` |
 | Breastfeeding | Suspended until first period, then low confidence for 3 cycles, fertile band only with a biomarker | Any calendar-based band: no retrieved timing evidence | `engine/lifestate.ts` |
-| Symptom weight | Zero in predictions; per-user patterns in Insights, and one look-back note on Today (D-087) | Low-weight learned adjustment: no population evidence, and it would make predictions harder to explain | by construction |
+| Symptom weight | Zero in predictions; per-user patterns in Insights, one look-back note on Today with a coming-up line, and a usual-symptoms reminder (D-087, D-164) | Low-weight learned adjustment: no population evidence, and it would make predictions harder to explain | by construction |
 | Symptom list | 40 codes (24, plus 16 for imports, D-056), 8 visible by default (cramps, headache, bloating, breast tenderness, mood low, acne, fatigue, mid-cycle spotting) | — | `copy/symptoms.json` |
 | Food, movement and supplement notes | Every note graded with sources; several foods per phase with example meals, popular claims graded on their evidence; movement for mood; supplements named with grade, trial amounts and safety notes, hidden under 18; no calorie or restriction words; general set when the phase is uncertain; none while suspended | Calorie figures, phase-based training plans: disordered-eating harm, no phase effect | features/guidance/guidance.ts, copy guidance.* |
 | Recency weighting | λ = 1 (0.92 failed the §4.15 gate, D-021); λ = 0.8 inside the perimenopause state | Shipping 0.92 on the plan's say-so: a third of the required gain | `engine/params.ts: RECENCY_LAMBDA` |

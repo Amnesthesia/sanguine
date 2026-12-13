@@ -38,9 +38,9 @@ describe('translation pipeline (PLAN.md §6.4)', () => {
       expect(errs.some((e) => e.endsWith(': empty'))).toBe(true);
     });
     it('reports changed placeholders and over-long text', () => {
-      const rows = good().map((r) => (r.key === 'today.periodLikely' ? { ...r, translation: 'Periode in {a}–{b} Tagen' } : r.key === 'tabs.today' ? { ...r, translation: 'x'.repeat(80) } : r));
+      const rows = good().map((r) => (r.key === 'today.periodIn' ? { ...r, translation: 'Periode in {a} Tagen' } : r.key === 'tabs.today' ? { ...r, translation: 'x'.repeat(80) } : r));
       const errs = validateTranslation(rows);
-      expect(errs.some((e) => e.startsWith('today.periodLikely: placeholders'))).toBe(true);
+      expect(errs.some((e) => e.startsWith('today.periodIn: placeholders'))).toBe(true);
       expect(errs.some((e) => e.startsWith('tabs.today: longer'))).toBe(true);
     });
   });

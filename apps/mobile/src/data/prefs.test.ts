@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_PREFS, DEFAULT_SYMPTOMS, effectivePrefs, isTeen, loadPrefs, savePrefs } from './prefs';
+import { DEFAULT_PREFS, DEFAULT_SYMPTOMS, effectivePrefs, isTeen, loadPrefs, savePrefs, withAddedRules } from './prefs';
+import { MAX_RULES, type ReminderRule } from '@/features/notifications/plan';
 import { migrate } from './migrate';
 import { getSetting, setSetting } from './settings';
 import { openTestDb } from './testDb';
@@ -33,7 +34,7 @@ describe('prefs', () => {
     expect(DEFAULT_SYMPTOMS).toEqual(['cramps', 'headache', 'bloating', 'breast_tenderness', 'mood_low', 'acne', 'fatigue', 'midcycle_spotting']);
     expect(DEFAULT_PREFS.sexLogging).toBe(false);
     expect(DEFAULT_PREFS.notifications).toMatchObject({ enabled: true, late: true, descriptive: false }); // owner, D-090; text stays discreet
-    expect(DEFAULT_PREFS.notifications.rules.map((x) => [x.days, x.event])).toEqual([[0, 'follicularEarly'], [3, 'ovulation'], [0, 'lutealEarly'], [3, 'period'], [1, 'period']]);
+    expect(DEFAULT_PREFS.notifications.rules.map((x) => [x.days, x.event])).toEqual([[0, 'follicularEarly'], [3, 'ovulation'], [0, 'lutealEarly'], [3, 'period'], [1, 'period'], [0, 'period'], [1, 'symptoms']]);
     expect(DEFAULT_PREFS.appLock).toBe(false); // D-073: the owner chose no Face ID at launch unless asked for
   });
   it('load merges saved values over defaults', async () => {
@@ -49,15 +50,30 @@ describe('prefs', () => {
     await setSetting(db, 'prefs', { notifications: { period: false, descriptive: true } });
     const n = (await loadPrefs(db)).notifications;
     expect(n).toMatchObject({ enabled: false, descriptive: true, late: true });
-    expect(n.rules).toHaveLength(5);
+    expect(n.rules).toHaveLength(7);
     expect('period' in n).toBe(false);
   });
   it('saved rules load unchanged: one without text stays without, one with text keeps it', async () => {
     const db = openTestDb();
     await migrate(db);
     const rules = [{ id: 'a', days: 3, event: 'period' }, { id: 'b', days: 0, event: 'lutealLate', text: 'Be kind to yourself' }];
-    await setSetting(db, 'prefs', { notifications: { rules } });
+    await setSetting(db, 'prefs', { notifications: { rules, rulesVersion: 2 } });
     expect((await loadPrefs(db)).notifications.rules).toEqual(rules);
+  });
+  it('a list saved before D-164 gets the period-day and usual-symptoms rules once; one she has is not doubled; a removed one stays removed', async () => {
+    const db = openTestDb();
+    await migrate(db);
+    const rules: ReminderRule[] = [{ id: 'a', days: 3, event: 'period' }, { id: 'mine', days: 0, event: 'period' }];
+    await setSetting(db, 'prefs', { notifications: { rules } });
+    const loaded = await loadPrefs(db);
+    expect(loaded.notifications.rules.map((r) => r.id)).toEqual(['a', 'mine', 'default-symptoms-1']);
+    expect(loaded.notifications.rulesVersion).toBe(2);
+    await savePrefs(db, { ...loaded, notifications: { ...loaded.notifications, rules: rules } });
+    expect((await loadPrefs(db)).notifications.rules.map((r) => r.id)).toEqual(['a', 'mine']);
+  });
+  it('the added rules never take a list past MAX_RULES', () => {
+    const full = Array.from({ length: MAX_RULES }, (_, i) => ({ id: `r${i}`, days: 7, event: 'ovulation' as const }));
+    expect(withAddedRules({ ...DEFAULT_PREFS.notifications, rules: full, rulesVersion: undefined }).rules).toHaveLength(MAX_RULES);
   });
   it('teen mode (13-17) hides the ovulation estimate until unlocked; adults follow the preference', () => {
     const today = '2026-10-09';

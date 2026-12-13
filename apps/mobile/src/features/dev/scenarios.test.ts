@@ -46,7 +46,7 @@ describe('dev scenarios', () => {
     expect(p.nextPeriod?.confidence).toBe('medium');
     expect(history.temperatures).toHaveLength(1);
   });
-  it('lookback: day 2, cramps in 3 of the last 4 cycles; mood_low (excluded) and a single headache stay off the note', async () => {
+  it('lookback: day 2, cramps in 3 of the last 4 cycles; happy (excluded) and a single headache stay off the note', async () => {
     const { prediction: p, history, settings } = await load('lookback');
     expect(p.currentPhase?.dayOfCycle).toBe(2);
     expect(symptomNote(history.cycles, history.logs, 2)).toEqual([]); // raw records lack nextStart: callers pass analyzed cycles
