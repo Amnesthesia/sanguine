@@ -1,0 +1,1595 @@
+{
+  "settings": {
+    "title": "设置",
+    "summary": {
+      "healthN_other": "{n} 种类型",
+      "lockOn": "锁定已开启",
+      "lockOff": "锁定已关闭",
+      "backupOn": "备份已开启",
+      "backupOff": "备份已关闭",
+      "reminderOn": "提醒已开启",
+      "reminderOff": "提醒已关闭",
+      "symptomsN_other": "{n} 种症状"
+    },
+    "lifeState": {
+      "title": "生活阶段",
+      "current": "当前",
+      "sinceLabel": "开始于",
+      "history": "以前的阶段",
+      "options": {
+        "none": "无（包括铜宫内装置）",
+        "hormonal": "激素避孕",
+        "postHormonal": "近期停用避孕方法",
+        "pregnant": "怀孕",
+        "postpartum": "近期分娩",
+        "afterLoss": "妊娠丢失后",
+        "perimenopause": "围绝经期",
+        "irregular": "周期不规律"
+      },
+      "methods": {
+        "combined_pill": "复方口服药",
+        "pop": "单纯孕激素口服药",
+        "implant": "皮下埋植剂",
+        "injection": "注射剂",
+        "hormonal_iud": "含激素宫内装置",
+        "ring": "阴道环",
+        "patch": "贴剂"
+      },
+      "knowDue": "我知道预产期",
+      "dueDate": "预产期 {date}",
+      "patternSymptoms": "潮热、盗汗和睡眠困难已添加到你的记录页。",
+      "breastfeeding": "哺乳",
+      "pregnancyEnded": "如果妊娠已结束，请选择“近期分娩”或“妊娠丢失后”。",
+      "effect": {
+        "paused": "设置此项期间，估算暂停。你的记录会保留。",
+        "iud": "估算会像任何周期一样，根据你记录的经期继续进行，包括排卵估算。含激素宫内装置可能改变出血或使出血停止，因此周期规律提示暂停。",
+        "warmup": "在你的前三个周期，估算使用一般的起始范围。",
+        "wider": "设置此项期间，范围会更宽。"
+      }
+    },
+    "health": {
+      "title": "健康数据同步",
+      "unavailable": "此手机不支持健康数据同步。",
+      "intro": "选择要与{platform}共享的内容。在你要求之前不会开启任何项，每种类型单独选择。",
+      "shared": "写入{platform}的内容受其隐私规则约束，你允许的其他应用也能看到。",
+      "readWrite": "读取和写入",
+      "readOnly": "仅读取",
+      "types": {
+        "period_flow": {
+          "title": "月经经量",
+          "body": "Sanguine 会导入你在{platform}中记录的经期，并写入你在这里记录的经期，使两边保持一致。"
+        },
+        "intermenstrual": {
+          "title": "经间期点滴出血",
+          "body": "两次经期之间的出血以同样方式导入和写入。"
+        },
+        "bbt": {
+          "title": "基础体温",
+          "body": "晨起体温以 °C 导入和写入。"
+        },
+        "skin_temp": {
+          "title": "手腕温度",
+          "body": "读取夜间手腕温度，用于事后估算排卵。不会写回。",
+          "bodyTeen": "读取夜间手腕温度，用于改进你的周期估算。不会写回。"
+        },
+        "lh": {
+          "title": "排卵试纸",
+          "body": "试纸结果会导入和写入。"
+        },
+        "mucus": {
+          "title": "宫颈黏液",
+          "body": "观察记录会导入和写入。"
+        },
+        "sex": {
+          "title": "性生活",
+          "body": "导入和写入时包含是否采取了防护措施。缺少这一信息的条目不会导入。"
+        }
+      },
+      "since": "导入范围",
+      "window": {
+        "30d": "30 天",
+        "1y": "1 年",
+        "2y": "2 年",
+        "all": "全部历史"
+      },
+      "otherApps": "从 Flo 或 Natural Cycles 转过来？两者都可以把数据共享给{platform}。选择“全部历史”，数据就会从那里导入。",
+      "windowNote": "在你下次开启某个类型时生效。",
+      "offNote": "关闭某个类型会停止同步。已导入的条目会保留在 Sanguine 中。",
+      "syncNow": "立即同步",
+      "syncing": "正在同步…",
+      "lastSync": "上次同步：{when}",
+      "never": "尚未同步",
+      "result": "新增 {imported} 条，与已有记录匹配 {duplicates} 条，移除 {retracted} 条，写入 {written} 条。",
+      "failed": "{n} 条无法同步。",
+      "emptyHint": "没有获取到数据。如果你预期有数据，请在健康设置中检查 Sanguine 的访问权限。",
+      "openSettings": "打开健康设置",
+      "denied": "Sanguine 无法请求访问权限。",
+      "ask": {
+        "title": "已在{platform}中移除",
+        "body": "{platform}删除了你在 {day} 亲自记录的一个条目。也在这里移除吗？",
+        "remove": "在这里移除",
+        "keep": "保留"
+      }
+    },
+    "how": {
+      "title": "Sanguine 如何估算",
+      "rowDesc": "范围如何计算、把握程度用语的含义，以及哪些因素会改变它们。",
+      "rangeTitle": "经期范围从何而来",
+      "rangeBody": "Sanguine 会查看你最近 36 个周期的长度。在你记录几个周期之前，它从你所在年龄组的已发表平均值（Bull et al. 2019）开始，随着周期增加逐渐转向你自己的规律。在大多数生活阶段，近期周期和较早周期的权重相同。看起来像漏记的周期，或处于你设置的生活变化期间的周期（例如怀孕，或停用激素方法后的几个月），会被排除或降低权重。结果是一个天数范围，下次经期在此范围内开始的可能性为 80%；日历还会显示更宽的 95% 范围。",
+      "confidenceTitle": "把握程度用语的含义",
+      "confidence": {
+        "high": {
+          "word": "较有把握",
+          "rule": "至少六个周期，且经期范围不超过约一周。"
+        },
+        "medium": {
+          "word": "大致估算",
+          "rule": "至少两个周期，且经期范围不超过约 11 天。"
+        },
+        "low": {
+          "word": "粗略估算",
+          "rule": "少于两个周期，或周期变化很大，使范围超过约 11 天。范围是有意放宽的。"
+        },
+        "none": {
+          "word": "暂无估算",
+          "rule": "数据尚不足，或你设置的生活变化使估算暂停。"
+        }
+      },
+      "narrowTitle": "什么能缩小范围",
+      "narrowBody": "最重要的是记录每次经期开始，包括第一天。晨起体温、排卵试纸、宫颈黏液和宫颈位置可以在排卵发生后推定该周期的排卵日期，从而让下次经期估算和易孕期估算更精确。",
+      "narrowBodyTeen": "最重要的是记录每次经期开始，包括第一天。记录的周期越多，范围就越窄。",
+      "symptomsTitle": "什么不会改变估算",
+      "symptomsBody": "症状、情绪和备注从不改变估算。它们会显示在“洞察”中，方便你看到自己的规律，但没有已发表的证据表明它们能预测经期何时开始。",
+      "signals": {
+        "period": "每次经期开始",
+        "temperature": "晨起体温",
+        "ovulationTest": "排卵试纸",
+        "mucus": "宫颈黏液",
+        "position": "宫颈位置"
+      },
+      "notChange": {
+        "symptoms": "症状",
+        "mood": "情绪",
+        "notes": "备注"
+      },
+      "accuracyTitle": "对你的估算表现如何",
+      "accuracyBody": "每个周期结束时，Sanguine 会检查它在该周期开始时给出的范围（只使用你当时已记录的内容）是否包含了实际开始日期。当更新改变了估算的计算方式时，过去的周期会以同样方式重新检查。“洞察”中的“你的准确度”会显示次数。",
+      "draw": {
+        "blendLabel": "记录了两个周期时，估算仍主要依据已发表的平均值；随着周期增加，它会逐渐转向你自己的规律，最多使用你最近 36 个周期。",
+        "blendLeft": "已发表的平均值",
+        "blendRight": "你自己的规律",
+        "blendZero": "0 个周期",
+        "blendYou": "你：2",
+        "blendMax": "12",
+        "rangeHeading": "你的下次经期，以范围表示",
+        "rangeLabel": "下次经期在 11月26日至30日之间开始的可能性为 80%；更宽的 95% 范围是 11月24日至12月2日。",
+        "rangeFrom95": "11月24日",
+        "rangeFrom80": "26日",
+        "rangeTo80": "30日",
+        "rangeTo95": "12月2日",
+        "range80": "80% 范围",
+        "range95": "95% 范围",
+        "accuracyLabel": "示意图：三个过去的周期。每个周期显示周期开始时给出的范围和实际开始日期：两次落在范围内，一次略在范围外。",
+        "narrowLabel": "记录每次经期开始，再加上晨起体温、排卵试纸、宫颈黏液和宫颈位置，可以把较宽的范围变窄。",
+        "narrowLabelTeen": "记录每次经期开始，可以把较宽的范围变窄。",
+        "notChangeLabel": "症状、情绪和备注进入“洞察”，从不进入估算。",
+        "notChangeInsights": "洞察",
+        "notChangeEstimates": "估算",
+        "sampleNote": "仅为说明而绘制，并非你自己的数据。"
+      }
+    },
+    "calendar": {
+      "title": "添加到他人的日历",
+      "rowDesc": "以日历文件发送你的预计经期范围。",
+      "intro": "这会生成一个日历文件，把你的预计经期显示为一段天数范围。你通过共享菜单发送，例如发给伴侣，由对方添加到自己的日历。除非你发送，否则不会发送任何内容。",
+      "period": "经期可能在 {range}",
+      "fertile": "易孕期估算 {range}",
+      "none": "还没有经期估算。记录一次经期即可生成。",
+      "eventTitle": "日程标题",
+      "eventTitleHelp": "对方日历中显示的内容。用一个字母即可保持私密。",
+      "includeFertile": "包含易孕期估算",
+      "includeFertileDesc": "以天数范围添加，从不是单独一天。这只是估算。",
+      "fertileTitle": "易孕期日程标题",
+      "share": "共享日历文件",
+      "resend": "以后要更新日期，请发送新文件。能识别该日程的日历会替换它；在其他日历中，请先删除之前的日程。",
+      "failed": "无法共享日历文件。"
+    },
+    "importClue": {
+      "row": "从 Clue 导入",
+      "rowDesc": "分步指南，帮你把 Clue 的历史记录迁移过来。",
+      "title": "从 Clue 导入",
+      "intro": "分四步把你的 Clue 历史记录导入 Sanguine。第 1 至 3 步在 Clue 和你的邮箱中完成；第 4 步在这里完成。",
+      "stepA11y": "第 {n} 步：",
+      "crumbsA11y": "点按位置：{path}",
+      "crumbsJoin": "，然后",
+      "step1": {
+        "title": "向 Clue 申请你的数据",
+        "body": "在 Clue 中，依次打开“更多”“设置”“下载我的数据”。",
+        "crumbs": {
+          "more": "更多",
+          "settings": "设置",
+          "download": "下载我的数据"
+        }
+      },
+      "step2": {
+        "title": "记下密码",
+        "body": "Clue 会显示一个密码。把它写下来或保持该页面打开：第 4 步需要输入。如果 Clue 提示你的数据已发送，同一个密码仍显示在该页面上。",
+        "drawing": "Clue 的密码，第 4 步使用"
+      },
+      "step3": {
+        "title": "从 Clue 的邮件中保存文件",
+        "body": "Clue 会通过邮件给你发送一个链接。请在 72 小时内用这部手机打开，并把文件保存到“文件”。",
+        "bodyAndroid": "Clue 会通过邮件给你发送一个链接。请在 72 小时内用这部手机打开，并把文件保存到“下载”。",
+        "crumbs": {
+          "email": "Clue 发来的邮件",
+          "link": "打开链接",
+          "save": "保存到“文件”",
+          "saveAndroid": "保存到“下载”"
+        },
+        "fileLabel": "文件名开头为",
+        "fileName": "ClueDataDownload"
+      },
+      "step4": {
+        "title": "在这里选择文件",
+        "body": "Sanguine 会要求输入密码，然后显示导入了哪些内容。",
+        "button": "选择 Clue 文件",
+        "ownEntries": "你已在 Sanguine 中记录过的日期会保留你自己的条目。"
+      },
+      "unzipped": "已在电脑上解压？请改为从文件夹中选择 measurements.json。它不需要密码。",
+      "privacy": "文件在这部手机上读取。不会发送到任何地方，也不会保存密码。",
+      "sheet": {
+        "title": "输入 Clue 的密码",
+        "body": "即 Clue 在“下载我的数据”页面上显示的密码。可以粘贴。",
+        "label": "密码",
+        "a11yLabel": "Clue 的密码",
+        "placeholder": "粘贴或输入密码",
+        "show": "显示密码",
+        "hide": "隐藏密码",
+        "wrong": "该密码无法打开此文件。请与 Clue“下载我的数据”页面上的密码核对；区分大小写。",
+        "open": "打开"
+      },
+      "result": {
+        "notImported": "未导入",
+        "notImportedNote": "这些内容仍保留在你的 Clue 文件中。"
+      },
+      "cannotOpen": {
+        "title": "Sanguine 无法打开这个 zip 文件",
+        "body": "Clue 使用了本应用无法读取的加密方式。请在电脑上用密码解压，把 measurements.json 文件传到这部手机（例如通过邮件），然后在这里选择它。",
+        "button": "选择 measurements.json"
+      }
+    },
+    "privacy": {
+      "title": "隐私与数据",
+      "intro": "你的数据只存储在这部手机上的加密数据库中。Sanguine 没有账户，也没有服务器。",
+      "export": "导出我的数据",
+      "exportDesc": "包含 JSON 和 CSV 文件的 zip 文件。",
+      "import": "导入",
+      "importDesc": "Clue、Natural Cycles 或 drip 的导出文件、Sanguine 导出文件，或经期开始日期的 CSV 文件。",
+      "backup": "加密备份",
+      "backupDesc": "保存一个加密文件，你可以存放在任何地方。",
+      "backupOff": "备份已关闭",
+      "backedUp": "已于 {date} 备份",
+      "appLock": "应用锁",
+      "appLockDesc": "使用面容 ID、指纹或密码打开 Sanguine。",
+      "discreetIcon": "低调应用图标",
+      "discreetIconDesc": "在主屏幕上显示叶子图标。提醒和小组件显示为“备忘”。",
+      "discreetIconDescAndroid": "在主屏幕上将应用显示为“备忘”，并使用叶子图标。更改后应用会关闭；请从主屏幕重新打开。",
+      "discreetIconUnavailable": "此手机不支持。",
+      "screenProtection": "在截屏和最近使用的应用中隐藏本应用",
+      "screenProtectionDesc": "开启：禁止截屏，最近使用的应用中的画面也会被遮挡。恢复码页面始终禁止截屏。",
+      "consentTitle": "你的同意",
+      "consentGiven": "于 {date} 给出。如要撤回，请删除你的数据。",
+      "consentNone": "此手机上没有同意记录。",
+      "deleteAll": "删除全部数据",
+      "deleteConfirmTitle": "删除全部数据？",
+      "deleteConfirmBody": "这会从这部手机上移除所有记录、设置和备份密钥。此操作无法撤销。你保存在 iCloud 云盘、Google 云端硬盘或“文件”中的备份，以及写入 Apple 健康或 Health Connect 的条目，会保留在原处，直到你在那里删除。",
+      "deleteConfirmAction": "删除我的全部数据",
+      "deleted": "已删除全部数据。",
+      "exportDone": "导出文件已就绪。",
+      "exportFailed": "无法生成导出文件。",
+      "importDone_other": "已导入 {n} 条记录。",
+      "importNotesDropped_other": "已跳过 {n} 条备注，因为文件没有备注列。",
+      "importSkipped": "部分内容无法导入：",
+      "importMore": "另有 {n} 项。",
+      "importFailed": "无法读取该文件。",
+      "importKept_other": "文件内容与你的记录不同的 {n} 天，已保留你自己的条目。",
+      "importSymptomsOn": "已在“记录选项”中开启，记录时会显示：{list}。",
+      "recoveryCode": {
+        "title": "恢复码",
+        "body": "请把它写下来。按照设计，没有它和这部手机，你的备份将无法打开。",
+        "saved": "我已保存",
+        "words": "你的 24 个恢复词"
+      },
+      "passphrase": "备份密码短语",
+      "passphraseConfirm": "再次输入密码短语",
+      "passphraseMismatch": "两次输入的密码短语不一致。",
+      "backupCreate": "创建加密备份",
+      "backupModeCreate": "备份",
+      "backupRestore": "恢复",
+      "backupWorking": "正在加密… {pct}%",
+      "backupReady": "备份已就绪。请选择存放位置。",
+      "restoreTitle": "恢复",
+      "restorePick": "选择备份文件",
+      "restoreCodeLabel": "恢复码（在新手机上需要）",
+      "restoreWrongPassphrase": "该密码短语或恢复码无法打开此备份。",
+      "restoreNeedCode": "此手机上没有恢复密钥。请输入你的恢复码。",
+      "restoreBadCode": "该恢复码无效。请逐个检查每个词。",
+      "passphraseTooShort": "请至少使用 8 个字符。",
+      "cloud": {
+        "otherPhone": "{service}中已有一份来自另一部手机的副本，它使用了不同的恢复码或密码短语。没有替换任何内容。要让两部手机保持一致，请输入那部手机的恢复码和密码短语，然后重新开启此项。",
+        "linkFailed": "该恢复码和密码短语无法打开{service}中的副本。没有更改任何内容。",
+        "linkCode": "你另一部手机的恢复码",
+        "linkHelp": "之后这部手机会使用同一个恢复码，两部手机通过这份副本合并各自的条目。",
+        "title": "云端副本",
+        "switch": "在{service}中保留副本",
+        "switchDesc": "有更改后，在连接 Wi-Fi 时上传加密副本，每小时最多一次。开启后，由你的密码短语生成的密钥会保存在这部手机的加密存储区中。在多部手机上使用时，每部手机会先从副本合并其他手机的条目。",
+        "needPass": "请先在上方输入你的备份密码短语。",
+        "working": "正在设置…",
+        "uploadNow": "立即上传",
+        "uploaded": "已上传到{service}。",
+        "waitingWifi": "已保存。这部手机连接 Wi-Fi 后会进行首次上传。",
+        "lastUpload": "上次上传：{when}",
+        "failed": "无法连接{service}。Sanguine 会再次尝试。",
+        "unavailable": "此手机不支持{service}。",
+        "restore": "从{service}恢复",
+        "none": "{service}中还没有备份。",
+        "off": "云端副本已关闭。密钥已从这部手机移除；{service}中的文件会一直保留，直到你在那里删除。"
+      },
+      "backupNote": "请把密码短语和恢复码存放在私密的地方。按照设计，没有它们，备份将无法打开。",
+      "discreetSoon": "将在后续更新中提供。",
+      "appLockOnly": "请先在这部手机上开启屏幕锁定。",
+      "deleteDone": "已删除全部数据。",
+      "exportBusy": "正在准备…"
+    },
+    "notifications": {
+      "title": "通知与小组件",
+      "reminders": "提醒",
+      "remindersDesc": "在这部手机上于 9:00 发出的本地提醒。不会发送到任何地方。",
+      "late": "经期晚于可能范围时",
+      "lateDesc": "如果尚未记录经期，在可能范围结束后的第二天早上提醒一次。",
+      "yourReminders": "你的提醒",
+      "noRules": "还没有提醒。可在下方添加。",
+      "ruleBefore_other": "{event}前 {n} 天",
+      "ruleOnDay": "{event}范围开始当天",
+      "event": {
+        "period": "经期",
+        "ovulation": "排卵估算",
+        "fertile": "易孕期估算",
+        "follicularEarly": "卵泡期早期",
+        "follicularLate": "卵泡期晚期",
+        "lutealEarly": "黄体期早期",
+        "lutealLate": "黄体期晚期"
+      },
+      "eventLabel": {
+        "period": "经期",
+        "ovulation": "排卵",
+        "fertile": "易孕期",
+        "follicularEarly": "卵泡期早期",
+        "follicularLate": "卵泡期晚期",
+        "lutealEarly": "黄体期早期",
+        "lutealLate": "黄体期晚期"
+      },
+      "ownText": "自定义文字（可选）",
+      "ownTextHelper": "留空则发送显示的文字。自定义文字会按原样显示，包括在锁定屏幕上，即使关闭了详情也是如此。",
+      "editText": "编辑文字",
+      "saveText": "保存",
+      "clearText": "使用内置文字",
+      "ownTextOn": "你的文字：{text}",
+      "notifyMe": "通知我",
+      "onTheDay": "当天",
+      "daysN_other": "{n} 天",
+      "beforeThe": "在以下事件可能开始之前",
+      "add": "添加通知",
+      "remove": "移除",
+      "duplicate": "该提醒已在列表中。",
+      "maxRules_other": "最多 {n} 个提醒。",
+      "descriptive": "在通知中显示详情",
+      "descriptiveDesc": "通知将显示为“{text}”。",
+      "defaultText": "Sanguine：一条提醒",
+      "widgets": "小组件",
+      "widgetsDesc": "小组件目前仅在 iPhone 上提供。",
+      "quickActions": "主屏幕快捷操作",
+      "quickActionsDesc": "按住应用图标可使用“记录经期”和“记录体温”。标题会显示在图标下方。",
+      "quickActionsDiscreet": "开启低调图标时关闭：否则标题会显示在图标下方。",
+      "quickPeriod": "记录经期",
+      "quickTemperature": "记录体温",
+      "widgetDetails": "在小组件中显示详情",
+      "widgetDetailsDesc": "关闭：小组件只显示你的周期日。",
+      "next": "下次提醒：{date}",
+      "pairLabel": "{setting}。关闭时显示：{off}。开启时显示：{on}。",
+      "none": "暂无待发提醒。记录经期后，提醒会依据你的估算发出。",
+      "denied": "Sanguine 的通知已在手机设置中关闭。",
+      "permissionTitle": "Sanguine 提醒",
+      "androidLater": "Android 上的提醒将在后续更新中提供。"
+    },
+    "language": {
+      "title": "语言",
+      "phone": "手机语言",
+      "phoneDesc": "跟随手机：{name}",
+      "draft": "翻译草稿",
+      "draftNote": "翻译草稿尚未经过审核。在审核之前，健康提示和固定的提示用语仍显示为英文。"
+    },
+    "appearance": {
+      "title": "外观",
+      "theme": "主题",
+      "themeSystem": "跟随系统",
+      "themeLight": "浅色",
+      "themeDark": "深色",
+      "motionNote": "减弱动态效果跟随手机设置。",
+      "cycleDay": "在日历上显示周期日",
+      "cycleDayDesc": "在每个日期上方显示你的周期日。",
+      "cycleDayPreview": "预览：11月1日、2日和3日，日期上方显示周期第 2、3、4 天"
+    },
+    "tracking": {
+      "title": "记录选项",
+      "symptoms": "记录中显示的症状",
+      "temperatureUnit": "体温单位",
+      "celsius": "°C",
+      "fahrenheit": "°F",
+      "temperatureSource": "常用体温来源",
+      "sexLogging": "记录性生活",
+      "sexLoggingDesc": "可选，默认关闭。",
+      "symptomNote": "显示你在这一天前后记录的内容",
+      "symptomNoteDesc": "在“今天”中，显示你在过去周期同一天前后记录的症状。",
+      "guidance": "显示饮食和运动提示",
+      "guidanceDesc": "在“今天”和日期页面中，显示周期各阶段的饮食、运动和补充剂提示，并附上相关研究及其证据强度。",
+      "ovulationEstimate": "显示排卵估算",
+      "ovulationEstimateDesc": "关闭后将隐藏排卵和易孕期估算。",
+      "teenLocked": "未满 18 岁时默认隐藏。你可以在这里开启。",
+      "uncertainEstimates": "显示不确定的估算",
+      "uncertainEstimatesDesc": "即使你的数据过于不规律、无法得出较有把握的范围，也绘制排卵和易孕期估算。这些估算会标记为不确定。"
+    },
+    "about": {
+      "title": "关于",
+      "version": "版本 {v}",
+      "builtIn": "从应用商店安装的版本",
+      "devBuild": "开发版本",
+      "updated": "更新于 {d}",
+      "checkHint": "轻点以检查更新",
+      "checkAction": "检查更新",
+      "checking": "正在检查更新…",
+      "check": {
+        "off": "此版本已关闭更新。",
+        "latest": "Sanguine 已是最新版本。",
+        "failed": "无法检查更新。请在联网时重试。"
+      },
+      "justUpdated": "Sanguine 已更新。",
+      "engine": "估算引擎 {v}",
+      "engineHash": "引擎哈希值 {h}",
+      "privacyPolicy": "隐私政策",
+      "consumerHealthPolicy": "消费者健康数据政策",
+      "sources": "资料来源",
+      "sourcesDesc": "估算所依据的已发表研究。",
+      "licences": "许可协议",
+      "wording": "如何理解估算"
+    }
+  },
+  "guidance": {
+    "title": "你的周期",
+    "phaseLine": "{phase} · 估算",
+    "phaseExpected": "{phase} · 预计",
+    "foodLabel": "饮食",
+    "moveLabel": "运动",
+    "bodyLabel": "身体的变化",
+    "sourcesLabel": "资料来源",
+    "suppLabel": "有一定研究的补充剂",
+    "suppCaveat": "补充剂不像药品那样经过检验，并可能与药品相互作用。开始服用前，药师或医生可以和你一起确认，尤其是在你服用其他药物时。",
+    "moreA11y": "阅读这些提示的理由、证据和资料来源",
+    "readMore": "了解更多",
+    "summary": {
+      "menstrual": {
+        "food": "富含铁的食物搭配维生素 C，例如挤上柠檬汁的扁豆咖喱。",
+        "move": "任何让你感觉舒服的运动都可以提升情绪和精力。休息也可以。"
+      },
+      "follicular": {
+        "food": "维生素 C、B 族维生素和锌，例如加猕猴桃和酸奶的什锦麦片。",
+        "move": "运动能提升情绪和精力。如果状态好，可以尝试强度更大的训练。"
+      },
+      "ovulatory": {
+        "food": "富含膳食纤维的食物，例如加浆果的隔夜燕麦。",
+        "move": "照常训练，在跳跃和快速转身前充分热身。"
+      },
+      "luteal": {
+        "food": "蛋白质、镁和维生素 B12，例如鸡蛋吐司或一把杏仁。",
+        "move": "保持活动：运动能提升情绪。天气炎热时记得经常喝水。"
+      },
+      "premenstrual": {
+        "food": "富含钙的食物，例如酸奶配水果，或奶酪蔬菜三明治。",
+        "move": "散步、游泳或瑜伽可以改善低落的情绪或精力。"
+      },
+      "general": {
+        "food": "铁和钙：扁豆沙拉，或酸奶配水果。",
+        "move": "规律活动能提升情绪和精力。即使短时间散步也有帮助。"
+      }
+    },
+    "energyLow": "根据你自己的记录，你在周期的这一阶段精力最低。对大多数人来说，运动能提升精力，即使只是短时间散步。",
+    "caveat": "关于按周期阶段安排饮食和训练的研究尚处于早期，你自己的感受比日历更值得参考。这是一般性信息，不是医疗建议。",
+    "phase": {
+      "menstrual": "经期",
+      "follicular": "卵泡期",
+      "ovulatory": "排卵前后",
+      "luteal": "黄体期",
+      "premenstrual": "经期前几天",
+      "general": "周期中的任何一天"
+    },
+    "phaseIn": {
+      "menstrual": "在经期",
+      "follicular": "在卵泡期",
+      "ovulatory": "在排卵前后",
+      "luteal": "在黄体期",
+      "premenstrual": "在经期前几天",
+      "general": "在 Sanguine 无法归入阶段的日子"
+    },
+    "evidence": {
+      "strong": "证据较强",
+      "some": "有一定证据",
+      "early": "初步证据",
+      "general": "一般性建议，不针对这一阶段"
+    },
+    "evidenceKey": {
+      "title": "如何理解证据条",
+      "strong": {
+        "word": "较强",
+        "def": "大型综述或国家指南结论一致。"
+      },
+      "some": {
+        "word": "一定",
+        "def": "多项小型试验指向同一方向，结果不尽相同。"
+      },
+      "early": {
+        "word": "初步",
+        "def": "一项研究、实验室研究，或尚未在人体中检验的合理关联。"
+      },
+      "general": {
+        "word": "一般",
+        "def": "适用于任何一天的好建议，不针对这一阶段。"
+      },
+      "note": "估算也用同样的条表示把握程度：即根据你自己的数据，应用对某个日期有多大把握。"
+    },
+    "curve": {
+      "label": "常见周期示意图：雌激素在前半段上升，在中期稍后再次略微上升；孕酮在后半段上升；两者都在下次经期前下降。",
+      "labelHere": "你处于周期的这一阶段：{phase}。",
+      "labelExpected": "预计：{phase}。",
+      "caption": "为说明而绘制的常见周期。并非你自己的激素水平。",
+      "period": "经期",
+      "estrogen": "雌激素",
+      "progesterone": "孕酮",
+      "here": "你在这里",
+      "hereExpected": "预计在这里",
+      "day1": "第 1 天",
+      "day28": "第 28 天",
+      "dayN": "第 {n} 天",
+      "captionOwn": "按你的周期日期绘制，用于说明。这是常见规律，并非你自己的激素水平。"
+    },
+    "foodName": {
+      "iron": "铁，搭配维生素 C",
+      "omega3": "食物中的 Omega-3",
+      "vitaminC": "维生素 C",
+      "bVitamins": "B 族维生素",
+      "zinc": "锌",
+      "fibre": "膳食纤维",
+      "vitaminDB6": "维生素 D 和 B6",
+      "protein": "蛋白质",
+      "magnesium": "镁",
+      "b12": "维生素 B12",
+      "calcium": "钙",
+      "carbs": "碳水化合物"
+    },
+    "menstrual": {
+      "body": "雌激素和孕酮处于最低水平，出血会使铁流失。一项研究追踪了 34 名女性在整个周期中血液和尿液里的 397 种物质，发现氨基酸和维生素 D 在经期高于周期后半段。",
+      "move": {
+        "tip": "任何让你感觉舒服的运动，例如散步、游泳、瑜伽或你平常的训练，都可以提升情绪和精力。休息也可以。",
+        "why": "对 1000 多项试验的综述发现，运动能改善情绪和精力，平均而言单次运动就能提升情绪。在较小的试验中，规律运动还减轻了痛经。"
+      },
+      "sources": "NHMRC Nutrient Reference Values：铁。Singh 等 2023，British Journal of Sports Medicine。Weinstein 等 2024，Psychosomatic Medicine。Armour 等 2019，关于运动缓解痛经的 Cochrane 综述。Daily 等 2015，Pain Medicine（生姜）。2024 年关于生姜和 Omega-3 缓解痛经的综述。Hsu 等 2024，Nutrients（锌）。Draper 等 2018，Scientific Reports。"
+    },
+    "follicular": {
+      "body": "经期过后，随着卵巢中一个卵泡的生长，雌激素上升。在同一项研究中，血液中的氨基酸和脂类在这一阶段高于周期后半段。",
+      "move": {
+        "tip": "运动能提升情绪和精力。如果你感觉精力充沛，这可能是尝试更高强度训练的好时机。",
+        "why": "对 1000 多项试验的综述发现，运动能改善情绪和精力。运动表现本身在各阶段之间差别不大，所以按你的感受决定强度。"
+      },
+      "sources": "NHMRC Nutrient Reference Values（铁、锌）。Chocano-Bedoya 等 2011，American Journal of Clinical Nutrition（B 族维生素）。Hsu 等 2024，Nutrients（锌）。Singh 等 2023，British Journal of Sports Medicine。Wender 等 2022，Frontiers in Psychology。McNulty 等 2020，Sports Medicine。Draper 等 2018，Scientific Reports。"
+    },
+    "ovulatory": {
+      "body": "雌激素达到峰值，黄体生成素激增引发排卵。在同一项研究中，排卵前后的维生素 D 和一种维生素 B6 指标低于经期。",
+      "move": {
+        "tip": "照常训练，在进行有跳跃、落地和快速变向的运动前充分热身。",
+        "why": "一些研究发现，这段时间膝关节韧带会略微松弛，但综述没有发现哪个阶段的膝关节损伤明显更多。热身训练方案在周期的任何时候都能使膝关节韧带损伤减半。"
+      },
+      "sources": "Draper 等 2018，Scientific Reports。Gaskins 等 2009，American Journal of Clinical Nutrition（膳食纤维）。关于周期阶段与膝关节损伤指标的系统综述，2022。Webster 和 Hewett 2018，Journal of Orthopaedic Research。"
+    },
+    "luteal": {
+      "body": "孕酮上升，体温升高零点几度。在同一项研究中，血液中的 39 种氨基酸和 18 种脂类在这一阶段较低，与情绪相关的信使物质血清素也较低。作者认为，身体正在利用这些氨基酸和脂类构建组织，包括子宫内膜。",
+      "move": {
+        "tip": "保持活动：运动能提升情绪和精力。天气炎热时，经常喝水，并给自己更多时间降温。",
+        "why": "对 1000 多项试验的综述发现，运动能改善情绪，平均而言单次运动就能提升情绪。孕酮会使核心体温和开始出汗的温度升高约半度。"
+      },
+      "sources": "Draper 等 2018，Scientific Reports。Kriengsinyos 等 2004，American Journal of Physiology。NHMRC Nutrient Reference Values（镁、B12）。Tucker 等 2024，Nutrition Reviews。Benton 等 2020，PLoS ONE。Singh 等 2023，British Journal of Sports Medicine。Weinstein 等 2024，Psychosomatic Medicine。Gatorade Sports Science Institute 关于运动女性补水的综述。"
+    },
+    "premenstrual": {
+      "body": "经期前几天，孕酮和雌激素下降。许多女性在这几天会感到情绪低落、腹胀、嘴馋或睡眠变浅。",
+      "move": {
+        "tip": "情绪或精力低落时，散步、骑车、游泳、瑜伽或舞蹈课都可以帮助提升。睡前有规律地放松可以改善睡眠。",
+        "why": "对 1000 多项试验的综述发现，运动能改善情绪，其中散步、瑜伽和力量训练效果尤其好。在一项纳入 15 项试验的综述中，运动的女性报告的经前症状也更少。"
+      },
+      "sources": "Singh 等 2023，British Journal of Sports Medicine。Noetel 等 2024，BMJ。Pearce 等 2020，BJGP Open。Bertone-Johnson 等 2005，Archives of Internal Medicine（食物中的钙）。Thys-Jacobs 等 1998，American Journal of Obstetrics and Gynecology。Wyatt 等 1999，BMJ（维生素 B6）。TGA 关于维生素 B6 的警示，2023。Baker 和 Driver 2007，Sleep Medicine。"
+    },
+    "general": {
+      "body": "Sanguine 无法以足够的把握将这一天归入某个阶段，例如周期变化很大或经期晚于预期时。这些提示适用于周期中的任何一天。",
+      "anyDay": "这些提示适用于周期中的任何一天。",
+      "reason": {
+        "late": "你的经期晚于 Sanguine 预计的范围（截至 {date}），因此无法将这一天归入某个阶段。",
+        "wide": "在你最近 {n} 个周期中，周期长度在 {min} 至 {max} 天之间变化，因此周期中段只能缩小到 {width} 天。这一天落在这段时间内，因此未归入任何阶段。",
+        "wideNoRange": "目前周期中段只能缩小到 {width} 天。这一天落在这段时间内，因此未归入任何阶段。",
+        "paused": "设置为“{state}”期间，Sanguine 不估算周期中段，因此无法将这一天归入某个阶段。",
+        "pausedUnnamed": "你在“设置”中选择的生活阶段暂停了对周期中段的估算，因此 Sanguine 无法将这一天归入某个阶段。",
+        "setAside": "这个周期未纳入估算（{quality}），因此其中的日子未归入任何阶段。"
+      },
+      "move": {
+        "tip": "大多数日子保持规律活动，每周至少进行两次肌肉强化训练。状态不好的日子，即使短时间散步也有帮助。",
+        "why": "这是澳大利亚的身体活动指南。对 1000 多项试验的综述发现，运动能改善情绪和精力。"
+      },
+      "sources": "Australian Dietary Guidelines 2013。NHMRC Nutrient Reference Values。Australia's Physical Activity and Sedentary Behaviour Guidelines。Singh 等 2023，British Journal of Sports Medicine。Wender 等 2022，Frontiers in Psychology。"
+    },
+    "food": {
+      "iron": {
+        "tip": "富含铁的食物，例如红肉、鸡肉、鱼、扁豆、豆腐或绿叶菜，同一餐搭配柑橘、甜椒或番茄中的维生素 C。例如：牛肉炒西兰花、挤上柠檬汁的扁豆咖喱，或加番茄的菠菜鹰嘴豆咖喱。",
+        "why": "由于每月出血，19 至 50 岁的女性每天需要 18 mg 铁，而男性为 8 mg。同一餐中的维生素 C 有助于身体吸收植物性食物中的铁。"
+      },
+      "omega3": {
+        "tip": "来自三文鱼、沙丁鱼或鲭鱼等多脂鱼类，或来自核桃、奇亚籽和亚麻籽的 Omega-3 脂肪。例如：沙丁鱼全麦吐司，或三文鱼配蔬菜和米饭。",
+        "why": "Omega-3 是痛经试验中检验过的脂肪，以补充剂形式服用（见下文）。从食物中摄取能否减轻疼痛尚未经过检验；每周吃两次鱼符合一般的心脏健康建议。"
+      },
+      "vitaminC": {
+        "tip": "来自猕猴桃、橙子、草莓、甜椒或西兰花的维生素 C，与富含铁的餐食一起吃。例如：加猕猴桃和酸奶的什锦麦片，或鸡肉炒甜椒。",
+        "why": "维生素 C 有助于身体吸收植物性食物中的铁，帮助补充经期流失的铁。没有研究表明这一阶段对它有特别的需要。"
+      },
+      "bVitamins": {
+        "tip": "富含 B 族维生素（尤其是核黄素和硫胺素）的食物，例如牛奶、酸奶、鸡蛋、全谷物麦片、豆类、蘑菇和绿叶菜。例如：牛奶煮的燕麦粥，或鸡蛋和蘑菇配全麦吐司。",
+        "why": "一项对 3000 多名护士进行的 10 年研究发现，从食物中摄取核黄素（B2）和硫胺素（B1）最多的女性，出现经前症状的可能性低 25% 至 35%。片剂中的 B 族维生素没有显示这种关联；该研究只是观察性研究，也没有人检验过在周期中摄取的时间是否有影响。"
+      },
+      "zinc": {
+        "tip": "来自牛肉、鸡肉、牡蛎、南瓜子、鹰嘴豆或腰果的锌。例如：撒上南瓜子的鸡肉鹰嘴豆沙拉，或牛肉墨西哥卷饼碗。",
+        "why": "锌有助于细胞生长和修复，女性每天需要 8 mg。在 6 项小型试验中，锌补充剂减轻了痛经。没有人检验过在周期的这个时候多吃含锌食物是否有帮助。"
+      },
+      "fibre": {
+        "tip": "富含膳食纤维的食物，例如燕麦、豆类、蔬菜、全谷物和带皮水果。例如：加浆果的隔夜燕麦，或豆子蔬菜汤。",
+        "why": "膳食纤维帮助身体通过肠道清除雌激素，这就是在雌激素峰值前后多吃纤维这一想法的由来。但在一项对 250 名女性的研究中，摄入纤维最多的人激素水平较低，无排卵周期也更多，所以并非越多越好。纤维对肠道的日常益处已经得到充分证实。"
+      },
+      "vitaminDB6": {
+        "tip": "含维生素 D 和维生素 B6 的食物，例如多脂鱼类、鸡蛋、鹰嘴豆、土豆和香蕉。例如：烤三文鱼土豆，或鹰嘴豆咖喱后吃一根香蕉。",
+        "why": "一项小型研究发现，排卵前后的维生素 D 和维生素 B6 指标较低。还没有人检验过在这个时候多摄入它们是否有帮助。"
+      },
+      "protein": {
+        "tip": "每餐都有一种蛋白质来源，例如鸡蛋、希腊酸奶、鱼、肉、豆腐或豆类。例如：鸡蛋吐司、希腊酸奶配坚果，或扁豆菲达奶酪沙拉。这一阶段感觉更饿很常见。",
+        "why": "氨基酸是构成蛋白质的基本单位，在这一阶段较低，一项小型研究发现对其中一种的需求更高。平均而言，女性这时会吃得稍多一些，与身体静息时能量消耗的小幅上升相符。"
+      },
+      "magnesium": {
+        "tip": "来自绿叶菜、坚果、种子、豆类、全谷物和黑巧克力的镁。例如：一把杏仁、糙米配黑豆，或菠菜南瓜子沙拉。",
+        "why": "女性每天需要 310 至 320 mg。镁补充剂的小型试验报告经前症状减少，但关于食物中镁的研究结果不一。"
+      },
+      "b12": {
+        "tip": "来自肉、鱼、蛋和奶制品的维生素 B12；如果你吃植物性饮食，可选择强化植物奶和营养酵母。例如：金枪鱼三明治，或用强化豆奶做的奶昔。",
+        "why": "生成红细胞需要 B12，缺乏会导致疲倦。没有研究将 B12 需求与这一阶段联系起来；列在这里是因为不吃动物性食物时容易摄入不足。"
+      },
+      "calcium": {
+        "tip": "富含钙的食物，例如牛奶、酸奶、奶酪、钙强化豆奶、用钙凝固的豆腐或带骨的三文鱼罐头。例如：酸奶配水果、奶酪蔬菜三明治，或炒豆腐。",
+        "why": "一项对 3000 多名护士进行的 10 年研究发现，从食物中摄取钙最多的女性，出现经前症状的可能性低约 40%；在一项 466 名女性参与的试验中，钙比安慰剂更能减轻这些症状。钙在任何年龄都有益于骨骼健康。"
+      },
+      "carbs": {
+        "tip": "规律进餐，搭配消化较慢的碳水化合物，例如燕麦、糙米、全麦面包、红薯或豆类。例如：红薯黑豆碗，或全麦吐司配花生酱。",
+        "why": "经期前想吃碳水化合物很常见。规律吃全谷物餐常被建议用来稳定精力和情绪，但检验过的试验很少。"
+      }
+    },
+    "supp": {
+      "zinc": {
+        "tip": "锌：在 6 项共 739 名女性参与的小型试验中，锌补充剂减轻了痛经。",
+        "why": "一项 2024 年的综述汇总了这些试验。剂量差别很大；其中一项试验让 103 名高中生每天服用 40 mg 硫酸锌。长期每天超过 40 mg 可能降低铜水平。"
+      },
+      "ginger": {
+        "tip": "生姜：在小型试验中，在经期最初 3 至 4 天服用姜粉减轻了痛经。",
+        "why": "一项 2024 年对 24 项研究的综述发现，疼痛比安慰剂组轻，与抗炎止痛药没有明显差别。试验每天使用 750 至 2000 mg 姜粉。这些试验规模较小，结果不尽相同。"
+      },
+      "omega3": {
+        "tip": "Omega-3（鱼油）：在小型试验中，每天服用 2 至 3 个月减轻了痛经。",
+        "why": "一项 2024 年对 12 项研究、881 名女性的综述发现，每天服用 300 至 1800 mg Omega-3 时痛经减轻。各综述对效果大小看法不一。"
+      },
+      "calcium": {
+        "tip": "钙：在一项大型试验中，每天服用钙补充剂减轻了经前症状。富含钙的食物也计入同样的摄入量。",
+        "why": "该试验让 466 名女性在三个周期内每天服用 1200 mg 钙。症状评分的下降幅度大于安慰剂组，不过安慰剂组也有改善，且一家钙产品生产商参与资助了该试验。"
+      },
+      "b6": {
+        "tip": "维生素 B6：针对经前症状的小型试验结果不一。B6 可能损伤神经，有时每天不到 50 mg 也会如此：如果感到刺痛、灼烧感或麻木，请停用并就医。",
+        "why": "一项对 9 项试验的综述发现有一定益处，但试验质量较差。自 2023 年起，TGA 要求每日剂量超过 10 mg 的产品标注神经警示。多种产品可能含有 B6（也标注为吡哆醇），请查看每一个标签。"
+      },
+      "magnesium": {
+        "tip": "镁：几项较早的小型试验报告经前症状减少；综述认为证据有限。",
+        "why": "这些试验每项有 28 至 38 名女性，另一项研究没有发现益处。比较有无经前症状女性血镁水平的研究尚无定论。"
+      }
+    }
+  },
+  "chrome": {
+    "actionAvailable": "{message}，可使用“{label}”"
+  },
+  "app": {
+    "name": "Sanguine",
+    "discreetName": "备忘"
+  },
+  "tabs": {
+    "today": "今天",
+    "calendar": "日历",
+    "insights": "洞察",
+    "settings": "设置"
+  },
+  "common": {
+    "continue": "继续",
+    "skip": "跳过",
+    "done": "完成",
+    "cancel": "取消",
+    "save": "保存",
+    "edit": "编辑",
+    "delete": "删除",
+    "undo": "撤销",
+    "close": "关闭",
+    "back": "返回",
+    "next": "下一步",
+    "finish": "完成",
+    "on": "开",
+    "off": "关",
+    "yes": "是",
+    "no": "否",
+    "learnMore": "了解更多",
+    "mute": "静音",
+    "optional": "可选",
+    "openSettings": "打开设置",
+    "tryAgain": "重试",
+    "range": "{lo} – {hi}",
+    "dayOfCycle": "周期日"
+  },
+  "confidence": {
+    "high": "较有把握",
+    "medium": "大致估算",
+    "low": "粗略估算"
+  },
+  "calendar": {
+    "title": "日历",
+    "prevMonth": "上个月",
+    "nextMonth": "下个月",
+    "today": "今天",
+    "goToday": "回到今天",
+    "moonNote": "显示月相，是因为你最近的周期接近一个太阴月（29.5 天）。月相不会改变任何估算。",
+    "legend": {
+      "cycleDay": "周期日",
+      "period": "经期",
+      "predicted": "经期（估算）",
+      "predicted95": "经期（更宽范围）",
+      "fertile": "易孕期（估算）",
+      "ovulation": "排卵（估算）",
+      "symptoms": "症状",
+      "other": "其他记录",
+      "moon": "月相"
+    },
+    "legendRule": "实线为已记录。虚线、点线或发光为估算。",
+    "sheet": {
+      "open": "打开当日面板",
+      "showDetails": "更多",
+      "showDetailsA11y": "显示详情：计算方式、饮食和运动、资料来源",
+      "hideDetailsA11y": "隐藏详情",
+      "closeA11y": "关闭当日面板",
+      "logRound": "记录",
+      "openDay": "打开当日",
+      "openDayA11y": "打开完整的当日页面"
+    },
+    "selectedSummary": "第 {day} 天 · {items}",
+    "a11y": {
+      "moon": {
+        "new": "新月",
+        "first": "上弦月",
+        "full": "满月",
+        "last": "下弦月"
+      },
+      "today": "今天",
+      "cycleDay": "周期第 {day} 天",
+      "period": "经期",
+      "predicted": "预计经期，80% 范围",
+      "predicted95": "预计经期，95% 范围",
+      "fertile": "处于易孕期的可能性{word}",
+      "ovulation": "排卵估算",
+      "logged": "有记录",
+      "symptoms": "已记录症状",
+      "periodEstimate": "估算的经期日",
+      "periodEstimateEdge": "可能的经期日（估算）",
+      "titleHint": "向上或向下轻扫可切换月份。轻点两下可回到今天。"
+    },
+    "fertileWords": {
+      "low": "低",
+      "moderate": "中等",
+      "high": "高"
+    },
+    "summaryDay": "第 {day} 天",
+    "summaryNothing": "无记录",
+    "edit": "记录这一天",
+    "futureNote": "到了这一天就可以记录。",
+    "weekdays": [
+      "一",
+      "二",
+      "三",
+      "四",
+      "五",
+      "六",
+      "日"
+    ],
+    "ovulationUncertainCaption": "排卵估算不确定",
+    "legendLogged": "已记录",
+    "list": {
+      "periodDay": "经期第 {day} 天",
+      "period": "经期",
+      "periodEnds": "经期可能结束 · 根据你通常的天数估算",
+      "fertile": "易孕期（估算）",
+      "fertileMost": "最可能在 {range}",
+      "ovulation": "排卵估算，范围 {range}",
+      "ovulationUncertain": "排卵估算不确定，范围 {range}",
+      "nextPeriod": "下次经期可能在",
+      "atMost": "最晚 {range}",
+      "confidence": {
+        "high": "较有把握",
+        "medium": "大致估算",
+        "low": "粗略估算"
+      },
+      "rowRange": "{from}至{to}",
+      "empty": "本月没有记录或估算。"
+    }
+  },
+  "report": {
+    "title": "供医疗专业人员参考的周期摘要",
+    "made": "于 {date} 由 Sanguine（估算引擎 {version}）依据本人自行记录的内容生成。",
+    "age": "年龄：{age}",
+    "lifeState": "应用中设置的生活阶段：{state}",
+    "noCycles": "尚未记录完整的周期。",
+    "cyclesTitle": "周期",
+    "covered_other": "{from}至{to}的 {n} 个周期",
+    "lengths": "周期长度：{min} 至 {max} 天，中位数 {median}",
+    "chartNote": "柱：周期长度（天），按时间由远及近排列。虚线：21 天和 35 天，即 FIGO 2018 所述成人的常见范围。",
+    "colStart": "开始",
+    "colLength": "长度（天）",
+    "colBleed": "出血天数",
+    "colHeaviest": "最大经量",
+    "colTemps": "已记录体温",
+    "colOvulation": "排卵估算",
+    "colNote": "备注",
+    "ovulationAround": "约 {date}（{basis}）",
+    "basis": {
+      "calendar": "依据周期长度",
+      "bbt": "体温变化",
+      "wearable": "可穿戴设备体温",
+      "lh": "LH 试纸",
+      "mucus": "宫颈黏液",
+      "cervix": "宫颈位置",
+      "combined": "多种信号"
+    },
+    "symptomsTitle": "这些周期中记录的症状",
+    "colSymptom": "症状",
+    "colDays": "天数",
+    "noSymptoms": "这些周期中没有记录症状。",
+    "flagsTitle": "应用指出的规律",
+    "engine": "估算引擎 {version}，构建 {hash}。",
+    "screenTitle": "给医生的报告",
+    "rowDesc": "周期的 PDF 摘要，可与医疗专业人员分享。",
+    "intro": "根据这部手机上的记录生成 PDF。除非你发送，否则不会发送任何内容。",
+    "cyclesN": "包含的周期数",
+    "all": "全部",
+    "includeSymptoms": "症状",
+    "includeTemperatures": "体温记录次数",
+    "includeFlags": "应用指出的规律",
+    "includeOvulation": "每个周期的排卵估算",
+    "alsoInclude": "同时包含",
+    "alwaysIncluded": "PDF 中始终包含：周期表格和图表、你的年龄、你设置的生活阶段，以及估算引擎版本。",
+    "share": "生成并分享 PDF",
+    "failed": "无法生成 PDF。"
+  },
+  "share": {
+    "calendar": "日历",
+    "report": "报告",
+    "export": "Sanguine 导出文件",
+    "backup": "Sanguine 加密备份"
+  },
+  "widget": {
+    "day": "第 {n} 天",
+    "noCycle": "尚无周期"
+  },
+  "notifications": {
+    "channel": "提醒",
+    "defaultTitle": "Sanguine",
+    "defaultBody": "一条提醒",
+    "discreetBody": {
+      "phase": "你今天感觉怎么样？"
+    },
+    "periodTitle": "Sanguine",
+    "periodBody": "经期可能在 {lo}–{hi} 天后开始",
+    "body": {
+      "period": "经期可能在 {lo}–{hi} 天后开始",
+      "periodNow": "经期可能从今天起，在 {hi} 天内开始",
+      "ovulation": "排卵估算：可能在 {lo}–{hi} 天后",
+      "ovulationNow": "排卵估算：可能从今天起，在 {hi} 天内",
+      "fertile": "易孕期估算：可能从 {lo} 天后到 {hi} 天后",
+      "fertileNow": "易孕期估算：可能从今天到 {hi} 天后",
+      "late": "你的经期尚未记录，且已晚于可能范围。开始时请记录。",
+      "follicularEarly": "你的卵泡期可能已经开始。你感觉怎么样？",
+      "follicularLate": "你可能处于卵泡期的后段。你感觉怎么样？",
+      "lutealEarly": "你的黄体期可能已经开始。你感觉怎么样？",
+      "lutealLate": "你可能处于黄体期的后段。你感觉怎么样？"
+    }
+  },
+  "lock": {
+    "title": "Sanguine 已锁定",
+    "unlock": "解锁",
+    "reason": "解锁 Sanguine",
+    "unavailable": "这部手机没有设置屏幕锁定。",
+    "failed": "无法解锁。请重试。",
+    "explain": "你可以在“设置”>“隐私与数据”中，用面容 ID、指纹或手机密码锁定 Sanguine。",
+    "off": "应用锁已关闭，因为这部手机没有屏幕锁定。"
+  },
+  "errors": {
+    "generic": "出了点问题。没有丢失任何内容。",
+    "saveFailed": "无法保存。请重试。",
+    "loadFailed": "无法加载你的数据。",
+    "openFailedBody": "你的数据没有被删除。请重试，或关闭 Sanguine 后重新打开。",
+    "migrationFailed": "无法更新本地数据库。",
+    "keyMismatch": {
+      "title": "无法打开这部手机上的数据",
+      "body": "这些数据由一个密钥锁定，只有创建它的那部手机才有该密钥。手机从备份恢复后会出现这种情况。你的历史记录可以从 Sanguine 备份中恢复：重新开始，然后在“设置”中用恢复码恢复。",
+      "action": "重新开始",
+      "confirmTitle": "不保留数据重新开始？",
+      "confirmBody": "这部手机上被锁定的数据将被删除。没有密钥就无法打开它，因此无法在这里恢复。",
+      "confirm": "删除并重新开始"
+    }
+  },
+  "a11y": {
+    "closeSheet": "关闭记录面板",
+    "doneLog": "完成，关闭记录面板",
+    "openLog": "打开记录",
+    "flowSelected": "已选择经量：{level}",
+    "symptomSelected": "{symptom}，{strength}，{n}/3",
+    "symptomHint": "轻点两下可更改程度。按住可清除。",
+    "tab": "“{name}”标签"
+  },
+  "date": {
+    "change": "打开日历以更改日期"
+  },
+  "contentKit": {
+    "estimate": "估算",
+    "remove": "移除：{label}",
+    "source": "来源 {n}"
+  },
+  "symptom": {
+    "cramps": "痛经",
+    "headache": "头痛",
+    "bloating": "腹胀",
+    "breast_tenderness": "乳房胀痛",
+    "mood_low": "情绪低落",
+    "acne": "痤疮",
+    "fatigue": "疲劳",
+    "midcycle_spotting": "周期中段点滴出血",
+    "mid_cycle_pain": "周期中段疼痛",
+    "back_pain": "背痛",
+    "joint_pain": "关节痛",
+    "pelvic_pain": "盆腔痛",
+    "other_pain": "其他疼痛",
+    "nausea": "恶心",
+    "dizziness": "头晕",
+    "irritability": "易怒",
+    "anxiety": "焦虑",
+    "mood_swings": "情绪波动",
+    "stressed": "有压力",
+    "sensitive": "敏感",
+    "self_critical": "自我苛责",
+    "numb": "麻木",
+    "unfocused": "注意力不集中",
+    "happy": "开心",
+    "calm": "平静",
+    "confident": "自信",
+    "energetic": "精力充沛",
+    "excited": "兴奋",
+    "insomnia": "睡眠困难",
+    "appetite_increase": "食欲增加",
+    "food_cravings": "嘴馋",
+    "diarrhoea": "腹泻",
+    "constipation": "便秘",
+    "hot_flushes": "潮热",
+    "night_sweats": "盗汗",
+    "oily_skin": "皮肤油腻",
+    "puffiness": "浮肿",
+    "smell_sensitivity": "对气味敏感",
+    "not_in_control": "失控感",
+    "insecure": "缺乏自信",
+    "grateful": "感恩",
+    "indifferent": "冷漠",
+    "pms": "经前综合征",
+    "low_libido": "性欲低",
+    "high_libido": "性欲高",
+    "painful_sex": "性交疼痛"
+  },
+  "aboutPage": {
+    "howToRead": "每个估算都是一个范围，并附有把握程度用语。易孕期色带越深，表示处于易孕期的可能性越大；它从不标记单独一天。记录得越多，估算会随之变化。症状从不改变估算。",
+    "sourceUse": [
+      "周期长度先验值、卵泡期和黄体期长度、年龄段",
+      "核对平均周期长度",
+      "六天易孕期及其变化原因",
+      "排卵试纸、体温上升和宫颈黏液的时间关系",
+      "手腕温度与口腔温度的比较",
+      "周期长度、规律性和出血的常见范围",
+      "初潮后最初几年的阈值",
+      "40 多岁起周期规律的变化",
+      "漏记如何使周期长度失真"
+    ]
+  },
+  "glossary": {
+    "period": {
+      "term": "经期",
+      "def": "月经出血的日子。"
+    },
+    "bleeding": {
+      "term": "出血",
+      "def": "记录的任何失血，包括点滴出血和经期以外的出血。"
+    },
+    "spotting": {
+      "term": "点滴出血",
+      "def": "非常少量的出血，少于经期出血。"
+    },
+    "cycle": {
+      "term": "周期",
+      "def": "从一次经期的第一天到下次经期的前一天。"
+    },
+    "estimate": {
+      "term": "估算",
+      "def": "经过计算的推测，附有范围，从不代表确定。"
+    },
+    "range": {
+      "term": "范围",
+      "def": "估算可能落入的一段日子。"
+    },
+    "ovulation": {
+      "term": "排卵",
+      "def": "卵子排出的时候。Sanguine 会估算这一天并显示一个范围。"
+    },
+    "fertile_window": {
+      "term": "易孕期",
+      "def": "排卵前后的几天，显示时附有可能性。颜色越深，表示处于易孕期的可能性越大。"
+    },
+    "biomarker": {
+      "term": "生物标志物",
+      "def": "可测量的体征，例如体温、排卵试纸结果或宫颈黏液。"
+    }
+  },
+  "insights": {
+    "energy": {
+      "title": "精力",
+      "few": "再记录 {n} 天精力即可查看图表。",
+      "none": "在记录面板中记录你的精力，就能在这里看到它随时间的变化。",
+      "chartCaption": "最近 12 周。虚线标记每次经期的开始。",
+      "chartA11y_other": "精力图表：最近 12 周记录了 {n} 天，平均 {mean}（满分 5）。",
+      "byPhaseTitle": "按周期阶段的平均值",
+      "meanLine_other": "{mean}/5 · {n} 天",
+      "suggestionsTitle": "你的记录显示",
+      "lowPhase_other": "你的精力{phaseIn}最低：在你记录的 {n} 天中，平均为 {mean}（满分 5），而整体平均为 {overall}。",
+      "lowPhaseTip": "对大多数人来说，运动能提升情绪和精力，平均而言即使一次运动也有帮助。在这些日子里，散步、瑜伽或较轻松的训练都算数。",
+      "highPhase": "你的精力{phaseIn}最高：平均为 {mean}（满分 5）。如果你喜欢高强度训练，这段时间你往往状态较好。",
+      "lowOverall_other": "最近 4 周你记录的大多数日子精力较低：{n} 天平均为 {mean}（满分 5）。持续数周的疲倦可能有很多原因。医生可以帮你检查是怎么回事。",
+      "caption": "来自你自己的记录。精力不会改变任何估算。",
+      "reading": "在 {n} 个记录日中，精力平均为 {mean}（满分 5）。",
+      "axis": "精力 · 1–5"
+    },
+    "pattern": {
+      "title": "你的周期规律",
+      "intro": "根据你自己的记录统计，并与已发表文献中描述 40 多岁起周期变化的两个标志进行比较（STRAW+10, Harlow et al. 2012）。这些数字描述的是你的记录，不是评估。",
+      "spread": "你最近 {n} 个周期的长度为 {min} 至 {max} 天。",
+      "changes": "相邻周期长度相差 7 天或以上的次数：{n}。",
+      "long": "长度为 60 天或以上的周期：{n}。",
+      "since_other": "距上次经期开始已过 {n} 天。",
+      "symptomsTitle": "记录天数",
+      "symptomLine": "{name}：最近 4 周 {w4} 天，最近 12 周 {w12} 天。",
+      "symptomsNote": "症状从不改变估算。",
+      "none": "记录经期开始，就能在这里看到你的周期规律。"
+    },
+    "title": "洞察",
+    "segments": {
+      "history": "历史",
+      "charts": "图表",
+      "accuracy": "准确度",
+      "thisCycle": "本周期"
+    },
+    "thisCycle": {
+      "heading": "本周期，始于 {start} · 第 {day} 天",
+      "intro": "本周期的估算是什么意思、如何计算，以及适合你当前阶段的饮食和运动。",
+      "empty": "记录一次经期，即可查看本周期的估算及其含义。",
+      "more": "关于本周期的更多信息",
+      "moreA11y": "关于本周期的更多信息：估算说明、饮食和运动、资料来源。将打开“洞察”中的“本周期”"
+    },
+    "empty": "完成两个完整周期后会显示洞察。",
+    "row": "{start} · {length} 天 · 出血 {bleed} 天",
+    "lengthDays_other": "{n} 天",
+    "bleedDays": "出血 {n} 天",
+    "ovulation": {
+      "uncertain": "排卵估算不确定",
+      "pastUncertain": "排卵估算不确定：可能在 {range}"
+    },
+    "quality": {
+      "valid": "常见",
+      "suspect_skip": "格外长",
+      "suspect_short": "非常短",
+      "user_excluded": "已排除",
+      "life_state": "暂停期间"
+    },
+    "missedLogPrompt": "中间是否有过一次经期？",
+    "wasPregnant": "我当时怀孕了",
+    "pregnancyOutcome": "这次妊娠是如何结束的？",
+    "outcome": {
+      "birth": "我分娩了",
+      "loss": "妊娠丢失"
+    },
+    "charts": {
+      "cycleLength": "周期长度",
+      "temperature": "体温",
+      "symptomsByPhase": "各阶段的症状",
+      "coverline": "覆盖线",
+      "band": "80% 范围"
+    },
+    "phases": {
+      "menstrual": "经期",
+      "follicular": "卵泡期",
+      "ovulatory": "排卵期",
+      "luteal": "黄体期",
+      "late": "推迟"
+    },
+    "accuracy": {
+      "summary_other": "你的 80% 经期范围在 {total} 次中有 {hits} 次包含了实际开始日期。",
+      "averageMiss": "平均偏差：{days} 天",
+      "explain": "范围大约 10 次中有 8 次是对的。偶尔有偏差是预料之中的。",
+      "none": "在第一个有估算的周期结束后，会显示你的准确度。",
+      "rowActual": "经期于 {date} 到来",
+      "rowIn": "在范围内",
+      "rowOff_other": "相差 {n} 天"
+    },
+    "current": "当前",
+    "dayN": "目前第 {day} 天",
+    "confirmLong": "没有，这个周期确实这么长",
+    "viewCycle": "周期详情",
+    "needTwo": "完成两个完整周期后会显示洞察。",
+    "excludedByYou": "由你排除",
+    "includeLabel": "将始于 {date} 的周期纳入估算",
+    "lengthSummary": {
+      "range": "{min}–{max} 天",
+      "lengths": "{list} 天 · 相差 {spread} 天。",
+      "scope": "你最近 {n} 个已完成的周期，包括你未纳入估算的周期。周期长度图表只显示常见周期。"
+    },
+    "chart": {
+      "yAxis": "天",
+      "dayLabel": "第 {n} 天",
+      "lengthA11y": "周期长度图表：{list} 天。",
+      "tempA11y_other": "体温图表，{n} 次读数。",
+      "tempA11yCoverline_other": "体温图表，{n} 次读数，覆盖线 {value} {unit}。",
+      "readLengthSame": "你最近 {n} 个常见周期的长度为 {len} 天。",
+      "readLengthRange": "你最近 {n} 个常见周期的长度为 {min} 至 {max} 天。",
+      "readTempAbove": "最近三次读数位于覆盖线以上。",
+      "readTempBelow": "最近三次读数位于覆盖线以下。",
+      "readPhase": "{name}：{phaseIn}记录最多。",
+      "readPhaseIn": {
+        "menstrual": "在出血期间",
+        "follicular": "在卵泡期",
+        "luteal": "在黄体期"
+      },
+      "bandCaption": "阴影：下一个周期可能落入的范围（80%）。",
+      "noTemps": "本周期没有记录体温。",
+      "fewTemps": "本周期记录六次晨起体温后会显示图表。还差：{n} 次。",
+      "fewLengths": "有三个常见周期后会显示图表。",
+      "coverlineNote": "虚线：根据你的体温得出的覆盖线。",
+      "phaseCaption": "各阶段中记录了该症状的天数占比。这是你自己记录中的规律，从不改变估算。",
+      "noSymptoms": "记录一些症状，就能看到它们与你的周期如何对应。"
+    },
+    "cycleDetail": {
+      "title": "周期",
+      "length": "长度",
+      "bleed": "出血",
+      "started": "开始于 {date}",
+      "ended": "最后出血日 {date}",
+      "quality": "状态",
+      "ovulation": "排卵",
+      "ovulationNone": "仅根据周期长度估算。",
+      "ovulationBasis": "计算依据：{basis}。",
+      "luteal_other": "后半段：{days} 天",
+      "exclude": "不纳入估算",
+      "include": "纳入估算",
+      "excluded": "这个周期未纳入你的估算。",
+      "conflict": "你记录的信号互不一致，因此采用了最精确的一个。",
+      "timeline": "时间线",
+      "timelineBleeding": "{range} · 出血",
+      "timelineLh": "{date} · LH 试纸阳性",
+      "timelineRise": "{date} · 体温上升",
+      "timelineReading": "{date} · {value} °{unit}",
+      "timelineNext": "{date} · 下次经期",
+      "missing": "这个周期已不在你的历史记录中。"
+    }
+  },
+  "estimates": {
+    "title": "估算",
+    "legendLogged": "已记录",
+    "legendEstimate": "估算",
+    "periodEnd": {
+      "title": "本次经期何时结束",
+      "line": "最可能在 {range} 结束，约 {point}。",
+      "lineOne": "最可能在 {point} 结束。"
+    },
+    "nextPeriod": {
+      "title": "下次经期",
+      "line": "最可能在 {range} 开始，约 {point}。",
+      "lineOne": "最可能在 {point} 开始。",
+      "legend80": "有八成可能在这里开始",
+      "legend95": "整条范围内约为二十分之十九",
+      "a11y": "有八成可能在 {lo80} 至 {hi80} 之间开始；约二十分之十九在 {lo95} 至 {hi95} 之间",
+      "thisDay": "这一天",
+      "thisDayA11y": "这一天（{day}）已在条上标出。"
+    },
+    "ovulation": {
+      "title": "排卵和易孕期",
+      "titleWords": "排卵",
+      "line": "排卵最可能在 {range}，约 {point}。",
+      "linePast": "排卵最可能发生在 {range}，约 {point}。",
+      "lineOne": "排卵最可能在 {point}。",
+      "linePastOne": "排卵最可能发生在 {point}。",
+      "curveLabel": "排卵",
+      "curve": {
+        "lh": "LH",
+        "fsh": "FSH",
+        "temperature": "体温",
+        "band": "阴影带是排卵的可能范围。",
+        "labelExtras": "LH（黄体生成素）在中段短暂达到峰值；FSH（卵泡刺激素）在早期最高；体温在后半段略有上升。"
+      },
+      "stripStart": "本周期，从第 1 天起",
+      "stripOvulation": "排卵估算为第 {lo} 至 {hi} 天，最可能在第 {point} 天",
+      "stripFertile": "易孕期估算为第 {lo} 天至第 {hi} 天",
+      "stripNext": "下次经期可能在第 {lo} 至 {hi} 天"
+    },
+    "how": {
+      "label": "计算方式",
+      "confidence": {
+        "high": "较有把握",
+        "medium": "大致估算",
+        "low": "粗略估算"
+      },
+      "days_other": "{n} 天",
+      "and": "和",
+      "periodEndLengths_other": "你最近 {count} 次经期分别持续了 {list}。",
+      "periodEndNone": "目前还没有以往的经期可供参考，因此使用常见的经期长度，范围较宽。记录越多，范围越窄。",
+      "periodEndFew": "几次经期的参考价值有限，因此范围较宽。记录越多，范围越窄。",
+      "periodEndPicture": "常见的经期长度最多 8 天。你的：{list}。",
+      "periodEndYours": "你的",
+      "periodEndShaded": "阴影：最长 8 天的经期属于全球妇科医生采用的常见范围。",
+      "nextPeriodNone": "你还没有已完成的周期，因此这一估算依据一项对 612,613 个周期的研究：周期平均为 29.3 天，三分之二的周期长度为 25 至 30 天。",
+      "nextPeriod": "你自己的周期（使用了 {count} 个）与一项对 612,613 个周期的研究结果相结合：周期平均为 29.3 天，三分之二的周期长度为 25 至 30 天。两者综合，你的周期约为 {mean} 天。",
+      "nextPeriodFew": "你只有 {count} 个周期，研究数据仍占较大比重。大约有六个规律的周期后，你自己的规律会占主导，把握程度可以达到最高一级。",
+      "calendarOnly": "仅根据你的经期日期计算：本周期没有排卵试纸或体温记录",
+      "ovulationCalendar": "排卵后的阶段平均持续约 12.4 天，Sanguine 为此留出前后 2.6 天的余量，因此把排卵定在预计下次经期之前相应的天数。",
+      "ovulationCalendarWide": "周期之间的差异主要在排卵前的阶段，因此仅根据经期日期得出的估算可能相差几天。排卵试纸阳性或体温上升可以缩小范围。",
+      "ovulationPast": "这个周期已经结束，因此估算使用其已知长度，而不是预测值。",
+      "fertile": "易孕期是以排卵日为最后一天的 6 天。",
+      "fertileWide": "由于排卵本身不确定，绿色色带会扩展得更宽，最可能处于易孕期的日子颜色更深。",
+      "sources": "资料来源",
+      "src1": "Munro 等 2018，International Journal of Gynecology and Obstetrics（FIGO 出血范围）。",
+      "src2": "Bull 等 2019，npj Digital Medicine（612,613 个周期，124,648 名用户）。",
+      "src3": "Wilcox 等 1995，New England Journal of Medicine（221 名女性）。"
+    }
+  },
+  "onboarding": {
+    "progress": "第 {n} 步，共 {total} 步",
+    "skipStep": "跳过此问题",
+    "s1": {
+      "title": "记录并了解你的周期"
+    },
+    "s2": {
+      "title": "你多大了？",
+      "dateLabel": "出生日期",
+      "menarcheLabel": "初潮年份（可选）",
+      "tooYoung": "Sanguine 适用于 13 岁及以上的人。",
+      "ageHelp": "你的年龄决定估算的起始范围。你的出生日期只保留在这部手机上。",
+      "invalidYear": "请输入四位数年份。",
+      "invalidDate": "请选择真实的出生日期。"
+    },
+    "s3": {
+      "title": "你上次经期是哪天开始的？",
+      "dontKnow": "我不知道",
+      "usualLength": "通常的周期长度（可选）",
+      "usualLengthHelp": "不确定可留空",
+      "emptyNote": "没关系。记录下次经期即可开始。",
+      "today": "今天",
+      "yesterday": "昨天",
+      "weekAgo": "一周前",
+      "other": "其他日期",
+      "chosen": "上次经期开始于 {date}",
+      "startedLabel": "上次经期开始于",
+      "usualLengthInvalid": "请输入 15 至 90 之间的天数。"
+    },
+    "s4": {
+      "title": "目前有什么情况影响你的周期吗？",
+      "options": {
+        "none": "无（包括铜宫内装置）",
+        "hormonal": "激素避孕",
+        "postHormonal": "近期停用避孕方法",
+        "pregnant": "怀孕",
+        "postpartum": "近期分娩",
+        "afterLoss": "妊娠丢失后",
+        "perimenopause": "围绝经期",
+        "irregular": "周期不规律"
+      },
+      "method": "方法",
+      "whenStopped": "你是什么时候停用的？",
+      "whenBirth": "你是什么时候分娩的？",
+      "whenLoss": "妊娠是什么时候结束的？",
+      "whenStarted": "从什么时候开始？"
+    },
+    "s5": {
+      "title": "你的数据由你掌握",
+      "importIos": "从 Apple 健康导入",
+      "importAndroid": "从 Health Connect 导入",
+      "backup": "设置加密备份",
+      "consent": "我了解 Sanguine 存储哪些内容以及存储在哪里。",
+      "healthUnavailable": "健康数据导入将在后续更新中提供。不会共享任何内容。",
+      "healthLater": "完成后会打开健康数据同步。在你选择之前不会开启任何项。",
+      "consentExplicit": "我同意 Sanguine 按上述方式将我的健康信息存储在这部手机上。",
+      "backupHint": "你可以在“设置”>“隐私与数据”中设置加密备份。",
+      "finishHint": "勾选上方的选项框即可完成。",
+      "finishHintBoth": "勾选上方的两个选项框即可完成。"
+    },
+    "teenNote": "未满 18 岁时，部分功能默认隐藏。你可以在“设置”中更改。"
+  },
+  "today": {
+    "shortCycle": {
+      "title": "这是经期吗？",
+      "body_other": "出血开始于 {date}，距上次经期 {days} 天。你的周期通常要长得多。经间期出血可能看起来像经期，把它算作经期会改变你的估算。",
+      "yes": "是，这是经期",
+      "no": "不是，这是经间期出血"
+    },
+    "empty": {
+      "title": "记录经期即可开始",
+      "body": "Sanguine 需要一个经期日期才能开始；有两三个周期后，估算才更有用。"
+    },
+    "pregnancy": {
+      "week": "第 {week} 周第 {day} 天",
+      "due": "预产期可能在 {range}",
+      "fromDue": "根据你输入的预产期计算。",
+      "fromPeriod": "根据你上次经期开始日期计算。你可以在“设置”>“生活阶段”中输入预产期。",
+      "none": "在“设置”>“生活阶段”中输入预产期，即可查看孕周。"
+    },
+    "symptomNote": {
+      "line_other": "在你最近 {cycles} 个周期中，有 {hits} 个周期你在这一天前后记录了{name}。",
+      "caption": "来自你自己的记录。它不会改变任何估算。"
+    },
+    "periodEndsLikely": "经期可能结束于",
+    "nextPeriodLikely": "下次经期可能在",
+    "logsToday": "今天已记录",
+    "closeSheet": "关闭饮食和运动提示",
+    "periodInProgress": "经期第 {day} 天",
+    "periodLogged": "已记录：经量{flow}",
+    "periodLikely": "经期可能在 {lo}–{hi} 天后开始",
+    "periodExpectedBy": "经期预计在 {date} 前开始",
+    "periodLater": "比平时晚。目前无需做什么。",
+    "mostLikely": "最可能在 {date}",
+    "ovulationUncertainShort": "排卵估算不确定",
+    "ovulationTitle": "排卵：{confidence}",
+    "mostLikelyRange": "{range} · 最可能在 {date}",
+    "suspended": "设置为“{state}”期间，估算暂停。",
+    "quick": {
+      "log": "记录今天"
+    },
+    "dial": {
+      "kicker": "周期日",
+      "noDataKicker": "暂无数据",
+      "noDataSub": "记录经期即可开始",
+      "pillFertile": "易孕期 · 估算",
+      "likelyEnds": "可能在 {range} 结束",
+      "ovulationLikely": "排卵可能在 {range}",
+      "nextPeriod": "下次经期 {range}",
+      "day": "周期第 {day} 天。",
+      "periodLogged": "已记录经期：第 {from} 至 {to} 天。",
+      "periodLoggedOne": "已记录经期：第 {day} 天。",
+      "periodEnding": "可能在第 {from} 至 {to} 天结束。",
+      "periodEndingOne": "可能在第 {day} 天结束。",
+      "fertile": "易孕期估算：第 {from} 至 {to} 天。",
+      "ovulation": "排卵估算：约第 {day} 天。",
+      "next": "下次经期可能在第 {from} 至 {to} 天。",
+      "nextOne": "下次经期可能在第 {day} 天。",
+      "legend": {
+        "period": "经期",
+        "estimate": "估算",
+        "fertile": "易孕期",
+        "ovulation": "排卵"
+      }
+    },
+    "legend": "颜色越深 = 处于易孕期的可能性越大",
+    "ring": {
+      "dayLabel": "周期第 {day} 天",
+      "noData": "暂无周期数据"
+    },
+    "estimateBasis": {
+      "calendar": "依据你的周期长度。",
+      "bbt": "依据你的体温。",
+      "lh": "依据你的排卵试纸结果。",
+      "mucus": "依据你的宫颈黏液。",
+      "combined": "依据你记录的多种信号。"
+    },
+    "legendFertile": "颜色越深 = 处于易孕期的可能性越大",
+    "expandEstimate": "显示详情",
+    "collapseEstimate": "隐藏详情",
+    "periodLateRange": "预计 {range}"
+  },
+  "log": {
+    "energy": "精力",
+    "energyLevels": {
+      "1": "很低",
+      "2": "低",
+      "3": "一般",
+      "4": "好",
+      "5": "高"
+    },
+    "energyNotLogged": "未记录",
+    "energyHint": "轻点一级即可记录",
+    "energyClear": "清除",
+    "energyClearLabel": "清除精力",
+    "loggedOnDay": "这一天的记录",
+    "removed": "已移除：{label}",
+    "title": "记录",
+    "flow": "经量",
+    "bleeding": "出血",
+    "symptoms": "症状",
+    "more": "更多",
+    "flowLevels": {
+      "spotting": "点滴出血",
+      "light": "少",
+      "medium": "中等",
+      "heavy": "多"
+    },
+    "newPeriod": "这将在 {date} 开始一次新的经期",
+    "withdrawalBleed": "撤退性出血",
+    "otherBleed": "其他",
+    "afterPregnancyBleed": "妊娠后出血",
+    "periodBleed": "我的经期",
+    "strength": {
+      "1": "轻度",
+      "2": "中度",
+      "3": "重度"
+    },
+    "temperature": "体温",
+    "ovulationTest": "排卵试纸",
+    "mucus": "宫颈黏液",
+    "cervix": "宫颈位置",
+    "sex": "性生活",
+    "sexCondom": "使用了保险套",
+    "note": "备注",
+    "notePlaceholder": "添加私密备注",
+    "temperatureSource": {
+      "oral": "口腔",
+      "wrist": "手腕",
+      "finger": "手指",
+      "vaginal": "阴道",
+      "other": "其他"
+    },
+    "disturbed": "受干扰（生病、饮酒、睡眠少）",
+    "lh": {
+      "negative": "阴性",
+      "positive": "阳性",
+      "high": "高",
+      "peak": "峰值",
+      "indeterminate": "不明确"
+    },
+    "mucusLevels": {
+      "dry": "干燥",
+      "sticky": "黏稠",
+      "creamy": "乳状",
+      "watery": "水样",
+      "eggwhite": "蛋清样"
+    },
+    "previousDay": "前一天",
+    "nextDay": "后一天",
+    "saved": "已保存",
+    "cervixValues": {
+      "position": {
+        "low": "低",
+        "mid": "中",
+        "high": "高"
+      },
+      "firmness": {
+        "firm": "硬",
+        "medium": "中等",
+        "soft": "软"
+      },
+      "opening": {
+        "closed": "闭合",
+        "partial": "部分张开",
+        "open": "张开"
+      }
+    },
+    "add": "添加",
+    "change": "更改",
+    "timeLabel": "时间（24 小时制）",
+    "tempInvalid": "请输入 30 至 45 °C 之间的体温。",
+    "timeInvalid": "请按 06:40 的格式输入时间。",
+    "save": "保存",
+    "tapHint": "轻点症状一次为轻度，再点为中度，再点为重度。按住可清除。",
+    "condomYes": "使用了保险套",
+    "condomNo": "未使用保险套",
+    "conditionNone": "无记录",
+    "tempSummary": "{value} · {time} · {source}",
+    "noteSaved": "备注已保存",
+    "noteLocked": "备注仅保存在这部手机上，保持私密。"
+  },
+  "day": {
+    "title": "{date}",
+    "nothingLogged": "这一天没有记录。",
+    "estimates": {
+      "period": "经期可能在 {range} 开始",
+      "period95": "可能是经期：更宽的范围为 {range}",
+      "ovulationPoint": "排卵估算 {range}，最可能在这一天",
+      "ovulation": "排卵估算 {range}",
+      "ovulationUncertain": "排卵估算不确定：可能在 {range}",
+      "periodEnd": "经期可能在 {range} 结束",
+      "ovulationPastPoint": "排卵估算 {range}，最可能在这一天 · {basis}",
+      "ovulationPast": "排卵估算 {range} · {basis}",
+      "ovulationPastUncertain": "排卵估算不确定：可能发生在 {range} · {basis}",
+      "basis": {
+        "calendar": "根据你的周期长度计算",
+        "lh": "根据你的 LH 试纸",
+        "bbt": "根据你的体温读数",
+        "mucus": "根据你的宫颈黏液记录",
+        "combined": "根据你的试纸结果和读数",
+        "wearable": "根据你的可穿戴设备体温读数",
+        "cervix": "根据你的宫颈记录"
+      },
+      "fertile": "易孕期：可能性{word}",
+      "none": "没有覆盖这一天的估算。",
+      "note": "估算是根据你自己的记录得出的范围，不是承诺。",
+      "title": "这一天的估算"
+    },
+    "notAPeriod": "不是经期",
+    "markSpotting": "标记为点滴出血",
+    "provenance": {
+      "manual": "在此记录",
+      "imported": "已导入",
+      "sensor": "来自传感器"
+    },
+    "confirmImported": "确认",
+    "joinPrompt": "这与始于 {date} 的经期相隔不到一周。是同一次经期吗？",
+    "samePeriod": "同一次经期",
+    "newPeriod": "新的一次经期",
+    "subline": {
+      "cycleDay": "周期第 {day} 天",
+      "period": "经期",
+      "estimate": "估算"
+    },
+    "entry": {
+      "energy": "精力：{level}（{n}/5）",
+      "flow": "经量：{level}",
+      "flowKind": {
+        "withdrawal_bleed": " · 撤退性出血",
+        "intermenstrual": " · 经间期",
+        "on_contraception": " · 其他出血",
+        "post_pregnancy": " · 妊娠后"
+      },
+      "symptom": "{name}（{level}）",
+      "lh": "排卵试纸：{result}",
+      "mucus": "宫颈黏液：{quality}",
+      "mucusAmount": "宫颈黏液：{quality}，{amount}",
+      "mucusAmounts": {
+        "light": "少量",
+        "medium": "中量",
+        "heavy": "大量"
+      },
+      "pregTest": "验孕：{result}",
+      "cervix": "宫颈位置：{position}，{firmness}，{opening}",
+      "sex": "性生活：{condom}",
+      "note": "私密备注",
+      "periodStart": "经期开始",
+      "periodEnd": "经期结束",
+      "temp": "体温 {value} {unit}"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "_note": "Forbidden-word equivalents for copy/zh-Hans.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": false,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "安全|不安全|安心期"
+    },
+    {
+      "name": "protected",
+      "pattern": "(?:无|未|没有|不|有|受)保护"
+    },
+    {
+      "name": "contraception",
+      "pattern": "避孕"
+    },
+    {
+      "name": "birth control",
+      "pattern": "节育|计划生育"
+    },
+    {
+      "name": "conceive",
+      "pattern": "受孕|备孕|怀上|受精"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "(?:今天|今日)(?:是|为|处于)?(?:易孕|可孕|能怀孕)"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "(?:怀孕|妊娠|受孕)(?:的)?(?:几率|概率|机率|机会|可能性|率)"
+    },
+    {
+      "name": "risk",
+      "pattern": "风险|危险"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "诊断|确诊"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "多囊|PCOS"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "子宫内膜异位|内异症"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "围绝经|更年期前|绝经过渡"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "异常|不正常|反常"
+    },
+    {
+      "name": "normal",
+      "pattern": "正常"
+    },
+    {
+      "name": "should",
+      "pattern": "应该|应当|必须|务必|理应"
+    },
+    {
+      "name": "girls",
+      "pattern": "女孩|少女|姑娘|女生"
+    },
+    {
+      "name": "ladies",
+      "pattern": "女士们|女士"
+    },
+    {
+      "name": "feminine",
+      "pattern": "女性化|女人味|阴柔"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "女性气质|女性特质|成为女人"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}
