@@ -491,3 +491,34 @@ it('single-letter weekdays; the month list is headed by the month name alone, wi
   expect(new Set(widths).size).toBe(1);
 });
 
+
+// ---- P8-46 ----
+describe('the rest of a period in progress (P8-46 a)', () => {
+  // five 5-day periods, then only 14 Nov logged; today is the 17th
+  const history = hist([28, 28, 28], '2026-11-14', 5);
+  history.cycles = history.cycles.map((c, i, all) => (i === all.length - 1 ? { id: c.id, start: c.start, end: c.start, quality: 'valid' as const } : c));
+  const prediction = predict(history, S, TODAY);
+  it('draws the unlogged days as a half-filled disc with its own legend entry, says it in words, and offers "Fill in to here" from that day', async () => {
+    expect(prediction.currentBleed).toBeDefined();
+    await setup({}, { prediction, history, settings: S });
+    view();
+    const day = '2026-11-16';
+    expect(screen.getByTestId(`day-${day}`).getAttribute('aria-label')).toContain('probably still your period, estimate');
+    expect(screen.getByTestId(`disc-${day}-rest`)).toBeTruthy();
+    expect(screen.getByText('Probably still bleeding · estimate')).toBeTruthy();
+    fireEvent.click(screen.getByTestId(`day-${day}`));
+    fireEvent.click(screen.getByTestId(`day-${day}`));
+    fireEvent.click(screen.getByTestId('day-fill-in'));
+    expect(spies.push).toHaveBeenCalledWith({ pathname: '/catch-up', params: { to: day } });
+  });
+  it('a logged day is solid and carries no half fill or fill-in action', async () => {
+    const { store } = await setup({}, { prediction, history, settings: S });
+    await setFlow(store, '2026-11-14', 'medium');
+    view();
+    await waitFor(() => expect(screen.getByTestId('day-2026-11-14').getAttribute('aria-label')).toContain('period'));
+    expect(screen.queryByTestId('disc-2026-11-14-rest')).toBeNull();
+    fireEvent.click(screen.getByTestId('day-2026-11-14'));
+    fireEvent.click(screen.getByTestId('day-2026-11-14'));
+    expect(screen.queryByTestId('day-fill-in')).toBeNull();
+  });
+});

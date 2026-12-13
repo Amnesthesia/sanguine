@@ -23,6 +23,13 @@ async function load(name: Parameters<typeof scenario>[0], today = '2026-10-10') 
 }
 
 describe('dev scenarios', () => {
+  it('dayOne: a period logged on its first day only, unconfirmed, with the check-in and the catch-up both due (P8-46)', async () => {
+    const today = '2026-10-10';
+    const { history, prediction } = await load('dayOne', today);
+    const last = history.cycles.at(-1);
+    expect(last).toMatchObject({ start: '2026-10-07', end: '2026-10-07', endUnknown: true });
+    expect(prediction.currentBleed).toBeDefined();
+  });
   it('energy: chart data and real phase placement find premenstrual low and follicular high (P8-19)', async () => {
     const today = '2026-10-14';
     const { prediction, history, settings, db } = await load('energy', today);
@@ -38,7 +45,7 @@ describe('dev scenarios', () => {
       expect.objectContaining({ kind: 'highPhase', phase: 'follicular' }),
     ]));
   });
-  it('all names are covered', () => expect(SCENARIOS).toEqual(['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy']));
+  it('all names are covered', () => expect(SCENARIOS).toEqual(['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne']));
   it('typical: cycle day 11, cycles of 28 and 29 days, a fair-estimate next period', async () => {
     const { prediction: p, history } = await load('typical');
     expect(p.currentPhase?.dayOfCycle).toBe(11);

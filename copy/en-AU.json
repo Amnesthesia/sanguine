@@ -145,6 +145,45 @@
       "upcoming": "Coming up from {date}: around then in past cycles you often logged {names}.",
       "caption": "From your own logs, counting the cycles in which you logged symptoms. It does not change any estimate."
     },
+    "checkIn": {
+      "title": "Day {day} of your period. Still bleeding?",
+      "usual": "usual",
+      "usualA11y": "{flow}, your usual flow on this day",
+      "stopped": "Stopped",
+      "stoppedA11y": "Stopped, no bleeding today",
+      "yesterday": "And yesterday?",
+      "yesterdayA11y": "Fill in yesterday and any days since your last log",
+      "logged": "Logged {flow} flow for today",
+      "loggedStopped": "Marked as stopped today"
+    },
+    "periodStart": {
+      "title": "Has your period started?",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "notYet": "Not yet",
+      "flowToday": "How is your flow today?",
+      "flowYesterday": "How was your flow yesterday?",
+      "logged": "Period start logged for {date}"
+    },
+    "catchUp": {
+      "title": "Fill in the rest of your period?",
+      "body": "Your period usually lasts {n} days. Fill in {range}?",
+      "bodyFew_one": "{n} day of this period is logged. Fill in {range}?",
+      "bodyFew_other": "{n} days of this period are logged. Fill in {range}?",
+      "review": "Review the days",
+      "notNow": "Not now",
+      "sheetTitle": "Fill in your period",
+      "sheetIntro": "Switch off the days without bleeding. Nothing is saved until you tap Save.",
+      "include": "Include {date}",
+      "preview": "What your calendar will show",
+      "save": "Save these days",
+      "saveA11y": "Save {n} days, with the flow shown for each",
+      "justN_one": "It was just {n} day",
+      "justN_other": "It was just {n} days",
+      "saved": "Filled in {range}",
+      "justSaved": "Marked as ending on {date}",
+      "none": "There are no days left to fill in."
+    },
     "periodEndsLikely": "Period likely ends",
     "nextPeriodLikely": "Next period likely",
     "logsToday": "Logged today",
@@ -371,6 +410,7 @@
     "legend": {
       "cycleDay": "Day of cycle",
       "period": "Period",
+      "periodRest": "Probably still bleeding · estimate",
       "predicted": "Period, estimate",
       "predicted95": "Period, wider range",
       "fertile": "Fertile window, estimate",
@@ -379,7 +419,7 @@
       "other": "Other log",
       "moon": "Moon phase"
     },
-    "legendRule": "Solid is logged. Dashed, dotted or glowing is an estimate.",
+    "legendRule": "Solid is logged. Half-filled, dashed, dotted or glowing is an estimate.",
     "sheet": {
       "open": "Open the day sheet",
       "showDetails": "More",
@@ -387,6 +427,8 @@
       "hideDetailsA11y": "Hide the details",
       "closeA11y": "Close the day sheet",
       "logRound": "Log",
+      "fillIn": "Fill in to here",
+      "fillInA11y": "Fill in the days from your last logged day to {date}",
       "openDay": "Open day",
       "openDayA11y": "Open the full day screen"
     },
@@ -402,7 +444,7 @@
       "ovulation": "ovulation estimate",
       "logged": "something logged",
       "symptoms": "symptoms logged",
-      "periodEstimate": "estimated period day",
+      "periodRest": "probably still your period, estimate",
       "periodEstimateEdge": "possible period day, estimate",
       "titleHint": "Swipe up or down to change the month. Double-tap to go to today."
     },
@@ -1105,6 +1147,7 @@
     "channel": "Reminders",
     "defaultTitle": "Sanguine",
     "defaultBody": "A reminder",
+    "actions": { "startedToday": "Started today", "notYet": "Not yet", "open": "Open" },
     "discreetBody": { "phase": "How are you feeling today?" },
     "periodTitle": "Sanguine",
     "periodBody": "Period likely in {lo}–{hi} days",

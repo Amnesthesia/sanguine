@@ -23,6 +23,9 @@ export function ovulationGlow(t: Theme, glow: string): { backgroundColor: string
 /** The day as a circle (P8-22, D-118). One rule: solid means logged, dashed or dotted or soft means estimate. Used by the grid cell and the day bar's disc.
  *  Period: filled period red. Period estimate (the 80% range and the rest of a period in progress): a 2 pt dashed period-red ring; the 95% edge
  *  (and the unlikely end of a period in progress): a 1 pt dotted one (calendar spec part 2; P8-23: a `periodPredicted` ring read as no circle).
+ *  The unlogged rest of a period in progress (P8-46): `half`, "probably still bleeding", is the lower half filled period red under the page colour with a 1 pt
+ *  period-red outline, the number kept in the upper half so it stays on the page colour (the number cannot be read across both); `ring`, from the likely last
+ *  day to the end of the 80% range, is the 1 pt dotted ring. Both are drawn over the next period's ring where they overlap, and neither is ever solid.
  *  Ovulation point: a soft disc with a blue glow. Today: a 2 pt accent ring outside the disc. Selected: accentSoft fill (a ring on a filled disc).
  *  `faded`: a day outside the month; its date and a logged fill fade, an estimate ring does not, so an 80% day never looks weaker than a 95% day. */
 export function DayDisc({ cell, selected, size = DISC, text, faded = false, testID }: { cell: DayCell; selected: boolean; size?: number; text?: string; faded?: boolean; testID?: string }) {
@@ -34,7 +37,10 @@ export function DayDisc({ cell, selected, size = DISC, text, faded = false, test
   if (cell.isToday) rings.push(`0 0 0 2px ${t.c.bg}`, `0 0 0 4px ${t.c.accent}`);
   else if (selected && (filled || point)) rings.push(`0 0 0 2px ${t.c.bg}`, `0 0 0 3.5px ${t.c.textPrimary}`);
   if (ov) rings.push(...ov.shadows);
-  const estimate = !filled && cell.periodEstimate !== undefined;
+  const rest = filled ? undefined : cell.periodRest;
+  const estimate = !filled && (cell.periodEstimate !== undefined || rest !== undefined);
+  // dashed 2 pt: the next period's 80% range; dotted 1 pt: its wider range and the tail of this period; solid 1 pt: the half-filled day
+  const border = (rest === 'half' ? { borderWidth: 1, borderStyle: 'solid' } : rest === 'ring' ? { borderWidth: 1, borderStyle: 'dotted' } : cell.periodEstimate === 'core' ? { borderWidth: 2, borderStyle: 'dashed' } : { borderWidth: 1, borderStyle: 'dotted' }) as { borderWidth: number; borderStyle: 'solid' | 'dotted' | 'dashed' };
   // white on the light red, near-black on the lighter dark-theme red (both >= 4.5:1)
   const color = filled ? (t.scheme === 'dark' ? t.c.bg : t.c.surface) : point ? t.c.ovulation : t.c.textPrimary;
   return (
@@ -43,14 +49,19 @@ export function DayDisc({ cell, selected, size = DISC, text, faded = false, test
       style={{
         width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center',
         backgroundColor: filled ? t.c.period : ov ? ov.backgroundColor : selected ? t.c.accentSoft : estimate ? t.c.bg : 'transparent',
-        ...(estimate ? (cell.periodEstimate === 'core' ? { borderWidth: 2, borderStyle: 'dashed' } : { borderWidth: 1, borderStyle: 'dotted' }) : null),
+        ...(estimate ? border : null),
         ...(estimate ? { borderColor: t.c.period } : null),
         ...(rings.length ? { boxShadow: rings.join(', ') } : null),
         ...(faded && filled ? { opacity: OUT_OF_MONTH } : null),
       }}>
+      {rest === 'half' ? (
+        <View testID={testID ? `${testID}-rest` : undefined} pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: size / 2, overflow: 'hidden', justifyContent: 'flex-end' }}>
+          <View style={{ height: '50%', backgroundColor: t.c.period }} />
+        </View>
+      ) : null}
       <Text
         testID={testID ? `${testID}-text` : undefined} variant="bodySmall" tabular maxFontSizeMultiplier={1.3}
-        style={{ color, fontSize: size > DISC ? 17 : 15, lineHeight: size > DISC ? 22 : 20, fontWeight: cell.isToday ? '700' : point ? '600' : '400', ...(faded && !filled ? { opacity: OUT_OF_MONTH } : null) }}>
+        style={{ color, fontSize: size > DISC ? 17 : 15, lineHeight: size > DISC ? 22 : 20, fontWeight: cell.isToday ? '700' : point ? '600' : '400', ...(rest === 'half' ? { marginTop: -size * 0.28 } : null), ...(faded && !filled ? { opacity: OUT_OF_MONTH } : null) }}>
         {text ?? cell.day}
       </Text>
     </View>

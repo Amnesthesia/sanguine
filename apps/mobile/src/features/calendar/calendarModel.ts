@@ -16,8 +16,11 @@ export interface DayCell {
   /** True up to and including today: the number reads semibold, future ones regular (P8-20). */
   cycleDayPast: boolean;
   period: boolean;
-  /** An estimated period day, never over a logged one: `core` is the rest of a period in progress up to its likely last day and the next period's 80% range; `edge` is the 95% edge and the unlikely end of a period in progress. */
+  /** The next period's estimated days, never over a logged one: `core` is its 80% range, `edge` the wider 95% range. */
   periodEstimate: 'core' | 'edge' | undefined;
+  /** The unlogged rest of a period in progress (P8-46): `half` is a half-filled disc, "probably still bleeding", from the day after the last logged period day up to the likely last day;
+   *  `ring` is the dotted ring from there to the end of the 80% range. Never over a logged day; always an estimate. */
+  periodRest: 'half' | 'ring' | undefined;
   /** Probability of being in the fertile window (0.1-1) as underline opacity; undefined = no band on this day. */
   fertile: number | undefined;
   /** The current cycle's estimate or a past cycle's retrospective one (P8-20); always an estimate. */
@@ -108,8 +111,9 @@ function estimateMarks(i: EstimateInput, today: ISODate) {
     const bleed: 'core' | 'edge' | undefined = !period && cb && between(date, bleedFrom, cb.i80.hi) ? (date <= cb.point ? 'core' : 'edge') : undefined;
     const core80 = !period && Boolean(next && between(date, next.i80.lo, next.i80.hi));
     const edge95 = !period && !core80 && Boolean(next && between(date, next.i95.lo, next.i95.hi));
-    const periodEstimate: DayCell['periodEstimate'] = bleed === 'core' || core80 ? 'core' : bleed === 'edge' || edge95 ? 'edge' : undefined;
-    return { periodEstimate, bleed, core80, edge95, fertile: fertile.get(date), ovulation: ovMarks.get(date) };
+    const periodEstimate: DayCell['periodEstimate'] = core80 ? 'core' : edge95 ? 'edge' : undefined;
+    const periodRest: DayCell['periodRest'] = bleed === 'core' ? 'half' : bleed === 'edge' ? 'ring' : undefined;
+    return { periodEstimate, periodRest, bleed, core80, edge95, fertile: fertile.get(date), ovulation: ovMarks.get(date) };
   };
   return { cb, next, ov, uncertain, past, on, bleedFrom, fertile };
 }
@@ -172,7 +176,7 @@ export function buildMonth(i: EstimateInput & { month: string; today: ISODate; p
   const cells: DayCell[] = Array.from({ length: 42 }, (_, k) => {
     const date = addDays(gridStart, k);
     const period = i.periodDays.has(date);
-    const { periodEstimate, bleed, fertile: f, ovulation: ovMark } = on(date, period);
+    const { periodEstimate, periodRest, fertile: f, ovulation: ovMark } = on(date, period);
     const logged = i.loggedDays.has(date);
     const symptoms = i.symptomDays.has(date);
     const cycleDay = cycleDayOf(starts, date);
@@ -180,9 +184,11 @@ export function buildMonth(i: EstimateInput & { month: string; today: ISODate; p
     if (cycleDay) parts.push(t('calendar.a11y.cycleDay', { day: String(cycleDay) }));
     if (date === i.today) parts.push(t('calendar.a11y.today'));
     if (period) parts.push(t('calendar.a11y.period'));
-    // the words follow the drawn mark; `bleed` only picks between the period-in-progress wording and the next-period wording
-    if (periodEstimate === 'core') parts.push(t(bleed ? 'calendar.a11y.periodEstimate' : 'calendar.a11y.predicted'));
-    else if (periodEstimate === 'edge') parts.push(t(bleed ? 'calendar.a11y.periodEstimateEdge' : 'calendar.a11y.predicted95'));
+    // the words follow the drawn mark: the rest of a period in progress is drawn over the next period's range where they overlap, so it is the one spoken
+    if (periodRest === 'half') parts.push(t('calendar.a11y.periodRest'));
+    else if (periodRest === 'ring') parts.push(t('calendar.a11y.periodEstimateEdge'));
+    else if (periodEstimate === 'core') parts.push(t('calendar.a11y.predicted'));
+    else if (periodEstimate === 'edge') parts.push(t('calendar.a11y.predicted95'));
     if (f !== undefined) parts.push(t('calendar.a11y.fertile', { word: fertileWord(f) }));
     if (ovMark === 'point') parts.push(t('calendar.a11y.ovulation'));
     const moon = i.moon?.get(date);
@@ -190,7 +196,7 @@ export function buildMonth(i: EstimateInput & { month: string; today: ISODate; p
     else if (logged) parts.push(t('calendar.a11y.logged'));
     if (moon) parts.push(t(`calendar.a11y.moon.${moon}`));
     return {
-      date, day: Number(date.slice(8)), inMonth: monthOf(date) === i.month, isToday: date === i.today, cycleDay, cycleDayPast: date <= i.today, period, periodEstimate,
+      date, day: Number(date.slice(8)), inMonth: monthOf(date) === i.month, isToday: date === i.today, cycleDay, cycleDayPast: date <= i.today, period, periodEstimate, periodRest,
       fertile: f, ovulation: ovMark, logged, symptoms, moon, label: parts.join(', '),
     };
   });
@@ -273,15 +279,16 @@ export function monthRows(i: EstimateInput & { month: string; today: ISODate; pe
 }
 const shiftToFirst = (m: string, delta: number): ISODate => `${shiftMonth(m, delta)}-01` as ISODate;
 
-export type LegendKind = 'cycleDay' | 'period' | 'predicted' | 'predicted95' | 'fertile' | 'ovulation' | 'symptoms' | 'other' | 'moon';
+export type LegendKind = 'cycleDay' | 'period' | 'periodRest' | 'predicted' | 'predicted95' | 'fertile' | 'ovulation' | 'symptoms' | 'other' | 'moon';
 /** The legend names the fertile window and ovulation only while those estimates are shown (PLAN.md §8.6: hidden under 18 by default). */
 export const calendarLegend = (showEstimate: boolean): LegendKind[] => (showEstimate ? ['cycleDay', 'period', 'predicted', 'fertile', 'ovulation', 'symptoms', 'other'] : ['cycleDay', 'period', 'predicted', 'symptoms', 'other']);
 
 const LEGEND_DRAWN: Record<LegendKind, (c: DayCell) => boolean> = {
   cycleDay: showCycleDay,
   period: (c) => c.period,
+  periodRest: (c) => c.periodRest === 'half',
   predicted: (c) => c.periodEstimate === 'core',
-  predicted95: (c) => c.periodEstimate === 'edge',
+  predicted95: (c) => c.periodEstimate === 'edge' || c.periodRest === 'ring',
   fertile: (c) => c.fertile !== undefined,
   ovulation: (c) => c.ovulation !== undefined,
   symptoms: (c) => c.symptoms,
@@ -289,10 +296,10 @@ const LEGEND_DRAWN: Record<LegendKind, (c: DayCell) => boolean> = {
   moon: (c) => c.inMonth && c.moon !== undefined,
 };
 /** The frame's legend order (Calendar-1-Closed, Calendar-Past-Bands): the circles and the band, then the small marks. */
-const LEGEND_ORDER: LegendKind[] = ['period', 'predicted', 'predicted95', 'fertile', 'ovulation', 'cycleDay', 'symptoms', 'other', 'moon'];
+const LEGEND_ORDER: LegendKind[] = ['period', 'periodRest', 'predicted', 'predicted95', 'fertile', 'ovulation', 'cycleDay', 'symptoms', 'other', 'moon'];
 /** The legend of the shown grid: only the marks it draws (D-118; fix plan C3, C5), inside the estimate gate (calendarLegend). The wider 95% range
  *  has its own entry whenever a day of it is drawn; a paused month (no estimates, no cycle days) names only what she logged. */
 export function legendKinds(cells: readonly DayCell[], o: { showEstimate: boolean; cycleDays: boolean }): LegendKind[] {
-  const allowed = new Set<LegendKind>([...calendarLegend(o.showEstimate), 'predicted95', 'moon']);
+  const allowed = new Set<LegendKind>([...calendarLegend(o.showEstimate), 'periodRest', 'predicted95', 'moon']);
   return LEGEND_ORDER.filter((k) => allowed.has(k) && (k !== 'cycleDay' || o.cycleDays) && cells.some(LEGEND_DRAWN[k]));
 }
