@@ -1,0 +1,82 @@
+{
+  "_note": "Forbidden-word equivalents for copy/bn.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "অ?নিরাপ[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "protected",
+      "pattern": "(?:সু|অ)রক্ষিত[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "contraception",
+      "pattern": "গর্ভনিরোধ[\\p{L}\\p{M}]*|জন্ম\\s?নি(?:\\u09DF|\\u09AF\\u09BC)ন্ত্রণ[\\p{L}\\p{M}]*|জন্মবিরতি[\\p{L}\\p{M}]*|কন্ট্রাসেপ[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "conception",
+      "pattern": "গর্ভ(?:ধারণ|সঞ্চার)[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "আজ(?:কে)?\\s+(?:আপনি\\s+)?উর্বর[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "গর্ভ[\\p{L}\\p{M}]*\\s+(?:হও[\\p{L}\\p{M}]*\\s+)?সম্ভাবনা[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "risk",
+      "pattern": "ঝুঁকি[\\p{L}\\p{M}]*|ঝুঁকি[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "(?:রোগ\\s?)?নির্ণ[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "পিসিওএস|পলিসিস্টিক[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "এন্ডোমেট্রিও[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "পেরিমেনোপ[\\p{L}\\p{M}]*|রজোনিবৃত্তি[\\p{L}\\p{M}]*[\\s-]*(?:পূর্ব|আগের|কাছাকাছি)[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "অস্বাভাবিক[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "normal",
+      "pattern": "স্বাভাবিক[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "should",
+      "pattern": "উচিত[\\p{L}\\p{M}]*|অবশ্যই|অবশ্যকর্তব্য|[\\p{L}\\p{M}]+তে\\s+হবে[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "girls",
+      "pattern": "মে(?:\\u09DF|\\u09AF\\u09BC)ে[\\p{L}\\p{M}]*|বালিকা[\\p{L}\\p{M}]*|কিশোরী[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "ladies",
+      "pattern": "ভদ্রমহিলা[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "feminine",
+      "pattern": "নারীসুলভ[\\p{L}\\p{M}]*|স্ত্রীসুলভ[\\p{L}\\p{M}]*|মে(?:\\u09DF|\\u09AF\\u09BC)েলি[\\p{L}\\p{M}]*"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "নারীত্ব[\\p{L}\\p{M}]*"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}

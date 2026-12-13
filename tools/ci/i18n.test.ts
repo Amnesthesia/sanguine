@@ -79,6 +79,11 @@ describe('translation pipeline (PLAN.md §6.4)', () => {
     });
     it("the translator's sheet spells out the plural forms", () => expect(renderLocaleCsv('ru')).toContain('settings.summary.symptomsN_few,'));
     it.each(Object.keys(TRANSLATIONS))('copy/%s.json passes the checks', (locale) => expect(validateTranslation(copyFileRows(locale), locale, { draft: isDraft(locale) })).toEqual([]));
+    // The launcher label of the discreet icon is fixed as "Notes" in the native build, so the text describing it names it the same way (D-165).
+    it.each(Object.keys(TRANSLATIONS))('copy/%s.json names the discreet icon "Notes"', (locale) => {
+      const rows = new Map(copyFileRows(locale).map((r) => [r.key, r.translation]));
+      for (const key of ['settings.privacy.discreetIconDesc', 'settings.privacy.discreetIconDescAndroid']) expect(rows.get(key)).toContain('Notes');
+    });
   });
   describe('translations index', () => {
     it('lists nothing while no translated file exists, and one loader per file that does', () => {

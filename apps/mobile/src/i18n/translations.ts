@@ -5,6 +5,7 @@ const load = (m: { default?: Tree } & Tree): Tree => (m.default ?? m) as Tree;
 
 export const TRANSLATIONS: Record<string, () => Promise<Tree>> = {
   'ar': () => import('../../../../copy/ar.json').then(load),
+  'bn': () => import('../../../../copy/bn.json').then(load),
   'de': () => import('../../../../copy/de.json').then(load),
   'es': () => import('../../../../copy/es.json').then(load),
   'fr': () => import('../../../../copy/fr.json').then(load),
@@ -17,6 +18,7 @@ export const TRANSLATIONS: Record<string, () => Promise<Tree>> = {
   'pt-BR': () => import('../../../../copy/pt-BR.json').then(load),
   'ru': () => import('../../../../copy/ru.json').then(load),
   'sv': () => import('../../../../copy/sv.json').then(load),
+  'th': () => import('../../../../copy/th.json').then(load),
   'tr': () => import('../../../../copy/tr.json').then(load),
   'uk': () => import('../../../../copy/uk.json').then(load),
   'vi': () => import('../../../../copy/vi.json').then(load),

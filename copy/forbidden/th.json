@@ -1,0 +1,82 @@
+{
+  "_note": "Forbidden-word equivalents for copy/th.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": false,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "ปลอดภัย"
+    },
+    {
+      "name": "protected",
+      "pattern": "(?:ไม่ได้|ไม่|โดย|ที่ได้|ได้รับการ)ป้องกัน|เพศสัมพันธ์ที่ป้องกัน"
+    },
+    {
+      "name": "contraception",
+      "pattern": "คุมกำเนิด|ยาคุม"
+    },
+    {
+      "name": "conceive",
+      "pattern": "ปฏิสนธิ|(?:ทำให้|พยายาม|อยาก|ตั้งใจ|วางแผน)(?:ตั้งครรภ์|ตั้งท้อง|มีบุตร|มีลูก)|การมีบุตร"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "วันนี้\\s*(?:คุณ)?\\s*(?:เป็น|อยู่ใน)?\\s*(?:วัน|ช่วง)?(?:ที่)?เจริญพันธุ์|เจริญพันธุ์(?:ใน)?วันนี้"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "โอกาส\\s*(?:ใน|ที่จะ)?\\s*(?:การ)?\\s*(?:ตั้งครรภ์|ตั้งท้อง|ท้อง)"
+    },
+    {
+      "name": "risk",
+      "pattern": "เสี่ยง"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "วินิจฉัย"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "PCOS|ถุงน้ำ(?:ใน)?รังไข่หลายใบ"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "เยื่อบุโพรงมดลูกเจริญผิดที่|ช็อกโกแลตซีสต์"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "(?:วัย|ช่วง|ระยะ)(?:ใกล้|ก่อน)หมดประจำเดือน"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "ผิดปกติ"
+    },
+    {
+      "name": "normal",
+      "pattern": "ปกติ"
+    },
+    {
+      "name": "should",
+      "pattern": "ควร|(?<!ถูก)ต้อง(?!การ)"
+    },
+    {
+      "name": "girls",
+      "pattern": "เด็ก(?:ผู้)?หญิง|หญิงสาว|สาว\\s?ๆ|วัยสาว"
+    },
+    {
+      "name": "ladies",
+      "pattern": "สุภาพสตรี|คุณผู้หญิง|ท่านผู้หญิง"
+    },
+    {
+      "name": "feminine",
+      "pattern": "ความเป็น(?:ผู้)?หญิง|ความเป็นสตรี|สตรีเพศ"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "ความเป็นแม่หญิง|ภาวะความเป็นหญิง"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}
