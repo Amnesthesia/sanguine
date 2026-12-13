@@ -129,7 +129,9 @@ export const renderSourceCsv = (): string => toCsv(csvRows(extractRows().map((r)
 /** The sheet for one language's translator: its plural forms spelled out (`extract <locale>`). */
 export const renderLocaleCsv = (locale: string): string => toCsv(csvRows(targetRows(locale)), COLS);
 
-const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+const placeholders = (s: string, drop?: string) => [...new Set([...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].filter((p) => p !== drop).sort().join(',');
+/** A plural form always receives `count`, so a translation may name it where the English form does not (Russian "one" also covers 21, 31, ...). */
+const PLURAL_FORM = /_(zero|one|two|few|many|other)$/;
 /** Problems with a translation into `locale` (empty list = accepted). A draft must leave the regulatory rows out; a reviewed file must have them. */
 export function validateTranslation(returned: Array<{ key: string; translation: string }>, locale = 'en', opts: { draft?: boolean } = {}): string[] {
   const draft = opts.draft ?? false;
@@ -143,7 +145,8 @@ export function validateTranslation(returned: Array<{ key: string; translation: 
     seen.add(key);
     if (translation.trim() === '') errs.push(`${key}: empty`);
     else {
-      if (placeholders(translation) !== placeholders(en)) errs.push(`${key}: placeholders {${placeholders(translation)}} differ from {${placeholders(en)}}`);
+      const drop = PLURAL_FORM.test(key) ? 'count' : undefined;
+      if (placeholders(translation, drop) !== placeholders(en, drop)) errs.push(`${key}: placeholders {${placeholders(translation)}} differ from {${placeholders(en)}}`);
       if (translation.length > en.length * 1.5 + 10) errs.push(`${key}: longer than 150% of the source (${translation.length} vs ${en.length})`);
     }
   }

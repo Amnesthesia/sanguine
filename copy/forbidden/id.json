@@ -1,0 +1,90 @@
+{
+  "_note": "Forbidden-word equivalents for copy/id.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "(?:ke|peng|meng)?aman(?:an|kan|nya)?"
+    },
+    {
+      "name": "unsafe",
+      "pattern": "(?:tidak|tak)\\s+aman\\p{L}*"
+    },
+    {
+      "name": "protected",
+      "pattern": "(?:ter|di)lindungi\\p{L}*"
+    },
+    {
+      "name": "unprotected",
+      "pattern": "tanpa\\s+(?:pengaman|pelindung|perlindungan)\\p{L}*|(?:tidak|tak)\\s+(?:ter|di)lindungi\\p{L}*"
+    },
+    {
+      "name": "contraception",
+      "pattern": "\\p{L}*kontrasepsi\\p{L}*|KB|keluarga\\s+berencana|antihamil|anti-hamil|pencegah\\s+kehamilan|mencegah\\s+kehamilan"
+    },
+    {
+      "name": "conceive",
+      "pattern": "konsepsi\\p{L}*|pembuahan|program\\s+hamil|promil|(?:ingin|mencoba|berusaha|agar|supaya|untuk)\\s+hamil|mendapatkan\\s+kehamilan"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "subur\\s+hari\\s+ini|hari\\s+ini\\s+(?:Anda\\s+)?(?:sedang\\s+)?subur"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "(?:peluang|kemungkinan|kans|probabilitas|persentase)\\s+(?:untuk\\s+)?(?:hamil|kehamilan)"
+    },
+    {
+      "name": "risk",
+      "pattern": "\\p{L}*r[ie]siko\\p{L}*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "\\p{L}*diagnos\\p{L}*"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "PCOS|SOPK|sindrom\\s+ovarium\\s+polikistik|ovarium\\s+polikistik"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "endometriosis"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "perimenopaus\\p{L}*|pramenopause|pra-menopause"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "abnormal\\p{L}*|(?:tidak|tak)\\s+normal\\p{L}*|kelainan"
+    },
+    {
+      "name": "normal",
+      "pattern": "\\p{L}*normal\\p{L}*|wajar\\p{L}*"
+    },
+    {
+      "name": "should",
+      "pattern": "(?:se)?harus\\p{L}*|(?:se)?baiknya|wajib\\p{L}*|mesti\\p{L}*|semestinya|hendaknya|patut\\p{L}*"
+    },
+    {
+      "name": "girls",
+      "pattern": "gadis\\p{L}*|anak\\s+perempuan|remaja\\s+putri|cewek\\p{L}*|putri"
+    },
+    {
+      "name": "ladies",
+      "pattern": "kaum\\s+hawa|nona(?:-nona)?|ibu-ibu|para\\s+wanita|para\\s+perempuan"
+    },
+    {
+      "name": "feminine",
+      "pattern": "feminin\\p{L}*"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "kewanitaan|keperempuanan"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}

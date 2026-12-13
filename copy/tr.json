@@ -1,0 +1,1618 @@
+{
+  "settings": {
+    "title": "Ayarlar",
+    "summary": {
+      "healthN_one": "{n} tür",
+      "healthN_other": "{n} tür",
+      "lockOn": "Kilit etkin",
+      "lockOff": "Kilit devre dışı",
+      "backupOn": "Yedekleme etkin",
+      "backupOff": "Yedekleme kapalı",
+      "reminderOn": "Hatırlatıcılar etkin",
+      "reminderOff": "Hatırlatıcılar kapalı",
+      "symptomsN_one": "{n} belirti",
+      "symptomsN_other": "{n} belirti"
+    },
+    "lifeState": {
+      "title": "Yaşam durumu",
+      "current": "Şu anki",
+      "sinceLabel": "Başlangıç",
+      "history": "Önceki durumlar",
+      "options": {
+        "none": "Yok (bakır spiral dahil)",
+        "hormonal": "Hormonal doğum kontrolü",
+        "postHormonal": "Doğum kontrolünü yakın zamanda bıraktım",
+        "pregnant": "Hamile",
+        "postpartum": "Yakın zamanda doğum yaptım",
+        "afterLoss": "Gebelik kaybı sonrası",
+        "perimenopause": "Perimenopoz",
+        "irregular": "Düzensiz döngüler"
+      },
+      "methods": {
+        "combined_pill": "Kombine hap",
+        "pop": "Yalnız progestojen içeren hap",
+        "implant": "İmplant",
+        "injection": "Enjeksiyon",
+        "hormonal_iud": "Hormonal spiral",
+        "ring": "Halka",
+        "patch": "Bant"
+      },
+      "knowDue": "Tahmini doğum tarihimi biliyorum",
+      "dueDate": "Tahmini doğum tarihi: {date}",
+      "patternSymptoms": "Sıcak basmaları, gece terlemeleri ve uyku sorunları kayıt sayfanıza eklenir.",
+      "breastfeeding": "Emzirme",
+      "pregnancyEnded": "Gebelik sona erdiyse “Yakın zamanda doğum yaptım” veya “Gebelik kaybı sonrası” seçeneğini seçin.",
+      "effect": {
+        "paused": "Bu seçiliyken tahminler duraklatılır. Kayıtlarınız saklanır.",
+        "iud": "Tahminler, her döngüde olduğu gibi kaydettiğiniz adetlerden devam eder; yumurtlama tahmini de buna dahildir. Hormonal spiral kanamayı değiştirebilir veya durdurabilir, bu yüzden döngü örüntüsü bildirimleri duraklatılır.",
+        "warmup": "İlk üç döngünüz için tahminler genel başlangıç aralıklarını kullanır.",
+        "wider": "Bu seçiliyken aralıklar daha geniştir."
+      }
+    },
+    "health": {
+      "title": "Sağlık senkronizasyonu",
+      "unavailable": "Sağlık senkronizasyonu bu telefonda kullanılamıyor.",
+      "intro": "{platform} ile neyin paylaşılacağını seçin. Siz istemedikçe hiçbir şey açılmaz ve her tür ayrı bir seçimdir.",
+      "shared": "{platform} uygulamasına yazılan her şey onun gizlilik kurallarına tabidir ve izin verdiğiniz diğer uygulamalar tarafından görülebilir.",
+      "readWrite": "Okuma ve yazma",
+      "readOnly": "Yalnızca okuma",
+      "types": {
+        "period_flow": {
+          "title": "Adet kanaması",
+          "body": "Sanguine, {platform} uygulamasında kaydettiğiniz adetleri içe aktarır ve burada kaydettiklerinizi oraya yazar; böylece ikisi uyumlu kalır."
+        },
+        "intermenstrual": {
+          "title": "Adetler arası lekelenme",
+          "body": "Adetler arasındaki kanama da aynı şekilde içe aktarılır ve yazılır."
+        },
+        "bbt": {
+          "title": "Bazal vücut sıcaklığı",
+          "body": "Sabah sıcaklıkları °C olarak içe aktarılır ve yazılır."
+        },
+        "skin_temp": {
+          "title": "Bilek sıcaklığı",
+          "body": "Gece ölçülen bilek sıcaklığı, yumurtlamayı sonradan tahmin etmeye yardımcı olmak için okunur. Asla geri yazılmaz.",
+          "bodyTeen": "Gece ölçülen bilek sıcaklığı, döngü tahminlerinizi iyileştirmek için okunur. Asla geri yazılmaz."
+        },
+        "lh": {
+          "title": "Yumurtlama testleri",
+          "body": "Test sonuçları içe aktarılır ve yazılır."
+        },
+        "mucus": {
+          "title": "Servikal mukus",
+          "body": "Gözlemler içe aktarılır ve yazılır."
+        },
+        "sex": {
+          "title": "Cinsel aktivite",
+          "body": "Korunma kullanılıp kullanılmadığı bilgisiyle birlikte içe aktarılır ve yazılır. Bu bilgisi olmayan kayıtlar içe aktarılmaz."
+        }
+      },
+      "since": "İçe aktarma aralığı",
+      "window": {
+        "30d": "30 gün",
+        "1y": "1 yıl",
+        "2y": "2 yıl",
+        "all": "Tüm geçmiş"
+      },
+      "otherApps": "Daha önce Flo veya Natural Cycles mı kullanıyordunuz? İkisi de verilerini {platform} ile paylaşabilir. “Tüm geçmiş” seçeneğini seçin, veriler oradan aktarılır.",
+      "windowNote": "Bir türü bir sonraki açışınızda uygulanır.",
+      "offNote": "Bir türü kapatmak senkronizasyonu durdurur. Daha önce içe aktarılan kayıtlar Sanguine'de kalır.",
+      "syncNow": "Şimdi senkronize et",
+      "syncing": "Senkronize ediliyor…",
+      "lastSync": "Son senkronizasyon: {when}",
+      "never": "Henüz senkronize edilmedi",
+      "result": "Eklenen: {imported}, zaten olan ve eşleşen: {duplicates}, kaldırılan: {retracted}, yazılan: {written}.",
+      "failed": "{n} kayıt senkronize edilemedi.",
+      "emptyHint": "Hiçbir veri gelmedi. Veri bekliyorduysanız Sağlık ayarlarında Sanguine'in erişimini kontrol edin.",
+      "openSettings": "Sağlık ayarlarını aç",
+      "denied": "Sanguine erişim isteyemedi.",
+      "ask": {
+        "title": "{platform} tarafında silindi",
+        "body": "{platform}, {day} tarihinde kendiniz kaydettiğiniz bir girişi sildi. Burada da kaldırılsın mı?",
+        "remove": "Burada da kaldır",
+        "keep": "Sakla"
+      }
+    },
+    "how": {
+      "title": "Sanguine nasıl tahmin eder",
+      "rowDesc": "Aralıkların nasıl hesaplandığı, kesinlik ifadelerinin ne anlama geldiği ve bunları neyin değiştirdiği.",
+      "rangeTitle": "Adet aralığı nereden gelir",
+      "rangeBody": "Sanguine son 36 döngünüzün uzunluklarına bakar. Birkaç döngü kaydetmeden önce yaş grubunuz için yayımlanmış ortalamalardan (Bull ve ark. 2019) başlar ve döngüler eklendikçe kendi örüntünüze doğru kayar. Çoğu yaşam durumunda yakın ve eski döngüler aynı ağırlıkta sayılır. Kaçırılmış bir kayda benzeyen ya da belirlediğiniz bir yaşam değişikliğine (gebelik veya hormonal bir yöntemi bıraktıktan sonraki aylar gibi) denk gelen döngü dışarıda bırakılır ya da daha az sayılır. Sonuç, bir sonraki adet başlangıcınızı %80 olasılıkla içeren gün aralığıdır; takvim daha geniş %95 aralığını da gösterir.",
+      "confidenceTitle": "Kesinlik ifadeleri ne anlama gelir",
+      "confidence": {
+        "high": {
+          "word": "Sağlam tahmin",
+          "rule": "En az altı döngü ve yaklaşık bir haftadan geniş olmayan bir adet aralığı."
+        },
+        "medium": {
+          "word": "Makul tahmin",
+          "rule": "En az iki döngü ve en fazla yaklaşık 11 günlük bir adet aralığı."
+        },
+        "low": {
+          "word": "Kaba tahmin",
+          "rule": "İkiden az döngü ya da aralığı yaklaşık 11 günden geniş yapacak kadar değişken döngüler. Aralık bilerek geniş tutulur."
+        },
+        "none": {
+          "word": "Tahmin yok",
+          "rule": "Henüz yeterli veri yok ya da belirlediğiniz bir yaşam değişikliği tahminleri duraklatıyor."
+        }
+      },
+      "narrowTitle": "Aralığı ne daraltır",
+      "narrowBody": "En önemlisi, ilk gün dahil her adet başlangıcını kaydetmektir. Sabah sıcaklığı, yumurtlama testleri, servikal mukus ve serviks konumu, bir döngüdeki yumurtlamanın tarihini gerçekleştikten sonra belirleyebilir; bu da sonraki adet tahminini ve doğurgan dönem tahminini netleştirir.",
+      "narrowBodyTeen": "En önemlisi, ilk gün dahil her adet başlangıcını kaydetmektir. Ne kadar çok döngü kaydederseniz aralık o kadar daralır.",
+      "symptomsTitle": "Tahminleri neler değiştirmez",
+      "symptomsBody": "Belirtiler, ruh hali ve notlar hiçbir tahmini değiştirmez. Kendi örüntülerinizi görebilmeniz için İçgörüler'de gösterilirler, ancak bir adetin ne zaman başlayacağını öngördüklerine dair yayımlanmış bir kanıt yoktur.",
+      "signals": {
+        "period": "Her adet başlangıcı",
+        "temperature": "Sabah sıcaklığı",
+        "ovulationTest": "Yumurtlama testleri",
+        "mucus": "Servikal mukus",
+        "position": "Serviks konumu"
+      },
+      "notChange": {
+        "symptoms": "Belirtiler",
+        "mood": "Ruh hali",
+        "notes": "Notlar"
+      },
+      "accuracyTitle": "Sizin için ne kadar isabetli oldu",
+      "accuracyBody": "Bir döngü bittiğinde Sanguine, o döngünün başında yalnızca o zamana kadar kaydettiklerinizle verdiği aralığın gerçek başlangıç tarihini içerip içermediğini kontrol eder. Bir güncelleme tahminlerin hesaplanma şeklini değiştirdiğinde geçmiş döngüler aynı şekilde yeniden kontrol edilir. Sayı, İçgörüler > Doğruluk bölümünde gösterilir.",
+      "draw": {
+        "blendLabel": "İki döngü kaydedildiğinde tahmin hâlâ yayımlanmış ortalamalara dayanır; döngüler eklendikçe, son 36 döngünüze kadar, kendi örüntünüze doğru kayar.",
+        "blendLeft": "Yayımlanmış ortalamalar",
+        "blendRight": "Kendi örüntünüz",
+        "blendZero": "0 döngü",
+        "blendYou": "siz: 2",
+        "blendMax": "12",
+        "rangeHeading": "Sonraki adetiniz, bir aralık olarak",
+        "rangeLabel": "Sonraki adetin 26–30 Kasım arasında başlama olasılığı %80; daha geniş %95 aralığı 24 Kasım–2 Aralık.",
+        "rangeFrom95": "24 Kas",
+        "rangeFrom80": "26",
+        "rangeTo80": "30",
+        "rangeTo95": "2 Ara",
+        "range80": "%80 aralığı",
+        "range95": "%95 aralığı",
+        "accuracyLabel": "Çizim: geçmiş üç döngü. Her biri için döngünün başında verilen aralık ve gerçek başlangıç tarihi: iki kez aralığın içinde, bir kez hemen dışında.",
+        "narrowLabel": "Her adet başlangıcını, ardından sabah sıcaklığını, yumurtlama testlerini, servikal mukusu ve serviks konumunu kaydetmek geniş bir aralığı daha dar bir aralığa dönüştürür.",
+        "narrowLabelTeen": "Her adet başlangıcını kaydetmek geniş bir aralığı daha dar bir aralığa dönüştürür.",
+        "notChangeLabel": "Belirtiler, ruh hali ve notlar İçgörüler'e gider, asla tahminlere girmez.",
+        "notChangeInsights": "İçgörüler",
+        "notChangeEstimates": "Tahminler",
+        "sampleNote": "Açıklamak için çizilmiştir, sizin verileriniz değildir."
+      }
+    },
+    "calendar": {
+      "title": "Birinin takvimine ekle",
+      "rowDesc": "Tahmini adet aralığınızı bir takvim dosyası olarak gönderin.",
+      "intro": "Bu işlem, tahmini adetinizi bir gün aralığı olarak içeren bir takvim dosyası oluşturur. Dosyayı paylaşım menüsüyle, örneğin partnerinize gönderirsiniz; o da kendi takvimine ekler. Siz göndermedikçe hiçbir şey gönderilmez.",
+      "period": "Olası adet: {range}",
+      "fertile": "Doğurgan dönem tahmini: {range}",
+      "none": "Henüz bir adet tahmini yok. Tahmin için bir adet kaydedin.",
+      "eventTitle": "Etkinlik başlığı",
+      "eventTitleHelp": "Diğer takvimde görünen metin. Tek bir harf onu gizli tutar.",
+      "includeFertile": "Doğurgan dönem tahminini ekle",
+      "includeFertileDesc": "Tek bir gün olarak değil, bir gün aralığı olarak eklenir. Yalnızca bir tahmindir.",
+      "fertileTitle": "Doğurgan dönem etkinliği başlığı",
+      "share": "Takvim dosyasını paylaş",
+      "resend": "Tarihleri daha sonra güncellemek için yeni bir dosya gönderin. Etkinliği algılayan takvimler onu değiştirir; diğerlerinde önce eski etkinliği silin.",
+      "failed": "Takvim dosyası paylaşılamadı."
+    },
+    "importClue": {
+      "row": "Clue'dan içe aktar",
+      "rowDesc": "Clue geçmişinizi aktarmak için adım adım bir kılavuz.",
+      "title": "Clue'dan içe aktar",
+      "intro": "Clue geçmişinizi dört adımda Sanguine'e aktarın. 1–3. adımlar Clue'da ve e-postanızda, 4. adım burada yapılır.",
+      "stepA11y": "Adım {n}:",
+      "crumbsA11y": "Dokunulacak yerler: {path}",
+      "crumbsJoin": ", ardından",
+      "step1": {
+        "title": "Clue'dan verilerinizi isteyin",
+        "body": "Clue'da sırasıyla Daha fazla, Ayarlar ve Verilerimi indir bölümlerini açın.",
+        "crumbs": {
+          "more": "Daha fazla",
+          "settings": "Ayarlar",
+          "download": "Verilerimi indir"
+        }
+      },
+      "step2": {
+        "title": "Parolayı not edin",
+        "body": "Clue bir parola gösterir. Bunu not edin veya o ekranı açık bırakın: 4. adımda yazacaksınız. Clue verilerinizin zaten gönderildiğini söylerse aynı parola hâlâ o ekrandadır.",
+        "drawing": "Clue'nun parolası, 4. adım için"
+      },
+      "step3": {
+        "title": "Clue'nun e-postasındaki dosyayı kaydedin",
+        "body": "Clue size e-postayla bir bağlantı gönderir. Bağlantıyı 72 saat içinde bu telefonda açın ve dosyayı Dosyalar'a kaydedin.",
+        "bodyAndroid": "Clue size e-postayla bir bağlantı gönderir. Bağlantıyı 72 saat içinde bu telefonda açın ve dosyayı İndirilenler'e kaydedin.",
+        "crumbs": {
+          "email": "Clue'dan gelen e-posta",
+          "link": "Bağlantıyı açın",
+          "save": "Dosyalar'a kaydet",
+          "saveAndroid": "İndirilenler'e kaydet"
+        },
+        "fileLabel": "Dosya adı şöyle başlar",
+        "fileName": "ClueDataDownload"
+      },
+      "step4": {
+        "title": "Dosyayı burada seçin",
+        "body": "Sanguine parolayı sorar, ardından aktarılanları gösterir.",
+        "button": "Clue dosyasını seç",
+        "ownEntries": "Sanguine'de zaten kaydettiğiniz günlerde kendi girişiniz kalır."
+      },
+      "unzipped": "Dosyayı bir bilgisayarda zipten mi çıkardınız? Bunun yerine klasördeki measurements.json dosyasını seçin. Parola istemez.",
+      "privacy": "Dosya bu telefonda okunur. Hiçbir yere bir şey gönderilmez ve parola saklanmaz.",
+      "sheet": {
+        "title": "Clue'nun parolasını yazın",
+        "body": "Clue'nun Verilerimi indir ekranında gösterdiği parola. Yapıştırabilirsiniz.",
+        "label": "Parola",
+        "a11yLabel": "Clue'nun parolası",
+        "placeholder": "Parolayı yapıştırın veya yazın",
+        "show": "Parolayı göster",
+        "hide": "Parolayı gizle",
+        "wrong": "Bu parola bu dosyayı açmıyor. Clue'nun Verilerimi indir ekranındakiyle karşılaştırın; büyük-küçük harf fark eder.",
+        "open": "Aç"
+      },
+      "result": {
+        "notImported": "İçe aktarılmadı",
+        "notImportedNote": "Bunlar Clue dosyanızda kalır."
+      },
+      "cannotOpen": {
+        "title": "Sanguine bu zip dosyasını açamıyor",
+        "body": "Clue dosyayı bu uygulamanın okuyamadığı bir şifreleme türüyle kilitlemiş. Bir bilgisayarda parolayla zipten çıkarın, measurements.json dosyasını bu telefona aktarın (örneğin e-postayla) ve burada seçin.",
+        "button": "measurements.json dosyasını seç"
+      }
+    },
+    "privacy": {
+      "title": "Gizlilik ve veriler",
+      "intro": "Verileriniz yalnızca bu telefonda, şifreli bir veritabanında saklanır. Sanguine'in hesabı ya da sunucusu yoktur.",
+      "export": "Verilerimi dışa aktar",
+      "exportDesc": "JSON ve CSV dosyaları içeren bir zip.",
+      "import": "İçe aktar",
+      "importDesc": "Clue, Natural Cycles veya drip dışa aktarımı, bir Sanguine dışa aktarımı ya da adet başlangıç tarihlerini içeren bir CSV.",
+      "backup": "Şifreli yedek",
+      "backupDesc": "İstediğiniz yerde saklayabileceğiniz şifreli bir dosya kaydeder.",
+      "backupOff": "Yedekleme kapalı",
+      "backedUp": "Yedeklendi: {date}",
+      "appLock": "Uygulama kilidi",
+      "appLockDesc": "Sanguine'i açmak için Face ID, parmak izi veya parolanızı kullanın.",
+      "discreetIcon": "Göze çarpmayan uygulama simgesi",
+      "discreetIconDesc": "Ana ekranınızda bir yaprak simgesi gösterir. Hatırlatıcılarda ve widget'larda Notlar yazar.",
+      "discreetIconDescAndroid": "Uygulamayı ana ekranınızda yaprak simgesiyle ve Notlar adıyla gösterir. Bu değiştiğinde uygulama kapanır; ana ekrandan yeniden açın.",
+      "discreetIconUnavailable": "Bu telefonda kullanılamıyor.",
+      "screenProtection": "Uygulamayı ekran görüntülerinde ve son uygulamalarda gizle",
+      "screenProtectionDesc": "Açık: ekran görüntüleri ve son uygulamalar önizlemesi engellenir. Kurtarma kodu ekranı bunları her zaman engeller.",
+      "consentTitle": "Onayınız",
+      "consentGiven": "{date} tarihinde verildi. Geri çekmek için verilerinizi silin.",
+      "consentNone": "Bu telefonda kayıtlı bir onay yok.",
+      "deleteAll": "Her şeyi sil",
+      "deleteConfirmTitle": "Her şey silinsin mi?",
+      "deleteConfirmBody": "Bu işlem bu telefondaki tüm kayıtları, ayarları ve yedekleme anahtarlarını kaldırır. Geri alınamaz. iCloud Drive, Google Drive veya Dosyalar'a kaydettiğiniz yedekler ile Apple Health veya Health Connect'e yazılan kayıtlar, siz oradan silene kadar yerinde kalır.",
+      "deleteConfirmAction": "Tüm verilerimi sil",
+      "deleted": "Her şey silindi.",
+      "exportDone": "Dışa aktarım hazır.",
+      "exportFailed": "Dışa aktarım oluşturulamadı.",
+      "importDone_one": "{n} kayıt içe aktarıldı.",
+      "importDone_other": "{n} kayıt içe aktarıldı.",
+      "importNotesDropped_one": "Dosyada not sütunu olmadığı için {n} not atlandı.",
+      "importNotesDropped_other": "Dosyada not sütunu olmadığı için {n} not atlandı.",
+      "importSkipped": "Her şey içe aktarılamadı:",
+      "importMore": "ve {n} kayıt daha.",
+      "importFailed": "Bu dosya okunamadı.",
+      "importKept_one": "Dosyanın farklı bilgi içerdiği {n} günde sizin girişiniz tutuldu.",
+      "importKept_other": "Dosyanın farklı bilgi içerdiği {n} günde sizin girişiniz tutuldu.",
+      "importSymptomsOn": "Kayıt sırasında görünmeleri için Takip bölümünde açıldı: {list}.",
+      "recoveryCode": {
+        "title": "Kurtarma kodu",
+        "body": "Bunu not edin. Bu kod ve bu telefon olmadan yedeğiniz açılamaz; bu bilerek böyle tasarlandı.",
+        "saved": "Kaydettim",
+        "words": "24 kurtarma sözcüğünüz"
+      },
+      "passphrase": "Yedekleme parolası",
+      "passphraseConfirm": "Parolayı tekrarlayın",
+      "passphraseMismatch": "Parolalar eşleşmiyor.",
+      "backupCreate": "Şifreli yedek oluştur",
+      "backupModeCreate": "Yedekle",
+      "backupRestore": "Geri yükle",
+      "backupWorking": "Şifreleniyor… %{pct}",
+      "backupReady": "Yedek hazır. Nerede saklayacağınızı seçin.",
+      "restoreTitle": "Geri yükle",
+      "restorePick": "Yedek dosyasını seç",
+      "restoreCodeLabel": "Kurtarma kodu (yeni telefonda gerekli)",
+      "restoreWrongPassphrase": "Bu parola veya kurtarma kodu bu yedeği açmıyor.",
+      "restoreNeedCode": "Bu telefonda kurtarma anahtarı yok. Kurtarma kodunuzu girin.",
+      "restoreBadCode": "Bu kurtarma kodu geçerli değil. Her sözcüğü kontrol edin.",
+      "passphraseTooShort": "En az 8 karakter kullanın.",
+      "cloud": {
+        "otherPhone": "{service} üzerinde, başka bir telefondan farklı bir kurtarma kodu veya parolayla oluşturulmuş bir kopya zaten var. Hiçbir şey değiştirilmedi. İki telefonu uyumlu tutmak için o telefonun kurtarma kodunu ve parolasını girin, sonra bunu yeniden açın.",
+        "linkFailed": "Bu kurtarma kodu ve parola {service} üzerindeki kopyayı açmıyor. Hiçbir şey değiştirilmedi.",
+        "linkCode": "Diğer telefonunuzdaki kurtarma kodu",
+        "linkHelp": "Bu telefon daha sonra aynı kodu kullanır ve iki telefon kayıtlarını bu kopya üzerinden birleştirir.",
+        "title": "Bulut kopyası",
+        "switch": "{service} üzerinde kopya tut",
+        "switchDesc": "Değişikliklerden sonra, Wi-Fi'dayken ve en fazla saatte bir kez şifreli bir kopya yükler. Bunu açmak, parolanızdan türetilen bir anahtarı bu telefonun şifreli anahtar deposunda saklar. Birden fazla telefonda, her telefon önce diğerlerinin kayıtlarını kopyadan birleştirir.",
+        "needPass": "Önce yukarıya yedekleme parolanızı yazın.",
+        "working": "Ayarlanıyor…",
+        "uploadNow": "Şimdi yükle",
+        "uploaded": "{service} üzerine yüklendi.",
+        "waitingWifi": "Kaydedildi. İlk yükleme, bu telefon Wi-Fi'a bağlandığında yapılır.",
+        "lastUpload": "Son yükleme: {when}",
+        "failed": "{service} hizmetine ulaşılamadı. Sanguine yeniden deneyecek.",
+        "unavailable": "{service} bu telefonda kullanılamıyor.",
+        "restore": "{service} üzerinden geri yükle",
+        "none": "{service} üzerinde henüz yedek yok.",
+        "off": "Bulut kopyası kapalı. Anahtar bu telefondan kaldırıldı; {service} üzerindeki dosya, siz oradan silene kadar kalır."
+      },
+      "backupNote": "Parolayı ve kurtarma kodunu gizli bir yerde saklayın. Bunlar olmadan yedek açılamaz; bu bilerek böyle tasarlandı.",
+      "discreetSoon": "Sonraki bir güncellemede gelecek.",
+      "appLockOnly": "Önce bu telefonda bir ekran kilidi açın.",
+      "deleteDone": "Her şey silindi.",
+      "exportBusy": "Hazırlanıyor…"
+    },
+    "notifications": {
+      "title": "Bildirimler ve widget'lar",
+      "reminders": "Hatırlatıcılar",
+      "remindersDesc": "Bu telefonda saat 09:00'da yerel hatırlatıcılar. Hiçbir yere bir şey gönderilmez.",
+      "late": "Adet olası tarihten geciktiğinde",
+      "lateDesc": "Adet kaydedilmemişse, olası aralığın bittiği günün ertesi sabahı bir hatırlatıcı.",
+      "yourReminders": "Hatırlatıcılarınız",
+      "noRules": "Henüz hatırlatıcı yok. Aşağıdan bir tane ekleyin.",
+      "ruleBefore_one": "{event} için {n} gün önce",
+      "ruleBefore_other": "{event} için {n} gün önce",
+      "ruleOnDay": "{event} aralığının başladığı gün",
+      "event": {
+        "period": "adet",
+        "ovulation": "yumurtlama tahmini",
+        "fertile": "doğurgan dönem tahmini",
+        "follicularEarly": "erken foliküler evre",
+        "follicularLate": "geç foliküler evre",
+        "lutealEarly": "erken luteal evre",
+        "lutealLate": "geç luteal evre"
+      },
+      "eventLabel": {
+        "period": "Adet",
+        "ovulation": "Yumurtlama",
+        "fertile": "Doğurgan dönem",
+        "follicularEarly": "Erken foliküler",
+        "follicularLate": "Geç foliküler",
+        "lutealEarly": "Erken luteal",
+        "lutealLate": "Geç luteal"
+      },
+      "ownText": "Kendi metniniz (isteğe bağlı)",
+      "ownTextHelper": "Gösterilen metni göndermek için boş bırakın. Kendi metniniz, ayrıntılar kapalı olsa bile kilit ekranında da tam yazdığınız gibi görünür.",
+      "editText": "Metni düzenle",
+      "saveText": "Kaydet",
+      "clearText": "Hazır metni kullan",
+      "ownTextOn": "Metniniz: {text}",
+      "notifyMe": "Bana bildir",
+      "onTheDay": "O gün",
+      "daysN_one": "{n} gün",
+      "daysN_other": "{n} gün",
+      "beforeThe": "olası başlangıcından önce:",
+      "add": "Bildirim ekle",
+      "remove": "Kaldır",
+      "duplicate": "Bu hatırlatıcı zaten listede.",
+      "maxRules_one": "En fazla {n} hatırlatıcı.",
+      "maxRules_other": "En fazla {n} hatırlatıcı.",
+      "descriptive": "Bildirimlerde ayrıntıları göster",
+      "descriptiveDesc": "Bildirimlerde “{text}” yazacak.",
+      "defaultText": "Sanguine: bir hatırlatma",
+      "widgets": "Widget'lar",
+      "widgetsDesc": "Widget'lar şimdilik yalnızca iPhone'da kullanılabilir.",
+      "quickActions": "Ana ekran kısayolları",
+      "quickActionsDesc": "Adet kaydet ve Sıcaklık kaydet için uygulama simgesine basılı tutun. Başlıklar simgenin altında görünür.",
+      "quickActionsDiscreet": "Göze çarpmayan simge açıkken kapalı: başlıklar simgenin altında görünürdü.",
+      "quickPeriod": "Adet kaydet",
+      "quickTemperature": "Sıcaklık kaydet",
+      "widgetDetails": "Widget'larda ayrıntıları göster",
+      "widgetDetailsDesc": "Kapalı: widget'lar yalnızca döngü gününüzü gösterir.",
+      "next": "Sonraki hatırlatıcı: {date}",
+      "pairLabel": "{setting}. Kapalıyken: {off}. Açıkken: {on}.",
+      "none": "Henüz zamanı gelen bir hatırlatıcı yok. Bir adet kaydettiğinizde hatırlatıcılar tahminlerinizi izler.",
+      "denied": "Telefonunuzun ayarlarında Sanguine için bildirimler kapalı.",
+      "permissionTitle": "Sanguine hatırlatıcısı",
+      "androidLater": "Android'de hatırlatıcılar sonraki bir güncellemede gelecek."
+    },
+    "language": {
+      "title": "Dil",
+      "phone": "Telefon dili",
+      "phoneDesc": "Telefonunuzu izler: {name}",
+      "draft": "Taslak çeviri",
+      "draftNote": "Taslak çeviri henüz kontrol edilmedi. Kontrol edilene kadar sağlık bildirimleri ve sabit uyarı metinleri İngilizce kalır."
+    },
+    "appearance": {
+      "title": "Görünüm",
+      "theme": "Tema",
+      "themeSystem": "Sistemle aynı",
+      "themeLight": "Açık",
+      "themeDark": "Koyu",
+      "motionNote": "Azaltılmış hareket, telefonunuzun ayarını izler.",
+      "cycleDay": "Takvimde döngü günü",
+      "cycleDayDesc": "Her tarihin üstünde döngü gününüzü gösterir.",
+      "cycleDayPreview": "Önizleme: 1, 2 ve 3 Kasım; tarihlerin üstünde 2, 3 ve 4. döngü günleri"
+    },
+    "tracking": {
+      "title": "Takip seçenekleri",
+      "symptoms": "Kayıtta gösterilen belirtiler",
+      "temperatureUnit": "Sıcaklık birimi",
+      "celsius": "°C",
+      "fahrenheit": "°F",
+      "temperatureSource": "Olağan sıcaklık kaynağı",
+      "sexLogging": "Cinsel aktiviteyi kaydet",
+      "sexLoggingDesc": "İsteğe bağlıdır ve varsayılan olarak kapalıdır.",
+      "symptomNote": "Bu gün civarında kaydettiklerinizi göster",
+      "symptomNoteDesc": "Bugün ekranında, geçmiş döngülerde aynı gün civarında kaydettiğiniz belirtilere dair bir not.",
+      "guidance": "Beslenme ve hareket notlarını göster",
+      "guidanceDesc": "Bugün ve gün ekranlarında, döngünün her bölümü için beslenme, egzersiz ve takviyelere dair notlar; dayandıkları araştırma ve bu araştırmanın gücüyle birlikte.",
+      "ovulationEstimate": "Yumurtlama tahminini göster",
+      "ovulationEstimateDesc": "Yumurtlama ve doğurgan dönem tahminlerini gizlemek için kapatın.",
+      "teenLocked": "18 yaş altı için varsayılan olarak gizlidir. Buradan açabilirsiniz.",
+      "uncertainEstimates": "Belirsiz tahminleri göster",
+      "uncertainEstimatesDesc": "Verileriniz sağlam bir aralık için fazla düzensiz olsa bile yumurtlama ve doğurgan dönem tahminlerini çizer. Bunlar belirsiz olarak işaretlenir."
+    },
+    "about": {
+      "title": "Hakkında",
+      "version": "Sürüm {v}",
+      "builtIn": "Mağazadan yüklendiği haliyle",
+      "devBuild": "Geliştirme sürümü",
+      "updated": "Güncellendi: {d}",
+      "checkHint": "Güncellemeleri denetlemek için dokunun",
+      "checkAction": "Güncellemeleri denetle",
+      "checking": "Güncellemeler denetleniyor…",
+      "check": {
+        "off": "Bu sürümde güncellemeler kapalı.",
+        "latest": "Sanguine güncel.",
+        "failed": "Güncellemeler denetlenemedi. Çevrimiçi olduğunuzda yeniden deneyin."
+      },
+      "justUpdated": "Sanguine güncellendi.",
+      "engine": "Tahmin motoru {v}",
+      "engineHash": "Motor özeti {h}",
+      "privacyPolicy": "Gizlilik politikası",
+      "consumerHealthPolicy": "Tüketici sağlık verileri politikası",
+      "sources": "Kaynaklar",
+      "sourcesDesc": "Tahminlerin dayandığı yayımlanmış çalışmalar.",
+      "licences": "Lisanslar",
+      "wording": "Tahminler nasıl okunur"
+    }
+  },
+  "guidance": {
+    "title": "Döngünüz",
+    "phaseLine": "{phase} · tahmin",
+    "phaseExpected": "{phase} · beklenen",
+    "foodLabel": "Beslenme",
+    "moveLabel": "Hareket",
+    "bodyLabel": "Neler değişiyor",
+    "sourcesLabel": "Kaynaklar",
+    "suppLabel": "Üzerinde biraz araştırma olan takviyeler",
+    "suppCaveat": "Takviyeler ilaçlar gibi test edilmez ve ilaçlarla etkileşebilir. Başlamadan önce, özellikle başka ilaçlar kullanıyorsanız, bir eczacı veya doktor bunu sizinle birlikte gözden geçirebilir.",
+    "moreA11y": "Bu notların gerekçelerini, kanıtlarını ve kaynaklarını okuyun",
+    "readMore": "Devamını oku",
+    "summary": {
+      "menstrual": {
+        "food": "C vitaminiyle birlikte demirden zengin besinler; örneğin limon sıkılmış mercimek yemeği.",
+        "move": "İyi hissettiren her hareket ruh halinizi ve enerjinizi yükseltebilir. Dinlenmek de olur."
+      },
+      "follicular": {
+        "food": "C vitamini, B vitaminleri ve çinko; örneğin kivi ve yoğurtlu müsli.",
+        "move": "Egzersiz ruh halini ve enerjiyi yükseltir. Kendinizi hazır hissediyorsanız daha zorlu antrenmanları deneyin."
+      },
+      "ovulatory": {
+        "food": "Lifli besinler; örneğin meyveli gece yulafı.",
+        "move": "Her zamanki gibi antrenman yapın; zıplama ve ani dönüşlerden önce iyi ısının."
+      },
+      "luteal": {
+        "food": "Protein, magnezyum ve B12; örneğin kızarmış ekmek üstünde yumurta ya da bir avuç badem.",
+        "move": "Hareket etmeyi sürdürün: egzersiz ruh halini yükseltir. Sıcak havada düzenli su için."
+      },
+      "premenstrual": {
+        "food": "Kalsiyumdan zengin besinler; örneğin meyveli yoğurt ya da peynirli salatalı sandviç.",
+        "move": "Yürüyüş, yüzme veya yoga düşük ruh halini ya da enerjiyi yükseltebilir."
+      },
+      "general": {
+        "food": "Demir ve kalsiyum: mercimek salatası ya da meyveli yoğurt.",
+        "move": "Düzenli hareket ruh halini ve enerjiyi yükseltir. Kısa bir yürüyüş bile yardımcı olur."
+      }
+    },
+    "energyLow": "Kendi kayıtlarınızda enerjiniz döngünün bu bölümünde en düşüktü. Hareket çoğu kişide enerjiyi yükseltir; kısa bir yürüyüş bile.",
+    "caveat": "Döngü evresine göre beslenme ve antrenman araştırmaları henüz yeni; nasıl hissettiğiniz takvimden daha iyi bir rehberdir. Bu genel bir bilgidir, tıbbi tavsiye değildir.",
+    "phase": {
+      "menstrual": "Adet",
+      "follicular": "Foliküler evre",
+      "ovulatory": "Yumurtlama civarı",
+      "luteal": "Luteal evre",
+      "premenstrual": "Adetten önceki günler",
+      "general": "Döngünün herhangi bir günü"
+    },
+    "phaseIn": {
+      "menstrual": "adet döneminizde",
+      "follicular": "foliküler evrede",
+      "ovulatory": "yumurtlama civarında",
+      "luteal": "luteal evrede",
+      "premenstrual": "adetten önceki günlerde",
+      "general": "Sanguine'in yerleştiremediği günlerde"
+    },
+    "evidence": {
+      "strong": "Güçlü kanıt",
+      "some": "Bir miktar kanıt",
+      "early": "Erken kanıt",
+      "general": "Genel öneri, bu evreye özgü değil"
+    },
+    "evidenceKey": {
+      "title": "Kanıt çubukları nasıl okunur",
+      "strong": {
+        "word": "Güçlü",
+        "def": "büyük derlemeler veya ulusal kılavuzlar aynı görüşte."
+      },
+      "some": {
+        "word": "Bir miktar",
+        "def": "birkaç küçük çalışma aynı yönü gösteriyor, sonuçlar değişken."
+      },
+      "early": {
+        "word": "Erken",
+        "def": "tek bir çalışma, laboratuvar çalışması ya da insanlarda test edilmemiş akla yatkın bir bağlantı."
+      },
+      "general": {
+        "word": "Genel",
+        "def": "her gün için iyi bir öneri, bu evreye özgü değil."
+      },
+      "note": "Tahminler kesinlik için de aynı çubukları kullanır: uygulamanın, kendi verilerinize göre bir tarihten ne kadar emin olduğu."
+    },
+    "curve": {
+      "label": "Tipik bir döngünün çizimi: östrojen ilk yarıda ve ortadan biraz sonra yeniden yükselir; progesteron ikinci yarıda yükselir; ikisi de sonraki adetten önce düşer.",
+      "labelHere": "Döngünün bu bölümündesiniz: {phase}.",
+      "labelExpected": "Beklenen: {phase}.",
+      "caption": "Açıklamak için çizilmiş tipik bir döngü. Kendi hormon düzeyleriniz değildir.",
+      "period": "adet",
+      "estrogen": "Östrojen",
+      "progesterone": "Progesteron",
+      "here": "buradasınız",
+      "hereExpected": "burada olmanız beklenir",
+      "day1": "1. gün",
+      "day28": "28. gün",
+      "dayN": "{n}. gün",
+      "captionOwn": "Döngünüzün tarihleri üzerinde, açıklamak için çizilmiştir. Tipik bir örüntüdür, kendi hormon düzeyleriniz değildir."
+    },
+    "foodName": {
+      "iron": "Demir, C vitaminiyle",
+      "omega3": "Besinlerden omega-3",
+      "vitaminC": "C vitamini",
+      "bVitamins": "B vitaminleri",
+      "zinc": "Çinko",
+      "fibre": "Lif",
+      "vitaminDB6": "D ve B6 vitaminleri",
+      "protein": "Protein",
+      "magnesium": "Magnezyum",
+      "b12": "B12 vitamini",
+      "calcium": "Kalsiyum",
+      "carbs": "Karbonhidratlar"
+    },
+    "menstrual": {
+      "body": "Östrojen ve progesteron en düşük düzeydedir ve kanama vücuttan demir taşır. Döngü boyunca 34 kadının kanında ve idrarında 397 maddeyi izleyen bir çalışmada, amino asitler ve D vitamini adet sırasında döngünün ikinci yarısına göre daha yüksekti.",
+      "move": {
+        "tip": "Yürüyüş, yüzme, yoga veya her zamanki antrenmanınız gibi iyi hissettiren her hareket ruh halinizi ve enerjinizi yükseltebilir. Dinlenmek de olur.",
+        "why": "1.000'den fazla çalışmanın derlemeleri, egzersizin ruh halini ve enerjiyi iyileştirdiğini ve tek bir seansın bile ruh halini ortalamada yükselttiğini buluyor. Daha küçük çalışmalarda düzenli egzersiz adet ağrısını da hafifletti."
+      },
+      "sources": "NHMRC Nutrient Reference Values: demir. Singh ve ark. 2023, British Journal of Sports Medicine. Weinstein ve ark. 2024, Psychosomatic Medicine. Armour ve ark. 2019, adet ağrısı için egzersiz üzerine Cochrane derlemesi. Daily ve ark. 2015, Pain Medicine (zencefil). Adet ağrısı için zencefil ve omega-3 üzerine 2024 derlemeleri. Hsu ve ark. 2024, Nutrients (çinko). Draper ve ark. 2018, Scientific Reports."
+    },
+    "follicular": {
+      "body": "Adetten sonra, yumurtalıkta bir folikül büyürken östrojen yükselir. Aynı çalışmada kandaki amino asitler ve yağlar bu evrede döngünün ikinci yarısına göre daha yüksekti.",
+      "move": {
+        "tip": "Egzersiz ruh halini ve enerjiyi yükseltir. Kendinizi enerjik hissediyorsanız bu, daha zorlu antrenmanları denemek için iyi bir zaman olabilir.",
+        "why": "1.000'den fazla çalışmanın derlemeleri, egzersizin ruh halini ve enerjiyi iyileştirdiğini buluyor. Performansın kendisi evreler arasında pek farklı değildir; ne kadar zorlanacağınıza nasıl hissettiğiniz karar versin."
+      },
+      "sources": "NHMRC Nutrient Reference Values (demir, çinko). Chocano-Bedoya ve ark. 2011, American Journal of Clinical Nutrition (B vitaminleri). Hsu ve ark. 2024, Nutrients (çinko). Singh ve ark. 2023, British Journal of Sports Medicine. Wender ve ark. 2022, Frontiers in Psychology. McNulty ve ark. 2020, Sports Medicine. Draper ve ark. 2018, Scientific Reports."
+    },
+    "ovulatory": {
+      "body": "Östrojen zirve yapar ve luteinleştirici hormondaki ani bir artış yumurtlamayı başlatır. Aynı çalışmada D vitamini ve bir B6 vitamini göstergesi yumurtlama civarında adet dönemine göre daha düşüktü.",
+      "move": {
+        "tip": "Her zamanki gibi antrenman yapın; zıplama, yere iniş ve ani yön değiştirme içeren sporlardan önce iyi ısının.",
+        "why": "Bazı çalışmalarda diz bağları bu dönemde biraz gevşer, ancak derlemeler diz sakatlıklarının belirgin biçimde arttığı bir evre bulmuyor. Isınma programları, döngünün her döneminde diz bağı sakatlıklarını yarıya indirir."
+      },
+      "sources": "Draper ve ark. 2018, Scientific Reports. Gaskins ve ark. 2009, American Journal of Clinical Nutrition (lif). Döngü evresi ve diz sakatlığı ölçümleri üzerine sistematik derleme, 2022. Webster ve Hewett 2018, Journal of Orthopaedic Research."
+    },
+    "luteal": {
+      "body": "Progesteron yükselir ve vücut sıcaklığı derecenin birkaç onda biri kadar artar. Aynı çalışmada kandaki 39 amino asit ve 18 yağ, ayrıca ruh haliyle bağlantılı bir ileti maddesi olan serotonin bu evrede daha düşüktü. Yazarlar, vücudun bu amino asitleri ve yağları rahim iç zarı dahil doku yapımında kullandığını öne sürüyor.",
+      "move": {
+        "tip": "Hareket etmeyi sürdürün: egzersiz ruh halini ve enerjiyi yükseltir. Sıcak havada düzenli su için ve serinlemek için kendinize daha fazla zaman tanıyın.",
+        "why": "1.000'den fazla çalışmanın derlemeleri, egzersizin ruh halini iyileştirdiğini ve tek bir seansın ortalamada onu yükselttiğini buluyor. Progesteron, iç vücut sıcaklığını ve terlemenin başladığı sıcaklığı yaklaşık yarım derece yükseltir."
+      },
+      "sources": "Draper ve ark. 2018, Scientific Reports. Kriengsinyos ve ark. 2004, American Journal of Physiology. NHMRC Nutrient Reference Values (magnezyum, B12). Tucker ve ark. 2024, Nutrition Reviews. Benton ve ark. 2020, PLoS ONE. Singh ve ark. 2023, British Journal of Sports Medicine. Weinstein ve ark. 2024, Psychosomatic Medicine. Gatorade Sports Science Institute, aktif kadınlarda sıvı alımı derlemesi."
+    },
+    "premenstrual": {
+      "body": "Adetten önceki günlerde progesteron ve östrojen düşer. Birçok kadın bu günlerde daha düşük ruh hali, şişkinlik, aşerme ya da daha hafif uyku fark eder.",
+      "move": {
+        "tip": "Ruh haliniz veya enerjiniz düşük olduğunda yürüyüş, bisiklet, yüzme, yoga ya da bir dans dersi onu yükseltebilir. Yatmadan önce düzenli bir sakinleşme rutini uykuya yardımcı olabilir.",
+        "why": "1.000'den fazla çalışmanın derlemeleri, egzersizin ruh halini iyileştirdiğini, yürüyüş, yoga ve kuvvet antrenmanının özellikle iyi sonuç verdiğini buluyor. 15 çalışmanın derlemesinde egzersiz yapan kadınlar daha az adet öncesi belirti bildirdi."
+      },
+      "sources": "Singh ve ark. 2023, British Journal of Sports Medicine. Noetel ve ark. 2024, BMJ. Pearce ve ark. 2020, BJGP Open. Bertone-Johnson ve ark. 2005, Archives of Internal Medicine (besinlerden kalsiyum). Thys-Jacobs ve ark. 1998, American Journal of Obstetrics and Gynecology. Wyatt ve ark. 1999, BMJ (B6 vitamini). TGA'nın B6 vitamini uyarısı, 2023. Baker ve Driver 2007, Sleep Medicine."
+    },
+    "general": {
+      "body": "Sanguine bu günü yeterli kesinlikle bir evreye yerleştiremiyor; örneğin döngüler çok değiştiğinde ya da adet beklenenden geç kaldığında. Bu notlar döngünün her günü için geçerlidir.",
+      "anyDay": "Bu notlar döngünün her günü için geçerlidir.",
+      "reason": {
+        "late": "Adetiniz Sanguine'in beklediği aralıktan ({date} tarihine kadar) geç kaldı, bu yüzden bu gün bir evreye yerleştirilemiyor.",
+        "wide": "Son {n} döngünüzde uzunluklar {min} ile {max} gün arasında değişti, bu yüzden döngünüzün ortası ancak {width} günlük bir aralığa daraltılabiliyor. Bu gün o aralığın içinde kaldığı için bir evreye yerleştirilmedi.",
+        "wideNoRange": "Döngünüzün ortası şimdilik ancak {width} günlük bir aralığa daraltılabiliyor. Bu gün o aralığın içinde kaldığı için bir evreye yerleştirilmedi.",
+        "paused": "“{state}” seçiliyken Sanguine döngünün ortasını tahmin etmez, bu yüzden bu gün bir evreye yerleştirilemiyor.",
+        "pausedUnnamed": "Ayarlar'da seçtiğiniz bir yaşam durumu döngünüzün ortasının tahminini duraklatıyor, bu yüzden Sanguine bu günü bir evreye yerleştiremiyor.",
+        "setAside": "Bu döngü tahminlerin dışında bırakıldı ({quality}), bu yüzden günleri bir evreye yerleştirilmedi."
+      },
+      "move": {
+        "tip": "Çoğu gün düzenli hareket ve haftada en az iki kez kas güçlendirme. Enerjinizin düşük olduğu günlerde kısa bir yürüyüş bile yardımcı olur.",
+        "why": "Bu, Avustralya'nın fiziksel aktivite kılavuzudur. 1.000'den fazla çalışmanın derlemeleri, egzersizin ruh halini ve enerjiyi iyileştirdiğini buluyor."
+      },
+      "sources": "Australian Dietary Guidelines 2013. NHMRC Nutrient Reference Values. Australia's Physical Activity and Sedentary Behaviour Guidelines. Singh ve ark. 2023, British Journal of Sports Medicine. Wender ve ark. 2022, Frontiers in Psychology."
+    },
+    "food": {
+      "iron": {
+        "tip": "Kırmızı et, tavuk, balık, mercimek, tofu veya yeşil yapraklı sebzeler gibi demirden zengin besinler; aynı öğünde narenciye, biber veya domatesten C vitamini. Örneğin: brokolili dana sote, limon sıkılmış mercimek yemeği ya da domatesli ıspanaklı nohut körisi.",
+        "why": "Aylık kanama, 19–50 yaş arası kadınların günde 18 mg demire ihtiyaç duymasının nedenidir; erkeklerde bu 8 mg'dır. Aynı öğündeki C vitamini, vücudun bitkisel besinlerden demir emmesine yardımcı olur."
+      },
+      "omega3": {
+        "tip": "Somon, sardalya veya uskumru gibi yağlı balıklardan ya da ceviz, chia ve keten tohumundan omega-3 yağları. Örneğin: tam tahıllı ekmek üstünde sardalya ya da yeşillik ve pilavla somon.",
+        "why": "Omega-3, adet ağrısı çalışmalarında takviye olarak test edilen yağdır (aşağıya bakın). Besin olarak tüketmenin ağrıyı hafifletip hafifletmediği test edilmedi; haftada iki kez balık, genel kalp sağlığı önerilerine uyar."
+      },
+      "vitaminC": {
+        "tip": "Demirden zengin öğünlerin yanında kivi, portakal, çilek, biber veya brokoliden C vitamini. Örneğin: kivi ve yoğurtlu müsli ya da biberli tavuk sote.",
+        "why": "C vitamini vücudun bitkisel besinlerden demir emmesine yardımcı olur; bu da adetin kullandığı demirin yerine konmasına katkı sağlar. Bu evrede ona özel bir ihtiyaç olduğunu gösteren bir çalışma yok."
+      },
+      "bVitamins": {
+        "tip": "B vitaminlerinden, özellikle riboflavin ve tiaminden zengin besinler: süt, yoğurt, yumurta, tam tahıllı gevrekler, baklagiller, mantar ve yeşil yapraklı sebzeler. Örneğin: sütlü yulaf lapası ya da tam tahıllı ekmek üstünde yumurta ve mantar.",
+        "why": "3.000'den fazla hemşireyle yapılan 10 yıllık bir çalışmada, besinlerden en çok riboflavin (B2) ve tiamin (B1) alan kadınlarda adet öncesi belirti gelişme olasılığı %25–35 daha düşüktü. Tabletlerden alınan B vitaminlerinde böyle bir bağlantı görülmedi; çalışma yalnızca gözleme dayalıydı ve döngüdeki zamanlamanın önemli olup olmadığını kimse test etmedi."
+      },
+      "zinc": {
+        "tip": "Dana eti, tavuk, istiridye, kabak çekirdeği, nohut veya kaju fıstığından çinko. Örneğin: üzerine kabak çekirdeği serpilmiş tavuklu nohut salatası ya da dana etli burrito kasesi.",
+        "why": "Çinko hücrelerin büyümesine ve onarılmasına yardımcı olur; kadınların günde 8 mg'a ihtiyacı vardır. 6 küçük çalışmada çinko takviyeleri adet ağrısını hafifletti. Döngünün bu döneminde daha fazla çinko yemenin yardımcı olup olmadığını kimse test etmedi."
+      },
+      "fibre": {
+        "tip": "Yulaf, baklagiller, sebzeler, tam tahıllar ve kabuğuyla meyve gibi lifli besinler. Örneğin: meyveli gece yulafı ya da fasulyeli sebze çorbası.",
+        "why": "Lif, vücudun östrojeni bağırsak yoluyla atmasına yardımcı olur; östrojen zirvesi civarında daha fazla lif yeme fikri buradan gelir. Ancak 250 kadınla yapılan bir çalışmada en çok lif yiyenlerin hormon düzeyleri daha düşüktü ve yumurtlamasız döngüleri daha fazlaydı; yani daha fazlası her zaman daha iyi değildir. Lifin bağırsak için günlük yararları iyi bilinmektedir."
+      },
+      "vitaminDB6": {
+        "tip": "Yağlı balık, yumurta, nohut, patates ve muz gibi D ve B6 vitamini içeren besinler. Örneğin: fırında somon ve patates ya da ardından bir muzla nohut körisi.",
+        "why": "Küçük bir çalışma, yumurtlama civarında D ve B6 vitamini göstergelerinin daha düşük olduğunu buldu. Bu dönemde bunlardan daha fazla yemenin yardımcı olup olmadığı henüz test edilmedi."
+      },
+      "protein": {
+        "tip": "Her öğünde yumurta, süzme yoğurt, balık, et, tofu veya baklagiller gibi bir protein kaynağı. Örneğin: ekmek üstünde yumurta, cevizli süzme yoğurt ya da mercimekli beyaz peynirli salata. Bu evrede daha aç hissetmek yaygındır.",
+        "why": "Proteinin yapı taşları olan amino asitler bu evrede daha düşüktü ve küçük bir çalışma bunlardan birine ihtiyacın arttığını buldu. Kadınlar bu dönemde ortalamada biraz daha fazla yer; bu, vücudun dinlenirken kullandığı enerjideki küçük artışla uyumludur."
+      },
+      "magnesium": {
+        "tip": "Yeşil yapraklı sebzeler, kuruyemişler, tohumlar, baklagiller, tam tahıllar ve bitter çikolatadan magnezyum. Örneğin: bir avuç badem, siyah fasulyeli esmer pirinç ya da kabak çekirdekli ıspanak salatası.",
+        "why": "Kadınların günde 310–320 mg'a ihtiyacı vardır. Magnezyum takviyesiyle yapılan küçük çalışmalar daha az adet öncesi belirti bildirdi, ancak besinlerden alınan magnezyumla ilgili çalışmaların sonuçları karışıktır."
+      },
+      "b12": {
+        "tip": "Et, balık, yumurta ve süt ürünlerinden ya da bitkisel beslenen biriyseniz zenginleştirilmiş bitkisel sütlerden ve besin mayasından B12 vitamini. Örneğin: ton balıklı sandviç ya da zenginleştirilmiş soya sütüyle smoothie.",
+        "why": "B12, kırmızı kan hücrelerinin yapımı için gereklidir ve eksikliği yorgunluğa yol açar. B12 ihtiyacını bu evreyle ilişkilendiren bir çalışma yok; hayvansal besinler olmadan gözden kaçması kolay olduğu için burada yer alıyor."
+      },
+      "calcium": {
+        "tip": "Süt, yoğurt, peynir, kalsiyumla zenginleştirilmiş soya içecekleri, kalsiyumla pıhtılaştırılmış tofu ya da kılçığıyla konserve somon gibi kalsiyumdan zengin besinler. Örneğin: meyveli yoğurt, peynirli salatalı sandviç ya da tofu sote.",
+        "why": "3.000'den fazla hemşireyle yapılan 10 yıllık bir çalışmada besinlerden en çok kalsiyum alan kadınlarda adet öncesi belirti gelişme olasılığı yaklaşık %40 daha düşüktü; 466 kadınla yapılan bir çalışmada da kalsiyum belirtileri plasebodan daha fazla hafifletti. Kalsiyum her yaşta kemik sağlığını da destekler."
+      },
+      "carbs": {
+        "tip": "Yulaf, esmer pirinç, tam tahıllı ekmek, tatlı patates veya baklagiller gibi yavaş sindirilen karbonhidratlarla düzenli öğünler. Örneğin: tatlı patatesli siyah fasulye kasesi ya da fıstık ezmesi sürülmüş tam tahıllı ekmek.",
+        "why": "Adetten önce karbonhidrat isteği yaygındır. Daha dengeli enerji ve ruh hali için düzenli tam tahıllı öğünler sık önerilir, ancak bunu test eden çalışma azdır."
+      }
+    },
+    "supp": {
+      "zinc": {
+        "tip": "Çinko: 739 kadınla yapılan 6 küçük çalışmada çinko takviyeleri adet ağrısını hafifletti.",
+        "why": "2024 tarihli bir derleme bu çalışmaları birleştirdi. Dozlar çok farklıydı; bir çalışmada 103 lise öğrencisine günde 40 mg çinko sülfat verildi. Uzun süre günde 40 mg'dan fazlası bakır düzeylerini düşürebilir."
+      },
+      "ginger": {
+        "tip": "Zencefil: küçük çalışmalarda adetin ilk 3–4 gününde alınan zencefil tozu adet ağrısını hafifletti.",
+        "why": "24 çalışmanın 2024 tarihli bir derlemesi plaseboya göre daha az ağrı ve iltihap giderici ağrı kesicilerle belirgin bir fark bulmadı. Çalışmalarda günde 750–2.000 mg zencefil tozu kullanıldı. Çalışmalar küçüktü ve sonuçları değişkendi."
+      },
+      "omega3": {
+        "tip": "Omega-3 (balık yağı): 2–3 ay boyunca her gün alındığında küçük çalışmalarda adet ağrısını hafifletti.",
+        "why": "881 kadını kapsayan 12 çalışmanın 2024 tarihli bir derlemesi, günde 300–1.800 mg omega-3 ile daha az adet ağrısı buldu. Derlemeler etkinin büyüklüğü konusunda farklı sonuçlara varıyor."
+      },
+      "calcium": {
+        "tip": "Kalsiyum: büyük bir çalışmada günlük kalsiyum takviyesi adet öncesi belirtileri hafifletti. Kalsiyumdan zengin besinler de aynı miktara sayılır.",
+        "why": "Çalışmada 466 kadına üç döngü boyunca günde 1.200 mg kalsiyum verildi. Belirti puanları plasebodan daha fazla düştü, ancak plasebo grubu da iyileşti ve çalışmayı kısmen bir kalsiyum ürünleri üreticisi finanse etti."
+      },
+      "b6": {
+        "tip": "B6 vitamini: adet öncesi belirtiler için yapılan küçük çalışmaların sonuçları karışık. B6, bazen günde 50 mg'ın altında bile sinirlere zarar verebilir: karıncalanma, yanma veya uyuşma hissederseniz bırakın ve bir doktora görünün.",
+        "why": "9 çalışmanın derlemesi bir miktar yarar buldu, ancak çalışmaların kalitesi düşüktü. TGA, 2023'ten beri günde 10 mg'dan fazla içeren ürünlerde sinir uyarısı istiyor. Birçok ürün piridoksin adıyla da geçen B6 içerebilir; bu yüzden her etiketi kontrol edin."
+      },
+      "magnesium": {
+        "tip": "Magnezyum: birkaç küçük ve eski çalışma daha az adet öncesi belirti bildirdi; derlemeler kanıtı sınırlı buluyor.",
+        "why": "Çalışmalarda her birinde 28–38 kadın vardı ve başka bir çalışma yarar bulmadı. Adet öncesi belirtisi olan ve olmayan kadınlarda kandaki magnezyumu karşılaştıran çalışmalar kesin bir sonuç vermiyor."
+      }
+    }
+  },
+  "chrome": {
+    "actionAvailable": "{message}, {label} kullanılabilir"
+  },
+  "app": {
+    "name": "Sanguine"
+  },
+  "tabs": {
+    "today": "Bugün",
+    "calendar": "Takvim",
+    "insights": "İçgörüler",
+    "settings": "Ayarlar"
+  },
+  "common": {
+    "continue": "Devam",
+    "skip": "Atla",
+    "done": "Bitti",
+    "cancel": "Vazgeç",
+    "save": "Kaydet",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "undo": "Geri al",
+    "close": "Kapat",
+    "back": "Geri",
+    "next": "İleri",
+    "finish": "Bitir",
+    "on": "Açık",
+    "off": "Kapalı",
+    "yes": "Evet",
+    "no": "Hayır",
+    "learnMore": "Daha fazla bilgi",
+    "mute": "Sessize al",
+    "optional": "İsteğe bağlı",
+    "openSettings": "Ayarları aç",
+    "tryAgain": "Yeniden dene",
+    "range": "{lo} – {hi}",
+    "dayOfCycle": "döngü günü"
+  },
+  "confidence": {
+    "high": "sağlam tahmin",
+    "medium": "makul tahmin",
+    "low": "kaba tahmin"
+  },
+  "calendar": {
+    "title": "Takvim",
+    "prevMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "today": "Bugün",
+    "goToday": "Bugüne git",
+    "moonNote": "Son döngüleriniz bir kameri aya (29,5 gün) yakın olduğu için ay evreleri gösteriliyor. Ay hiçbir tahmini değiştirmez.",
+    "legend": {
+      "cycleDay": "Döngü günü",
+      "period": "Adet",
+      "predicted": "Adet, tahmin",
+      "predicted95": "Adet, daha geniş aralık",
+      "fertile": "Doğurgan dönem, tahmin",
+      "ovulation": "Yumurtlama, tahmin",
+      "symptoms": "Belirtiler",
+      "other": "Diğer kayıt",
+      "moon": "Ay evresi"
+    },
+    "legendRule": "Düz çizgi kaydedileni gösterir. Kesik, noktalı veya parlayan çizgi tahmindir.",
+    "sheet": {
+      "open": "Gün sayfasını aç",
+      "showDetails": "Daha fazla",
+      "showDetailsA11y": "Ayrıntıları göster: nasıl hesaplandıkları, beslenme ve hareket, kaynaklar",
+      "hideDetailsA11y": "Ayrıntıları gizle",
+      "closeA11y": "Gün sayfasını kapat",
+      "logRound": "Kaydet",
+      "openDay": "Günü aç",
+      "openDayA11y": "Tam gün ekranını aç"
+    },
+    "selectedSummary": "{day}. gün · {items}",
+    "a11y": {
+      "moon": {
+        "new": "yeni ay",
+        "first": "ilk dördün",
+        "full": "dolunay",
+        "last": "son dördün"
+      },
+      "today": "bugün",
+      "cycleDay": "döngü günü {day}",
+      "period": "adet",
+      "predicted": "tahmini adet, %80 aralığı",
+      "predicted95": "tahmini adet, %95 aralığı",
+      "fertile": "doğurgan dönemde olma olasılığı: {word}",
+      "ovulation": "yumurtlama tahmini",
+      "logged": "kayıt var",
+      "symptoms": "belirti kaydedildi",
+      "periodEstimate": "tahmini adet günü",
+      "periodEstimateEdge": "olası adet günü, tahmin",
+      "titleHint": "Ayı değiştirmek için yukarı veya aşağı kaydırın. Bugüne gitmek için iki kez dokunun."
+    },
+    "fertileWords": {
+      "low": "düşük",
+      "moderate": "orta",
+      "high": "yüksek"
+    },
+    "summaryDay": "{day}. gün",
+    "summaryNothing": "Kayıt yok",
+    "edit": "Bu günü kaydet",
+    "futureNote": "Bu gün geldiğinde kaydedebilirsiniz.",
+    "weekdays": [
+      "P",
+      "S",
+      "Ç",
+      "P",
+      "C",
+      "C",
+      "P"
+    ],
+    "ovulationUncertainCaption": "Yumurtlama tahmini belirsiz",
+    "legendLogged": "Kaydedilen",
+    "list": {
+      "periodDay": "Adet günü {day}",
+      "period": "Adet",
+      "periodEnds": "Adetin olası bitişi · olağan sürenize göre tahmin",
+      "fertile": "Doğurgan dönem, tahmin",
+      "fertileMost": "büyük olasılıkla {range}",
+      "ovulation": "Yumurtlama tahmini, aralık {range}",
+      "ovulationUncertain": "Yumurtlama tahmini belirsiz, aralık {range}",
+      "nextPeriod": "Olası sonraki adet",
+      "atMost": "en geniş hali {range}",
+      "confidence": {
+        "high": "sağlam tahmin",
+        "medium": "makul tahmin",
+        "low": "kaba tahmin"
+      },
+      "rowRange": "{from} – {to}",
+      "empty": "Bu ay kayıt veya tahmin yok."
+    }
+  },
+  "report": {
+    "title": "Sağlık uzmanı için döngü özeti",
+    "made": "{date} tarihinde, kişinin kendi kaydettiklerinden Sanguine (tahmin motoru {version}) ile hazırlandı.",
+    "age": "Yaş: {age}",
+    "lifeState": "Uygulamada seçilen yaşam durumu: {state}",
+    "noCycles": "Henüz tamamlanmış döngü kaydedilmedi.",
+    "cyclesTitle": "Döngüler",
+    "covered_one": "{from} – {to} arasında {n} döngü",
+    "covered_other": "{from} – {to} arasında {n} döngü",
+    "lengths": "Döngü uzunlukları: {min}–{max} gün, ortanca değer {median}",
+    "chartNote": "Çubuklar: gün olarak döngü uzunluğu, en eskisi önce. Kesik çizgiler: 21 ve 35 gün; FIGO 2018'in yetişkinler için tipik olarak tanımladığı aralık.",
+    "colStart": "Başlangıç",
+    "colLength": "Uzunluk (gün)",
+    "colBleed": "Kanama günleri",
+    "colHeaviest": "En yoğun kanama",
+    "colTemps": "Kaydedilen sıcaklıklar",
+    "colOvulation": "Yumurtlama tahmini",
+    "colNote": "Not",
+    "ovulationAround": "{date} civarı ({basis})",
+    "basis": {
+      "calendar": "döngü uzunluklarından",
+      "bbt": "sıcaklık değişimi",
+      "wearable": "giyilebilir cihaz sıcaklığı",
+      "lh": "LH testi",
+      "mucus": "servikal mukus",
+      "cervix": "serviks konumu",
+      "combined": "birkaç sinyal"
+    },
+    "symptomsTitle": "Bu döngülerde kaydedilen belirtiler",
+    "colSymptom": "Belirti",
+    "colDays": "Gün",
+    "noSymptoms": "Bu döngülerde belirti kaydedilmedi.",
+    "flagsTitle": "Uygulamanın işaret ettiği örüntüler",
+    "engine": "Tahmin motoru {version}, derleme {hash}.",
+    "screenTitle": "Doktor için rapor",
+    "rowDesc": "Bir sağlık uzmanıyla paylaşmak için döngülerinizin PDF özeti.",
+    "intro": "Bu telefondaki kayıtlarınızdan bir PDF oluşturur. Siz göndermedikçe hiçbir şey gönderilmez.",
+    "cyclesN": "Eklenecek döngüler",
+    "all": "Tümü",
+    "includeSymptoms": "Belirtiler",
+    "includeTemperatures": "Sıcaklık sayıları",
+    "includeFlags": "Uygulamanın işaret ettiği örüntüler",
+    "includeOvulation": "Döngü başına yumurtlama tahminleri",
+    "alsoInclude": "Şunları da ekle",
+    "alwaysIncluded": "PDF'te her zaman bulunanlar: döngü tablosu ve grafiği, yaşınız, seçtiğiniz yaşam durumu ve tahmin motoru sürümü.",
+    "share": "PDF'i oluştur ve paylaş",
+    "failed": "PDF oluşturulamadı."
+  },
+  "share": {
+    "calendar": "Takvim",
+    "report": "Rapor",
+    "export": "Sanguine dışa aktarımı",
+    "backup": "Sanguine şifreli yedeği"
+  },
+  "widget": {
+    "day": "{n}. gün",
+    "noCycle": "Henüz döngü yok"
+  },
+  "notifications": {
+    "channel": "Hatırlatıcılar",
+    "defaultTitle": "Sanguine",
+    "defaultBody": "Bir hatırlatma",
+    "discreetBody": {
+      "phase": "Bugün nasıl hissediyorsunuz?"
+    },
+    "periodTitle": "Sanguine",
+    "periodBody": "Adet büyük olasılıkla {lo}–{hi} gün içinde",
+    "body": {
+      "period": "Adet büyük olasılıkla {lo}–{hi} gün içinde",
+      "periodNow": "Adet büyük olasılıkla bugünden itibaren, {hi} gün içinde",
+      "ovulation": "Yumurtlama tahmini: büyük olasılıkla {lo}–{hi} gün içinde",
+      "ovulationNow": "Yumurtlama tahmini: büyük olasılıkla bugünden itibaren, {hi} gün içinde",
+      "fertile": "Doğurgan dönem tahmini: büyük olasılıkla {lo} ile {hi} gün sonrası arasında",
+      "fertileNow": "Doğurgan dönem tahmini: büyük olasılıkla bugünden {hi} gün sonrasına kadar",
+      "late": "Adetiniz henüz kaydedilmedi ve olası aralıktan daha geç. Başladığında kaydedin.",
+      "follicularEarly": "Foliküler evreniz büyük olasılıkla başladı. Nasıl hissediyorsunuz?",
+      "follicularLate": "Büyük olasılıkla foliküler evrenizin sonraki bölümündesiniz. Nasıl hissediyorsunuz?",
+      "lutealEarly": "Luteal evreniz büyük olasılıkla başladı. Nasıl hissediyorsunuz?",
+      "lutealLate": "Büyük olasılıkla luteal evrenizin sonraki bölümündesiniz. Nasıl hissediyorsunuz?"
+    }
+  },
+  "lock": {
+    "title": "Sanguine kilitli",
+    "unlock": "Kilidi aç",
+    "reason": "Sanguine'in kilidini aç",
+    "unavailable": "Bu telefonda ekran kilidi ayarlanmamış.",
+    "failed": "Kilit açılamadı. Yeniden deneyin.",
+    "explain": "Sanguine'i Face ID, parmak iziniz veya telefonunuzun parolasıyla Ayarlar > Gizlilik ve veriler bölümünden kilitleyebilirsiniz.",
+    "off": "Bu telefonda ekran kilidi olmadığı için uygulama kilidi kapalı."
+  },
+  "errors": {
+    "generic": "Bir sorun oluştu. Hiçbir şey kaybolmadı.",
+    "saveFailed": "Kaydedilemedi. Yeniden deneyin.",
+    "loadFailed": "Verileriniz yüklenemedi.",
+    "openFailedBody": "Verileriniz silinmedi. Yeniden deneyin ya da Sanguine'i kapatıp tekrar açın.",
+    "migrationFailed": "Yerel veritabanı güncellenemedi.",
+    "keyMismatch": {
+      "title": "Bu telefondaki verileriniz açılamıyor",
+      "body": "Veriler, yalnızca oluşturuldukları telefonda bulunan bir anahtarla kilitli. Bu durum, bir telefon yedekten geri yüklendikten sonra olur. Geçmişiniz bir Sanguine yedeğinden geri gelebilir: yeniden başlayın, sonra Ayarlar'da kurtarma kodunuzla geri yükleyin.",
+      "action": "Yeniden başla",
+      "confirmTitle": "Veri olmadan yeniden başlansın mı?",
+      "confirmBody": "Bu telefondaki kilitli veriler silinir. Anahtarı olmadan açılamadıkları için burada kurtarılamazlar.",
+      "confirm": "Sil ve yeniden başla"
+    }
+  },
+  "a11y": {
+    "closeSheet": "Kayıt sayfasını kapat",
+    "doneLog": "Bitti, kayıt sayfasını kapat",
+    "openLog": "Kaydı aç",
+    "flowSelected": "{level} kanama seçildi",
+    "symptomSelected": "{symptom}, {strength}, 3 üzerinden {n}",
+    "symptomHint": "Şiddeti değiştirmek için iki kez dokunun. Temizlemek için basılı tutun.",
+    "tab": "{name} sekmesi"
+  },
+  "date": {
+    "change": "Tarihi değiştirmek için takvimi açar"
+  },
+  "contentKit": {
+    "estimate": "TAHMİN",
+    "remove": "Kaldır: {label}",
+    "source": "Kaynak {n}"
+  },
+  "symptom": {
+    "cramps": "Kramp",
+    "headache": "Baş ağrısı",
+    "bloating": "Şişkinlik",
+    "breast_tenderness": "Göğüs hassasiyeti",
+    "mood_low": "Düşük ruh hali",
+    "acne": "Akne",
+    "fatigue": "Yorgunluk",
+    "midcycle_spotting": "Döngü ortası lekelenme",
+    "mid_cycle_pain": "Döngü ortası ağrı",
+    "back_pain": "Sırt ağrısı",
+    "joint_pain": "Eklem ağrısı",
+    "pelvic_pain": "Pelvik ağrı",
+    "other_pain": "Diğer ağrı",
+    "nausea": "Bulantı",
+    "dizziness": "Baş dönmesi",
+    "irritability": "Sinirlilik",
+    "anxiety": "Kaygı",
+    "mood_swings": "Ruh hali değişimleri",
+    "stressed": "Stresli",
+    "sensitive": "Hassas",
+    "self_critical": "Kendini eleştiren",
+    "numb": "Hissiz",
+    "unfocused": "Dağınık",
+    "happy": "Mutlu",
+    "calm": "Sakin",
+    "confident": "Kendinden emin",
+    "energetic": "Enerjik",
+    "excited": "Heyecanlı",
+    "insomnia": "Uyku sorunu",
+    "appetite_increase": "İştah artışı",
+    "food_cravings": "Yeme isteği",
+    "diarrhoea": "İshal",
+    "constipation": "Kabızlık",
+    "hot_flushes": "Sıcak basması",
+    "night_sweats": "Gece terlemesi",
+    "oily_skin": "Yağlı cilt",
+    "puffiness": "Ödem",
+    "smell_sensitivity": "Kokulara hassasiyet",
+    "not_in_control": "Kontrolü kaybetmiş",
+    "insecure": "Özgüven düşük",
+    "grateful": "Minnettar",
+    "indifferent": "Kayıtsız",
+    "pms": "PMS",
+    "low_libido": "Düşük cinsel istek",
+    "high_libido": "Yüksek cinsel istek",
+    "painful_sex": "Ağrılı cinsel ilişki"
+  },
+  "aboutPage": {
+    "howToRead": "Her tahmin, bir kesinlik ifadesiyle birlikte bir aralıktır. Doğurgan dönem bandının daha koyu olması, o dönemde olma olasılığının daha yüksek olduğu anlamına gelir; asla tek bir günü işaretlemez. Daha fazla kayıt girdikçe tahminler değişir. Belirtiler hiçbir tahmini değiştirmez.",
+    "sourceUse": [
+      "Döngü uzunluğu ön bilgisi, foliküler ve luteal evre uzunlukları, yaş grupları",
+      "Ortalama döngü uzunluğunun kontrolü",
+      "Altı günlük doğurgan dönem ve neden değiştiği",
+      "Yumurtlama testleri, sıcaklık artışı ve servikal mukusun zamanlaması",
+      "Bilek sıcaklığı ile ağız içi sıcaklığın karşılaştırması",
+      "Döngü uzunluğu, düzenlilik ve kanama için tipik aralıklar",
+      "İlk adetten sonraki ilk yıllardaki eşikler",
+      "40'lı yaşlardan itibaren döngü örüntülerindeki değişiklikler",
+      "Kaçırılan kayıtlar döngü uzunluklarını nasıl çarpıtır"
+    ]
+  },
+  "glossary": {
+    "period": {
+      "term": "adet",
+      "def": "Adet kanamasının olduğu günler."
+    },
+    "bleeding": {
+      "term": "kanama",
+      "def": "Lekelenme ve adet dışı kanama dahil, kaydedilen her türlü kan kaybı."
+    },
+    "spotting": {
+      "term": "lekelenme",
+      "def": "Adetten daha az, çok hafif kanama."
+    },
+    "cycle": {
+      "term": "döngü",
+      "def": "Bir adetin ilk gününden bir sonrakinden önceki güne kadar."
+    },
+    "estimate": {
+      "term": "tahmin",
+      "def": "Bir aralıkla gösterilen hesaplanmış bir öngörü; asla kesinlik değildir."
+    },
+    "range": {
+      "term": "aralık",
+      "def": "Bir tahminin büyük olasılıkla denk geldiği günler."
+    },
+    "ovulation": {
+      "term": "yumurtlama",
+      "def": "Bir yumurtanın serbest bırakıldığı an. Sanguine bu günü tahmin eder ve bir aralık gösterir."
+    },
+    "fertile_window": {
+      "term": "doğurgan dönem",
+      "def": "Yumurtlama civarında, bir olasılıkla gösterilen günler. Daha koyu renk, bu dönemde olma olasılığının daha yüksek olduğunu gösterir."
+    },
+    "biomarker": {
+      "term": "biyobelirteç",
+      "def": "Sıcaklık, yumurtlama testi veya servikal mukus gibi ölçülebilir bir işaret."
+    }
+  },
+  "insights": {
+    "energy": {
+      "title": "Enerji",
+      "few": "Grafiği görmek için enerjinizi {n} gün daha kaydedin.",
+      "none": "Zaman içindeki değişimini burada görmek için enerjinizi kayıt sayfasında kaydedin.",
+      "chartCaption": "Son 12 hafta. Kesik çizgiler her adetin başlangıcını gösterir.",
+      "chartA11y_one": "Enerji grafiği: son 12 haftada {n} gün kaydedildi, ortalama 5 üzerinden {mean}.",
+      "chartA11y_other": "Enerji grafiği: son 12 haftada {n} gün kaydedildi, ortalama 5 üzerinden {mean}.",
+      "byPhaseTitle": "Döngünün bölümlerine göre ortalama",
+      "meanLine_one": "5 üzerinden {mean} · {n} gün",
+      "meanLine_other": "5 üzerinden {mean} · {n} gün",
+      "suggestionsTitle": "Kayıtlarınız ne gösteriyor",
+      "lowPhase_one": "Enerjiniz en düşük {phaseIn} oldu: kaydettiğiniz {n} günde ortalama 5 üzerinden {mean}; genel ortalamanız {overall}.",
+      "lowPhase_other": "Enerjiniz en düşük {phaseIn} oldu: kaydettiğiniz {n} günde ortalama 5 üzerinden {mean}; genel ortalamanız {overall}.",
+      "lowPhaseTip": "Egzersiz çoğu kişide ruh halini ve enerjiyi yükseltir; tek bir seans bile ortalamada yardımcı olur. O günlerde bir yürüyüş, yoga veya daha hafif bir antrenman da sayılır.",
+      "highPhase": "Enerjiniz en yüksek {phaseIn} oldu: ortalama 5 üzerinden {mean}. Zorlu antrenmanlardan hoşlanıyorsanız, kendinizi bunlara en hazır hissettiğiniz dönem bu olmuştur.",
+      "lowOverall_one": "Son 4 haftada kaydettiğiniz günlerin çoğunda enerjiniz düşüktü: {n} günde ortalama 5 üzerinden {mean}. Haftalarca süren yorgunluğun birçok olası nedeni vardır. Bir doktor, neler olduğunu kontrol etmenize yardımcı olabilir.",
+      "lowOverall_other": "Son 4 haftada kaydettiğiniz günlerin çoğunda enerjiniz düşüktü: {n} günde ortalama 5 üzerinden {mean}. Haftalarca süren yorgunluğun birçok olası nedeni vardır. Bir doktor, neler olduğunu kontrol etmenize yardımcı olabilir.",
+      "caption": "Kendi kayıtlarınızdan. Enerji hiçbir tahmini değiştirmez.",
+      "reading": "Kaydedilen {n} günde enerji ortalaması 5 üzerinden {mean}.",
+      "axis": "Enerji · 1–5"
+    },
+    "pattern": {
+      "title": "Döngü örüntünüz",
+      "intro": "Kendi kayıtlarınızdan sayımlar; 40'lı yaşlardan itibaren döngü değişikliklerine ilişkin yayımlanmış tanımlarda kullanılan iki göstergeyle karşılaştırılmıştır (STRAW+10, Harlow ve ark. 2012). Kayıtlarınızı betimler; bir değerlendirme değildir.",
+      "spread": "Son {n} döngünüz {min} ile {max} gün arasında sürdü.",
+      "changes": "Birbirini izleyen ve aralarında 7 gün veya daha fazla fark olan döngüler: {n}.",
+      "long": "60 gün veya daha uzun döngüler: {n}.",
+      "since_one": "Son adetinizin başlangıcından bu yana {n} gün geçti.",
+      "since_other": "Son adetinizin başlangıcından bu yana {n} gün geçti.",
+      "symptomsTitle": "Kaydedilen günler",
+      "symptomLine": "{name}: son 4 haftada {w4}, son 12 haftada {w12}.",
+      "symptomsNote": "Belirtiler hiçbir tahmini değiştirmez.",
+      "none": "Döngü örüntünüzü burada görmek için adet başlangıçlarını kaydedin."
+    },
+    "title": "İçgörüler",
+    "segments": {
+      "history": "Geçmiş",
+      "charts": "Grafikler",
+      "accuracy": "Doğruluk",
+      "thisCycle": "Bu döngü"
+    },
+    "thisCycle": {
+      "heading": "Bu döngü, {start} itibarıyla · {day}. gün",
+      "intro": "Bu döngüye ait tahminlerin anlamı, nasıl hesaplandıkları ve döngüde bulunduğunuz yere göre beslenme ve hareket.",
+      "empty": "Bu döngünün tahminlerini ve anlamlarını görmek için bir adet kaydedin.",
+      "more": "Bu döngü hakkında daha fazlası",
+      "moreA11y": "Bu döngü hakkında daha fazlası: tahminlerin açıklaması, beslenme ve hareket, kaynaklar. İçgörüler > Bu döngü bölümünü açar"
+    },
+    "empty": "İçgörüler iki tamamlanmış döngüden sonra görünür.",
+    "row": "{start} · {length} gün · {bleed} kanama günü",
+    "lengthDays_one": "{n} gün",
+    "lengthDays_other": "{n} gün",
+    "bleedDays": "{n} kanama günü",
+    "ovulation": {
+      "uncertain": "Yumurtlama tahmini belirsiz",
+      "pastUncertain": "Yumurtlama tahmini belirsiz: {range} arasında olmuş olabilir"
+    },
+    "quality": {
+      "valid": "tipik",
+      "suspect_skip": "alışılmadık derecede uzun",
+      "suspect_short": "çok kısa",
+      "user_excluded": "dışarıda bırakıldı",
+      "life_state": "duraklatılmış dönem"
+    },
+    "missedLogPrompt": "Arada bir adet oldu mu?",
+    "wasPregnant": "Hamileydim",
+    "pregnancyOutcome": "Gebelik nasıl sona erdi?",
+    "outcome": {
+      "birth": "Doğum yaptım",
+      "loss": "Gebelik kaybı"
+    },
+    "charts": {
+      "cycleLength": "Döngü uzunluğu",
+      "temperature": "Sıcaklık",
+      "symptomsByPhase": "Evrelere göre belirtiler",
+      "coverline": "Referans çizgisi",
+      "band": "%80 aralığı"
+    },
+    "phases": {
+      "menstrual": "Adet",
+      "follicular": "Foliküler",
+      "ovulatory": "Yumurtlama",
+      "luteal": "Luteal",
+      "late": "Geç"
+    },
+    "accuracy": {
+      "summary_one": "%80 adet aralıklarınız gerçek başlangıç tarihini {total} seferin {hits} tanesinde içerdi.",
+      "summary_other": "%80 adet aralıklarınız gerçek başlangıç tarihini {total} seferin {hits} tanesinde içerdi.",
+      "averageMiss": "Ortalama sapma: {days} gün",
+      "explain": "Bir aralık yaklaşık 10 seferin 8'inde tutar. Birkaç sapma beklenir.",
+      "none": "Doğruluğunuz, tahmini olan ilk tamamlanmış döngünüzden sonra görünür.",
+      "rowActual": "Adet başlangıcı: {date}",
+      "rowIn": "aralık içinde",
+      "rowOff_one": "{n} gün sapma",
+      "rowOff_other": "{n} gün sapma"
+    },
+    "current": "şu anki",
+    "dayN": "şu ana kadar {day}. gün",
+    "confirmLong": "Hayır, bu döngü gerçekten bu kadar uzundu",
+    "viewCycle": "Döngü ayrıntıları",
+    "needTwo": "İçgörüler iki tamamlanmış döngüden sonra görünür.",
+    "excludedByYou": "siz dışarıda bıraktınız",
+    "includeLabel": "{date} tarihinde başlayan döngüyü tahminlerinize dahil edin",
+    "lengthSummary": {
+      "range": "{min}–{max} gün",
+      "lengths": "{list} gün · {spread} günlük fark.",
+      "scope": "Tahminlerin dışında bıraktıklarınız dahil, son {n} tamamlanmış döngünüz. Döngü uzunluğu grafiği yalnızca tipik döngüleri gösterir."
+    },
+    "chart": {
+      "yAxis": "gün",
+      "dayLabel": "{n}. gün",
+      "lengthA11y": "Döngü uzunluğu grafiği: {list} gün.",
+      "tempA11y_one": "Sıcaklık grafiği, {n} ölçüm.",
+      "tempA11y_other": "Sıcaklık grafiği, {n} ölçüm.",
+      "tempA11yCoverline_one": "Sıcaklık grafiği, {n} ölçüm, referans çizgisi {value} {unit}.",
+      "tempA11yCoverline_other": "Sıcaklık grafiği, {n} ölçüm, referans çizgisi {value} {unit}.",
+      "readLengthSame": "Son {n} tipik döngünüz {len} gün sürdü.",
+      "readLengthRange": "Son {n} tipik döngünüz {min} ile {max} gün arasında sürdü.",
+      "readTempAbove": "Son üç ölçüm referans çizgisinin üzerinde.",
+      "readTempBelow": "Son üç ölçüm referans çizgisinin altında.",
+      "readPhase": "{name}: en sık {phaseIn} kaydedildi.",
+      "readPhaseIn": {
+        "menstrual": "kanama sırasında",
+        "follicular": "foliküler evrede",
+        "luteal": "luteal evrede"
+      },
+      "bandCaption": "Gölgeli alan: sonraki döngünün büyük olasılıkla düşeceği aralık (%80).",
+      "noTemps": "Bu döngüde sıcaklık kaydedilmedi.",
+      "fewTemps": "Grafik, bu döngüde altı sabah sıcaklığı kaydedildikten sonra görünür. Kalan: {n}.",
+      "fewLengths": "Grafik, üç tipik döngüden sonra görünür.",
+      "coverlineNote": "Kesik çizgi: sıcaklıklarınızdan hesaplanan referans çizgisi.",
+      "phaseCaption": "Evrelere göre, belirtinin kaydedildiği günlerin oranı. Bu, kendi kayıtlarınızdaki bir örüntüdür; hiçbir tahmini değiştirmez.",
+      "noSymptoms": "Döngünüzle nasıl örtüştüklerini görmek için birkaç belirti kaydedin."
+    },
+    "cycleDetail": {
+      "title": "Döngü",
+      "length": "Uzunluk",
+      "bleed": "Kanama",
+      "started": "Başlangıç: {date}",
+      "ended": "Son kanama günü: {date}",
+      "quality": "Durum",
+      "ovulation": "Yumurtlama",
+      "ovulationNone": "Yalnızca döngü uzunluklarından tahmin edildi.",
+      "ovulationBasis": "Hesaplama: {basis}.",
+      "luteal_one": "İkinci yarı: {days} gün",
+      "luteal_other": "İkinci yarı: {days} gün",
+      "exclude": "Tahminlerin dışında bırak",
+      "include": "Tahminlere dahil et",
+      "excluded": "Bu döngü tahminlerinizin dışında bırakıldı.",
+      "conflict": "Kaydettiğiniz sinyaller birbiriyle uyuşmadı, bu yüzden en kesin olanı kullanıldı.",
+      "timeline": "Zaman çizelgesi",
+      "timelineBleeding": "{range} · Kanama",
+      "timelineLh": "{date} · LH testi pozitif",
+      "timelineRise": "{date} · Sıcaklık artışı",
+      "timelineReading": "{date} · {value} °{unit}",
+      "timelineNext": "{date} · Sonraki adet",
+      "missing": "Bu döngü artık geçmişinizde yok."
+    }
+  },
+  "estimates": {
+    "title": "Tahminler",
+    "legendLogged": "kaydedilen",
+    "legendEstimate": "tahmin",
+    "periodEnd": {
+      "title": "Bu adet ne zaman biter",
+      "line": "Büyük olasılıkla {range} arasında, {point} civarında biter.",
+      "lineOne": "Büyük olasılıkla {point} tarihinde biter."
+    },
+    "nextPeriod": {
+      "title": "Sonraki adet",
+      "line": "Büyük olasılıkla {range} arasında, {point} civarında başlar.",
+      "lineOne": "Büyük olasılıkla {point} tarihinde başlar.",
+      "legend80": "10'da 8 olasılıkla burada başlar",
+      "legend95": "Tüm çubuk içinde yaklaşık 20'de 19",
+      "a11y": "{lo80} ile {hi80} arasında başlama olasılığı 10'da 8; {lo95} ile {hi95} arasında yaklaşık 20'de 19",
+      "thisDay": "bu gün",
+      "thisDayA11y": "Bu gün, {day}, çubukta işaretli."
+    },
+    "ovulation": {
+      "title": "Yumurtlama ve doğurgan dönem",
+      "titleWords": "Yumurtlama",
+      "line": "Yumurtlama büyük olasılıkla {range} arasında, {point} civarında.",
+      "linePast": "Yumurtlama büyük olasılıkla {range} arasında, {point} civarında gerçekleşti.",
+      "lineOne": "Yumurtlama büyük olasılıkla {point} tarihinde.",
+      "linePastOne": "Yumurtlama büyük olasılıkla {point} tarihinde gerçekleşti.",
+      "curveLabel": "yumurtlama",
+      "curve": {
+        "lh": "LH",
+        "fsh": "FSH",
+        "temperature": "Sıcaklık",
+        "band": "Gölgeli bant, yumurtlamanın olası aralığıdır.",
+        "labelExtras": "LH (luteinleştirici hormon) ortalarda kısa bir süre zirve yapar; FSH (folikül uyarıcı hormon) başta en yüksektir; vücut sıcaklığı ikinci yarıda biraz yükselir."
+      },
+      "stripStart": "1. günden itibaren bu döngü",
+      "stripOvulation": "yumurtlama tahmini {lo}–{hi}. günler, büyük olasılıkla {point}. gün",
+      "stripFertile": "doğurgan dönem tahmini {lo}. günden {hi}. güne",
+      "stripNext": "olası sonraki adet {lo}–{hi}. günler"
+    },
+    "how": {
+      "label": "NASIL HESAPLANDI",
+      "confidence": {
+        "high": "Sağlam tahmin",
+        "medium": "Makul tahmin",
+        "low": "Kaba tahmin"
+      },
+      "days_one": "{n} gün",
+      "days_other": "{n} gün",
+      "and": "ve",
+      "periodEndLengths_one": "Son adetiniz {list} sürdü.",
+      "periodEndLengths_other": "Son {count} adetiniz {list} sürdü.",
+      "periodEndNone": "Henüz dayanılacak önceki bir adet yok, bu yüzden tipik bir süre kullanılıyor ve aralık geniş. Daha fazla kayıt girdikçe daralır.",
+      "periodEndFew": "Birkaç adet, dayanmak için yeterli değil; bu yüzden aralık geniş. Daha fazla kayıt girdikçe daralır.",
+      "periodEndPicture": "Tipik adet süresi 8 güne kadardır. Sizinkiler: {list}.",
+      "periodEndYours": "sizinki",
+      "periodEndShaded": "Gölgeli alan: 8 güne kadar süren adetler, dünya genelinde jinekologların kullandığı tipik aralıktadır.",
+      "nextPeriodNone": "Henüz tamamlanmış döngünüz yok, bu yüzden bu tahmin 612.613 döngüyü inceleyen bir çalışmanın bulgularına dayanır: döngüler ortalama 29,3 gündü ve üçte ikisi 25 ile 30 gün arasındaydı.",
+      "nextPeriod": "Kendi döngüleriniz ({count} döngü kullanıldı), 612.613 döngüyü inceleyen bir çalışmanın bulgularıyla birleştirilir: döngüler ortalama 29,3 gündü ve üçte ikisi 25 ile 30 gün arasındaydı. Birlikte, sizin için yaklaşık {mean} günlük bir döngüye işaret ederler.",
+      "nextPeriodFew": "Yalnızca {count} döngünüzle, ağırlığın büyük kısmını hâlâ çalışma taşır. Yaklaşık altı düzenli döngüden sonra kendi örüntünüz öne geçer ve kesinlik yüksek düzeye ulaşabilir.",
+      "calendarOnly": "Yalnızca adet tarihlerinizden hesaplandı: bu döngüde yumurtlama testi veya sıcaklık yok",
+      "ovulationCalendar": "Yumurtlamadan sonraki evre ortalama 12,4 gün sürer ve Sanguine bunun için artı eksi 2,6 gün payı bırakır; bu yüzden yumurtlama, beklenen sonraki adetinizden o kadar önceye yerleştirilir.",
+      "ovulationCalendarWide": "Döngüler en çok yumurtlamadan önceki evrede farklılaşır, bu yüzden yalnızca adet tarihlerinden yapılan bir tahmin birkaç gün kayabilir. Pozitif yumurtlama testleri veya bir sıcaklık artışı onu daraltır.",
+      "ovulationPast": "Bu döngü sona erdi, bu yüzden tahmin bir öngörü yerine döngünün bilinen uzunluğunu kullanır.",
+      "fertile": "Doğurgan dönem, yumurtlama gününde biten 6 gündür.",
+      "fertileWide": "Yumurtlamanın kendisi belirsiz olduğu için yeşil bant daha geniş yayılır; dönemde olma olasılığının en yüksek olduğu günlerde daha koyudur.",
+      "sources": "Kaynaklar",
+      "src1": "Munro ve ark. 2018, International Journal of Gynecology and Obstetrics (FIGO kanama aralıkları).",
+      "src2": "Bull ve ark. 2019, npj Digital Medicine (612.613 döngü, 124.648 kullanıcı).",
+      "src3": "Wilcox ve ark. 1995, New England Journal of Medicine (221 kadın)."
+    }
+  },
+  "onboarding": {
+    "progress": "Adım {n}/{total}",
+    "skipStep": "Bu soruyu atla",
+    "s1": {
+      "title": "Döngünüzü takip edin ve anlayın"
+    },
+    "s2": {
+      "title": "Kaç yaşındasınız?",
+      "dateLabel": "Doğum tarihi",
+      "menarcheLabel": "İlk adet yılı (isteğe bağlı)",
+      "tooYoung": "Sanguine 13 yaş ve üzeri kişiler içindir.",
+      "ageHelp": "Yaşınız tahminlerin başlangıç aralıklarını belirler. Doğum tarihiniz bu telefonda kalır.",
+      "invalidYear": "Dört haneli bir yıl girin.",
+      "invalidDate": "Geçerli bir doğum tarihi seçin."
+    },
+    "s3": {
+      "title": "Son adetiniz ne zaman başladı?",
+      "dontKnow": "Bilmiyorum",
+      "usualLength": "Olağan döngü uzunluğu (isteğe bağlı)",
+      "usualLengthHelp": "Emin değilseniz boş bırakın",
+      "emptyNote": "Sorun değil. Başlamak için bir sonraki adetinizi kaydedin.",
+      "today": "Bugün",
+      "yesterday": "Dün",
+      "weekAgo": "Bir hafta önce",
+      "other": "Başka bir tarih",
+      "chosen": "Son adet başlangıcı: {date}",
+      "startedLabel": "Son adet başlangıcı",
+      "usualLengthInvalid": "15 ile 90 arasında bir gün sayısı girin."
+    },
+    "s4": {
+      "title": "Şu anda döngünüzü etkileyen bir şey var mı?",
+      "options": {
+        "none": "Yok (bakır spiral dahil)",
+        "hormonal": "Hormonal doğum kontrolü",
+        "postHormonal": "Doğum kontrolünü yakın zamanda bıraktım",
+        "pregnant": "Hamile",
+        "postpartum": "Yakın zamanda doğum yaptım",
+        "afterLoss": "Gebelik kaybı sonrası",
+        "perimenopause": "Perimenopoz",
+        "irregular": "Düzensiz döngüler"
+      },
+      "method": "Yöntem",
+      "whenStopped": "Ne zaman bıraktınız?",
+      "whenBirth": "Ne zaman doğum yaptınız?",
+      "whenLoss": "Gebelik ne zaman sona erdi?",
+      "whenStarted": "Ne zamandan beri?"
+    },
+    "s5": {
+      "title": "Verileriniz sizde kalır",
+      "importIos": "Apple Health'ten içe aktar",
+      "importAndroid": "Health Connect'ten içe aktar",
+      "backup": "Şifreli yedeklemeyi ayarla",
+      "consent": "Sanguine'in neyi ve nerede sakladığını anlıyorum.",
+      "healthUnavailable": "Sağlık verisi içe aktarma sonraki bir güncellemede gelecek. Hiçbir şey paylaşılmaz.",
+      "healthLater": "Sağlık senkronizasyonu siz bitirince açılır. Siz seçmedikçe hiçbir şey etkinleşmez.",
+      "consentExplicit": "Sanguine'in sağlık bilgilerimi yukarıda açıklandığı gibi bu telefonda saklamasını kabul ediyorum.",
+      "backupHint": "Şifreli yedeklemeyi Ayarlar > Gizlilik ve veriler bölümünden ayarlayabilirsiniz.",
+      "finishHint": "Bitirmek için yukarıdaki kutuyu işaretleyin.",
+      "finishHintBoth": "Bitirmek için yukarıdaki iki kutuyu da işaretleyin."
+    },
+    "teenNote": "18 yaş altı için bazı özellikler varsayılan olarak gizlidir. Bunu Ayarlar'dan değiştirebilirsiniz."
+  },
+  "today": {
+    "shortCycle": {
+      "title": "Bu bir adet miydi?",
+      "body_one": "Kanama, son adetinizden {days} gün sonra, {date} tarihinde başladı. Döngüleriniz genellikle çok daha uzun. Adetler arası kanama adete benzeyebilir ve onu adet olarak saymak tahminlerinizi kaydırır.",
+      "body_other": "Kanama, son adetinizden {days} gün sonra, {date} tarihinde başladı. Döngüleriniz genellikle çok daha uzun. Adetler arası kanama adete benzeyebilir ve onu adet olarak saymak tahminlerinizi kaydırır.",
+      "yes": "Evet, adetti",
+      "no": "Hayır, adetler arası kanamaydı"
+    },
+    "empty": {
+      "title": "Başlamak için adetinizi kaydedin",
+      "body": "Sanguine'in başlamak için bir adet tarihine ihtiyacı var; iki veya üç döngüden sonra tahminler işe yarar hale gelir."
+    },
+    "pregnancy": {
+      "week": "{week}. hafta, {day}. gün",
+      "due": "Olası doğum tarihi: {range}",
+      "fromDue": "Girdiğiniz tahmini doğum tarihinden hesaplandı.",
+      "fromPeriod": "Son adet başlangıcınızdan hesaplandı. Ayarlar > Yaşam durumu bölümünden tahmini doğum tarihi girebilirsiniz.",
+      "none": "Hafta sayısını görmek için Ayarlar > Yaşam durumu bölümünden tahmini doğum tarihi girin."
+    },
+    "symptomNote": {
+      "line_one": "Son {cycles} döngünüzün {hits} tanesinde bu gün civarında {name} kaydettiniz.",
+      "line_other": "Son {cycles} döngünüzün {hits} tanesinde bu gün civarında {name} kaydettiniz.",
+      "caption": "Kendi kayıtlarınızdan. Hiçbir tahmini değiştirmez."
+    },
+    "periodEndsLikely": "Adetin olası bitişi",
+    "nextPeriodLikely": "Olası sonraki adet",
+    "logsToday": "Bugün kaydedilenler",
+    "closeSheet": "Beslenme ve hareket notlarını kapat",
+    "periodInProgress": "Adetinizin {day}. günü",
+    "periodLogged": "Kaydedildi: {flow} kanama",
+    "periodLikely": "Adet büyük olasılıkla {lo}–{hi} gün içinde",
+    "periodExpectedBy": "Adet en geç {date} tarihinde bekleniyor",
+    "periodLater": "Olağandan geç. Şimdilik yapılacak bir şey yok.",
+    "mostLikely": "Büyük olasılıkla {date}",
+    "ovulationUncertainShort": "Yumurtlama tahmini belirsiz",
+    "ovulationTitle": "Yumurtlama: {confidence}",
+    "mostLikelyRange": "{range} · büyük olasılıkla {date}",
+    "suspended": "“{state}” seçiliyken tahminler duraklatılır.",
+    "quick": {
+      "log": "Bugünü kaydet"
+    },
+    "dial": {
+      "kicker": "DÖNGÜ GÜNÜ",
+      "noDataKicker": "HENÜZ VERİ YOK",
+      "noDataSub": "Başlamak için bir adet kaydedin",
+      "pillFertile": "Doğurgan dönem · tahmin",
+      "likelyEnds": "Olası bitiş: {range}",
+      "ovulationLikely": "Olası yumurtlama: {range}",
+      "nextPeriod": "Sonraki adet: {range}",
+      "day": "Döngü günü {day}.",
+      "periodLogged": "Adet kaydedilen günler: {from}–{to}.",
+      "periodLoggedOne": "Adet kaydedilen gün: {day}.",
+      "periodEnding": "Olası bitiş günleri: {from}–{to}.",
+      "periodEndingOne": "Olası bitiş günü: {day}.",
+      "fertile": "Doğurgan dönem tahmini, günler: {from}–{to}.",
+      "ovulation": "Yumurtlama tahmini: {day}. gün civarı.",
+      "next": "Olası sonraki adet günleri: {from}–{to}.",
+      "nextOne": "Olası sonraki adet günü: {day}.",
+      "legend": {
+        "period": "Adet",
+        "estimate": "Tahmin",
+        "fertile": "Doğurgan dönem",
+        "ovulation": "Yumurtlama"
+      }
+    },
+    "legend": "daha koyu = doğurgan dönemde olma olasılığı daha yüksek",
+    "ring": {
+      "dayLabel": "Döngünüzün {day}. günü",
+      "noData": "Henüz döngü verisi yok"
+    },
+    "estimateBasis": {
+      "calendar": "Döngü uzunluklarınıza dayanır.",
+      "bbt": "Sıcaklığınıza dayanır.",
+      "lh": "Yumurtlama testinize dayanır.",
+      "mucus": "Servikal mukusunuza dayanır.",
+      "combined": "Kaydettiğiniz birkaç sinyale dayanır."
+    },
+    "legendFertile": "daha koyu = doğurgan dönemde olma olasılığı daha yüksek",
+    "expandEstimate": "Ayrıntıları göster",
+    "collapseEstimate": "Ayrıntıları gizle",
+    "periodLateRange": "Beklenen: {range}"
+  },
+  "log": {
+    "energy": "Enerji",
+    "energyLevels": {
+      "1": "Çok düşük",
+      "2": "Düşük",
+      "3": "İdare eder",
+      "4": "İyi",
+      "5": "Yüksek"
+    },
+    "energyNotLogged": "Kaydedilmedi",
+    "energyHint": "Kaydetmek için bir seviyeye dokunun",
+    "energyClear": "Temizle",
+    "energyClearLabel": "Enerjiyi temizle",
+    "loggedOnDay": "Bu gün kaydedilenler",
+    "removed": "Kaldırıldı: {label}",
+    "title": "Kayıt",
+    "flow": "Kanama miktarı",
+    "bleeding": "Kanama",
+    "symptoms": "Belirtiler",
+    "more": "Daha fazla",
+    "flowLevels": {
+      "spotting": "Lekelenme",
+      "light": "Hafif",
+      "medium": "Orta",
+      "heavy": "Yoğun"
+    },
+    "newPeriod": "Bu, {date} tarihinde yeni bir adet başlatır",
+    "withdrawalBleed": "Çekilme kanaması",
+    "otherBleed": "Diğer",
+    "afterPregnancyBleed": "Gebelik sonrası kanama",
+    "periodBleed": "Adetim",
+    "strength": {
+      "1": "Hafif",
+      "2": "Orta",
+      "3": "Şiddetli"
+    },
+    "temperature": "Sıcaklık",
+    "ovulationTest": "Yumurtlama testi",
+    "mucus": "Servikal mukus",
+    "cervix": "Serviks konumu",
+    "sex": "Cinsel ilişki",
+    "sexCondom": "Prezervatif kullanıldı",
+    "note": "Not",
+    "notePlaceholder": "Özel bir not ekleyin",
+    "temperatureSource": {
+      "oral": "Ağız",
+      "wrist": "Bilek",
+      "finger": "Parmak",
+      "vaginal": "Vajinal",
+      "other": "Diğer"
+    },
+    "disturbed": "Etkilenmiş (hastalık, alkol, az uyku)",
+    "lh": {
+      "negative": "Negatif",
+      "positive": "Pozitif",
+      "high": "Yüksek",
+      "peak": "Zirve",
+      "indeterminate": "Belirsiz"
+    },
+    "mucusLevels": {
+      "dry": "Kuru",
+      "sticky": "Yapışkan",
+      "creamy": "Kremsi",
+      "watery": "Sulu",
+      "eggwhite": "Yumurta akı"
+    },
+    "previousDay": "Önceki gün",
+    "nextDay": "Sonraki gün",
+    "saved": "Kaydedildi",
+    "cervixValues": {
+      "position": {
+        "low": "Alçak",
+        "mid": "Orta",
+        "high": "Yüksek"
+      },
+      "firmness": {
+        "firm": "Sert",
+        "medium": "Orta",
+        "soft": "Yumuşak"
+      },
+      "opening": {
+        "closed": "Kapalı",
+        "partial": "Kısmen açık",
+        "open": "Açık"
+      }
+    },
+    "add": "Ekle",
+    "change": "Değiştir",
+    "timeLabel": "Saat (24 sa)",
+    "tempInvalid": "30 ile 45 °C arasında bir sıcaklık girin.",
+    "timeInvalid": "06:40 gibi bir saat girin.",
+    "save": "Kaydet",
+    "tapHint": "Hafif için bir belirtiye dokunun, orta için tekrar, şiddetli için bir kez daha. Temizlemek için basılı tutun.",
+    "condomYes": "Prezervatif kullanıldı",
+    "condomNo": "Prezervatif yok",
+    "conditionNone": "Kayıt yok",
+    "tempSummary": "{value} · {time} · {source}",
+    "noteSaved": "Not kaydedildi",
+    "noteLocked": "Notlar bu telefona özeldir."
+  },
+  "day": {
+    "title": "{date}",
+    "nothingLogged": "Bu gün için kayıt yok.",
+    "estimates": {
+      "period": "Adetin olası başlangıcı: {range}",
+      "period95": "Adet olası: daha geniş aralık {range}",
+      "ovulationPoint": "Yumurtlama tahmini {range}, büyük olasılıkla bu gün",
+      "ovulation": "Yumurtlama tahmini {range}",
+      "ovulationUncertain": "Yumurtlama tahmini belirsiz: {range} arasında olabilir",
+      "periodEnd": "Adetin olası bitişi: {range}",
+      "ovulationPastPoint": "Yumurtlama tahmini {range}, büyük olasılıkla bu gün · {basis}",
+      "ovulationPast": "Yumurtlama tahmini {range} · {basis}",
+      "ovulationPastUncertain": "Yumurtlama tahmini belirsiz: {range} arasında olmuş olabilir · {basis}",
+      "basis": {
+        "calendar": "döngü uzunluklarınızdan hesaplandı",
+        "lh": "LH testlerinizden",
+        "bbt": "sıcaklık ölçümlerinizden",
+        "mucus": "servikal mukus notlarınızdan",
+        "combined": "testlerinizden ve ölçümlerinizden",
+        "wearable": "giyilebilir cihazınızın sıcaklık ölçümlerinden",
+        "cervix": "serviks notlarınızdan"
+      },
+      "fertile": "Doğurgan dönem: {word} olasılık",
+      "none": "Bu günü kapsayan bir tahmin yok.",
+      "note": "Tahminler kendi kayıtlarınızdan hesaplanan aralıklardır, kesin söz değildir.",
+      "title": "Bu günün tahminleri"
+    },
+    "notAPeriod": "Adet değil",
+    "markSpotting": "Lekelenme olarak işaretle",
+    "provenance": {
+      "manual": "Burada kaydedildi",
+      "imported": "İçe aktarıldı",
+      "sensor": "Bir sensörden"
+    },
+    "confirmImported": "Onayla",
+    "joinPrompt": "Bu, {date} tarihinde başlayan adetten sonraki bir hafta içinde. Aynı adet mi?",
+    "samePeriod": "Aynı adet",
+    "newPeriod": "Yeni bir adet",
+    "subline": {
+      "cycleDay": "Döngünüzün {day}. günü",
+      "period": "Adet",
+      "estimate": "tahmin"
+    },
+    "entry": {
+      "energy": "Enerji: {level} (5 üzerinden {n})",
+      "flow": "{level} kanama",
+      "flowKind": {
+        "withdrawal_bleed": " · çekilme kanaması",
+        "intermenstrual": " · adetler arası",
+        "on_contraception": " · diğer kanama",
+        "post_pregnancy": " · gebelik sonrası"
+      },
+      "symptom": "{name} ({level})",
+      "lh": "Yumurtlama testi: {result}",
+      "mucus": "Servikal mukus: {quality}",
+      "mucusAmount": "Servikal mukus: {quality}, {amount}",
+      "mucusAmounts": {
+        "light": "az",
+        "medium": "orta miktarda",
+        "heavy": "çok"
+      },
+      "pregTest": "Gebelik testi: {result}",
+      "cervix": "Serviks konumu: {position}, {firmness}, {opening}",
+      "sex": "Cinsel ilişki: {condom}",
+      "note": "Özel not",
+      "periodStart": "Adet başlangıcı",
+      "periodEnd": "Adet bitişi",
+      "temp": "Sıcaklık {value} {unit}"
+    }
+  }
+}

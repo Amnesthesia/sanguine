@@ -1,0 +1,82 @@
+{
+  "_note": "Forbidden-word equivalents for copy/de.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "(?:un)?sicher\\p{L}*|\\p{L}*sicherheit\\p{L}*|gefahrlos\\p{L}*|ungefährlich\\p{L}*"
+    },
+    {
+      "name": "protected",
+      "pattern": "(?:un)?geschützt\\p{L}*"
+    },
+    {
+      "name": "contraception",
+      "pattern": "\\p{L}*verhütung\\p{L}*|verhüte\\p{L}*|verhüten|\\p{L}*kontrazept\\p{L}*|antibaby\\p{L}*"
+    },
+    {
+      "name": "conceive",
+      "pattern": "\\p{L}*empfängnis\\p{L}*|schwanger (?:zu )?werden|schwanger wirst|schwanger wird"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "heute fruchtbar|fruchtbar heute|fruchtbarer tag|fruchtbaren tag"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "schwangerschafts(?:chance|wahrscheinlichkeit)\\p{L}*|(?:chance|wahrscheinlichkeit)\\p{L}* (?:auf|für|einer) (?:eine )?schwangerschaft"
+    },
+    {
+      "name": "risk",
+      "pattern": "\\p{L}*risik\\p{L}*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "\\p{L}*diagnos\\p{L}*"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "PCOS|PCO-Syndrom|polyzystisch\\p{L}*"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "endometriose\\p{L}*"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "perimenopaus\\p{L}*|wechseljahre\\p{L}*|prämenopaus\\p{L}*"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "abnorm\\p{L}*|anormal\\p{L}*|krankhaft\\p{L}*"
+    },
+    {
+      "name": "normal",
+      "pattern": "\\p{L}*normal\\p{L}*"
+    },
+    {
+      "name": "should",
+      "pattern": "soll\\p{L}*|muss\\p{L}*|müss\\p{L}*|musst\\p{L}*"
+    },
+    {
+      "name": "girls",
+      "pattern": "mädchen\\p{L}*|mädels?"
+    },
+    {
+      "name": "ladies",
+      "pattern": "damen"
+    },
+    {
+      "name": "feminine",
+      "pattern": "feminin\\p{L}*|weiblich\\p{L}*"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "weiblichkeit|frausein"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}

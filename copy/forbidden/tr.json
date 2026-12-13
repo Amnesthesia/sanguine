@@ -1,0 +1,82 @@
+{
+  "_note": "Forbidden-word equivalents for copy/tr.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "güvenli\\p{L}*|güvensiz\\p{L}*|emniyet\\p{L}*|tehlikesiz\\p{L}*"
+    },
+    {
+      "name": "protected",
+      "pattern": "korunmal[ıi]\\p{L}*|korunmas[ıi]z\\p{L}*|korumal[ıi]\\p{L}*|korumas[ıi]z\\p{L}*"
+    },
+    {
+      "name": "contraception",
+      "pattern": "doğum\\s+kontrol\\p{L}*|kontrasep\\p{L}*|(?:gebelik|hamilelik)\\p{L}*\\s+(?:önle|korun)\\p{L}*"
+    },
+    {
+      "name": "conceive",
+      "pattern": "(?:gebe|hamile)\\s+kal\\p{L}*|döllen\\p{L}*|gebelik\\s+oluş\\p{L}*"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "bugün\\s+(?:en\\s+)?(?:doğurgan|verimli|fertil)\\p{L}*"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "(?:gebelik|hamilelik|gebe\\s+kalma|hamile\\s+kalma)\\p{L}*\\s+(?:olas[ıi]l[ıi]\\p{L}*|şans\\p{L}*|ihtimal\\p{L}*)"
+    },
+    {
+      "name": "risk",
+      "pattern": "risk\\p{L}*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "tan[ıi](?:y[ıa]|da|dan|lar\\p{L}*|s[ıi]\\p{L}*|sal\\p{L}*)?|teşhis\\p{L}*"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "PKOS|PCOS|polikistik\\s+over\\p{L}*"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "endometrioz\\p{L}*"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "perimenopoz\\p{L}*|perimenopause\\p{L}*"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "anormal\\p{L}*|anomal\\p{L}*"
+    },
+    {
+      "name": "normal",
+      "pattern": "normal\\p{L}*"
+    },
+    {
+      "name": "should",
+      "pattern": "\\p{L}+m[ea]l[ıi](?:y[ıi]m|s[ıi]n|y[ıi]z|s[ıi]n[ıi]z|d[ıi]r|ler|lar)?|zorunda\\p{L}*|mecbur\\p{L}*|gerekir"
+    },
+    {
+      "name": "girls",
+      "pattern": "k[ıi]z|k[ıi]zlar\\p{L}*|k[ıi]z[ıi]m|genç\\s+k[ıi]z\\p{L}*"
+    },
+    {
+      "name": "ladies",
+      "pattern": "hanımlar\\p{L}*|hanımefendi\\p{L}*|bayan\\p{L}*"
+    },
+    {
+      "name": "feminine",
+      "pattern": "kad[ıi]ns[ıi]\\p{L}*|feminen\\p{L}*|dişil\\p{L}*"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "kad[ıi]nl[ıi]k\\p{L}*"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}

@@ -1,0 +1,1594 @@
+{
+  "settings": {
+    "title": "Pengaturan",
+    "summary": {
+      "healthN_other": "{n} jenis",
+      "lockOn": "Kunci aktif",
+      "lockOff": "Kunci nonaktif",
+      "backupOn": "Cadangan aktif",
+      "backupOff": "Cadangan nonaktif",
+      "reminderOn": "Pengingat aktif",
+      "reminderOff": "Pengingat nonaktif",
+      "symptomsN_other": "{n} gejala"
+    },
+    "lifeState": {
+      "title": "Tahap hidup",
+      "current": "Saat ini",
+      "sinceLabel": "Sejak",
+      "history": "Tahap sebelumnya",
+      "options": {
+        "none": "Tidak ada (termasuk IUD tembaga)",
+        "hormonal": "Kontrasepsi hormonal",
+        "postHormonal": "Baru berhenti kontrasepsi",
+        "pregnant": "Hamil",
+        "postpartum": "Baru melahirkan",
+        "afterLoss": "Setelah keguguran",
+        "perimenopause": "Perimenopause",
+        "irregular": "Siklus tidak teratur"
+      },
+      "methods": {
+        "combined_pill": "Pil kombinasi",
+        "pop": "Pil progestogen saja",
+        "implant": "Implan",
+        "injection": "Suntik",
+        "hormonal_iud": "IUD hormonal",
+        "ring": "Cincin",
+        "patch": "Koyok"
+      },
+      "knowDue": "Saya tahu perkiraan tanggal lahir",
+      "dueDate": "Perkiraan lahir {date}",
+      "patternSymptoms": "Rasa panas mendadak, keringat malam dan sulit tidur ditambahkan ke lembar catatan Anda.",
+      "breastfeeding": "Menyusui",
+      "pregnancyEnded": "Jika kehamilan sudah berakhir, pilih \"Baru melahirkan\" atau \"Setelah keguguran\".",
+      "effect": {
+        "paused": "Perkiraan dijeda selama ini dipilih. Catatan Anda tetap disimpan.",
+        "iud": "Perkiraan berlanjut dari haid yang Anda catat, seperti siklus lainnya, termasuk perkiraan ovulasi. IUD hormonal dapat mengubah atau menghentikan perdarahan, jadi pemberitahuan pola siklus dijeda.",
+        "warmup": "Perkiraan memakai rentang awal umum untuk tiga siklus pertama Anda.",
+        "wider": "Rentang lebih lebar selama ini dipilih."
+      }
+    },
+    "health": {
+      "title": "Sinkronisasi kesehatan",
+      "unavailable": "Sinkronisasi kesehatan tidak tersedia di ponsel ini.",
+      "intro": "Pilih apa yang dibagikan dengan {platform}. Tidak ada yang dinyalakan sebelum Anda memintanya, dan setiap jenis adalah pilihan tersendiri.",
+      "shared": "Apa pun yang ditulis ke {platform} tunduk pada aturan privasinya dan terlihat oleh aplikasi lain yang Anda izinkan.",
+      "readWrite": "Baca dan tulis",
+      "readOnly": "Hanya baca",
+      "types": {
+        "period_flow": {
+          "title": "Aliran haid",
+          "body": "Sanguine mengimpor haid yang Anda catat di {platform} dan menulis yang Anda catat di sini, jadi keduanya tetap selaras."
+        },
+        "intermenstrual": {
+          "title": "Flek di antara haid",
+          "body": "Perdarahan di antara haid diimpor dan ditulis dengan cara yang sama."
+        },
+        "bbt": {
+          "title": "Suhu basal tubuh",
+          "body": "Suhu pagi diimpor dan ditulis dalam °C."
+        },
+        "skin_temp": {
+          "title": "Suhu pergelangan tangan",
+          "body": "Suhu pergelangan tangan malam hari dibaca untuk membantu memperkirakan ovulasi setelah terjadi. Data ini tidak pernah ditulis balik.",
+          "bodyTeen": "Suhu pergelangan tangan malam hari dibaca untuk memperbaiki perkiraan siklus Anda. Data ini tidak pernah ditulis balik."
+        },
+        "lh": {
+          "title": "Tes ovulasi",
+          "body": "Hasil tes diimpor dan ditulis."
+        },
+        "mucus": {
+          "title": "Lendir serviks",
+          "body": "Pengamatan diimpor dan ditulis."
+        },
+        "sex": {
+          "title": "Aktivitas seksual",
+          "body": "Diimpor dan ditulis beserta keterangan apakah pelindung dipakai. Entri tanpa keterangan itu tidak diimpor."
+        }
+      },
+      "since": "Impor sejak",
+      "window": {
+        "30d": "30 hari",
+        "1y": "1 tahun",
+        "2y": "2 tahun",
+        "all": "Semua riwayat"
+      },
+      "otherApps": "Pindah dari Flo atau Natural Cycles? Keduanya dapat membagikan data ke {platform}. Pilih Semua riwayat dan data akan masuk dari sana.",
+      "windowNote": "Berlaku saat Anda menyalakan suatu jenis lagi.",
+      "offNote": "Mematikan suatu jenis menghentikan sinkronisasi. Entri yang sudah diimpor tetap ada di Sanguine.",
+      "syncNow": "Sinkronkan sekarang",
+      "syncing": "Menyinkronkan…",
+      "lastSync": "Sinkronisasi terakhir {when}",
+      "never": "Belum disinkronkan",
+      "result": "Ditambahkan {imported}, cocok dengan yang sudah ada {duplicates}, dihapus {retracted}, ditulis {written}.",
+      "failed": "{n} tidak dapat disinkronkan.",
+      "emptyHint": "Tidak ada data yang masuk. Jika Anda mengharapkan data, periksa akses Sanguine di pengaturan Kesehatan.",
+      "openSettings": "Buka pengaturan Kesehatan",
+      "denied": "Sanguine tidak dapat meminta akses.",
+      "ask": {
+        "title": "Dihapus di {platform}",
+        "body": "{platform} menghapus entri yang Anda catat sendiri pada {day}. Hapus juga di sini?",
+        "remove": "Hapus di sini",
+        "keep": "Simpan"
+      }
+    },
+    "how": {
+      "title": "Cara Sanguine memperkirakan",
+      "rowDesc": "Cara rentang dihitung, arti kata keyakinan dan apa yang mengubahnya.",
+      "rangeTitle": "Asal rentang haid",
+      "rangeBody": "Sanguine melihat panjang 36 siklus terakhir Anda. Sebelum Anda mencatat beberapa siklus, perhitungan dimulai dari rata-rata terbitan untuk kelompok usia Anda (Bull et al. 2019) lalu bergeser ke pola Anda sendiri seiring bertambahnya siklus. Pada sebagian besar tahap hidup, siklus baru dan lama dihitung sama. Siklus yang tampak seperti catatan terlewat, atau yang jatuh dalam perubahan hidup yang Anda pilih (misalnya kehamilan, atau bulan-bulan setelah berhenti metode hormonal), tidak dihitung atau dihitung lebih sedikit. Hasilnya adalah rentang hari dengan kemungkinan 80% memuat awal haid berikutnya; kalender juga menampilkan rentang 95% yang lebih lebar.",
+      "confidenceTitle": "Arti kata keyakinan",
+      "confidence": {
+        "high": {
+          "word": "Perkiraan kuat",
+          "rule": "Paling sedikit enam siklus dan rentang haid tidak lebih lebar dari sekitar seminggu."
+        },
+        "medium": {
+          "word": "Perkiraan cukup",
+          "rule": "Paling sedikit dua siklus dan rentang haid sampai sekitar 11 hari."
+        },
+        "low": {
+          "word": "Perkiraan kasar",
+          "rule": "Kurang dari dua siklus, atau siklus yang sangat bervariasi sehingga rentangnya lebih dari sekitar 11 hari. Rentangnya sengaja dibuat lebar."
+        },
+        "none": {
+          "word": "Belum ada perkiraan",
+          "rule": "Data belum cukup, atau perubahan hidup yang Anda pilih menjeda perkiraan."
+        }
+      },
+      "narrowTitle": "Yang mempersempit rentang",
+      "narrowBody": "Mencatat setiap awal haid, termasuk hari pertama, paling berpengaruh. Suhu pagi, tes ovulasi, lendir serviks dan posisi serviks dapat menentukan tanggal ovulasi dalam satu siklus setelah terjadi, yang mempertajam perkiraan haid berikutnya dan perkiraan masa subur.",
+      "narrowBodyTeen": "Mencatat setiap awal haid, termasuk hari pertama, paling berpengaruh. Makin banyak siklus yang Anda catat, makin sempit rentangnya.",
+      "symptomsTitle": "Yang tidak mengubah perkiraan",
+      "symptomsBody": "Gejala, suasana hati dan catatan tidak pernah mengubah perkiraan. Semuanya muncul di Wawasan agar Anda dapat melihat pola sendiri, tetapi tidak ada bukti terbitan bahwa hal itu meramalkan kapan haid dimulai.",
+      "signals": {
+        "period": "Setiap awal haid",
+        "temperature": "Suhu pagi",
+        "ovulationTest": "Tes ovulasi",
+        "mucus": "Lendir serviks",
+        "position": "Posisi serviks"
+      },
+      "notChange": {
+        "symptoms": "Gejala",
+        "mood": "Suasana hati",
+        "notes": "Catatan"
+      },
+      "accuracyTitle": "Seberapa tepat untuk Anda",
+      "accuracyBody": "Saat satu siklus berakhir, Sanguine memeriksa apakah rentang yang diberikan di awal siklus itu, hanya dengan apa yang sudah Anda catat saat itu, memuat tanggal awal yang sebenarnya. Jika pembaruan mengubah cara perkiraan dihitung, siklus lalu diperiksa ulang dengan cara yang sama. Jumlahnya ada di Wawasan, bagian Akurasi Anda.",
+      "draw": {
+        "blendLabel": "Dengan dua siklus tercatat, perkiraan masih bersandar pada rata-rata terbitan; perkiraan bergeser ke pola Anda sendiri seiring bertambahnya siklus, sampai 36 siklus terakhir.",
+        "blendLeft": "Rata-rata terbitan",
+        "blendRight": "Pola Anda sendiri",
+        "blendZero": "0 siklus",
+        "blendYou": "Anda: 2",
+        "blendMax": "12",
+        "rangeHeading": "Haid berikutnya, sebagai rentang",
+        "rangeLabel": "Kemungkinan 80% haid berikutnya dimulai antara 26 dan 30 November; rentang 95% yang lebih lebar adalah 24 November sampai 2 Desember.",
+        "rangeFrom95": "24 Nov",
+        "rangeFrom80": "26",
+        "rangeTo80": "30",
+        "rangeTo95": "2 Des",
+        "range80": "Rentang 80%",
+        "range95": "Rentang 95%",
+        "accuracyLabel": "Gambar: tiga siklus lalu. Untuk masing-masing, rentang yang diberikan di awal siklus dan tanggal awal sebenarnya: dua kali di dalam rentang, sekali sedikit di luarnya.",
+        "narrowLabel": "Mencatat setiap awal haid, lalu suhu pagi, tes ovulasi, lendir serviks dan posisi serviks, mengubah rentang lebar menjadi lebih sempit.",
+        "narrowLabelTeen": "Mencatat setiap awal haid mengubah rentang lebar menjadi lebih sempit.",
+        "notChangeLabel": "Gejala, suasana hati dan catatan masuk ke Wawasan, tidak pernah ke perkiraan.",
+        "notChangeInsights": "Wawasan",
+        "notChangeEstimates": "Perkiraan",
+        "sampleNote": "Gambar penjelasan, bukan data Anda."
+      }
+    },
+    "calendar": {
+      "title": "Tambahkan ke kalender orang lain",
+      "rowDesc": "Kirim rentang perkiraan haid Anda sebagai file kalender.",
+      "intro": "Ini membuat file kalender berisi perkiraan haid Anda sebagai rentang hari. Anda mengirimnya lewat lembar berbagi, misalnya ke pasangan, yang menambahkannya ke kalendernya. Tidak ada yang terkirim kecuali Anda mengirimnya.",
+      "period": "Haid kemungkinan {range}",
+      "fertile": "Perkiraan masa subur {range}",
+      "none": "Belum ada perkiraan haid. Catat haid untuk membuatnya.",
+      "eventTitle": "Judul acara",
+      "eventTitleHelp": "Yang ditampilkan kalender lain. Satu huruf saja menjaganya tetap pribadi.",
+      "includeFertile": "Sertakan perkiraan masa subur",
+      "includeFertileDesc": "Ditambahkan sebagai rentang hari, tidak pernah satu hari. Ini hanya perkiraan.",
+      "fertileTitle": "Judul acara masa subur",
+      "share": "Bagikan file kalender",
+      "resend": "Untuk memperbarui tanggal nanti, kirim file baru. Kalender yang mengenali acaranya akan menggantinya; di kalender lain, hapus dulu acara sebelumnya.",
+      "failed": "File kalender tidak dapat dibagikan."
+    },
+    "importClue": {
+      "row": "Impor dari Clue",
+      "rowDesc": "Panduan langkah demi langkah untuk memindahkan riwayat Clue Anda.",
+      "title": "Impor dari Clue",
+      "intro": "Pindahkan riwayat Clue ke Sanguine dalam empat langkah. Langkah 1 sampai 3 dilakukan di Clue dan email Anda; langkah 4 di sini.",
+      "stepA11y": "Langkah {n}:",
+      "crumbsA11y": "Yang diketuk: {path}",
+      "crumbsJoin": ", lalu",
+      "step1": {
+        "title": "Minta data Anda dari Clue",
+        "body": "Di Clue, buka More, lalu Settings, lalu Download my data.",
+        "crumbs": {
+          "more": "More",
+          "settings": "Settings",
+          "download": "Download my data"
+        }
+      },
+      "step2": {
+        "title": "Catat kata sandinya",
+        "body": "Clue menampilkan kata sandi. Tuliskan atau biarkan layar itu terbuka: Anda mengetiknya di langkah 4. Jika Clue bilang data Anda sudah dikirim, kata sandi yang sama masih ada di layar itu.",
+        "drawing": "Kata sandi Clue, untuk langkah 4"
+      },
+      "step3": {
+        "title": "Simpan file dari email Clue",
+        "body": "Clue mengirim tautan lewat email. Buka di ponsel ini dalam 72 jam dan simpan filenya ke Files.",
+        "bodyAndroid": "Clue mengirim tautan lewat email. Buka di ponsel ini dalam 72 jam dan simpan filenya ke Downloads.",
+        "crumbs": {
+          "email": "Email dari Clue",
+          "link": "Buka tautannya",
+          "save": "Simpan ke Files",
+          "saveAndroid": "Simpan ke Downloads"
+        },
+        "fileLabel": "Nama file diawali",
+        "fileName": "ClueDataDownload"
+      },
+      "step4": {
+        "title": "Pilih filenya di sini",
+        "body": "Sanguine meminta kata sandi, lalu menampilkan apa yang masuk.",
+        "button": "Pilih file Clue",
+        "ownEntries": "Hari yang sudah Anda catat di Sanguine tetap memakai entri Anda sendiri."
+      },
+      "unzipped": "Sudah mengekstraknya di komputer? Pilih measurements.json dari folder itu. File ini tidak perlu kata sandi.",
+      "privacy": "File dibaca di ponsel ini. Tidak ada yang dikirim ke mana pun, dan kata sandi tidak disimpan.",
+      "sheet": {
+        "title": "Ketik kata sandi Clue",
+        "body": "Yang ditampilkan Clue di layar Download my data. Anda dapat menempelkannya.",
+        "label": "Kata sandi",
+        "a11yLabel": "Kata sandi Clue",
+        "placeholder": "Tempel atau ketik kata sandi",
+        "show": "Tampilkan kata sandi",
+        "hide": "Sembunyikan kata sandi",
+        "wrong": "Kata sandi itu tidak membuka file ini. Bandingkan dengan yang ada di layar Download my data di Clue; huruf besar berpengaruh.",
+        "open": "Buka"
+      },
+      "result": {
+        "notImported": "Tidak diimpor",
+        "notImportedNote": "Ini tetap ada di file Clue Anda."
+      },
+      "cannotOpen": {
+        "title": "Sanguine tidak dapat membuka zip ini",
+        "body": "Clue menguncinya dengan jenis enkripsi yang tidak dapat dibaca aplikasi ini. Di komputer, ekstrak dengan kata sandi, pindahkan file measurements.json ke ponsel ini (misalnya lewat email) lalu pilih di sini.",
+        "button": "Pilih measurements.json"
+      }
+    },
+    "privacy": {
+      "title": "Privasi dan data",
+      "intro": "Data Anda hanya disimpan di ponsel ini, dalam basis data terenkripsi. Sanguine tidak punya akun dan tidak punya server.",
+      "export": "Ekspor data saya",
+      "exportDesc": "File zip berisi file JSON dan CSV.",
+      "import": "Impor",
+      "importDesc": "Ekspor Clue, Natural Cycles atau drip, ekspor Sanguine, atau CSV tanggal awal haid.",
+      "backup": "Cadangan terenkripsi",
+      "backupDesc": "Menyimpan file terenkripsi yang dapat Anda simpan di mana saja.",
+      "backupOff": "Cadangan nonaktif",
+      "backedUp": "Dicadangkan {date}",
+      "appLock": "Kunci aplikasi",
+      "appLockDesc": "Gunakan Face ID, sidik jari atau kode sandi untuk membuka Sanguine.",
+      "discreetIcon": "Ikon aplikasi samaran",
+      "discreetIconDesc": "Menampilkan ikon daun di layar utama. Pengingat dan widget bertuliskan Notes.",
+      "discreetIconDescAndroid": "Menampilkan aplikasi sebagai Notes, dengan ikon daun, di layar utama. Aplikasi tertutup saat ini diubah; buka lagi dari layar utama.",
+      "discreetIconUnavailable": "Tidak tersedia di ponsel ini.",
+      "screenProtection": "Sembunyikan aplikasi di tangkapan layar dan aplikasi terbaru",
+      "screenProtectionDesc": "Aktif: tangkapan layar dan gambar aplikasi terbaru diblokir. Layar kode pemulihan selalu memblokirnya.",
+      "consentTitle": "Persetujuan Anda",
+      "consentGiven": "Diberikan pada {date}. Untuk menariknya, hapus data Anda.",
+      "consentNone": "Tidak ada persetujuan yang tercatat di ponsel ini.",
+      "deleteAll": "Hapus semua",
+      "deleteConfirmTitle": "Hapus semua?",
+      "deleteConfirmBody": "Ini menghapus setiap catatan, pengaturan dan kunci cadangan dari ponsel ini. Tindakan ini tidak dapat dibatalkan. Cadangan yang Anda simpan di iCloud Drive, Google Drive atau Files, serta entri yang ditulis ke Apple Health atau Health Connect, tetap di sana sampai Anda menghapusnya di sana.",
+      "deleteConfirmAction": "Hapus semua data saya",
+      "deleted": "Semuanya sudah dihapus.",
+      "exportDone": "Ekspor siap.",
+      "exportFailed": "Ekspor tidak dapat dibuat.",
+      "importDone_other": "{n} catatan diimpor.",
+      "importNotesDropped_other": "{n} catatan dilewati karena file tidak punya kolom catatan.",
+      "importSkipped": "Tidak semuanya dapat diimpor:",
+      "importMore": "dan {n} lainnya.",
+      "importFailed": "File itu tidak dapat dibaca.",
+      "importKept_other": "Entri Anda sendiri dipertahankan pada {n} hari yang isinya berbeda di file.",
+      "importSymptomsOn": "Dinyalakan di Pelacakan, jadi muncul saat Anda mencatat: {list}.",
+      "recoveryCode": {
+        "title": "Kode pemulihan",
+        "body": "Tuliskan ini. Tanpa kode ini dan ponsel ini, cadangan Anda memang tidak dapat dibuka.",
+        "saved": "Sudah saya simpan",
+        "words": "24 kata pemulihan Anda"
+      },
+      "passphrase": "Frasa sandi cadangan",
+      "passphraseConfirm": "Ulangi frasa sandi",
+      "passphraseMismatch": "Frasa sandi tidak cocok.",
+      "backupCreate": "Buat cadangan terenkripsi",
+      "backupModeCreate": "Cadangkan",
+      "backupRestore": "Pulihkan",
+      "backupWorking": "Mengenkripsi… {pct}%",
+      "backupReady": "Cadangan siap. Pilih tempat menyimpannya.",
+      "restoreTitle": "Pulihkan",
+      "restorePick": "Pilih file cadangan",
+      "restoreCodeLabel": "Kode pemulihan (diperlukan di ponsel baru)",
+      "restoreWrongPassphrase": "Frasa sandi atau kode pemulihan itu tidak membuka cadangan ini.",
+      "restoreNeedCode": "Ponsel ini tidak punya kunci pemulihan. Masukkan kode pemulihan Anda.",
+      "restoreBadCode": "Kode pemulihan itu tidak valid. Periksa setiap kata.",
+      "passphraseTooShort": "Gunakan paling sedikit 8 karakter.",
+      "cloud": {
+        "otherPhone": "{service} sudah menyimpan salinan dari ponsel lain, dibuat dengan kode pemulihan atau frasa sandi yang berbeda. Tidak ada yang diganti. Agar kedua ponsel tetap selaras, masukkan kode pemulihan dan frasa sandi ponsel itu, lalu nyalakan ini lagi.",
+        "linkFailed": "Kode pemulihan dan frasa sandi itu tidak membuka salinan di {service}. Tidak ada yang diubah.",
+        "linkCode": "Kode pemulihan dari ponsel Anda yang lain",
+        "linkHelp": "Ponsel ini lalu memakai kode yang sama, dan kedua ponsel menggabungkan entrinya lewat salinan itu.",
+        "title": "Salinan cloud",
+        "switch": "Simpan salinan di {service}",
+        "switchDesc": "Mengunggah salinan terenkripsi setelah ada perubahan, lewat Wi-Fi, paling sering sekali sejam. Menyalakan ini menyimpan kunci dari frasa sandi Anda di penyimpanan kunci ponsel ini. Di lebih dari satu ponsel, setiap ponsel lebih dulu menggabungkan entri ponsel lain dari salinan.",
+        "needPass": "Ketik dulu frasa sandi cadangan Anda di atas.",
+        "working": "Menyiapkan…",
+        "uploadNow": "Unggah sekarang",
+        "uploaded": "Diunggah ke {service}.",
+        "waitingWifi": "Tersimpan. Unggahan pertama dilakukan saat ponsel ini terhubung ke Wi-Fi.",
+        "lastUpload": "Unggahan terakhir {when}",
+        "failed": "Tidak dapat menghubungi {service}. Sanguine akan mencoba lagi.",
+        "unavailable": "{service} tidak tersedia di ponsel ini.",
+        "restore": "Pulihkan dari {service}",
+        "none": "Belum ada cadangan di {service}.",
+        "off": "Salinan cloud nonaktif. Kunci sudah dihapus dari ponsel ini; file di {service} tetap ada sampai Anda menghapusnya di sana."
+      },
+      "backupNote": "Simpan frasa sandi dan kode pemulihan di tempat pribadi. Tanpa keduanya, cadangan memang tidak dapat dibuka.",
+      "discreetSoon": "Tersedia di pembaruan berikutnya.",
+      "appLockOnly": "Nyalakan dulu kunci layar di ponsel ini.",
+      "deleteDone": "Semuanya sudah dihapus.",
+      "exportBusy": "Menyiapkan…"
+    },
+    "notifications": {
+      "title": "Notifikasi dan widget",
+      "reminders": "Pengingat",
+      "remindersDesc": "Pengingat lokal di ponsel ini pukul 09.00. Tidak ada yang dikirim ke mana pun.",
+      "late": "Saat haid lebih lambat dari kemungkinan",
+      "lateDesc": "Satu pengingat pada pagi setelah rentang kemungkinan berakhir, jika belum ada haid yang dicatat.",
+      "yourReminders": "Pengingat Anda",
+      "noRules": "Belum ada pengingat. Tambahkan di bawah.",
+      "ruleBefore_other": "{n} hari sebelum {event}",
+      "ruleOnDay": "Pada hari rentang {event} dimulai",
+      "event": {
+        "period": "haid",
+        "ovulation": "perkiraan ovulasi",
+        "fertile": "perkiraan masa subur",
+        "follicularEarly": "fase folikular awal",
+        "follicularLate": "fase folikular akhir",
+        "lutealEarly": "fase luteal awal",
+        "lutealLate": "fase luteal akhir"
+      },
+      "eventLabel": {
+        "period": "Haid",
+        "ovulation": "Ovulasi",
+        "fertile": "Masa subur",
+        "follicularEarly": "Folikular awal",
+        "follicularLate": "Folikular akhir",
+        "lutealEarly": "Luteal awal",
+        "lutealLate": "Luteal akhir"
+      },
+      "ownText": "Kata-kata Anda sendiri (opsional)",
+      "ownTextHelper": "Biarkan kosong untuk mengirim teks yang ditampilkan. Kata-kata Anda muncul persis seperti ditulis, juga di layar kunci, bahkan saat detail dimatikan.",
+      "editText": "Ubah kata-kata",
+      "saveText": "Simpan",
+      "clearText": "Pakai teks bawaan",
+      "ownTextOn": "Kata-kata Anda: {text}",
+      "notifyMe": "Beri tahu saya",
+      "onTheDay": "Pada harinya",
+      "daysN_other": "{n} hari",
+      "beforeThe": "sebelum kemungkinan awal",
+      "add": "Tambah notifikasi",
+      "remove": "Hapus",
+      "duplicate": "Pengingat itu sudah ada di daftar.",
+      "maxRules_other": "Paling banyak {n} pengingat.",
+      "descriptive": "Tampilkan detail di notifikasi",
+      "descriptiveDesc": "Notifikasi akan berbunyi “{text}”.",
+      "defaultText": "Sanguine: pengingat",
+      "widgets": "Widget",
+      "widgetsDesc": "Untuk saat ini widget tersedia di iPhone.",
+      "quickActions": "Pintasan layar utama",
+      "quickActionsDesc": "Tahan ikon aplikasi untuk Catat haid dan Catat suhu. Judulnya tampil di bawah ikon.",
+      "quickActionsDiscreet": "Nonaktif selama ikon samaran aktif: judulnya akan tampil di bawahnya.",
+      "quickPeriod": "Catat haid",
+      "quickTemperature": "Catat suhu",
+      "widgetDetails": "Tampilkan detail di widget",
+      "widgetDetailsDesc": "Nonaktif: widget hanya menampilkan hari siklus Anda.",
+      "next": "Pengingat berikutnya: {date}",
+      "pairLabel": "{setting}. Nonaktif menampilkan: {off}. Aktif menampilkan: {on}.",
+      "none": "Belum ada pengingat yang jatuh tempo. Pengingat mengikuti perkiraan Anda setelah Anda mencatat haid.",
+      "denied": "Notifikasi untuk Sanguine dimatikan di pengaturan ponsel Anda.",
+      "permissionTitle": "Pengingat Sanguine",
+      "androidLater": "Pengingat di Android hadir di pembaruan berikutnya."
+    },
+    "language": {
+      "title": "Bahasa",
+      "phone": "Bahasa ponsel",
+      "phoneDesc": "Mengikuti ponsel Anda: {name}",
+      "draft": "Terjemahan draf",
+      "draftNote": "Terjemahan draf belum diperiksa. Pemberitahuan kesehatan dan teks peringatan baku tetap dalam bahasa Inggris sampai diperiksa."
+    },
+    "appearance": {
+      "title": "Tampilan",
+      "theme": "Tema",
+      "themeSystem": "Ikuti sistem",
+      "themeLight": "Terang",
+      "themeDark": "Gelap",
+      "motionNote": "Gerakan dikurangi mengikuti pengaturan ponsel Anda.",
+      "cycleDay": "Hari siklus di kalender",
+      "cycleDayDesc": "Tampilkan hari siklus Anda di atas setiap tanggal.",
+      "cycleDayPreview": "Pratinjau: 1, 2 dan 3 November, dengan hari siklus 2, 3 dan 4 di atas tanggal"
+    },
+    "tracking": {
+      "title": "Opsi pelacakan",
+      "symptoms": "Gejala yang tampil di catatan",
+      "temperatureUnit": "Satuan suhu",
+      "celsius": "°C",
+      "fahrenheit": "°F",
+      "temperatureSource": "Sumber suhu yang biasa",
+      "sexLogging": "Catat aktivitas seksual",
+      "sexLoggingDesc": "Opsional dan nonaktif secara bawaan.",
+      "symptomNote": "Tampilkan catatan sekitar hari ini",
+      "symptomNoteDesc": "Di Hari ini, catatan gejala yang Anda catat sekitar hari yang sama pada siklus sebelumnya.",
+      "guidance": "Tampilkan catatan makanan dan gerak",
+      "guidanceDesc": "Di Hari ini dan layar hari, catatan tentang makanan, olahraga dan suplemen untuk tiap bagian siklus, beserta penelitiannya dan seberapa kuat buktinya.",
+      "ovulationEstimate": "Tampilkan perkiraan ovulasi",
+      "ovulationEstimateDesc": "Matikan untuk menyembunyikan perkiraan ovulasi dan masa subur.",
+      "teenLocked": "Disembunyikan secara bawaan untuk usia di bawah 18. Anda dapat menyalakannya di sini.",
+      "uncertainEstimates": "Tampilkan perkiraan yang belum pasti",
+      "uncertainEstimatesDesc": "Tampilkan perkiraan ovulasi dan masa subur meski data Anda terlalu tidak teratur untuk rentang yang kuat. Perkiraan ini ditandai belum pasti."
+    },
+    "about": {
+      "title": "Tentang",
+      "version": "Versi {v}",
+      "builtIn": "Seperti dipasang dari toko",
+      "devBuild": "Build pengembangan",
+      "updated": "Diperbarui {d}",
+      "checkHint": "Ketuk untuk memeriksa pembaruan",
+      "checkAction": "Periksa pembaruan",
+      "checking": "Memeriksa pembaruan…",
+      "check": {
+        "off": "Pembaruan nonaktif di build ini.",
+        "latest": "Sanguine sudah versi terbaru.",
+        "failed": "Tidak dapat memeriksa pembaruan. Coba lagi saat Anda daring."
+      },
+      "justUpdated": "Sanguine telah diperbarui.",
+      "engine": "Mesin perkiraan {v}",
+      "engineHash": "Hash mesin {h}",
+      "privacyPolicy": "Kebijakan privasi",
+      "consumerHealthPolicy": "Kebijakan data kesehatan konsumen",
+      "sources": "Sumber",
+      "sourcesDesc": "Studi terbitan yang menjadi dasar perkiraan.",
+      "licences": "Lisensi",
+      "wording": "Cara membaca perkiraan"
+    }
+  },
+  "guidance": {
+    "title": "Siklus Anda",
+    "phaseLine": "{phase} · perkiraan",
+    "phaseExpected": "{phase} · diperkirakan",
+    "foodLabel": "Makanan",
+    "moveLabel": "Gerak",
+    "bodyLabel": "Apa yang berubah",
+    "sourcesLabel": "Sumber",
+    "suppLabel": "Suplemen yang sudah agak diteliti",
+    "suppCaveat": "Suplemen tidak diuji seperti obat dan dapat berinteraksi dengan obat. Apoteker atau dokter dapat memeriksanya bersama Anda sebelum mulai, terutama jika Anda minum obat lain.",
+    "moreA11y": "Baca alasan, bukti dan sumber untuk catatan ini",
+    "readMore": "Baca selengkapnya",
+    "summary": {
+      "menstrual": {
+        "food": "Makanan kaya zat besi dengan vitamin C, misalnya dal lentil dengan perasan lemon.",
+        "move": "Gerakan apa pun yang terasa nyaman dapat memperbaiki suasana hati dan energi. Istirahat juga tidak apa-apa."
+      },
+      "follicular": {
+        "food": "Vitamin C, vitamin B dan seng, misalnya muesli dengan kiwi dan yoghurt.",
+        "move": "Olahraga memperbaiki suasana hati dan energi. Coba sesi yang lebih berat jika Anda merasa sanggup."
+      },
+      "ovulatory": {
+        "food": "Makanan kaya serat, misalnya overnight oats dengan buah beri.",
+        "move": "Berlatih seperti biasa, dan lakukan pemanasan yang baik sebelum lompatan dan putaran cepat."
+      },
+      "luteal": {
+        "food": "Protein, magnesium dan B12, misalnya telur di atas roti panggang atau segenggam almon.",
+        "move": "Tetap bergerak: olahraga memperbaiki suasana hati. Minum secara teratur saat cuaca panas."
+      },
+      "premenstrual": {
+        "food": "Makanan kaya kalsium, misalnya yoghurt dengan buah atau roti isi keju dan salad.",
+        "move": "Jalan kaki, berenang atau yoga dapat mengangkat suasana hati atau energi yang turun."
+      },
+      "general": {
+        "food": "Zat besi dan kalsium: salad lentil, atau yoghurt dengan buah.",
+        "move": "Aktivitas teratur memperbaiki suasana hati dan energi. Jalan kaki singkat pun membantu."
+      }
+    },
+    "energyLow": "Dalam catatan Anda sendiri, energi Anda paling rendah di bagian siklus ini. Bagi kebanyakan orang, bergerak menambah energi, bahkan jalan kaki singkat.",
+    "caveat": "Penelitian tentang makan dan berlatih menurut fase siklus masih baru, dan apa yang Anda rasakan adalah panduan yang lebih baik daripada kalender. Ini informasi umum, bukan nasihat medis.",
+    "phase": {
+      "menstrual": "Haid",
+      "follicular": "Fase folikular",
+      "ovulatory": "Sekitar ovulasi",
+      "luteal": "Fase luteal",
+      "premenstrual": "Hari-hari sebelum haid",
+      "general": "Hari mana pun dalam siklus"
+    },
+    "phaseIn": {
+      "menstrual": "selama haid",
+      "follicular": "pada fase folikular",
+      "ovulatory": "sekitar ovulasi",
+      "luteal": "pada fase luteal",
+      "premenstrual": "pada hari-hari sebelum haid",
+      "general": "pada hari yang tidak dapat ditempatkan Sanguine"
+    },
+    "evidence": {
+      "strong": "Bukti kuat",
+      "some": "Bukti sedang",
+      "early": "Bukti awal",
+      "general": "Panduan umum, tidak khusus untuk fase ini"
+    },
+    "evidenceKey": {
+      "title": "Cara membaca batang bukti",
+      "strong": {
+        "word": "Kuat",
+        "def": "tinjauan besar atau pedoman nasional sepakat."
+      },
+      "some": {
+        "word": "Sedang",
+        "def": "beberapa uji kecil mengarah ke hal yang sama, hasilnya beragam."
+      },
+      "early": {
+        "word": "Awal",
+        "def": "satu studi, penelitian laboratorium, atau kaitan masuk akal yang belum diuji pada manusia."
+      },
+      "general": {
+        "word": "Umum",
+        "def": "saran yang baik untuk hari apa pun, tidak khusus untuk fase ini."
+      },
+      "note": "Perkiraan memakai batang yang sama untuk keyakinan: seberapa yakin aplikasi tentang suatu tanggal, dari data Anda sendiri."
+    },
+    "curve": {
+      "label": "Ilustrasi siklus yang umum: estrogen naik di paruh pertama dan sedikit lagi setelah pertengahan; progesteron naik di paruh kedua; keduanya turun sebelum haid berikutnya.",
+      "labelHere": "Anda berada di bagian siklus ini: {phase}.",
+      "labelExpected": "Diperkirakan: {phase}.",
+      "caption": "Siklus yang umum, digambar untuk penjelasan. Bukan kadar hormon Anda sendiri.",
+      "period": "haid",
+      "estrogen": "Estrogen",
+      "progesterone": "Progesteron",
+      "here": "Anda di sini",
+      "hereExpected": "diperkirakan di sini",
+      "day1": "Hari 1",
+      "day28": "Hari 28",
+      "dayN": "Hari {n}",
+      "captionOwn": "Digambar untuk penjelasan, pada tanggal siklus Anda. Pola yang umum, bukan kadar hormon Anda sendiri."
+    },
+    "foodName": {
+      "iron": "Zat besi, dengan vitamin C",
+      "omega3": "Omega-3 dari makanan",
+      "vitaminC": "Vitamin C",
+      "bVitamins": "Vitamin B",
+      "zinc": "Seng",
+      "fibre": "Serat",
+      "vitaminDB6": "Vitamin D dan B6",
+      "protein": "Protein",
+      "magnesium": "Magnesium",
+      "b12": "Vitamin B12",
+      "calcium": "Kalsium",
+      "carbs": "Karbohidrat"
+    },
+    "menstrual": {
+      "body": "Estrogen dan progesteron berada di titik terendah, dan perdarahan membawa zat besi keluar dari tubuh. Dalam studi yang melacak 397 zat dalam darah dan urine 34 perempuan sepanjang siklus, asam amino dan vitamin D lebih tinggi selama haid daripada di paruh kedua siklus.",
+      "move": {
+        "tip": "Gerakan apa pun yang terasa nyaman, seperti jalan kaki, berenang, yoga atau latihan biasa Anda, dapat memperbaiki suasana hati dan energi. Istirahat juga tidak apa-apa.",
+        "why": "Tinjauan atas lebih dari 1.000 uji menemukan bahwa olahraga memperbaiki suasana hati dan energi, dan satu sesi rata-rata mengangkat suasana hati. Dalam uji yang lebih kecil, olahraga teratur juga meredakan nyeri haid."
+      },
+      "sources": "NHMRC Nutrient Reference Values: zat besi. Singh dkk. 2023, British Journal of Sports Medicine. Weinstein dkk. 2024, Psychosomatic Medicine. Armour dkk. 2019, tinjauan Cochrane tentang olahraga untuk nyeri haid. Daily dkk. 2015, Pain Medicine (jahe). Tinjauan 2024 tentang jahe dan omega-3 untuk nyeri haid. Hsu dkk. 2024, Nutrients (seng). Draper dkk. 2018, Scientific Reports."
+    },
+    "follicular": {
+      "body": "Setelah haid, estrogen naik saat sebuah folikel tumbuh di ovarium. Dalam studi yang sama, asam amino dan lemak dalam darah lebih tinggi pada fase ini daripada di paruh kedua siklus.",
+      "move": {
+        "tip": "Olahraga memperbaiki suasana hati dan energi. Jika Anda merasa bertenaga, ini bisa menjadi waktu yang baik untuk mencoba sesi yang lebih berat.",
+        "why": "Tinjauan atas lebih dari 1.000 uji menemukan bahwa olahraga memperbaiki suasana hati dan energi. Performa sendiri hanya sedikit berbeda antarfase, jadi biarkan perasaan Anda menentukan seberapa berat latihannya."
+      },
+      "sources": "NHMRC Nutrient Reference Values (zat besi, seng). Chocano-Bedoya dkk. 2011, American Journal of Clinical Nutrition (vitamin B). Hsu dkk. 2024, Nutrients (seng). Singh dkk. 2023, British Journal of Sports Medicine. Wender dkk. 2022, Frontiers in Psychology. McNulty dkk. 2020, Sports Medicine. Draper dkk. 2018, Scientific Reports."
+    },
+    "ovulatory": {
+      "body": "Estrogen mencapai puncak dan lonjakan hormon luteinisasi memicu ovulasi. Dalam studi yang sama, vitamin D dan satu penanda vitamin B6 lebih rendah sekitar ovulasi daripada selama haid.",
+      "move": {
+        "tip": "Berlatih seperti biasa, dan lakukan pemanasan yang baik sebelum olahraga dengan lompatan, pendaratan dan perubahan arah cepat.",
+        "why": "Dalam beberapa studi, ligamen lutut sedikit mengendur sekitar waktu ini, tetapi tinjauan tidak menemukan fase dengan cedera lutut yang jelas lebih banyak. Program pemanasan mengurangi cedera ligamen lutut hingga separuh kapan pun dalam siklus."
+      },
+      "sources": "Draper dkk. 2018, Scientific Reports. Gaskins dkk. 2009, American Journal of Clinical Nutrition (serat). Tinjauan sistematis tentang fase siklus dan ukuran cedera lutut, 2022. Webster dan Hewett 2018, Journal of Orthopaedic Research."
+    },
+    "luteal": {
+      "body": "Progesteron naik dan suhu tubuh naik beberapa persepuluh derajat. Dalam studi yang sama, 39 asam amino dan 18 lemak dalam darah lebih rendah pada fase ini, begitu pula serotonin, zat pembawa pesan yang terkait suasana hati. Para penulis menduga tubuh memakai asam amino dan lemak itu untuk membangun jaringan, termasuk lapisan rahim.",
+      "move": {
+        "tip": "Tetap bergerak: olahraga memperbaiki suasana hati dan energi. Saat cuaca panas, minum secara teratur dan beri diri Anda lebih banyak waktu untuk mendinginkan badan.",
+        "why": "Tinjauan atas lebih dari 1.000 uji menemukan bahwa olahraga memperbaiki suasana hati, dan satu sesi rata-rata mengangkatnya. Progesteron menaikkan suhu inti dan suhu saat keringat mulai keluar sekitar setengah derajat."
+      },
+      "sources": "Draper dkk. 2018, Scientific Reports. Kriengsinyos dkk. 2004, American Journal of Physiology. NHMRC Nutrient Reference Values (magnesium, B12). Tucker dkk. 2024, Nutrition Reviews. Benton dkk. 2020, PLoS ONE. Singh dkk. 2023, British Journal of Sports Medicine. Weinstein dkk. 2024, Psychosomatic Medicine. Tinjauan Gatorade Sports Science Institute tentang hidrasi pada perempuan aktif."
+    },
+    "premenstrual": {
+      "body": "Progesteron dan estrogen turun pada hari-hari sebelum haid. Banyak perempuan merasakan suasana hati menurun, perut kembung, keinginan makan tertentu atau tidur yang lebih dangkal pada hari-hari ini.",
+      "move": {
+        "tip": "Saat suasana hati atau energi Anda turun, jalan kaki, bersepeda, berenang, yoga atau kelas dansa dapat mengangkatnya. Kebiasaan bersantai yang teratur sebelum tidur dapat membantu tidur.",
+        "why": "Tinjauan atas lebih dari 1.000 uji menemukan bahwa olahraga memperbaiki suasana hati, terutama jalan kaki, yoga dan latihan kekuatan. Dalam tinjauan atas 15 uji, perempuan yang berolahraga juga melaporkan gejala pramenstruasi yang lebih sedikit."
+      },
+      "sources": "Singh dkk. 2023, British Journal of Sports Medicine. Noetel dkk. 2024, BMJ. Pearce dkk. 2020, BJGP Open. Bertone-Johnson dkk. 2005, Archives of Internal Medicine (kalsium dari makanan). Thys-Jacobs dkk. 1998, American Journal of Obstetrics and Gynecology. Wyatt dkk. 1999, BMJ (vitamin B6). Peringatan TGA tentang vitamin B6, 2023. Baker dan Driver 2007, Sleep Medicine."
+    },
+    "general": {
+      "body": "Sanguine tidak dapat menempatkan hari ini dalam suatu fase dengan cukup yakin, misalnya saat siklus sangat bervariasi atau haid lebih lambat dari perkiraan. Catatan ini berlaku untuk hari mana pun dalam siklus.",
+      "anyDay": "Catatan ini berlaku untuk hari mana pun dalam siklus.",
+      "reason": {
+        "late": "Haid Anda lebih lambat dari rentang yang diperkirakan Sanguine (paling lambat {date}), jadi hari ini tidak dapat ditempatkan dalam suatu fase.",
+        "wide": "Selama {n} siklus terakhir Anda, panjangnya bervariasi dari {min} sampai {max} hari, jadi pertengahan siklus hanya dapat dipersempit menjadi {width} hari. Hari ini jatuh di dalam rentang itu, jadi tidak ditempatkan dalam suatu fase.",
+        "wideNoRange": "Sejauh ini pertengahan siklus Anda hanya dapat dipersempit menjadi {width} hari. Hari ini jatuh di dalam rentang itu, jadi tidak ditempatkan dalam suatu fase.",
+        "paused": "Selama {state} dipilih, Sanguine tidak memperkirakan pertengahan siklus, jadi hari ini tidak dapat ditempatkan dalam suatu fase.",
+        "pausedUnnamed": "Tahap hidup yang Anda pilih di Pengaturan menjeda perkiraan pertengahan siklus, jadi Sanguine tidak dapat menempatkan hari ini dalam suatu fase.",
+        "setAside": "Siklus ini tidak dipakai dalam perkiraan ({quality}), jadi hari-harinya tidak ditempatkan dalam suatu fase."
+      },
+      "move": {
+        "tip": "Aktivitas teratur hampir setiap hari, dengan latihan penguatan otot paling sedikit dua kali seminggu. Pada hari yang lesu, jalan kaki singkat pun membantu.",
+        "why": "Ini pedoman aktivitas fisik Australia. Tinjauan atas lebih dari 1.000 uji menemukan bahwa olahraga memperbaiki suasana hati dan energi."
+      },
+      "sources": "Australian Dietary Guidelines 2013. NHMRC Nutrient Reference Values. Australia's Physical Activity and Sedentary Behaviour Guidelines. Singh dkk. 2023, British Journal of Sports Medicine. Wender dkk. 2022, Frontiers in Psychology."
+    },
+    "food": {
+      "iron": {
+        "tip": "Makanan kaya zat besi, seperti daging merah, ayam, ikan, lentil, tahu atau sayuran hijau, dengan vitamin C dari jeruk, paprika atau tomat dalam hidangan yang sama. Misalnya: tumis daging sapi dan brokoli, dal lentil dengan perasan lemon, atau kari bayam dan buncis arab dengan tomat.",
+        "why": "Perdarahan bulanan adalah alasan perempuan usia 19 sampai 50 tahun membutuhkan 18 mg zat besi sehari, dibanding 8 mg untuk laki-laki. Vitamin C dalam hidangan yang sama membantu tubuh menyerap zat besi dari makanan nabati."
+      },
+      "omega3": {
+        "tip": "Lemak omega-3 dari ikan berminyak seperti salmon, sarden atau makarel, atau dari kenari, chia dan biji rami. Misalnya: sarden di atas roti gandum utuh, atau salmon dengan sayuran hijau dan nasi.",
+        "why": "Omega-3 adalah lemak yang diuji dalam uji nyeri haid, dalam bentuk suplemen (lihat di bawah). Apakah memakannya sebagai makanan meredakan nyeri belum diuji; ikan dua kali seminggu sesuai dengan saran umum kesehatan jantung."
+      },
+      "vitaminC": {
+        "tip": "Vitamin C dari kiwi, jeruk, stroberi, paprika atau brokoli, bersama hidangan kaya zat besi. Misalnya: muesli dengan kiwi dan yoghurt, atau tumis ayam dan paprika.",
+        "why": "Vitamin C membantu tubuh menyerap zat besi dari makanan nabati, yang membantu mengganti apa yang terpakai saat haid. Tidak ada studi yang menunjukkan kebutuhan khusus akan vitamin C pada fase ini."
+      },
+      "bVitamins": {
+        "tip": "Makanan kaya vitamin B, terutama riboflavin dan tiamin, seperti susu, yoghurt, telur, sereal gandum utuh, kacang-kacangan, jamur dan sayuran hijau. Misalnya: bubur oat dengan susu, atau telur dan jamur di atas roti gandum utuh.",
+        "why": "Dalam studi 10 tahun pada lebih dari 3.000 perawat, perempuan yang paling banyak mendapat riboflavin (B2) dan tiamin (B1) dari makanan 25 sampai 35% lebih kecil kemungkinannya mengalami gejala pramenstruasi. Vitamin B dari tablet tidak menunjukkan kaitan itu, studi ini hanya mengamati, dan belum ada yang menguji apakah waktu dalam siklus berpengaruh."
+      },
+      "zinc": {
+        "tip": "Seng dari daging sapi, ayam, tiram, biji labu, buncis arab atau kacang mete. Misalnya: salad ayam dan buncis arab bertabur biji labu, atau burrito bowl daging sapi.",
+        "why": "Seng membantu sel tumbuh dan pulih, dan perempuan membutuhkan 8 mg sehari. Dalam 6 uji kecil, suplemen seng meredakan nyeri haid. Belum ada yang menguji apakah makan lebih banyak seng pada waktu ini dalam siklus membantu."
+      },
+      "fibre": {
+        "tip": "Makanan kaya serat seperti oat, kacang-kacangan, sayuran, biji-bijian utuh dan buah dengan kulitnya. Misalnya: overnight oats dengan buah beri, atau sup kacang dan sayuran.",
+        "why": "Serat membantu tubuh membuang estrogen lewat usus, itulah gagasan di balik makan lebih banyak serat sekitar puncak estrogen. Namun dalam studi pada 250 perempuan, yang paling banyak makan serat memiliki kadar hormon lebih rendah dan lebih banyak siklus tanpa ovulasi, jadi lebih banyak tidak selalu lebih baik. Manfaat serat sehari-hari bagi usus sudah terbukti kuat."
+      },
+      "vitaminDB6": {
+        "tip": "Makanan dengan vitamin D dan vitamin B6, seperti ikan berminyak, telur, buncis arab, kentang dan pisang. Misalnya: salmon dan kentang panggang dalam loyang, atau kari buncis arab lalu sebuah pisang.",
+        "why": "Satu studi kecil menemukan penanda vitamin D dan vitamin B6 yang lebih rendah sekitar ovulasi. Belum ada yang menguji apakah makan lebih banyak keduanya pada waktu ini membantu."
+      },
+      "protein": {
+        "tip": "Sumber protein di setiap makan, seperti telur, yoghurt Yunani, ikan, daging, tahu atau kacang-kacangan. Misalnya: telur di atas roti panggang, yoghurt Yunani dengan kacang, atau salad lentil dan feta. Lebih sering lapar pada fase ini adalah hal yang umum.",
+        "why": "Asam amino, bahan penyusun protein, lebih rendah pada fase ini, dan satu studi kecil menemukan kebutuhan yang lebih tinggi akan salah satunya. Rata-rata perempuan makan sedikit lebih banyak saat ini, sejalan dengan sedikit kenaikan energi yang dipakai tubuh saat istirahat."
+      },
+      "magnesium": {
+        "tip": "Magnesium dari sayuran hijau, kacang, biji-bijian, kacang-kacangan, gandum utuh dan cokelat hitam. Misalnya: segenggam almon, nasi merah dengan kacang hitam, atau salad bayam dan biji labu.",
+        "why": "Perempuan membutuhkan 310 sampai 320 mg sehari. Uji kecil suplemen magnesium melaporkan gejala pramenstruasi yang lebih sedikit, tetapi hasil studi tentang magnesium dari makanan beragam."
+      },
+      "b12": {
+        "tip": "Vitamin B12 dari daging, ikan, telur dan produk susu, atau dari susu nabati yang difortifikasi dan ragi nutrisi jika pola makan Anda nabati. Misalnya: roti isi tuna, atau smoothie dengan susu kedelai yang difortifikasi.",
+        "why": "B12 diperlukan untuk membuat sel darah merah, dan kekurangannya menyebabkan lelah. Tidak ada studi yang mengaitkan kebutuhan B12 dengan fase ini; B12 ada di sini karena mudah terlewat tanpa makanan hewani."
+      },
+      "calcium": {
+        "tip": "Makanan kaya kalsium seperti susu, yoghurt, keju, minuman kedelai yang diperkaya kalsium, tahu yang dibuat dengan kalsium atau salmon kalengan dengan tulangnya. Misalnya: yoghurt dengan buah, roti isi keju dan salad, atau tumis tahu.",
+        "why": "Dalam studi 10 tahun pada lebih dari 3.000 perawat, perempuan yang paling banyak mendapat kalsium dari makanan sekitar 40% lebih kecil kemungkinannya mengalami gejala pramenstruasi, dan dalam uji pada 466 perempuan kalsium lebih meredakannya daripada plasebo. Kalsium juga mendukung kesehatan tulang di segala usia."
+      },
+      "carbs": {
+        "tip": "Makan teratur dengan karbohidrat yang lambat dicerna, seperti oat, nasi merah, roti gandum utuh, ubi jalar atau kacang-kacangan. Misalnya: mangkuk ubi jalar dan kacang hitam, atau roti gandum utuh dengan selai kacang.",
+        "why": "Keinginan makan karbohidrat umum terjadi sebelum haid. Makan gandum utuh secara teratur sering disarankan untuk energi dan suasana hati yang lebih stabil, tetapi hanya sedikit uji yang mengujinya."
+      }
+    },
+    "supp": {
+      "zinc": {
+        "tip": "Seng: dalam 6 uji kecil dengan 739 perempuan, suplemen seng meredakan nyeri haid.",
+        "why": "Tinjauan tahun 2024 menggabungkan uji-uji tersebut. Dosisnya sangat beragam; satu uji memberikan 40 mg seng sulfat sehari kepada 103 siswi SMA. Lebih dari 40 mg sehari dalam waktu lama dapat menurunkan kadar tembaga."
+      },
+      "ginger": {
+        "tip": "Jahe: dalam uji kecil, bubuk jahe yang diminum pada 3 sampai 4 hari pertama haid meredakan nyeri haid.",
+        "why": "Tinjauan tahun 2024 atas 24 studi menemukan nyeri lebih ringan daripada dengan plasebo dan tidak ada perbedaan jelas dengan pereda nyeri antiradang. Uji tersebut memakai 750 sampai 2.000 mg bubuk jahe sehari. Ujinya kecil dan hasilnya beragam."
+      },
+      "omega3": {
+        "tip": "Omega-3 (minyak ikan): diminum setiap hari selama 2 sampai 3 bulan, meredakan nyeri haid dalam uji kecil.",
+        "why": "Tinjauan tahun 2024 atas 12 studi dengan 881 perempuan menemukan nyeri haid yang lebih ringan dengan 300 sampai 1.800 mg omega-3 sehari. Tinjauan berbeda pendapat tentang seberapa besar efeknya."
+      },
+      "calcium": {
+        "tip": "Kalsium: dalam satu uji besar, suplemen kalsium harian meredakan gejala pramenstruasi. Makanan kaya kalsium ikut dihitung dalam jumlah yang sama.",
+        "why": "Uji tersebut memberikan 1.200 mg kalsium sehari selama tiga siklus kepada 466 perempuan. Skor gejala turun lebih banyak daripada dengan plasebo, meski kelompok plasebo juga membaik, dan sebuah produsen produk kalsium ikut mendanainya."
+      },
+      "b6": {
+        "tip": "Vitamin B6: uji kecil untuk gejala pramenstruasi menunjukkan hasil beragam. B6 dapat merusak saraf, kadang pada kurang dari 50 mg sehari: hentikan dan temui dokter jika Anda merasa kesemutan, rasa terbakar atau mati rasa.",
+        "why": "Tinjauan atas 9 uji menemukan sedikit manfaat, tetapi kualitas ujinya rendah. Sejak 2023 TGA menetapkan bahwa produk dengan lebih dari 10 mg sehari memuat peringatan saraf. Beberapa produk dapat mengandung B6, juga tertulis sebagai piridoksin, jadi periksa setiap label."
+      },
+      "magnesium": {
+        "tip": "Magnesium: beberapa uji kecil dan lama melaporkan gejala pramenstruasi yang lebih sedikit; tinjauan menyebut buktinya terbatas.",
+        "why": "Tiap uji melibatkan 28 sampai 38 perempuan, dan studi lain tidak menemukan manfaat. Studi yang membandingkan magnesium darah pada perempuan dengan dan tanpa gejala pramenstruasi belum memberi kesimpulan."
+      }
+    }
+  },
+  "chrome": {
+    "actionAvailable": "{message}, {label} tersedia"
+  },
+  "app": {
+    "name": "Sanguine"
+  },
+  "tabs": {
+    "today": "Hari ini",
+    "calendar": "Kalender",
+    "insights": "Wawasan",
+    "settings": "Pengaturan"
+  },
+  "common": {
+    "continue": "Lanjut",
+    "skip": "Lewati",
+    "done": "Selesai",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "undo": "Urungkan",
+    "close": "Tutup",
+    "back": "Kembali",
+    "next": "Berikutnya",
+    "finish": "Selesai",
+    "on": "Aktif",
+    "off": "Nonaktif",
+    "yes": "Ya",
+    "no": "Tidak",
+    "learnMore": "Pelajari lebih lanjut",
+    "mute": "Senyapkan",
+    "optional": "Opsional",
+    "openSettings": "Buka Pengaturan",
+    "tryAgain": "Coba lagi",
+    "range": "{lo} – {hi}",
+    "dayOfCycle": "hari siklus"
+  },
+  "confidence": {
+    "high": "perkiraan kuat",
+    "medium": "perkiraan cukup",
+    "low": "perkiraan kasar"
+  },
+  "calendar": {
+    "title": "Kalender",
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan berikutnya",
+    "today": "Hari ini",
+    "goToday": "Ke hari ini",
+    "moonNote": "Fase bulan ditampilkan karena siklus terakhir Anda mendekati satu bulan lunar (29,5 hari). Bulan tidak mengubah perkiraan apa pun.",
+    "legend": {
+      "cycleDay": "Hari siklus",
+      "period": "Haid",
+      "predicted": "Haid, perkiraan",
+      "predicted95": "Haid, rentang lebih lebar",
+      "fertile": "Masa subur, perkiraan",
+      "ovulation": "Ovulasi, perkiraan",
+      "symptoms": "Gejala",
+      "other": "Catatan lain",
+      "moon": "Fase bulan"
+    },
+    "legendRule": "Garis penuh berarti tercatat. Putus-putus, titik-titik atau berpendar berarti perkiraan.",
+    "sheet": {
+      "open": "Buka lembar hari",
+      "showDetails": "Lainnya",
+      "showDetailsA11y": "Tampilkan detail: cara menghitungnya, makanan dan gerak, sumber",
+      "hideDetailsA11y": "Sembunyikan detail",
+      "closeA11y": "Tutup lembar hari",
+      "logRound": "Catat",
+      "openDay": "Buka hari",
+      "openDayA11y": "Buka layar hari lengkap"
+    },
+    "selectedSummary": "Hari {day} · {items}",
+    "a11y": {
+      "moon": {
+        "new": "bulan baru",
+        "first": "bulan kuartal pertama",
+        "full": "bulan purnama",
+        "last": "bulan kuartal terakhir"
+      },
+      "today": "hari ini",
+      "cycleDay": "hari siklus {day}",
+      "period": "haid",
+      "predicted": "perkiraan haid, rentang 80%",
+      "predicted95": "perkiraan haid, rentang 95%",
+      "fertile": "kemungkinan {word} berada di masa subur",
+      "ovulation": "perkiraan ovulasi",
+      "logged": "ada catatan",
+      "symptoms": "gejala tercatat",
+      "periodEstimate": "perkiraan hari haid",
+      "periodEstimateEdge": "mungkin hari haid, perkiraan",
+      "titleHint": "Usap ke atas atau ke bawah untuk mengganti bulan. Ketuk dua kali untuk ke hari ini."
+    },
+    "fertileWords": {
+      "low": "rendah",
+      "moderate": "sedang",
+      "high": "tinggi"
+    },
+    "summaryDay": "Hari {day}",
+    "summaryNothing": "Tidak ada catatan",
+    "edit": "Catat hari ini",
+    "futureNote": "Anda dapat mencatat hari ini setelah harinya tiba.",
+    "weekdays": [
+      "Sen",
+      "Sel",
+      "Rab",
+      "Kam",
+      "Jum",
+      "Sab",
+      "Min"
+    ],
+    "ovulationUncertainCaption": "Perkiraan ovulasi belum pasti",
+    "legendLogged": "Tercatat",
+    "list": {
+      "periodDay": "Hari haid {day}",
+      "period": "Haid",
+      "periodEnds": "Haid kemungkinan berakhir · perkiraan dari panjang biasa Anda",
+      "fertile": "Masa subur, perkiraan",
+      "fertileMost": "paling mungkin {range}",
+      "ovulation": "Perkiraan ovulasi, rentang {range}",
+      "ovulationUncertain": "Perkiraan ovulasi belum pasti, rentang {range}",
+      "nextPeriod": "Haid berikutnya kemungkinan",
+      "atMost": "paling lambat {range}",
+      "confidence": {
+        "high": "perkiraan kuat",
+        "medium": "perkiraan cukup",
+        "low": "perkiraan kasar"
+      },
+      "rowRange": "{from} sampai {to}",
+      "empty": "Tidak ada catatan atau perkiraan bulan ini."
+    }
+  },
+  "report": {
+    "title": "Ringkasan siklus untuk tenaga kesehatan",
+    "made": "Dibuat pada {date} dengan Sanguine (mesin perkiraan {version}) dari catatan yang dibuat sendiri oleh orang tersebut.",
+    "age": "Usia: {age}",
+    "lifeState": "Tahap hidup yang dipilih di aplikasi: {state}",
+    "noCycles": "Belum ada siklus lengkap yang tercatat.",
+    "cyclesTitle": "Siklus",
+    "covered_other": "{n} siklus dari {from} sampai {to}",
+    "lengths": "Panjang siklus: {min} sampai {max} hari, nilai tengah {median}",
+    "chartNote": "Batang: panjang siklus dalam hari, yang terlama di depan. Garis putus-putus: 21 dan 35 hari, rentang yang oleh FIGO 2018 disebut umum untuk orang dewasa.",
+    "colStart": "Mulai",
+    "colLength": "Panjang (hari)",
+    "colBleed": "Hari perdarahan",
+    "colHeaviest": "Aliran terderas",
+    "colTemps": "Suhu tercatat",
+    "colOvulation": "Perkiraan ovulasi",
+    "colNote": "Catatan",
+    "ovulationAround": "sekitar {date} ({basis})",
+    "basis": {
+      "calendar": "dari panjang siklus",
+      "bbt": "pergeseran suhu",
+      "wearable": "suhu perangkat wearable",
+      "lh": "tes LH",
+      "mucus": "lendir serviks",
+      "cervix": "posisi serviks",
+      "combined": "beberapa tanda"
+    },
+    "symptomsTitle": "Gejala yang tercatat dalam siklus ini",
+    "colSymptom": "Gejala",
+    "colDays": "Hari",
+    "noSymptoms": "Tidak ada gejala yang tercatat dalam siklus ini.",
+    "flagsTitle": "Pola yang ditunjukkan aplikasi",
+    "engine": "Mesin perkiraan {version}, build {hash}.",
+    "screenTitle": "Laporan untuk dokter",
+    "rowDesc": "Ringkasan PDF siklus Anda untuk dibagikan kepada tenaga kesehatan.",
+    "intro": "Membuat PDF dari catatan Anda di ponsel ini. Tidak ada yang terkirim kecuali Anda mengirimnya.",
+    "cyclesN": "Siklus yang disertakan",
+    "all": "Semua",
+    "includeSymptoms": "Gejala",
+    "includeTemperatures": "Jumlah catatan suhu",
+    "includeFlags": "Pola yang ditunjukkan aplikasi",
+    "includeOvulation": "Perkiraan ovulasi per siklus",
+    "alsoInclude": "Sertakan juga",
+    "alwaysIncluded": "Selalu ada di PDF: tabel dan grafik siklus, usia Anda, tahap hidup yang Anda pilih, dan versi mesin perkiraan.",
+    "share": "Buat dan bagikan PDF",
+    "failed": "PDF tidak dapat dibuat."
+  },
+  "share": {
+    "calendar": "Kalender",
+    "report": "Laporan",
+    "export": "Ekspor Sanguine",
+    "backup": "Cadangan terenkripsi Sanguine"
+  },
+  "widget": {
+    "day": "Hari {n}",
+    "noCycle": "Belum ada siklus"
+  },
+  "notifications": {
+    "channel": "Pengingat",
+    "defaultTitle": "Sanguine",
+    "defaultBody": "Pengingat",
+    "discreetBody": {
+      "phase": "Bagaimana perasaan Anda hari ini?"
+    },
+    "periodTitle": "Sanguine",
+    "periodBody": "Haid kemungkinan dalam {lo}–{hi} hari",
+    "body": {
+      "period": "Haid kemungkinan dalam {lo}–{hi} hari",
+      "periodNow": "Haid kemungkinan mulai hari ini, dalam {hi} hari",
+      "ovulation": "Perkiraan ovulasi: kemungkinan dalam {lo}–{hi} hari",
+      "ovulationNow": "Perkiraan ovulasi: kemungkinan mulai hari ini, dalam {hi} hari",
+      "fertile": "Perkiraan masa subur: kemungkinan dari {lo} sampai {hi} hari lagi",
+      "fertileNow": "Perkiraan masa subur: kemungkinan dari hari ini sampai {hi} hari lagi",
+      "late": "Haid Anda belum dicatat dan lebih lambat dari rentang kemungkinan. Catat saat haid dimulai.",
+      "follicularEarly": "Fase folikular Anda kemungkinan sudah dimulai. Bagaimana perasaan Anda?",
+      "follicularLate": "Anda kemungkinan berada di bagian akhir fase folikular. Bagaimana perasaan Anda?",
+      "lutealEarly": "Fase luteal Anda kemungkinan sudah dimulai. Bagaimana perasaan Anda?",
+      "lutealLate": "Anda kemungkinan berada di bagian akhir fase luteal. Bagaimana perasaan Anda?"
+    }
+  },
+  "lock": {
+    "title": "Sanguine terkunci",
+    "unlock": "Buka kunci",
+    "reason": "Buka kunci Sanguine",
+    "unavailable": "Belum ada kunci layar di ponsel ini.",
+    "failed": "Tidak dapat membuka kunci. Coba lagi.",
+    "explain": "Anda dapat mengunci Sanguine dengan Face ID, sidik jari atau kode sandi ponsel di Pengaturan, Privasi dan data.",
+    "off": "Kunci aplikasi nonaktif karena ponsel ini tidak punya kunci layar."
+  },
+  "errors": {
+    "generic": "Terjadi kesalahan. Tidak ada yang hilang.",
+    "saveFailed": "Tidak dapat menyimpan. Coba lagi.",
+    "loadFailed": "Tidak dapat memuat data Anda.",
+    "openFailedBody": "Data Anda belum dihapus. Coba lagi, atau tutup Sanguine lalu buka lagi.",
+    "migrationFailed": "Tidak dapat memperbarui basis data lokal.",
+    "keyMismatch": {
+      "title": "Data Anda di ponsel ini tidak dapat dibuka",
+      "body": "Data dikunci dengan kunci yang hanya dimiliki ponsel tempat data dibuat. Ini terjadi setelah ponsel dipulihkan dari cadangan. Riwayat Anda dapat kembali dari cadangan Sanguine: mulai lagi, lalu pulihkan di Pengaturan dengan kode pemulihan Anda.",
+      "action": "Mulai lagi",
+      "confirmTitle": "Mulai lagi tanpa data?",
+      "confirmBody": "Data terkunci di ponsel ini akan dihapus. Data itu tidak dapat dibuka tanpa kuncinya, jadi tidak dapat dipulihkan di sini.",
+      "confirm": "Hapus dan mulai lagi"
+    }
+  },
+  "a11y": {
+    "closeSheet": "Tutup lembar catatan",
+    "doneLog": "Selesai, tutup lembar catatan",
+    "openLog": "Buka catatan",
+    "flowSelected": "Aliran {level} dipilih",
+    "symptomSelected": "{symptom}, {strength}, {n} dari 3",
+    "symptomHint": "Ketuk dua kali untuk mengubah kekuatan. Tekan lama untuk menghapus.",
+    "tab": "Tab {name}"
+  },
+  "date": {
+    "change": "Membuka kalender untuk mengganti tanggal"
+  },
+  "contentKit": {
+    "estimate": "PERKIRAAN",
+    "remove": "Hapus: {label}",
+    "source": "Sumber {n}"
+  },
+  "symptom": {
+    "cramps": "Kram",
+    "headache": "Sakit kepala",
+    "bloating": "Perut kembung",
+    "breast_tenderness": "Payudara nyeri",
+    "mood_low": "Suasana hati turun",
+    "acne": "Jerawat",
+    "fatigue": "Lelah",
+    "midcycle_spotting": "Flek tengah siklus",
+    "mid_cycle_pain": "Nyeri tengah siklus",
+    "back_pain": "Sakit punggung",
+    "joint_pain": "Nyeri sendi",
+    "pelvic_pain": "Nyeri panggul",
+    "other_pain": "Nyeri lain",
+    "nausea": "Mual",
+    "dizziness": "Pusing",
+    "irritability": "Mudah kesal",
+    "anxiety": "Cemas",
+    "mood_swings": "Suasana hati naik-turun",
+    "stressed": "Stres",
+    "sensitive": "Sensitif",
+    "self_critical": "Mengkritik diri",
+    "numb": "Mati rasa",
+    "unfocused": "Sulit fokus",
+    "happy": "Senang",
+    "calm": "Tenang",
+    "confident": "Percaya diri",
+    "energetic": "Bertenaga",
+    "excited": "Bersemangat",
+    "insomnia": "Sulit tidur",
+    "appetite_increase": "Nafsu makan naik",
+    "food_cravings": "Ingin makanan tertentu",
+    "diarrhoea": "Diare",
+    "constipation": "Sembelit",
+    "hot_flushes": "Rasa panas mendadak",
+    "night_sweats": "Keringat malam",
+    "oily_skin": "Kulit berminyak",
+    "puffiness": "Bengkak",
+    "smell_sensitivity": "Peka terhadap bau",
+    "not_in_control": "Merasa lepas kendali",
+    "insecure": "Tidak percaya diri",
+    "grateful": "Bersyukur",
+    "indifferent": "Acuh tak acuh",
+    "pms": "PMS",
+    "low_libido": "Gairah seks rendah",
+    "high_libido": "Gairah seks tinggi",
+    "painful_sex": "Nyeri saat berhubungan"
+  },
+  "aboutPage": {
+    "howToRead": "Setiap perkiraan adalah rentang dengan kata keyakinan. Pita masa subur yang lebih gelap berarti lebih mungkin berada di masa subur; pita ini tidak pernah menandai satu hari. Perkiraan berubah saat Anda mencatat lebih banyak. Gejala tidak pernah mengubah perkiraan.",
+    "sourceUse": [
+      "Nilai awal panjang siklus, panjang fase folikular dan luteal, kelompok usia",
+      "Pemeriksaan rata-rata panjang siklus",
+      "Masa subur enam hari dan mengapa bervariasi",
+      "Waktu tes ovulasi, kenaikan suhu dan lendir serviks",
+      "Suhu pergelangan tangan dibandingkan suhu mulut",
+      "Rentang umum panjang siklus, keteraturan dan perdarahan",
+      "Ambang pada tahun-tahun pertama setelah haid pertama",
+      "Perubahan pola siklus sejak usia 40-an",
+      "Bagaimana catatan terlewat mengacaukan panjang siklus"
+    ]
+  },
+  "glossary": {
+    "period": {
+      "term": "haid",
+      "def": "Hari-hari perdarahan menstruasi."
+    },
+    "bleeding": {
+      "term": "perdarahan",
+      "def": "Setiap kehilangan darah yang dicatat, termasuk flek dan perdarahan di luar haid."
+    },
+    "spotting": {
+      "term": "flek",
+      "def": "Perdarahan sangat ringan, lebih sedikit dari haid."
+    },
+    "cycle": {
+      "term": "siklus",
+      "def": "Dari hari pertama satu haid sampai sehari sebelum haid berikutnya."
+    },
+    "estimate": {
+      "term": "perkiraan",
+      "def": "Dugaan hasil perhitungan yang ditampilkan dengan rentang, tidak pernah kepastian."
+    },
+    "range": {
+      "term": "rentang",
+      "def": "Rentang hari tempat suatu perkiraan kemungkinan jatuh."
+    },
+    "ovulation": {
+      "term": "ovulasi",
+      "def": "Saat sel telur dilepaskan. Sanguine memperkirakan hari ini dan menampilkan rentang."
+    },
+    "fertile_window": {
+      "term": "masa subur",
+      "def": "Hari-hari sekitar ovulasi yang ditampilkan dengan tingkat kemungkinan. Lebih gelap berarti lebih mungkin berada di masa subur."
+    },
+    "biomarker": {
+      "term": "penanda biologis",
+      "def": "Tanda yang dapat diukur, seperti suhu, tes ovulasi atau lendir serviks."
+    }
+  },
+  "insights": {
+    "energy": {
+      "title": "Energi",
+      "few": "Catat energi Anda {n} hari lagi untuk melihat grafik.",
+      "none": "Catat energi Anda di lembar catatan untuk melihatnya di sini dari waktu ke waktu.",
+      "chartCaption": "12 minggu terakhir. Garis putus-putus menandai awal setiap haid.",
+      "chartA11y_other": "Grafik energi: {n} hari tercatat dalam 12 minggu terakhir, rata-rata {mean} dari 5.",
+      "byPhaseTitle": "Rata-rata per bagian siklus",
+      "meanLine_other": "{mean} dari 5 · {n} hari",
+      "suggestionsTitle": "Yang ditunjukkan catatan Anda",
+      "lowPhase_other": "Energi Anda paling rendah {phaseIn}: rata-rata {mean} dari 5, dibanding {overall} secara keseluruhan, selama {n} hari yang Anda catat.",
+      "lowPhaseTip": "Bagi kebanyakan orang, olahraga memperbaiki suasana hati dan energi, dan rata-rata satu sesi pun membantu. Pada hari-hari itu, jalan kaki, yoga atau sesi yang lebih ringan tetap berarti.",
+      "highPhase": "Energi Anda paling tinggi {phaseIn}: rata-rata {mean} dari 5. Jika Anda suka sesi yang lebih berat, inilah saat Anda biasanya merasa sanggup.",
+      "lowOverall_other": "Energi Anda rendah pada sebagian besar hari yang Anda catat dalam 4 minggu terakhir: rata-rata {mean} dari 5 selama {n} hari. Lelah yang berlangsung berminggu-minggu punya banyak kemungkinan penyebab. Dokter dapat membantu Anda memeriksa apa yang terjadi.",
+      "caption": "Dari catatan Anda sendiri. Energi tidak mengubah perkiraan apa pun.",
+      "reading": "Rata-rata energi {mean} dari 5 selama {n} hari tercatat.",
+      "axis": "Energi · 1–5"
+    },
+    "pattern": {
+      "title": "Pola siklus Anda",
+      "intro": "Hitungan dari catatan Anda sendiri, dibandingkan dengan dua penanda yang dipakai dalam uraian terbitan tentang perubahan siklus sejak usia 40-an (STRAW+10, Harlow et al. 2012). Hitungan ini menggambarkan catatan Anda; ini bukan penilaian.",
+      "spread": "{n} siklus terakhir Anda panjangnya {min} sampai {max} hari.",
+      "changes": "Siklus berturut-turut yang berbeda 7 hari atau lebih: {n}.",
+      "long": "Siklus 60 hari atau lebih: {n}.",
+      "since_other": "{n} hari sejak haid terakhir Anda dimulai.",
+      "symptomsTitle": "Hari tercatat",
+      "symptomLine": "{name}: {w4} dalam 4 minggu terakhir, {w12} dalam 12 minggu terakhir.",
+      "symptomsNote": "Gejala tidak pernah mengubah perkiraan.",
+      "none": "Catat awal haid untuk melihat pola siklus Anda di sini."
+    },
+    "title": "Wawasan",
+    "segments": {
+      "history": "Riwayat",
+      "charts": "Grafik",
+      "accuracy": "Akurasi",
+      "thisCycle": "Siklus ini"
+    },
+    "thisCycle": {
+      "heading": "Siklus ini, sejak {start} · hari {day}",
+      "intro": "Arti perkiraan untuk siklus ini, cara menghitungnya, serta makanan dan gerak untuk posisi Anda di dalamnya.",
+      "empty": "Catat haid untuk melihat perkiraan siklus ini dan artinya.",
+      "more": "Lebih lanjut tentang siklus ini",
+      "moreA11y": "Lebih lanjut tentang siklus ini: penjelasan perkiraan, makanan dan gerak, sumber. Membuka Wawasan, Siklus ini"
+    },
+    "empty": "Wawasan muncul setelah dua siklus lengkap.",
+    "row": "{start} · {length} hari · {bleed} hari perdarahan",
+    "lengthDays_other": "{n} hari",
+    "bleedDays": "{n} hari perdarahan",
+    "ovulation": {
+      "uncertain": "Perkiraan ovulasi belum pasti",
+      "pastUncertain": "Perkiraan ovulasi belum pasti: mungkin terjadi {range}"
+    },
+    "quality": {
+      "valid": "biasa",
+      "suspect_skip": "sangat panjang",
+      "suspect_short": "sangat pendek",
+      "user_excluded": "tidak dipakai",
+      "life_state": "masa jeda"
+    },
+    "missedLogPrompt": "Apakah ada haid di antaranya?",
+    "wasPregnant": "Saya hamil saat itu",
+    "pregnancyOutcome": "Bagaimana kehamilan berakhir?",
+    "outcome": {
+      "birth": "Saya melahirkan",
+      "loss": "Keguguran"
+    },
+    "charts": {
+      "cycleLength": "Panjang siklus",
+      "temperature": "Suhu",
+      "symptomsByPhase": "Gejala per fase",
+      "coverline": "Garis batas",
+      "band": "Rentang 80%"
+    },
+    "phases": {
+      "menstrual": "Menstruasi",
+      "follicular": "Folikular",
+      "ovulatory": "Ovulasi",
+      "luteal": "Luteal",
+      "late": "Akhir"
+    },
+    "accuracy": {
+      "summary_other": "Rentang haid 80% Anda memuat tanggal awal sebenarnya {hits} dari {total} kali.",
+      "averageMiss": "Rata-rata meleset: {days} hari",
+      "explain": "Suatu rentang tepat sekitar 8 dari 10 kali. Beberapa kali meleset memang sudah diperhitungkan.",
+      "none": "Akurasi Anda muncul setelah siklus lengkap pertama yang punya perkiraan.",
+      "rowActual": "Haid datang {date}",
+      "rowIn": "dalam rentang",
+      "rowOff_other": "meleset {n} hari"
+    },
+    "current": "saat ini",
+    "dayN": "sejauh ini hari ke-{day}",
+    "confirmLong": "Tidak, siklus ini memang sepanjang ini",
+    "viewCycle": "Detail siklus",
+    "needTwo": "Wawasan muncul setelah dua siklus lengkap.",
+    "excludedByYou": "tidak Anda pakai",
+    "includeLabel": "Sertakan siklus yang dimulai {date} dalam perkiraan Anda",
+    "lengthSummary": {
+      "range": "{min}–{max} hari",
+      "lengths": "{list} hari · selisih {spread} hari.",
+      "scope": "{n} siklus lengkap terakhir Anda, termasuk yang tidak Anda pakai dalam perkiraan. Grafik panjang siklus hanya menampilkan siklus biasa."
+    },
+    "chart": {
+      "yAxis": "hari",
+      "dayLabel": "Hari {n}",
+      "lengthA11y": "Grafik panjang siklus: {list} hari.",
+      "tempA11y_other": "Grafik suhu, {n} pengukuran.",
+      "tempA11yCoverline_other": "Grafik suhu, {n} pengukuran, garis batas {value} {unit}.",
+      "readLengthSame": "{n} siklus biasa terakhir Anda panjangnya {len} hari.",
+      "readLengthRange": "{n} siklus biasa terakhir Anda panjangnya {min} sampai {max} hari.",
+      "readTempAbove": "Tiga pengukuran terakhir berada di atas garis batas.",
+      "readTempBelow": "Tiga pengukuran terakhir berada di bawah garis batas.",
+      "readPhase": "{name}: paling sering dicatat {phaseIn}.",
+      "readPhaseIn": {
+        "menstrual": "saat perdarahan",
+        "follicular": "pada fase folikular",
+        "luteal": "pada fase luteal"
+      },
+      "bandCaption": "Area berarsir: tempat siklus berikutnya kemungkinan jatuh (80%).",
+      "noTemps": "Tidak ada suhu yang dicatat pada siklus ini.",
+      "fewTemps": "Grafik muncul setelah enam suhu pagi pada siklus ini. Kurang: {n}.",
+      "fewLengths": "Grafik muncul setelah tiga siklus biasa.",
+      "coverlineNote": "Garis putus-putus: garis batas dari suhu Anda.",
+      "phaseCaption": "Bagian hari tercatat yang memuat gejala ini, per fase. Ini pola dalam catatan Anda sendiri; tidak pernah mengubah perkiraan.",
+      "noSymptoms": "Catat beberapa gejala untuk melihat kaitannya dengan siklus Anda."
+    },
+    "cycleDetail": {
+      "title": "Siklus",
+      "length": "Panjang",
+      "bleed": "Perdarahan",
+      "started": "Dimulai {date}",
+      "ended": "Hari perdarahan terakhir {date}",
+      "quality": "Status",
+      "ovulation": "Ovulasi",
+      "ovulationNone": "Diperkirakan hanya dari panjang siklus.",
+      "ovulationBasis": "Dihitung {basis}.",
+      "luteal_other": "Paruh kedua: {days} hari",
+      "exclude": "Jangan pakai dalam perkiraan",
+      "include": "Sertakan dalam perkiraan",
+      "excluded": "Siklus ini tidak dipakai dalam perkiraan Anda.",
+      "conflict": "Tanda yang Anda catat tidak saling cocok, jadi yang paling tepat yang dipakai.",
+      "timeline": "Linimasa",
+      "timelineBleeding": "{range} · Perdarahan",
+      "timelineLh": "{date} · Tes LH positif",
+      "timelineRise": "{date} · Kenaikan suhu",
+      "timelineReading": "{date} · {value} °{unit}",
+      "timelineNext": "{date} · Haid berikutnya",
+      "missing": "Siklus ini sudah tidak ada di riwayat Anda."
+    }
+  },
+  "estimates": {
+    "title": "Perkiraan",
+    "legendLogged": "tercatat",
+    "legendEstimate": "perkiraan",
+    "periodEnd": {
+      "title": "Kapan haid ini berakhir",
+      "line": "Paling mungkin berakhir {range}, sekitar {point}.",
+      "lineOne": "Paling mungkin berakhir {point}."
+    },
+    "nextPeriod": {
+      "title": "Haid berikutnya",
+      "line": "Paling mungkin dimulai {range}, sekitar {point}.",
+      "lineOne": "Paling mungkin dimulai {point}.",
+      "legend80": "Kemungkinan 8 dari 10 dimulai di sini",
+      "legend95": "Sekitar 19 dari 20 di seluruh batang",
+      "a11y": "Kemungkinan 8 dari 10 dimulai antara {lo80} dan {hi80}; sekitar 19 dari 20 antara {lo95} dan {hi95}",
+      "thisDay": "hari ini",
+      "thisDayA11y": "Hari ini, {day}, ditandai pada batang."
+    },
+    "ovulation": {
+      "title": "Ovulasi dan masa subur",
+      "titleWords": "Ovulasi",
+      "line": "Ovulasi paling mungkin {range}, sekitar {point}.",
+      "linePast": "Ovulasi paling mungkin terjadi {range}, sekitar {point}.",
+      "lineOne": "Ovulasi paling mungkin {point}.",
+      "linePastOne": "Ovulasi paling mungkin terjadi {point}.",
+      "curveLabel": "ovulasi",
+      "curve": {
+        "lh": "LH",
+        "fsh": "FSH",
+        "temperature": "Suhu",
+        "band": "Pita berarsir adalah rentang kemungkinan ovulasi.",
+        "labelExtras": "LH (hormon luteinisasi) memuncak sebentar sekitar pertengahan; FSH (hormon perangsang folikel) paling tinggi di awal; suhu tubuh naik sedikit di paruh kedua."
+      },
+      "stripStart": "Siklus ini sejak hari 1",
+      "stripOvulation": "perkiraan ovulasi hari {lo} sampai {hi}, paling mungkin hari {point}",
+      "stripFertile": "perkiraan masa subur dari hari {lo} sampai hari {hi}",
+      "stripNext": "haid berikutnya kemungkinan hari {lo} sampai {hi}"
+    },
+    "how": {
+      "label": "CARA MENGHITUNGNYA",
+      "confidence": {
+        "high": "Perkiraan kuat",
+        "medium": "Perkiraan cukup",
+        "low": "Perkiraan kasar"
+      },
+      "days_other": "{n} hari",
+      "and": "dan",
+      "periodEndLengths_other": "{count} haid terakhir Anda berlangsung {list}.",
+      "periodEndNone": "Belum ada haid sebelumnya untuk dijadikan acuan, jadi dipakai panjang yang umum dan rentangnya lebar. Rentang menyempit saat Anda mencatat lebih banyak.",
+      "periodEndFew": "Beberapa haid saja belum banyak untuk dijadikan acuan, jadi rentangnya lebar. Rentang menyempit saat Anda mencatat lebih banyak.",
+      "periodEndPicture": "Panjang haid yang umum sampai 8 hari. Milik Anda: {list}.",
+      "periodEndYours": "milik Anda",
+      "periodEndShaded": "Berarsir: haid sampai 8 hari termasuk dalam rentang umum yang dipakai dokter kandungan di seluruh dunia.",
+      "nextPeriodNone": "Anda belum punya siklus lengkap, jadi ini bersandar pada temuan studi atas 612.613 siklus: rata-rata siklus 29,3 hari, dan dua dari tiga siklus panjangnya 25 sampai 30 hari.",
+      "nextPeriod": "Siklus Anda sendiri ({count} dipakai) digabungkan dengan temuan studi atas 612.613 siklus: rata-rata siklus 29,3 hari, dan dua dari tiga siklus panjangnya 25 sampai 30 hari. Bersama-sama, keduanya menunjuk siklus sekitar {mean} hari untuk Anda.",
+      "nextPeriodFew": "Dengan hanya {count} siklus Anda, studi tersebut masih banyak berpengaruh. Setelah sekitar enam siklus teratur, pola Anda sendiri mengambil alih dan keyakinan dapat mencapai tingkat kuat.",
+      "calendarOnly": "Dihitung hanya dari tanggal haid Anda: tidak ada tes ovulasi atau suhu pada siklus ini",
+      "ovulationCalendar": "Fase setelah ovulasi rata-rata berlangsung sekitar 12,4 hari, dan Sanguine memberi kelonggaran plus-minus 2,6 hari, jadi ovulasi ditempatkan sejauh itu sebelum perkiraan haid berikutnya.",
+      "ovulationCalendarWide": "Siklus sebagian besar berbeda pada fase sebelum ovulasi, jadi perkiraan dari tanggal haid saja dapat meleset beberapa hari. Tes ovulasi positif atau kenaikan suhu akan mempersempitnya.",
+      "ovulationPast": "Siklus ini sudah berakhir, jadi perkiraan memakai panjangnya yang sudah diketahui, bukan ramalan.",
+      "fertile": "Masa subur adalah 6 hari yang berakhir pada hari ovulasi.",
+      "fertileWide": "Karena ovulasi sendiri belum pasti, pita hijau melebar, lebih gelap pada hari-hari yang paling mungkin berada di masa subur.",
+      "sources": "Sumber",
+      "src1": "Munro dkk. 2018, International Journal of Gynecology and Obstetrics (rentang perdarahan FIGO).",
+      "src2": "Bull dkk. 2019, npj Digital Medicine (612.613 siklus, 124.648 pengguna).",
+      "src3": "Wilcox dkk. 1995, New England Journal of Medicine (221 perempuan)."
+    }
+  },
+  "onboarding": {
+    "progress": "Langkah {n} dari {total}",
+    "skipStep": "Lewati pertanyaan ini",
+    "s1": {
+      "title": "Lacak dan pahami siklus Anda"
+    },
+    "s2": {
+      "title": "Berapa usia Anda?",
+      "dateLabel": "Tanggal lahir",
+      "menarcheLabel": "Tahun haid pertama (opsional)",
+      "tooYoung": "Sanguine untuk orang berusia 13 tahun ke atas.",
+      "ageHelp": "Usia Anda menentukan rentang awal perkiraan. Tanggal lahir Anda tetap di ponsel ini.",
+      "invalidYear": "Masukkan tahun empat digit.",
+      "invalidDate": "Pilih tanggal lahir yang benar."
+    },
+    "s3": {
+      "title": "Kapan haid terakhir Anda dimulai?",
+      "dontKnow": "Saya tidak tahu",
+      "usualLength": "Panjang siklus biasa (opsional)",
+      "usualLengthHelp": "Kosongkan jika tidak yakin",
+      "emptyNote": "Tidak apa-apa. Catat haid berikutnya untuk mulai.",
+      "today": "Hari ini",
+      "yesterday": "Kemarin",
+      "weekAgo": "Seminggu lalu",
+      "other": "Tanggal lain",
+      "chosen": "Haid terakhir dimulai {date}",
+      "startedLabel": "Haid terakhir dimulai",
+      "usualLengthInvalid": "Masukkan jumlah hari dari 15 sampai 90."
+    },
+    "s4": {
+      "title": "Ada yang memengaruhi siklus Anda saat ini?",
+      "options": {
+        "none": "Tidak ada (termasuk IUD tembaga)",
+        "hormonal": "Kontrasepsi hormonal",
+        "postHormonal": "Baru berhenti kontrasepsi",
+        "pregnant": "Hamil",
+        "postpartum": "Baru melahirkan",
+        "afterLoss": "Setelah keguguran",
+        "perimenopause": "Perimenopause",
+        "irregular": "Siklus tidak teratur"
+      },
+      "method": "Metode",
+      "whenStopped": "Kapan Anda berhenti?",
+      "whenBirth": "Kapan Anda melahirkan?",
+      "whenLoss": "Kapan kehamilan berakhir?",
+      "whenStarted": "Sejak kapan?"
+    },
+    "s5": {
+      "title": "Data Anda tetap bersama Anda",
+      "importIos": "Impor dari Apple Health",
+      "importAndroid": "Impor dari Health Connect",
+      "backup": "Siapkan cadangan terenkripsi",
+      "consent": "Saya mengerti apa yang disimpan Sanguine dan di mana.",
+      "healthUnavailable": "Impor kesehatan hadir di pembaruan berikutnya. Tidak ada yang dibagikan.",
+      "healthLater": "Sinkronisasi kesehatan terbuka setelah Anda selesai. Tidak ada yang dinyalakan sebelum Anda memilihnya.",
+      "consentExplicit": "Saya setuju Sanguine menyimpan informasi kesehatan saya di ponsel ini, seperti dijelaskan di atas.",
+      "backupHint": "Anda dapat menyiapkan cadangan terenkripsi di Pengaturan, bagian Privasi dan data.",
+      "finishHint": "Centang kotak di atas untuk selesai.",
+      "finishHintBoth": "Centang kedua kotak di atas untuk selesai."
+    },
+    "teenNote": "Beberapa fitur disembunyikan secara bawaan untuk usia di bawah 18. Anda dapat mengubahnya di Pengaturan."
+  },
+  "today": {
+    "shortCycle": {
+      "title": "Apakah ini haid?",
+      "body_other": "Perdarahan dimulai {date}, {days} hari setelah haid terakhir Anda. Siklus Anda biasanya jauh lebih panjang. Perdarahan di antara haid bisa tampak seperti haid, dan jika dihitung sebagai haid, perkiraan Anda akan bergeser.",
+      "yes": "Ya, itu haid",
+      "no": "Bukan, itu perdarahan di antara haid"
+    },
+    "empty": {
+      "title": "Catat haid Anda untuk mulai",
+      "body": "Sanguine memerlukan satu tanggal haid untuk mulai; dua atau tiga siklus membuat perkiraan berguna."
+    },
+    "pregnancy": {
+      "week": "Minggu ke-{week}, hari ke-{day}",
+      "due": "Perkiraan lahir kemungkinan {range}",
+      "fromDue": "Dihitung dari perkiraan tanggal lahir yang Anda masukkan.",
+      "fromPeriod": "Dihitung dari awal haid terakhir Anda. Anda dapat memasukkan perkiraan tanggal lahir di Pengaturan, Tahap hidup.",
+      "none": "Masukkan perkiraan tanggal lahir di Pengaturan, Tahap hidup, untuk melihat hitungan minggu."
+    },
+    "symptomNote": {
+      "line_other": "Pada {hits} dari {cycles} siklus terakhir Anda, Anda mencatat {name} sekitar hari ini.",
+      "caption": "Dari catatan Anda sendiri. Ini tidak mengubah perkiraan apa pun."
+    },
+    "periodEndsLikely": "Haid kemungkinan berakhir",
+    "nextPeriodLikely": "Haid berikutnya kemungkinan",
+    "logsToday": "Tercatat hari ini",
+    "closeSheet": "Tutup catatan makanan dan gerak",
+    "periodInProgress": "Hari ke-{day} haid Anda",
+    "periodLogged": "Tercatat: aliran {flow}",
+    "periodLikely": "Haid kemungkinan dalam {lo}–{hi} hari",
+    "periodExpectedBy": "Haid diperkirakan paling lambat {date}",
+    "periodLater": "Lebih lambat dari biasanya. Belum ada yang perlu dilakukan.",
+    "mostLikely": "Paling mungkin {date}",
+    "ovulationUncertainShort": "Perkiraan ovulasi belum pasti",
+    "ovulationTitle": "Ovulasi: {confidence}",
+    "mostLikelyRange": "{range} · paling mungkin {date}",
+    "suspended": "Perkiraan dijeda selama “{state}” dipilih.",
+    "quick": {
+      "log": "Catat hari ini"
+    },
+    "dial": {
+      "kicker": "HARI SIKLUS",
+      "noDataKicker": "BELUM ADA DATA",
+      "noDataSub": "Catat haid untuk mulai",
+      "pillFertile": "Masa subur · perkiraan",
+      "likelyEnds": "Kemungkinan berakhir {range}",
+      "ovulationLikely": "Ovulasi kemungkinan {range}",
+      "nextPeriod": "Haid berikutnya {range}",
+      "day": "Hari siklus {day}.",
+      "periodLogged": "Haid tercatat pada hari {from} sampai {to}.",
+      "periodLoggedOne": "Haid tercatat pada hari {day}.",
+      "periodEnding": "Kemungkinan berakhir pada hari {from} sampai {to}.",
+      "periodEndingOne": "Kemungkinan berakhir pada hari {day}.",
+      "fertile": "Perkiraan masa subur, hari {from} sampai {to}.",
+      "ovulation": "Perkiraan ovulasi sekitar hari {day}.",
+      "next": "Haid berikutnya kemungkinan hari {from} sampai {to}.",
+      "nextOne": "Haid berikutnya kemungkinan hari {day}.",
+      "legend": {
+        "period": "Haid",
+        "estimate": "Perkiraan",
+        "fertile": "Masa subur",
+        "ovulation": "Ovulasi"
+      }
+    },
+    "legend": "lebih gelap = lebih mungkin berada di masa subur",
+    "ring": {
+      "dayLabel": "Hari ke-{day} siklus Anda",
+      "noData": "Belum ada data siklus"
+    },
+    "estimateBasis": {
+      "calendar": "Berdasarkan panjang siklus Anda.",
+      "bbt": "Berdasarkan suhu Anda.",
+      "lh": "Berdasarkan tes ovulasi Anda.",
+      "mucus": "Berdasarkan lendir serviks Anda.",
+      "combined": "Berdasarkan beberapa tanda yang Anda catat."
+    },
+    "legendFertile": "lebih gelap = lebih mungkin berada di masa subur",
+    "expandEstimate": "Tampilkan detail",
+    "collapseEstimate": "Sembunyikan detail",
+    "periodLateRange": "Diperkirakan {range}"
+  },
+  "log": {
+    "energy": "Energi",
+    "energyLevels": {
+      "1": "Sangat rendah",
+      "2": "Rendah",
+      "3": "Cukup",
+      "4": "Baik",
+      "5": "Tinggi"
+    },
+    "energyNotLogged": "Belum dicatat",
+    "energyHint": "Ketuk satu tingkat untuk mencatat",
+    "energyClear": "Hapus",
+    "energyClearLabel": "Hapus energi",
+    "loggedOnDay": "Tercatat pada hari ini",
+    "removed": "Dihapus: {label}",
+    "title": "Catat",
+    "flow": "Aliran",
+    "bleeding": "Perdarahan",
+    "symptoms": "Gejala",
+    "more": "Lainnya",
+    "flowLevels": {
+      "spotting": "Flek",
+      "light": "Ringan",
+      "medium": "Sedang",
+      "heavy": "Deras"
+    },
+    "newPeriod": "Ini akan memulai haid baru pada {date}",
+    "withdrawalBleed": "Perdarahan lucut",
+    "otherBleed": "Lainnya",
+    "afterPregnancyBleed": "Perdarahan setelah kehamilan",
+    "periodBleed": "Haid saya",
+    "strength": {
+      "1": "Ringan",
+      "2": "Sedang",
+      "3": "Kuat"
+    },
+    "temperature": "Suhu",
+    "ovulationTest": "Tes ovulasi",
+    "mucus": "Lendir serviks",
+    "cervix": "Posisi serviks",
+    "sex": "Seks",
+    "sexCondom": "Pakai kondom",
+    "note": "Catatan",
+    "notePlaceholder": "Tambahkan catatan pribadi",
+    "temperatureSource": {
+      "oral": "Mulut",
+      "wrist": "Pergelangan",
+      "finger": "Jari",
+      "vaginal": "Vagina",
+      "other": "Lainnya"
+    },
+    "disturbed": "Terganggu (sakit, alkohol, kurang tidur)",
+    "lh": {
+      "negative": "Negatif",
+      "positive": "Positif",
+      "high": "Tinggi",
+      "peak": "Puncak",
+      "indeterminate": "Tidak jelas"
+    },
+    "mucusLevels": {
+      "dry": "Kering",
+      "sticky": "Lengket",
+      "creamy": "Seperti krim",
+      "watery": "Encer",
+      "eggwhite": "Seperti putih telur"
+    },
+    "previousDay": "Hari sebelumnya",
+    "nextDay": "Hari berikutnya",
+    "saved": "Tersimpan",
+    "cervixValues": {
+      "position": {
+        "low": "Rendah",
+        "mid": "Tengah",
+        "high": "Tinggi"
+      },
+      "firmness": {
+        "firm": "Keras",
+        "medium": "Sedang",
+        "soft": "Lunak"
+      },
+      "opening": {
+        "closed": "Tertutup",
+        "partial": "Sedikit terbuka",
+        "open": "Terbuka"
+      }
+    },
+    "add": "Tambah",
+    "change": "Ubah",
+    "timeLabel": "Waktu (24 jam)",
+    "tempInvalid": "Masukkan suhu antara 30 dan 45 °C.",
+    "timeInvalid": "Masukkan waktu seperti 06:40.",
+    "save": "Simpan",
+    "tapHint": "Ketuk gejala sekali untuk ringan, lagi untuk sedang, lagi untuk kuat. Tekan lama untuk menghapus.",
+    "condomYes": "Pakai kondom",
+    "condomNo": "Tanpa kondom",
+    "conditionNone": "Tidak ada catatan",
+    "tempSummary": "{value} · {time} · {source}",
+    "noteSaved": "Catatan tersimpan",
+    "noteLocked": "Catatan bersifat pribadi di ponsel ini."
+  },
+  "day": {
+    "title": "{date}",
+    "nothingLogged": "Tidak ada catatan untuk hari ini.",
+    "estimates": {
+      "period": "Haid kemungkinan dimulai {range}",
+      "period95": "Haid mungkin terjadi: rentang yang lebih lebar adalah {range}",
+      "ovulationPoint": "Perkiraan ovulasi {range}, paling mungkin hari ini",
+      "ovulation": "Perkiraan ovulasi {range}",
+      "ovulationUncertain": "Perkiraan ovulasi belum pasti: mungkin jatuh {range}",
+      "periodEnd": "Haid kemungkinan berakhir {range}",
+      "ovulationPastPoint": "Perkiraan ovulasi {range}, paling mungkin hari ini · {basis}",
+      "ovulationPast": "Perkiraan ovulasi {range} · {basis}",
+      "ovulationPastUncertain": "Perkiraan ovulasi belum pasti: mungkin terjadi {range} · {basis}",
+      "basis": {
+        "calendar": "dihitung dari panjang siklus Anda",
+        "lh": "dari tes LH Anda",
+        "bbt": "dari pengukuran suhu Anda",
+        "mucus": "dari catatan lendir serviks Anda",
+        "combined": "dari tes dan pengukuran Anda",
+        "wearable": "dari pengukuran suhu perangkat wearable Anda",
+        "cervix": "dari catatan serviks Anda"
+      },
+      "fertile": "Masa subur: kemungkinan {word}",
+      "none": "Tidak ada perkiraan untuk hari ini.",
+      "note": "Perkiraan adalah rentang yang dihitung dari catatan Anda sendiri, bukan janji.",
+      "title": "Perkiraan untuk hari ini"
+    },
+    "notAPeriod": "Bukan haid",
+    "markSpotting": "Tandai sebagai flek",
+    "provenance": {
+      "manual": "Dicatat di sini",
+      "imported": "Diimpor",
+      "sensor": "Dari sensor"
+    },
+    "confirmImported": "Konfirmasi",
+    "joinPrompt": "Ini masih dalam seminggu dari haid yang dimulai {date}. Apakah ini haid yang sama?",
+    "samePeriod": "Haid yang sama",
+    "newPeriod": "Haid baru",
+    "subline": {
+      "cycleDay": "Hari ke-{day} siklus Anda",
+      "period": "Haid",
+      "estimate": "perkiraan"
+    },
+    "entry": {
+      "energy": "Energi: {level} ({n} dari 5)",
+      "flow": "Aliran {level}",
+      "flowKind": {
+        "withdrawal_bleed": " · perdarahan lucut",
+        "intermenstrual": " · di antara haid",
+        "on_contraception": " · perdarahan lain",
+        "post_pregnancy": " · setelah kehamilan"
+      },
+      "symptom": "{name} ({level})",
+      "lh": "Tes ovulasi: {result}",
+      "mucus": "Lendir serviks: {quality}",
+      "mucusAmount": "Lendir serviks: {quality}, {amount}",
+      "mucusAmounts": {
+        "light": "sedikit",
+        "medium": "sedang",
+        "heavy": "banyak"
+      },
+      "pregTest": "Tes kehamilan: {result}",
+      "cervix": "Posisi serviks: {position}, {firmness}, {opening}",
+      "sex": "Seks: {condom}",
+      "note": "Catatan pribadi",
+      "periodStart": "Awal haid",
+      "periodEnd": "Akhir haid",
+      "temp": "Suhu {value} {unit}"
+    }
+  }
+}

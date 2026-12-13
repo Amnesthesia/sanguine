@@ -60,6 +60,13 @@ describe('translation pipeline (PLAN.md §6.4)', () => {
       expect(validateTranslation(good('pl'), 'pl')).toEqual([]);
       expect(validateTranslation(good('en'), 'pl').some((e) => e === 'settings.summary.symptomsN_few: missing')).toBe(true);
     });
+    it('lets a plural form name {count} where the English form does not, and nothing else', () => {
+      const key = 'estimates.how.periodEndLengths_one';
+      const withCount = good('uk').map((r) => (r.key === key ? { key, translation: 'Останні менструації ({count}): {list}.' } : r));
+      expect(validateTranslation(withCount, 'uk')).toEqual([]);
+      const withOther = good('uk').map((r) => (r.key === key ? { key, translation: '{n}: {list}.' } : r));
+      expect(validateTranslation(withOther, 'uk')).toEqual([`${key}: placeholders {list,n} differ from {list}`]);
+    });
     it('a draft leaves the regulatory rows to English; a reviewed file must have them', () => {
       expect(targetRows('sv', true).some(([k]) => isRegulatory(k))).toBe(false);
       expect(validateTranslation(good('sv', true), 'sv', { draft: true })).toEqual([]);

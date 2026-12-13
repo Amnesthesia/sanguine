@@ -1,0 +1,82 @@
+{
+  "_note": "Forbidden-word equivalents for copy/uk.json (AI-drafted with the draft translation, D-165); a human translator checks this list too.",
+  "wholeWords": true,
+  "words": [
+    {
+      "name": "safe",
+      "pattern": "(?:не)?безпе[кч]\\p{L}*"
+    },
+    {
+      "name": "protected",
+      "pattern": "(?:не)?захищен\\p{L}*"
+    },
+    {
+      "name": "contraception",
+      "pattern": "контрацеп\\p{L}*|протизаплідн\\p{L}*"
+    },
+    {
+      "name": "conceive",
+      "pattern": "зачат\\p{L}*|зачин\\p{L}*|завагітн\\p{L}*"
+    },
+    {
+      "name": "fertile today",
+      "pattern": "фертильн\\p{L}*\\s+сьогодні|сьогодні\\s+фертильн\\p{L}*"
+    },
+    {
+      "name": "chance of pregnancy",
+      "pattern": "(?:шанс|ймовірн|імовірн)\\p{L}*\\s+(?:\\p{L}+\\s+)?вагітн\\p{L}*"
+    },
+    {
+      "name": "risk",
+      "pattern": "ризик\\p{L}*|ризиков\\p{L}*"
+    },
+    {
+      "name": "diagnosis",
+      "pattern": "діагноз\\p{L}*|діагност\\p{L}*"
+    },
+    {
+      "name": "PCOS",
+      "pattern": "СПКЯ|полікістоз\\p{L}*"
+    },
+    {
+      "name": "endometriosis",
+      "pattern": "ендометріоз\\p{L}*"
+    },
+    {
+      "name": "perimenopause",
+      "pattern": "перименопауз\\p{L}*"
+    },
+    {
+      "name": "abnormal",
+      "pattern": "аномальн\\p{L}*|ненормальн\\p{L}*|патологічн\\p{L}*"
+    },
+    {
+      "name": "normal",
+      "pattern": "нормальн\\p{L}*|норм(?:а|и|і|у|ою|ам|ами|ах)?"
+    },
+    {
+      "name": "should",
+      "pattern": "повин\\p{L}*|слід|мусит\\p{L}*|муси[шм]о?|мусять|треба|варто"
+    },
+    {
+      "name": "girls",
+      "pattern": "дівчат\\p{L}*|дівчин\\p{L}*|дівчинк\\p{L}*"
+    },
+    {
+      "name": "ladies",
+      "pattern": "леді|жіночк\\p{L}*"
+    },
+    {
+      "name": "feminine",
+      "pattern": "жіночн\\p{L}*|фемінн\\p{L}*"
+    },
+    {
+      "name": "womanhood",
+      "pattern": "жіноцтв\\p{L}*"
+    }
+  ],
+  "optionWords": [
+    "contraception",
+    "perimenopause"
+  ]
+}
