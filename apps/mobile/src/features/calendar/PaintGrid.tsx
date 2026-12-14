@@ -3,7 +3,7 @@
 import { type ReactNode, useRef } from 'react';
 import { View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import { cellIndexAt } from './paintGrid';
+import { cellIndexAt } from './cellIndex';
 
 export function PaintGrid({ enabled, count, rowGap, onStart, onMove, onEnd, children }: { enabled: boolean; count: number; rowGap: number; onStart: (i: number) => void; onMove: (i: number) => void; onEnd: () => void; children: ReactNode }) {
   const size = useRef({ width: 0, height: 0 });

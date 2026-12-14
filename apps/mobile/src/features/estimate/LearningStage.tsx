@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Progress } from '@/ui/Progress';
 import { Text } from '@/ui/Text';
-import { learningStage } from './learningStage';
+import { learningStage } from './stageOf';
 
 export function LearningStage({ prediction, hasCycles }: { prediction: Prediction | undefined; hasCycles: boolean }) {
   const { t } = useTranslation();
