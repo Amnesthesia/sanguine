@@ -1,10 +1,11 @@
-// Today's cycle dial (D-121, PLAN.md §9.5): arcs on a track over the expected cycle length, one tick per day, today as a knob.
+// Today's cycle dial (D-121, PLAN.md §9.5): arcs on a track over the expected cycle length, one tick per day, today as a knob
+// (a filled accent disc carrying the day number, so it reads as "you are here" and is not mistaken for the hollow ovulation point, D-182).
 // Solid = logged, soft = estimate, graded green = fertile window estimate, blue ring = ovulation estimate.
 import { colors, over } from '@sanguine/ui-tokens';
 import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
 import { View } from 'react-native';
-import Animated, { useAnimatedProps, useReducedMotion, useSharedValue, withSpring, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming, type SharedValue } from 'react-native-reanimated';
 import Svg, { Circle, Defs, G, Line, Path, type PathProps, RadialGradient, Stop } from 'react-native-svg';
 import { useTheme } from '@/theme';
 import { fertileAlpha } from '@/ui/fertileAlpha';
@@ -27,6 +28,10 @@ const RIM_R = R + STROKE / 2 - 0.75; // a thin solid edge on the outer rim of ev
 const RIM = 1.5;
 // The knob's drop shadow is dark in both themes; textPrimary is near-white in dark and would make a halo. Same ink as the card shadows in tokens.elevation.
 const SHADOW = colors.light.textPrimary;
+/** The today knob's outer radius: a 2.5 pt surface rim round the accent disc keeps it apart from a rose period arc beneath it. */
+const KNOB_R = 15;
+/** The knob's numeral shrinks for a three-digit day (a late period keeps today on the dial, dialModel). */
+const knobFontFor = (day: number) => (day >= 100 ? 10 : 13);
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
@@ -62,26 +67,24 @@ function DialDot({ deg, sweep, radius, ...rest }: { deg: number; sweep: SharedVa
   return <AnimatedCircle cx={p.x} cy={p.y} r={radius} animatedProps={animatedProps} {...rest} />;
 }
 
-/** One disc of the knob: follows the glide angle `k` (offset `dy` for the shadows) and fades in as the fill reaches it. */
-function useDisc(k: SharedValue<number>, sweep: SharedValue<number>, dy: number) {
-  return useAnimatedProps(() => { const q = polar(k.value, R); return { cx: q.x, cy: q.y + dy, opacity: reveal(sweep.value, k.value) }; });
-}
-
-/** The today knob: glides (gentle spring) to the new day when the day changes; going back to day 1 on a new cycle it jumps, never swinging backwards round the dial. */
-function Knob({ deg, sweep, reduce, fill, ring, shadow }: { deg: number; sweep: SharedValue<number>; reduce: boolean; fill: string; ring: string; shadow: string }) {
+/** The today knob: a filled disc with today's cycle day. It glides (gentle spring) to the new day when the day changes; going back to
+ *  day 1 on a new cycle it jumps, never swinging backwards round the dial. A native view, not SVG, so the number moves with the disc. */
+function Knob({ deg, day, sweep, reduce }: { deg: number; day: number; sweep: SharedValue<number>; reduce: boolean }) {
+  const t = useTheme();
   const k = useSharedValue(deg);
   useEffect(() => {
     if (reduce || deg < k.value) k.value = deg; else k.value = withSpring(deg, spring.gentle);
   }, [deg, reduce, k]);
-  const s1 = useDisc(k, sweep, 2.5), s2 = useDisc(k, sweep, 2), face = useDisc(k, sweep, 0), ringed = useDisc(k, sweep, 0);
+  const at = useAnimatedStyle(() => {
+    const q = polar(k.value, R);
+    return { opacity: reveal(sweep.value, k.value), transform: [{ translateX: q.x - KNOB_R }, { translateY: q.y - KNOB_R }] };
+  });
+  const size = knobFontFor(day);
   return (
-    <>
-      {/* soft shadow from stacked translucent discs; an SVG filter is not reliable across Expo Go versions */}
-      <AnimatedCircle animatedProps={s1} r={17} fillOpacity={0.06} fill={shadow} />
-      <AnimatedCircle animatedProps={s2} r={15.5} fillOpacity={0.1} fill={shadow} />
-      <AnimatedCircle animatedProps={face} r={14.5} fill={fill} />
-      <AnimatedCircle animatedProps={ringed} r={10.5} fill="none" stroke={ring} strokeWidth={3} />
-    </>
+    <Animated.View testID="dial-today-knob" style={[{ position: 'absolute', left: 0, top: 0, width: 2 * KNOB_R, height: 2 * KNOB_R, borderRadius: KNOB_R, borderWidth: 2.5, borderColor: t.c.surface, backgroundColor: t.c.accentFill, alignItems: 'center', justifyContent: 'center', boxShadow: `0 2px 4px ${SHADOW}29` }, at]}>
+      {/* the same number as the centre's big one (onAccent on accentFill >= 4.5:1, tokens.test) */}
+      <Text testID="dial-knob-day" tabular maxFontSizeMultiplier={1} style={{ fontSize: size, lineHeight: size + 4, fontWeight: '700', color: t.c.onAccent }}>{day}</Text>
+    </Animated.View>
   );
 }
 
@@ -141,7 +144,9 @@ export function CycleDial({ model, centre }: { model: DialModel; centre: DialCen
       centre.sub ? `${centre.sub}.` : '',
     ].filter(Boolean).join(' ');
 
+  // the knob is named first: without it people could not tell what the marker on the ring was for (owner feedback, D-182)
   const legend = [
+    model.todayDay ? { key: 'today', swatch: { width: 14, height: 14, borderRadius: 7, backgroundColor: t.c.accentFill, borderWidth: 2, borderColor: t.c.surface, boxShadow: `0 0 0 1px ${t.c.textOnGlass}99` } } : null,
     logged.length ? { key: 'period', swatch: { backgroundColor: t.c.period } } : null,
     estimates.length ? { key: 'estimate', swatch: { backgroundColor: t.c.estimateSwatch } } : null,
     runs.length ? { key: 'fertile', swatch: { backgroundColor: over(t.c.fertile, 0.6, t.c.bg) } } : null,
@@ -160,7 +165,7 @@ export function CycleDial({ model, centre }: { model: DialModel; centre: DialCen
   return (
     <View style={{ alignItems: 'center', gap: 10 }}>
       <View testID="cycle-dial" accessible accessibilityRole="image" accessibilityLabel={label} style={{ width: SIZE, height: SIZE, alignSelf: 'center', flexShrink: 0 }}>
-        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: SIZE, height: SIZE }}>
+        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: SIZE, height: SIZE, direction: 'ltr' }}>
           <Svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} style={{ position: 'absolute' }}>
             <Defs>
               <RadialGradient id="dialCentre" cx="0.5" cy="0.4" r="0.65">
@@ -206,8 +211,8 @@ export function CycleDial({ model, centre }: { model: DialModel; centre: DialCen
               <DialDot deg={ovDeg} sweep={sweep} radius={12} fill={t.c.ovulation} fillOpacity={0.2} />
               <DialDot deg={ovDeg} sweep={sweep} radius={7} fill={t.c.surface} stroke={t.c.ovulation} strokeWidth={2.2} />
             </>) : null}
-            {todayDeg !== undefined ? <Knob deg={todayDeg} sweep={sweep} reduce={reduce} fill={t.c.surface} ring={t.c.accent} shadow={SHADOW} /> : null}
           </Svg>
+          {todayDeg !== undefined ? <Knob deg={todayDeg} day={model.todayDay!} sweep={sweep} reduce={reduce} /> : null}
           <View pointerEvents="none" style={{ position: 'absolute', left: 50, top: 50, width: 180, height: 180, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
             {stacked ? bigNumber : (<>{kicker}{bigNumber}{pillAndSub}</>)}
           </View>

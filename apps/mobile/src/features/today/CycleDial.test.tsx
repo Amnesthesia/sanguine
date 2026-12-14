@@ -43,6 +43,22 @@ describe('CycleDial', () => {
     expect(dial.getAttribute('aria-label')).toBe('Cycle day 3. Period logged on days 1 to 3. Likely ending on days 4 to 5. Fertile window estimate, days 13 to 16. Ovulation estimate around day 15. Next period likely days 27 to 31. Period. Likely ends 3–5 Nov.');
     expect(screen.getByText('Fertile window')).toBeTruthy(); // legend present
   });
+  it('the today knob carries the day number and the legend names it, so it is not read as another estimate (D-182)', () => {
+    render(<CycleDial model={model} centre={centre} />);
+    expect(screen.getByTestId('dial-knob-day').textContent).toBe('3');
+    expect(screen.getByText('Today')).toBeTruthy();
+    const legend = screen.getByText('Today').parentElement?.parentElement;
+    expect(legend?.firstElementChild?.textContent).toBe('Today'); // named first
+    cleanup();
+    render(<CycleDial model={{ ...model, days: 120, todayDay: 104 }} centre={centre} />);
+    expect(screen.getByTestId('dial-knob-day').textContent).toBe('104');
+    expect(parseFloat(getComputedStyle(screen.getByTestId('dial-knob-day')).fontSize)).toBeLessThan(13); // three digits fit the knob
+  });
+  it('draws no today knob or legend entry without a cycle day', () => {
+    render(<CycleDial model={{ days: 0, arcs: [] }} centre={{ kicker: 'CYCLE DAY', big: '–', sub: 'No cycle data yet' }} />);
+    expect(screen.queryByTestId('dial-knob-day')).toBeNull();
+    expect(screen.queryByText('Today')).toBeNull();
+  });
   it('draws no fertile or ovulation legend when the model has none', () => {
     render(<CycleDial model={{ days: 31, todayDay: 3, arcs: model.arcs.filter((a) => a.kind !== 'fertile') }} centre={centre} />);
     expect(screen.queryByText('Fertile window')).toBeNull();
@@ -88,7 +104,7 @@ describe('CycleDial', () => {
     font.scale = 1.5;
     render(<CycleDial model={model} centre={centre} />);
     const dial = screen.getByTestId('cycle-dial');
-    expect(dial.textContent).toBe('3'); // only the number stays in the dial
+    expect(dial.textContent).toBe('33'); // only the numbers stay in the dial: the centre's and the knob's
     expect(screen.getByText('CYCLE DAY')).toBeTruthy();
     expect(screen.getByText('Likely ends 3–5 Nov')).toBeTruthy();
   });
