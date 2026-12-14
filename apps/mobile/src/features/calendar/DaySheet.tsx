@@ -2,7 +2,6 @@ import type { ISODate } from '@sanguine/engine';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useTheme } from '@/theme';
 import { Button } from '@/ui/Button';
@@ -24,10 +23,11 @@ export type { Detent } from './sheetSnap';
 /** Space the open sheet leaves under itself (the gap above the tab bar plus a breath) and the least it ever offers. */
 const SHEET_GAP = 20;
 const SHEET_MIN_HEIGHT = 240;
-/** The tallest the small detent may be: the window below the toolbar and above the tab bar. At 150% text the toolbar is taller, so the bound
+/** The tallest the small detent may be: the room below the toolbar and above the tab bar. `room` is the height of the view the sheet
+ *  lives in, which ends above the tab bar on both platforms (the window does not on Android, D-182). At 150% text the toolbar is taller, so the bound
  *  follows its measured bottom edge (`chromeBottom`) instead of a fixed number, and the sheet's own list scrolls inside what is left. */
-export function sheetMaxHeight(windowHeight: number, chromeBottom: number, bottomInset: number): number {
-  return Math.max(SHEET_MIN_HEIGHT, windowHeight - chromeBottom - bottomInset - SHEET_GAP);
+export function sheetMaxHeight(room: number, chromeBottom: number): number {
+  return Math.max(SHEET_MIN_HEIGHT, room - chromeBottom - SHEET_GAP);
 }
 
 export interface DaySheetProps {
@@ -70,14 +70,14 @@ const Plus = ({ color, size = 16 }: { color: string; size?: number }) => <Svg wi
 export function DaySheet(p: DaySheetProps) {
   const { t: tr } = useTranslation();
   const t = useTheme();
-  const insets = useSafeAreaInsets();
   const { prefs } = useApp();
   const { height: windowH } = useWindowDimensions();
   const chromeBottom = useChromeBottom((c) => c.bottom);
   const [headH, setHeadH] = useState(0);
   const [footH, setFootH] = useState(0);
-  // Android: the screen ends at the tab bar, so the window's navigation-bar inset is not under the sheet (floatEdges, D-182)
-  const maxH = sheetMaxHeight(windowH, chromeBottom, t.isIOS ? insets.bottom : 0);
+  // until SheetMotion has measured its view, the window stands in
+  const [room, setRoom] = useState(0);
+  const maxH = sheetMaxHeight(room || windowH, chromeBottom);
   // the small detent's list scrolls inside what is left once the pinned header and actions (their measured heights) and the paddings and gaps are taken off
   const scrollMax = Math.max(96, maxH - headH - footH - 8 - 16 - 12 * 2);
   const onGlass = { color: t.c.textOnGlass } as const;
@@ -189,7 +189,7 @@ export function DaySheet(p: DaySheetProps) {
 
   return (
     <SheetMotion
-      detent={p.detent} onDetent={p.onDetent} maxSmall={maxH} onInset={p.onInset}
+      detent={p.detent} onDetent={p.onDetent} maxSmall={maxH} onRoom={setRoom} onInset={p.onInset}
       scrim={<Pressable testID="sheet-scrim" accessibilityRole="button" accessibilityLabel={tr('calendar.sheet.hideDetailsA11y')} onPress={() => p.onDetent('small')} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, minHeight: 44 }} />}>
       {(shown, largeH) => (shown === 'closed' ? bar() : shown === 'small' ? small() : large(largeH))}
     </SheetMotion>

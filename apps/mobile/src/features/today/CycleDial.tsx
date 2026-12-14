@@ -146,7 +146,7 @@ export function CycleDial({ model, centre }: { model: DialModel; centre: DialCen
 
   // the knob is named first: without it people could not tell what the marker on the ring was for (owner feedback, D-182)
   const legend = [
-    model.todayDay ? { key: 'today', swatch: { width: 14, height: 14, borderRadius: 7, backgroundColor: t.c.accentFill, borderWidth: 2, borderColor: t.c.surface, boxShadow: `0 1px 2px ${SHADOW}33` } } : null,
+    model.todayDay ? { key: 'today', swatch: { width: 14, height: 14, borderRadius: 7, backgroundColor: t.c.accentFill, borderWidth: 2, borderColor: t.c.surface, boxShadow: `0 0 0 1px ${t.c.textOnGlass}99` } } : null,
     logged.length ? { key: 'period', swatch: { backgroundColor: t.c.period } } : null,
     estimates.length ? { key: 'estimate', swatch: { backgroundColor: t.c.estimateSwatch } } : null,
     runs.length ? { key: 'fertile', swatch: { backgroundColor: over(t.c.fertile, 0.6, t.c.bg) } } : null,
@@ -165,7 +165,7 @@ export function CycleDial({ model, centre }: { model: DialModel; centre: DialCen
   return (
     <View style={{ alignItems: 'center', gap: 10 }}>
       <View testID="cycle-dial" accessible accessibilityRole="image" accessibilityLabel={label} style={{ width: SIZE, height: SIZE, alignSelf: 'center', flexShrink: 0 }}>
-        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: SIZE, height: SIZE }}>
+        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: SIZE, height: SIZE, direction: 'ltr' }}>
           <Svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} style={{ position: 'absolute' }}>
             <Defs>
               <RadialGradient id="dialCentre" cx="0.5" cy="0.4" r="0.65">

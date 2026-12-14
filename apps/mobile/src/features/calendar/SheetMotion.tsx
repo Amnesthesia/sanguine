@@ -21,6 +21,8 @@ export interface SheetMotionProps {
   onDetent: (d: Detent) => void;
   /** The tallest the small detent may be (sheetMaxHeight). */
   maxSmall: number;
+  /** Height of the view the sheet lives in (screen top to the tab bar), for sheetMaxHeight. */
+  onRoom: (h: number) => void;
   /** The large detent's scrim (a labelled button); it fades in with the height. */
   scrim: ReactNode;
   /** Height of the settled bar or small sheet, so the screen behind can pad its content clear of it. */
@@ -36,14 +38,14 @@ export interface SheetMotionProps {
  * never without animation. Buttons in the content move it too (they change `detent`). The content shown follows the height (`shownAt`),
  * so the next detent's content is already there while the finger pulls the sheet towards it.
  */
-export function SheetMotion({ detent, onDetent, maxSmall, scrim, onInset, children }: SheetMotionProps) {
+export function SheetMotion({ detent, onDetent, maxSmall, onRoom, scrim, onInset, children }: SheetMotionProps) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const reduce = useReducedMotion();
   const [measured, setMeasured] = useState<Snaps>({ closed: 0, small: 0, large: 0 });
   const [shown, setShown] = useState<Detent>(detent);
   // until a detent has been measured it gets a reasonable height, so the snapping order (bar < small < large) always holds
-  const small = Math.max(measured.closed + 1, measured.small || Math.min(maxSmall, 320));
+  const small = Math.max(measured.closed + 1, Math.min(measured.small || 320, maxSmall));
   const snapsNow: Snaps = { closed: measured.closed, small, large: Math.max(small + 1, measured.large) };
   const h = useSharedValue(0);
   const start = useSharedValue(0);
@@ -125,7 +127,7 @@ export function SheetMotion({ detent, onDetent, maxSmall, scrim, onInset, childr
       <SafeAreaView edges={floatEdges(t.isIOS)} pointerEvents="box-none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
         <View
           pointerEvents="box-none"
-          onLayout={(e) => { const large = e.nativeEvent.layout.height - FLOAT_GAP - insets.top - LARGE_TOP; if (Math.abs(large - measured.large) >= 1) setMeasured((m) => ({ ...m, large })); }}
+          onLayout={(e) => { onRoom(e.nativeEvent.layout.height); const large = e.nativeEvent.layout.height - FLOAT_GAP - insets.top - LARGE_TOP; if (Math.abs(large - measured.large) >= 1) setMeasured((m) => ({ ...m, large })); }}
           style={{ flex: 1, justifyContent: 'flex-end', paddingBottom: FLOAT_GAP }}>
           {/* until the bar has been measured the sheet takes its content's own height (so there is something to measure), then the animated height takes over at the same size */}
           <Animated.View style={[{ borderRadius: radius, boxShadow: '0 1px 2px rgba(31,26,28,0.06), 0 14px 36px rgba(31,26,28,0.16)' }, measured.closed > 0 ? sheetStyle : null]}>

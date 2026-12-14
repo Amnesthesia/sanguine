@@ -20,6 +20,7 @@ type BuildInput = Parameters<Model['buildMonth']>[0];
 const app = vi.hoisted(() => ({ state: {} as Record<string, unknown> }));
 const spies = vi.hoisted(() => ({ buildMonth: vi.fn(), push: vi.fn() }));
 const route = vi.hoisted(() => ({ params: {} as Record<string, string> }));
+const sheet = vi.hoisted(() => ({ maxSmall: 0, onRoom: undefined as undefined | ((h: number) => void) }));
 vi.mock('react-native-svg', () => { const none = () => null; return { default: none, Rect: none, Path: none, Line: none, Circle: none, G: none, Text: none }; });
 vi.mock('@/state/app', () => ({ useApp: (sel?: (s: unknown) => unknown) => (sel ? sel(app.state) : app.state) }));
 vi.mock('expo-router', () => ({ useRouter: () => ({ push: spies.push, back: vi.fn() }), useLocalSearchParams: () => route.params }));
@@ -28,7 +29,8 @@ vi.mock('./PaintGrid', () => ({ PaintGrid: ({ children }: { children: ReactNode 
 vi.mock('./SwipeMonth', () => ({ SwipeMonth: ({ children }: { children: ReactNode }) => <div>{children}</div> }));
 // the movement runs on the UI thread (reanimated, gesture handler; its snapping is tested in sheetSnap.test.ts): here the sheet shows the detent it is at
 vi.mock('./SheetMotion', () => ({
-  SheetMotion: ({ detent, scrim, children }: { detent: Detent; scrim: ReactNode; children: (d: Detent, largeH: number) => { grip: ReactNode; body?: ReactNode; root?: ViewProps } }) => {
+  SheetMotion: ({ detent, scrim, children, maxSmall, onRoom }: { maxSmall: number; onRoom: (h: number) => void; detent: Detent; scrim: ReactNode; children: (d: Detent, largeH: number) => { grip: ReactNode; body?: ReactNode; root?: ViewProps } }) => {
+    Object.assign(sheet, { maxSmall, onRoom });
     const c = children(detent, 700);
     return <>{detent === 'large' ? scrim : null}<div data-testid={c.root?.testID} {...(c.root?.['aria-modal'] ? { role: 'dialog', 'aria-modal': true } : {})}>{c.grip}{c.body}</div></>;
   },
@@ -244,14 +246,23 @@ it('the small detent is height-bounded, with the entries and estimates in a scro
 it('sheetMaxHeight leaves the sheet room above the tab bar and below the toolbar, also at 150% text', () => {
   // a 667 pt phone: the toolbar is taller at 150% (its second row and the title grow), so the sheet gets less, never more than the window
   const toolbar = (scale: number) => 20 + 8 + 60 * scale; // status bar + inset + measured toolbar
-  const at100 = sheetMaxHeight(667, toolbar(1), 0);
-  const at150 = sheetMaxHeight(667, toolbar(1.5), 0);
+  const at100 = sheetMaxHeight(667, toolbar(1));
+  const at150 = sheetMaxHeight(667, toolbar(1.5));
   expect(at150).toBeLessThan(at100);
   expect(at150 + toolbar(1.5)).toBeLessThanOrEqual(667 - 20);
   // pinned parts at 150%: grabber, a two-line title and subline, Show details and a two-line Log button, plus paddings and gaps
   const pinned = (20 + 2 * 22 * 1.5 + 20 * 1.5) + (44 * 1.5 + 12 + 2 * 22 * 1.5 + 12) + 8 + 16 + 12 * 2;
   expect(at150 - pinned).toBeGreaterThan(96); // the list keeps a usable scroll area
-  expect(sheetMaxHeight(300, 200, 0)).toBe(240); // a tiny window still gets the floor, not a negative height
+  expect(sheetMaxHeight(300, 200)).toBe(240); // a tiny window still gets the floor, not a negative height
+});
+
+it('the small sheet is bounded by the room it lives in, not the window: on Android the screen ends at the tab bar (D-182)', async () => {
+  await setup();
+  view();
+  act(() => sheet.onRoom?.(600));
+  const roomy = sheet.maxSmall;
+  act(() => sheet.onRoom?.(520)); // the same window with an 80 pt tab bar under the screen
+  expect(sheet.maxSmall).toBe(roomy - 80);
 });
 
 it('the large detent is modal: the screen behind it is hidden from screen readers', async () => {
