@@ -1,12 +1,15 @@
 // Export (zip with events.jsonl + CSVs + README) and import (Sanguine bundle, CSV of period starts). PLAN.md §8.10.
 // Pure over Database/EventStore: file picking and sharing live in services/.
 import { ENGINE_VERSION } from '@sanguine/engine';
-import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
+import { strFromU8, strToU8, zipSync } from 'fflate';
+import { readZipFiles } from './adapters/zipCrypto';
 import exportCopy from '../../../../copy/export.en-AU.json';
 import { parseCsv, toCsv } from './csv';
+import { exportSanguineData } from './format/exportSanguineData';
 import type { Database } from './database';
 import { type EventRow, validateEvent } from './events';
 import type { Clock } from './ids';
+import type { ProgressFn } from './progress';
 import type { EventStore } from './store';
 
 export const EXPORT_FORMAT = 'sanguine-export';
@@ -15,7 +18,8 @@ export const EXPORT_VERSION = 1;
 export interface ExportResult { zip: Uint8Array; eventCount: number }
 
 /** `forBackup` leaves out what came only from HealthKit and the derived CSVs (they would carry the same days): Apple does not allow HealthKit data in iCloud (PLAN.md §7.6). */
-export async function exportBundle(db: Database, store: EventStore, clock: Clock, o: { forBackup?: boolean } = {}): Promise<ExportResult> {
+export async function exportBundle(db: Database, store: EventStore, clock: Clock, o: { forBackup?: boolean; noteKey?: Uint8Array; onProgress?: ProgressFn } = {}): Promise<ExportResult> {
+  o.onProgress?.('collecting');
   let events = await store.events();
   if (o.forBackup) {
     // by the id prefix the sync writes, not by a link: a link is removed when the platform deletes the record, and the event must stay out of the backup
@@ -50,7 +54,10 @@ export async function exportBundle(db: Database, store: EventStore, clock: Clock
     'manifest.json': strToU8(JSON.stringify({ format: EXPORT_FORMAT, version: EXPORT_VERSION, exported_at: clock.iso(), engine_version: ENGINE_VERSION, events: events.length, cycles: cycles.length }, null, 2)),
     'README.md': strToU8(exportCopy.readme),
   };
+  // the user's copy only: it carries notes in plain text, which a backup must never do
+  if (!o.forBackup) files['sanguine-data.json'] = strToU8(JSON.stringify((await exportSanguineData(db, store, { ...(o.noteKey ? { noteKey: o.noteKey } : {}), exportedAt: clock.iso() })).data, null, 2));
   if (o.forBackup) for (const f of ['cycles.csv', 'daily.csv', 'biomarkers.csv', 'README.md']) delete files[f];
+  o.onProgress?.('packing');
   return { zip: zipSync(files), eventCount: events.length };
 }
 
@@ -62,9 +69,10 @@ export class ImportError extends Error {
 const EVENT_FIELDS = ['id', 'lamport', 'device_id', 'recorded_at', 'effective_day', 'tz', 'kind', 'payload', 'provenance', 'schema_v'] as const;
 
 /** Reads a Sanguine export and merges its events into the log. All-or-nothing; importing the same file twice adds nothing. */
-export async function importBundle(db: Database, store: EventStore, zip: Uint8Array): Promise<ImportResult> {
+export async function importBundle(db: Database, store: EventStore, zip: Uint8Array, onProgress?: ProgressFn): Promise<ImportResult> {
+  onProgress?.('reading');
   let files: Record<string, Uint8Array>;
-  try { files = unzipSync(zip); } catch { throw new ImportError('not a zip file'); }
+  try { files = readZipFiles(zip, (n) => n === 'events.jsonl' || n === 'manifest.json' || n === 'profile.json'); } catch { throw new ImportError('not a zip file'); }
   const raw = files['events.jsonl'];
   if (!raw) throw new ImportError('events.jsonl is missing');
   const manifest = files['manifest.json'] ? (JSON.parse(strFromU8(files['manifest.json'])) as { format?: string; version?: number }) : undefined;
@@ -88,7 +96,9 @@ export async function importBundle(db: Database, store: EventStore, zip: Uint8Ar
   if (problems.length) throw new ImportError('the file has invalid lines; nothing was imported', problems.slice(0, 10));
 
   events.sort((a, b) => a.lamport - b.lamport || (a.id < b.id ? -1 : 1));
+  onProgress?.('events', 0, events.length);
   let imported = 0;
+  let written = 0;
   await db.transaction(async (tx) => {
     for (const e of events) {
       const r = await tx.run(
@@ -97,7 +107,9 @@ export async function importBundle(db: Database, store: EventStore, zip: Uint8Ar
         [e.id, e.lamport, e.device_id, e.recorded_at, e.effective_day, e.tz, e.kind, e.payload, e.provenance, e.source_app, e.external_id, e.retracts, e.schema_v],
       );
       imported += r.changes;
+      if (++written % 200 === 0) onProgress?.('events', written, events.length);
     }
+    onProgress?.('estimates');
     if (imported > 0) await store.rebuildWithin(tx);
   });
   // a restore on a fresh device also brings the profile (birth year etc.), but never overwrites one that is already set
@@ -129,7 +141,8 @@ export function parseDateCell(s: string): string | null {
 }
 
 /** Generic CSV: first column (or a `start`/`date` column) holds period start dates; an optional `end` column holds the last day. */
-export async function importPeriodCsv(db: Database, store: EventStore, text: string, today: string): Promise<CsvImportResult> {
+export async function importPeriodCsv(db: Database, store: EventStore, text: string, today: string, onProgress?: ProgressFn): Promise<CsvImportResult> {
+  onProgress?.('reading');
   const rows = parseCsv(text);
   const problems: string[] = [];
   if (rows.length === 0) return { added: 0, skipped: 0, problems: ['the file is empty'] };
@@ -153,6 +166,7 @@ export async function importPeriodCsv(db: Database, store: EventStore, text: str
   });
   if (events.length === 0) return { added: 0, skipped, problems };
   const batch = { source: 'csv', count: events.length };
+  onProgress?.('estimates');
   await store.appendMany([
     { kind: 'import.batch', payload: batch, effective_day: today, provenance: 'imported', source_app: 'csv' },
     ...events.flatMap((e) => [

@@ -164,7 +164,8 @@ it('the toast sits just under the active toolbar', () => {
   useChromeBottom.setState({ bottom: 150 });
   render(<ToastHost />);
   act(() => showToast('Saved'));
-  const wrapper = screen.getByTestId('toast').parentElement!.parentElement!.parentElement!.parentElement!.parentElement!;
+  let wrapper: HTMLElement = screen.getByTestId('toast');
+  for (let i = 0; i < 6; i++) wrapper = wrapper.parentElement as HTMLElement; // six levels up, the last being the toast's own entering view
   expect(getComputedStyle(wrapper).top).toBe('158px');
 });
 
@@ -231,7 +232,7 @@ it('the toolbar title is one line that shrinks to fit, and the Back control is a
   expect([back.width, back.height, back.borderTopLeftRadius]).toEqual(['44px', '44px', '22px']);
 });
 
-it('a floating action pads by the bottom safe area on iOS only: on Android the tab screen already ends at the tab bar (D-159)', () => {
+it('a floating action pads by the bottom safe area on iOS only: on Android the tab screen already ends at the tab bar (D-182)', () => {
   expect(floatEdges(true)).toEqual(['bottom']);
   expect(floatEdges(false)).toEqual([]);
   for (const platform of ['ios', 'android'] as const) {

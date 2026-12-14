@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Pressable, Switch, View } from 'react-native';
+import { Switch, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { Card } from './Card';
+import { PressScale } from './motion';
 import { Text } from './Text';
 
 /** Grouped list container (inset grouped list on iOS, tonal container on Android). */
@@ -30,7 +31,7 @@ export function SettingsRow({ title, description, right, onPress, testID, destru
     </View>
   );
   return onPress ? (
-    <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={description ? `${title}. ${description}` : title} aria-disabled={disabled} disabled={disabled} onPress={onPress} style={{ minHeight: 56 }}>{body}</Pressable>
+    <PressScale pressedScale={0.99} testID={testID} accessibilityRole="button" accessibilityLabel={description ? `${title}. ${description}` : title} aria-disabled={disabled} disabled={disabled} onPress={onPress} style={{ minHeight: 56 }}>{body}</PressScale>
   ) : (
     <View testID={testID}>{body}</View>
   );

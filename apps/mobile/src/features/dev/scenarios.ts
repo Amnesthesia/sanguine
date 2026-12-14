@@ -3,8 +3,8 @@ import { addDays, diffDays, type ISODate } from '@sanguine/engine';
 import type { NewEvent } from '@/data/events';
 import type { Profile } from '@/data/project';
 
-export type ScenarioName = 'empty' | 'typical' | 'inProgress' | 'irregular' | 'skippedLog' | 'pattern' | 'pregnant' | 'lookback' | 'lunar' | 'shortCycle' | 'energy';
-export const SCENARIOS: ScenarioName[] = ['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy'];
+export type ScenarioName = 'empty' | 'typical' | 'inProgress' | 'irregular' | 'skippedLog' | 'pattern' | 'pregnant' | 'lookback' | 'lunar' | 'shortCycle' | 'energy' | 'dayOne' | 'recap' | 'learning' | 'yearReview';
+export const SCENARIOS: ScenarioName[] = ['empty', 'typical', 'inProgress', 'irregular', 'skippedLog', 'pattern', 'pregnant', 'lookback', 'lunar', 'shortCycle', 'energy', 'dayOne', 'recap', 'learning', 'yearReview'];
 
 const period = (start: ISODate, bleed = 4, level: 'light' | 'medium' | 'heavy' = 'medium'): NewEvent[] =>
   Array.from({ length: bleed }, (_, i) => ({ kind: 'flow', payload: { day: addDays(start, i), level, flow_kind: 'period' } }));
@@ -54,15 +54,39 @@ export function scenario(name: ScenarioName, today: ISODate): { profile: Profile
     return { profile, events: [...starts.flatMap((s) => period(s, 4)), { kind: 'life_state.set', payload: { kind: 'pregnant', detail: {}, day: addDays(today, -21) } }] };
   }
   if (name === 'lookback') {
-    // P8-11: day 2 today; cramps around day 2 in 3 of 4 past cycles; mood_low every cycle (excluded code, must not show); headache once
+    // P8-11: day 2 today; cramps around day 2 in 3 of 4 past cycles; happy every cycle (excluded code, must not show; mood_low is allowed since D-164); headache once
     const starts = startsFrom(addDays(today, -1), [28, 29, 27, 28]);
     const past = starts.slice(0, -1);
     return { profile, events: [
       ...past.flatMap((s) => period(s, 4)), ...period(starts.at(-1) as ISODate, 2),
       ...past.slice(0, 3).map((s): NewEvent => ({ kind: 'symptom', payload: { day: addDays(s, 1), code: 'cramps', intensity: 2 } })),
-      ...past.map((s): NewEvent => ({ kind: 'symptom', payload: { day: addDays(s, 1), code: 'mood_low', intensity: 2 } })),
+      ...past.map((s): NewEvent => ({ kind: 'symptom', payload: { day: addDays(s, 1), code: 'happy', intensity: 2 } })),
       { kind: 'symptom', payload: { day: addDays(past[0] as ISODate, 1), code: 'headache', intensity: 1 } },
+      // the fourth cycle was tracked (fatigue mid-cycle), so it counts in the share without cramps (D-164)
+      { kind: 'symptom', payload: { day: addDays(past[3] as ISODate, 14), code: 'fatigue', intensity: 1 } },
     ] };
+  }
+  if (name === 'dayOne') {
+    // P8-46: five regular periods of 5 days, then a period logged on its first day only, three days ago (Still bleeding? and the catch-up sheet)
+    const starts = startsFrom(addDays(today, -3), [28, 29, 28, 28]);
+    return { profile, events: [...starts.slice(0, -1).flatMap((s) => period(s, 5)), ...period(starts.at(-1) as ISODate, 1)] };
+  }
+  if (name === 'recap') {
+    // P8-49: five closed cycles (28, 29, 28, 30, 31 days) of 5-day periods, the last one started two days ago; cramps logged on days 2 and 3 of each
+    // closed cycle, energy logged through the cycle that just closed
+    const starts = startsFrom(addDays(today, -2), [28, 29, 28, 30, 31]);
+    const closed = starts.slice(0, -1);
+    const lastClosed = closed.at(-1) as ISODate;
+    return { profile, events: [
+      ...starts.slice(0, -1).flatMap((s) => period(s, 5)), ...period(starts.at(-1) as ISODate, 2),
+      ...closed.flatMap((s) => [1, 2].map((o): NewEvent => ({ kind: 'symptom', payload: { day: addDays(s, o), code: 'cramps', intensity: 2 } }))),
+      ...Array.from({ length: 12 }, (_, i): NewEvent => ({ kind: 'energy', payload: { day: addDays(lastClosed, i * 2), level: 2 + (i % 4) } })),
+    ] };
+  }
+  if (name === 'learning') {
+    // P8-47, P8-50: one closed cycle (29 days) and the next period a week late, so Today shows "Learning your cycle · 1 of 2" and the period-start card; logging today closes a 36-day cycle and moves the estimate
+    const starts = startsFrom(addDays(today, -36), [29]);
+    return { profile, events: starts.flatMap((s) => period(s, 5)) };
   }
   if (name === 'inProgress') {
     const starts = startsFrom(addDays(today, -1), [28, 29]);
@@ -78,6 +102,21 @@ export function scenario(name: ScenarioName, today: ISODate): { profile: Profile
       days.push({ kind: 'energy', payload: { day: d, level: level(diffDays(d, s) + 1) } });
     }
     return { profile, events: [...starts.flatMap((s) => period(s, 4)), ...days] };
+  }
+  if (name === 'yearReview') {
+    // P8-59: sixteen cycles of 27 to 30 days up to today, cramps early and headache late in each, energy rated daily for the last four
+    const lens = [28, 29, 27, 30, 28, 29, 28, 27, 30, 28, 29, 28, 27, 29, 28];
+    const starts = startsFrom(addDays(today, -10), lens);
+    const sym = starts.flatMap((s): NewEvent[] => [
+      { kind: 'symptom', payload: { day: addDays(s, 1), code: 'cramps', intensity: 2 } }, { kind: 'symptom', payload: { day: addDays(s, 2), code: 'cramps', intensity: 1 } },
+      { kind: 'symptom', payload: { day: addDays(s, 24), code: 'headache', intensity: 1 } }]).filter((e) => (e.payload as { day: ISODate }).day <= today);
+    const days: NewEvent[] = [];
+    for (let d = starts[starts.length - 4] as ISODate; d <= today; d = addDays(d, 1)) {
+      const s = [...starts].reverse().find((x) => x <= d) as ISODate;
+      const cd = diffDays(d, s) + 1;
+      days.push({ kind: 'energy', payload: { day: d, level: cd <= 5 ? 2 : cd <= 14 ? 4 : 3 } });
+    }
+    return { profile, events: [...starts.flatMap((s) => period(s, 5)), ...sym, ...days] };
   }
   // typical: day 11 today, cycles of 28 and 29 days (§9.6)
   const starts = startsFrom(addDays(today, -10), [28, 29]);

@@ -65,11 +65,14 @@ function Shell() {
         <Stack.Protected guard={onboarded}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="log" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="catch-up" options={{ presentation: 'modal' }} />
           <Stack.Screen name="day/[date]" />
           <Stack.Screen name="cycle/[id]" />
+          <Stack.Screen name="year/[year]" />
           <Stack.Screen name="settings/lifestate" />
           <Stack.Screen name="settings/health" />
           <Stack.Screen name="settings/privacy" />
+          <Stack.Screen name="settings/import-clue" />
           <Stack.Screen name="settings/calendar" />
           <Stack.Screen name="settings/report" />
           <Stack.Screen name="settings/backup" />

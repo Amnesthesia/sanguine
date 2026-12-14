@@ -1,5 +1,6 @@
 import fc from 'fast-check';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { WINDOW_CYCLES } from '@sanguine/engine';
 import type { Database } from './database';
 import type { EventRow } from './events';
 import { type Clock, uuidv7 } from './ids';
@@ -185,6 +186,43 @@ describe('cycles from flow (§5.4)', () => {
   });
 });
 
+describe('a period logged on its first day only (D-167)', () => {
+  it('has no bleed length: its end is unknown, so it cannot shorten her usual period length', async () => {
+    await periodsOf(['2026-09-03', '2026-10-01']);
+    expect(await cycles()).toMatchObject([
+      { start_day: '2026-09-03', end_day: '2026-09-03', next_start: '2026-10-01', length_days: 28, bleed_days: null },
+      { start_day: '2026-10-01', end_day: '2026-10-01', bleed_days: null },
+    ]);
+    expect(project(await db.all<EventRow>('SELECT * FROM event')).history.cycles[0]).toMatchObject({ end: '2026-09-03', endUnknown: true });
+  });
+  it.each(['none', 'spotting'])('a %s log within the next 7 days confirms a one-day period', async (level) => {
+    await periodsOf(['2026-09-03']);
+    await store.append(flow('2026-09-10', level));
+    await periodsOf(['2026-10-01']);
+    expect((await cycles())[0]).toMatchObject({ start_day: '2026-09-03', bleed_days: 1 });
+  });
+  it('a flow log 8 days later does not confirm it', async () => {
+    await periodsOf(['2026-09-03']);
+    await store.append(flow('2026-09-11', 'none'));
+    await periodsOf(['2026-10-01']);
+    expect((await cycles())[0]).toMatchObject({ start_day: '2026-09-03', bleed_days: null });
+  });
+  it('a period end logged on the same day confirms a one-day period', async () => {
+    await store.append({ kind: 'period.start', payload: { day: '2026-09-03' } });
+    await store.append({ kind: 'period.end', payload: { day: '2026-09-03' } });
+    expect((await cycles())[0]).toMatchObject({ start_day: '2026-09-03', end_day: '2026-09-03', bleed_days: 1 });
+  });
+  it('an end too far away to be believed (15+ days) does not confirm it', async () => {
+    await store.append({ kind: 'period.start', payload: { day: '2026-10-01' } });
+    await store.append({ kind: 'period.end', payload: { day: '2026-10-20' } });
+    expect(await cycles()).toMatchObject([{ start_day: '2026-10-01', end_day: '2026-10-01', bleed_days: null }]);
+  });
+  it('a period of two or more logged days keeps its length', async () => {
+    await periodsOf(['2026-09-03', '2026-09-04', '2026-10-01']);
+    expect((await cycles())[0]).toMatchObject({ bleed_days: 2 });
+  });
+});
+
 describe('retract (§5.3)', () => {
   it('retracting the only flow event removes the cycle and re-links its neighbours', async () => {
     await periodsOf(['2026-09-03', '2026-10-01']);
@@ -258,7 +296,7 @@ describe('biomarkers and life states', () => {
   });
   it('the profile (birth year etc.) reaches the engine settings', async () => {
     await store.setProfile({ birthYear: 1989, menarcheYear: 2002 });
-    expect((await store.engineInputs()).settings).toMatchObject({ birthYear: 1989, menarcheYear: 2002, window: 12 });
+    expect((await store.engineInputs()).settings).toMatchObject({ birthYear: 1989, menarcheYear: 2002, window: WINDOW_CYCLES });
   });
 });
 

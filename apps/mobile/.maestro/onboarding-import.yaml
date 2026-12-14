@@ -1,0 +1,66 @@
+appId: ${APP_ID}
+name: Onboarding step 5, "Coming from another app?" with the CSV of period start dates (P8-51)
+# NOT RUN when written (no simulator in that session). Needs fixtures/period-starts.csv in the simulator's Files app first:
+#   drag the file onto the simulator window and save it to "On My iPhone" in the Files sheet; the picker step below taps it by name.
+# Not in suite.sh until it has been run once with the file in place.
+---
+- runFlow:
+    file: _open.yaml
+    env:
+      LINK: ${LINKBASE}
+- extendedWaitUntil:
+    visible:
+      id: screen-onboarding
+    timeout: 90000
+- tapOn:
+    id: onboarding-continue
+- tapOn:
+    id: onboarding-continue
+- tapOn:
+    id: onboarding-skip
+- tapOn:
+    id: onboarding-skip
+- assertVisible: "Your data stays with you"
+# nothing is offered before the acknowledgement
+- assertNotVisible:
+    id: from-app
+- tapOn:
+    id: consent
+- runFlow:
+    when:
+      visible:
+        id: consent-explicit
+    commands:
+      - tapOn:
+          id: consent-explicit
+- scrollUntilVisible:
+    element:
+      id: from-csv
+- assertVisible: "Coming from another app?"
+- assertVisible:
+    id: from-clue
+- assertVisible:
+    id: from-natural-cycles
+- assertVisible:
+    id: from-drip
+- assertVisible:
+    id: from-sanguine
+- takeScreenshot: onboarding-from-app
+- tapOn:
+    id: from-csv
+# the system document picker (Files): choose the fixture by name
+- tapOn:
+    text: "period-starts.csv"
+- extendedWaitUntil:
+    visible:
+      id: from-result
+    timeout: 30000
+- assertVisible: "Your first estimate is ready"
+- assertVisible: "Imported 4 records."
+- takeScreenshot: onboarding-from-app-ready
+- tapOn:
+    id: onboarding-continue
+- extendedWaitUntil:
+    visible:
+      id: screen-today
+    timeout: 30000

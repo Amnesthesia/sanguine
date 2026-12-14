@@ -1,0 +1,44 @@
+appId: ${APP_ID}
+name: End-of-cycle recap on Today and at the top of the cycle (P8-49). Written on a machine without a simulator; not run yet.
+---
+# scenario recap: a period started two days ago, closing a 31-day cycle that had cramps on days 2 and 3 and energy logged
+- runFlow:
+    file: _open.yaml
+    env:
+      LINK: ${LINKBASE}dev/seed?scenario=recap
+- extendedWaitUntil:
+    visible:
+      id: screen-today
+    timeout: 90000
+- extendedWaitUntil:
+    visible:
+      id: recap-card
+    timeout: 10000
+- assertVisible: "How your last cycle went"
+- assertVisible: "31 days.*"
+- assertVisible: "Cramps: logged on 2 days.*"
+- assertVisible: "From your own logs. It does not change any estimate."
+- takeScreenshot: recap-today
+# See this cycle opens the cycle screen, where the same recap stays at the top
+- tapOn:
+    id: recap-open
+- extendedWaitUntil:
+    visible:
+      id: screen-cycle
+    timeout: 10000
+- assertVisible:
+    id: recap-card
+- assertNotVisible:
+    id: recap-dismiss
+- takeScreenshot: recap-cycle
+- tapOn:
+    id: cycle-back
+- extendedWaitUntil:
+    visible:
+      id: recap-dismiss
+    timeout: 10000
+# Dismiss hides it on Today for good
+- tapOn:
+    id: recap-dismiss
+- assertNotVisible:
+    id: recap-card

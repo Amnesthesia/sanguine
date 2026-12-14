@@ -1,13 +1,13 @@
 import type { PastOvulation, Prediction } from '@sanguine/engine';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { FERTILE_WINDOW_DAYS, LUTEAL_PRIOR, POPULATION_MEAN } from '@sanguine/engine';
+import { FERTILE_WINDOW_DAYS, LUTEAL_PREDICTIVE_SD, LUTEAL_PRIOR, POPULATION_MEAN, WINDOW_CYCLES } from '@sanguine/engine';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import i18n from '@/i18n';
 import en from '../../../../../../copy/en-AU.json';
 import { GUIDANCE, type GuidePhase } from '../guidance';
 import { DayEstimateRows, EstimateSections, estimateRow, estimateSources } from './EstimateSections';
-import { BodyCard, GuidanceSections, splitSources } from './GuidanceSections';
+import { BodyCard, GuidanceSections, generalReasonText, splitSources } from './GuidanceSections';
 
 // the drawing is rendered, not swallowed: shapes become <i data-svg-shape>, SVG text becomes <span data-svg-text>
 vi.mock('react-native-svg', () => {
@@ -16,6 +16,7 @@ vi.mock('react-native-svg', () => {
   const label = ({ children }: { children?: ReactNode }) => <span data-svg-text="">{children}</span>;
   return { default: group, G: group, Rect: shape, Path: shape, Line: shape, Circle: shape, Text: label };
 });
+vi.mock('@/state/app', () => ({ useApp: () => ({}) })); // BodyCard reads the life states for the paused reason; none here
 afterEach(cleanup);
 
 const prediction = {
@@ -157,7 +158,10 @@ describe('EstimateSections', () => {
   it('the numbers written into the how-it-was-worked-out copy match the engine constants', () => {
     const how = en.estimates.how;
     expect(how.ovulationCalendar).toContain(String(LUTEAL_PRIOR.m0));
-    expect(how.ovulationCalendar).toContain(Math.sqrt(LUTEAL_PRIOR.beta0 / LUTEAL_PRIOR.alpha0).toFixed(1));
+    expect(how.ovulationCalendar).toContain(`give or take ${LUTEAL_PREDICTIVE_SD} days`);
+    // the Settings > How Sanguine estimates copy names the cycle window (D-161)
+    expect(en.settings.how.rangeBody).toContain(`last ${WINDOW_CYCLES} cycles`);
+    expect(en.settings.how.draw.blendLabel).toContain(`up to your last ${WINDOW_CYCLES}`);
     expect(how.nextPeriodNone).toContain(String(POPULATION_MEAN));
     expect(how.nextPeriod).toContain(String(POPULATION_MEAN));
     expect(how.fertile).toContain(`${FERTILE_WINDOW_DAYS + 1} days`);
@@ -228,6 +232,31 @@ describe('GuidanceSections', () => {
     render(<GuidanceSections day={day} supplements compact />);
     expect(screen.getAllByTestId('guidance-tile')).toHaveLength(2);
     expect(screen.queryByTestId('guidance-more')).toBeNull();
+  });
+  it('a general day says why: late, wide with and without her cycles, paused named and unnamed, set aside (D-162)', () => {
+    const t = i18n.t.bind(i18n);
+    expect(generalReasonText({ kind: 'late', by: '2026-11-03' }, t, [])).toContain('later than the range Sanguine expected (by 3 Nov)');
+    expect(generalReasonText({ kind: 'wide', width: 14, n: 36, min: 24, max: 38 }, t, [])).toContain('Over your last 36 cycles, lengths have varied from 24 to 38 days, so the middle of your cycle can only be narrowed to 14 days.');
+    expect(generalReasonText({ kind: 'wide', width: 14 }, t, [])).toContain('narrowed to 14 days so far');
+    expect(generalReasonText({ kind: 'paused', on: '2026-10-14' }, t, [{ kind: 'postpartum', delivered: '2026-01-01', breastfeeding: true }])).toContain('While breastfeeding is set');
+    expect(generalReasonText({ kind: 'paused', on: '2026-10-14' }, t, [{ kind: 'perimenopause', since: '2026-01-01' }])).toContain('A life state you set in Settings');
+    expect(generalReasonText({ kind: 'paused', on: '2026-10-14' }, t, [])).toContain('A life state you set in Settings');
+    for (const r of [{ kind: 'paused', on: '2026-10-14' }, { kind: 'wide', width: 14, n: 36, min: 24, max: 38 }] as const)
+      expect(generalReasonText(r, t, [{ kind: 'perimenopause', since: '2026-01-01' }])).not.toMatch(/perimenopause/i); // §2.3 word
+    expect(generalReasonText({ kind: 'setAside', quality: 'suspect_skip' }, t, [])).toContain('(unusually long)');
+    expect(generalReasonText(undefined, t, [])).toBeUndefined();
+  });
+  it('the card leads with the reason and keeps the any-day line; the compact card shows the reason', () => {
+    const day = { phase: 'general', expected: false, reason: { kind: 'wide', width: 14, n: 36, min: 24, max: 38 } } as const;
+    render(<BodyCard day={day} />);
+    expect(text()).toContain('Over your last 36 cycles, lengths have varied from 24 to 38 days, so the middle of your cycle can only be narrowed to 14 days. This day falls inside that stretch, so it isn\'t placed in a phase. These notes hold for any day of the cycle.');
+    expect(text()).not.toContain('for example when cycles vary a lot');
+    cleanup();
+    render(<BodyCard day={day} compact />);
+    expect(text()).toContain('Over your last 36 cycles, lengths have varied from 24 to 38 days, so the middle of your cycle can only be narrowed to 14 days.');
+    cleanup();
+    render(<BodyCard day={{ phase: 'general', expected: false }} />);
+    expect(text()).toContain('for example when cycles vary a lot'); // no reason: the generic sentence
   });
   it('the compact body card has the short curve, the phase and one sentence', () => {
     render(<BodyCard day={{ phase: 'menstrual', expected: false }} compact />);

@@ -83,12 +83,14 @@ export function buildToday(i: TodayInput): TodayModel {
     state = 'late';
     headline = { key: 'today.periodLater' };
     subtitle = { key: 'today.periodLateRange', params: { range: formatRange(next.i80.lo, next.i80.hi) } };
-  } else if (i.today >= next.i80.lo) {
-    headline = { key: 'today.periodExpectedBy', params: { date: formatDay(next.i80.hi) } };
-    subtitle = { key: 'today.mostLikely', params: { date: formatDay(next.point) } };
   } else {
-    headline = { key: 'today.periodLikely', params: { lo: diffDays(next.i80.lo, i.today), hi: diffDays(next.i80.hi, i.today) } };
-    subtitle = { key: 'today.mostLikelyRange', params: { range: formatRange(next.i80.lo, next.i80.hi), date: formatDay(next.point) } };
+    // D-164 (owner: "too careful"): the headline counts to the most likely day, as people read a period estimate; the 80% range and the
+    // confidence word stay right under it (§8.5), so it is still a range with a grade, never a promise
+    const n = diffDays(next.point, i.today);
+    headline = n > 1 ? { key: 'today.periodIn', params: { n } } : n === 1 ? { key: 'today.periodTomorrow' } : n === 0 ? { key: 'today.periodToday' } : { key: 'today.periodAnyDay' };
+    subtitle = n > 0
+      ? { key: 'today.mostLikelyRange', params: { range: formatRange(next.i80.lo, next.i80.hi), date: formatDay(next.point) } }
+      : { key: 'today.likelyBy', params: { date: formatDay(next.i80.hi) } };
   }
 
   // ovulation estimate card

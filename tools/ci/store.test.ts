@@ -15,8 +15,16 @@ describe('release configuration', () => {
     expect(Object.keys(eas.build)).toEqual(expect.arrayContaining(['development', 'preview', 'production']));
     expect(eas.build.development.developmentClient).toBe(true);
   });
-  it('no workflow publishes over-the-air updates: production publication is manual (§6.6)', () => {
-    for (const f of readdirSync(join(root, '.github/workflows'))) expect(read(`.github/workflows/${f}`), f).not.toMatch(/eas[- ]update|expo-updates/);
+  it('over-the-air publication is manual (§6.6, D-165): only ota.yml publishes, only by hand from main, after the verify job', () => {
+    for (const f of readdirSync(join(root, '.github/workflows')).filter((f) => f !== 'ota.yml')) expect(read(`.github/workflows/${f}`), f).not.toMatch(/eas[- ]update|expo-updates/);
+    const wf = read('.github/workflows/ota.yml');
+    const on = wf.slice(wf.indexOf('\non:'), wf.indexOf('\npermissions:'));
+    expect(on).toMatch(/workflow_dispatch:/);
+    expect(on).not.toMatch(/push:|pull_request|schedule:|workflow_run|tags:/);
+    expect(wf).toMatch(/needs: verify/);
+    expect(wf.match(/if: github\.ref == 'refs\/heads\/main'/g)).toHaveLength(2);
+    expect(wf).toMatch(/--channel production/);
+    expect(wf).not.toMatch(/\$\{\{ inputs\.message \}\}"/); // the message reaches the shell through env, never pasted into the command
   });
   it('the build is tagged by version and verifies before it builds', () => {
     const wf = read('.github/workflows/release.yml');
@@ -27,11 +35,13 @@ describe('release configuration', () => {
     for (const f of readdirSync(join(root, '.github/workflows'))) for (const m of read(`.github/workflows/${f}`).matchAll(/uses:\s*(\S+)/g)) expect(m[1], f).toMatch(/@[0-9a-f]{40}$/);
   });
   it('the Expo token reaches only the eas-cli steps, never a job-wide env or a third-party action', () => {
-    const wf = read('.github/workflows/release.yml');
-    expect(wf).not.toMatch(/^\s{4}env:.*EXPO_TOKEN/m);
-    const steps = wf.split(/\n\s+- /).filter((s) => s.includes('secrets.EXPO_TOKEN'));
-    expect(steps.length).toBeGreaterThan(0);
-    for (const s of steps) expect(s).toMatch(/^run: npx eas-cli /);
+    for (const f of ['release.yml', 'ota.yml']) {
+      const wf = read(`.github/workflows/${f}`);
+      expect(wf, f).not.toMatch(/^\s{4}env:.*EXPO_TOKEN/m);
+      const steps = wf.split(/\n\s+- /).filter((s) => s.includes('secrets.EXPO_TOKEN'));
+      expect(steps.length, f).toBeGreaterThan(0);
+      for (const s of steps) expect(s, f).toMatch(/^run: npx eas-cli /);
+    }
   });
   it('the Apple privacy manifest declares no tracking and only the update check\'s installation id (D-072)', () => {
     const pm = json('apps/mobile/app.json').expo.ios.privacyManifests;

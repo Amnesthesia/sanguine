@@ -1,12 +1,15 @@
 // Today's cycle dial (D-121, PLAN.md §9.5): arcs on a track over the expected cycle length, one tick per day, today as a knob
-// (a filled accent disc carrying the day number, so it reads as "you are here" and is not mistaken for the hollow ovulation point, D-159).
+// (a filled accent disc carrying the day number, so it reads as "you are here" and is not mistaken for the hollow ovulation point, D-182).
 // Solid = logged, soft = estimate, graded green = fertile window estimate, blue ring = ovulation estimate.
 import { colors, over } from '@sanguine/ui-tokens';
 import { useTranslation } from 'react-i18next';
+import { useEffect } from 'react';
 import { View } from 'react-native';
-import Svg, { Circle, Defs, G, Line, Path, RadialGradient, Stop, Text as SvgText } from 'react-native-svg';
+import Animated, { useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming, type SharedValue } from 'react-native-reanimated';
+import Svg, { Circle, Defs, G, Line, Path, type PathProps, RadialGradient, Stop } from 'react-native-svg';
 import { useTheme } from '@/theme';
 import { fertileAlpha } from '@/ui/fertileAlpha';
+import { duration, easeOut, Roll, spring } from '@/ui/motion';
 import { Text } from '@/ui/Text';
 import { LARGE, useFontScale } from '@/ui/useFontScale';
 import { arcPath } from './arc';
@@ -30,6 +33,61 @@ const KNOB_R = 15;
 /** The knob's numeral shrinks for a three-digit day (a late period keeps today on the dial, dialModel). */
 const knobFontFor = (day: number) => (day >= 100 ? 10 : 13);
 
+const AnimatedPath = Animated.createAnimatedComponent(Path);
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+/** The dial fills once per app launch, when Today first shows it (P8-53: 600 ms ease-out, clockwise from the top); later mounts show it filled. */
+let dialFilled = false;
+/** How far the fill has got past `deg`: a mark fades in as the sweep reaches it. */
+const reveal = (sweep: number, deg: number) => {
+  'worklet';
+  return Math.min(1, Math.max(0, (sweep - deg) / 12 + 0.5));
+};
+const polar = (deg: number, r: number) => {
+  'worklet';
+  return { x: C + r * Math.sin((deg * Math.PI) / 180), y: C - r * Math.cos((deg * Math.PI) / 180) };
+};
+
+/** An arc on the track that is drawn up to the fill sweep and morphs (360 ms ease-out) when its ends move because the prediction changed. Runs on the UI thread. */
+function ArcPath({ from, to, r, sweep, reduce, ...rest }: { from: number; to: number; r: number; sweep: SharedValue<number>; reduce: boolean } & Omit<PathProps, 'd'>) {
+  const f = useSharedValue(from);
+  const e = useSharedValue(to);
+  useEffect(() => {
+    const cfg = reduce ? { duration: duration.fast } : { duration: duration.slow, easing: easeOut };
+    f.value = withTiming(from, cfg);
+    e.value = withTiming(to, cfg);
+  }, [from, to, reduce, f, e]);
+  const animatedProps = useAnimatedProps(() => ({ d: arcPath(C, C, r, f.value, Math.max(f.value, Math.min(e.value, sweep.value))) }));
+  return <AnimatedPath animatedProps={animatedProps} {...rest} />;
+}
+
+/** A circle fixed on the track that fades in as the fill sweep reaches its angle. */
+function DialDot({ deg, sweep, radius, ...rest }: { deg: number; sweep: SharedValue<number>; radius: number } & Omit<React.ComponentProps<typeof Circle>, 'r' | 'cx' | 'cy'>) {
+  const p = polar(deg, R);
+  const animatedProps = useAnimatedProps(() => ({ opacity: reveal(sweep.value, deg) }));
+  return <AnimatedCircle cx={p.x} cy={p.y} r={radius} animatedProps={animatedProps} {...rest} />;
+}
+
+/** The today knob: a filled disc with today's cycle day. It glides (gentle spring) to the new day when the day changes; going back to
+ *  day 1 on a new cycle it jumps, never swinging backwards round the dial. A native view, not SVG, so the number moves with the disc. */
+function Knob({ deg, day, sweep, reduce }: { deg: number; day: number; sweep: SharedValue<number>; reduce: boolean }) {
+  const t = useTheme();
+  const k = useSharedValue(deg);
+  useEffect(() => {
+    if (reduce || deg < k.value) k.value = deg; else k.value = withSpring(deg, spring.gentle);
+  }, [deg, reduce, k]);
+  const at = useAnimatedStyle(() => {
+    const q = polar(k.value, R);
+    return { opacity: reveal(sweep.value, k.value), transform: [{ translateX: q.x - KNOB_R }, { translateY: q.y - KNOB_R }] };
+  });
+  const size = knobFontFor(day);
+  return (
+    <Animated.View testID="dial-today-knob" style={[{ position: 'absolute', left: 0, top: 0, width: 2 * KNOB_R, height: 2 * KNOB_R, borderRadius: KNOB_R, borderWidth: 2.5, borderColor: t.c.surface, backgroundColor: t.c.accentFill, alignItems: 'center', justifyContent: 'center', boxShadow: `0 2px 4px ${SHADOW}29` }, at]}>
+      {/* the same number as the centre's big one (onAccent on accentFill >= 4.5:1, tokens.test) */}
+      <Text testID="dial-knob-day" tabular maxFontSizeMultiplier={1} style={{ fontSize: size, lineHeight: size + 4, fontWeight: '700', color: t.c.onAccent }}>{day}</Text>
+    </Animated.View>
+  );
+}
+
 /** The pill takes the colour of what it names: period rose, fertile window green, anything else neutral (a rose pill must never name the green window). */
 export type PillTone = 'period' | 'fertile' | 'neutral';
 export interface DialCentre { kicker: string; big: string; pill?: string; pillTone?: PillTone; sub?: string }
@@ -46,42 +104,47 @@ const fertileRuns = (arcs: DialArc[]): DialArc[][] =>
 export function CycleDial({ model, centre }: { model: DialModel; centre: DialCentre }) {
   const t = useTheme();
   const { t: tr } = useTranslation();
+  const reduce = useReducedMotion();
+  const sweep = useSharedValue(dialFilled || reduce ? 360 : 0);
+  useEffect(() => {
+    if (!dialFilled && !reduce) sweep.value = withTiming(360, { duration: duration.dial, easing: easeOut });
+    dialFilled = true;
+  }, [reduce, sweep]);
   const stacked = useFontScale() > LARGE; // at large text the words leave the dial and stack beneath it
   const { days, arcs } = model;
   const deg = (boundary: number) => (boundary / days) * 360;
   const track = t.c.dialTrack;
   const estimateStroke = t.scheme === 'dark' ? { stroke: t.c.estimateSwatch } : { stroke: t.c.period, strokeOpacity: ESTIMATE_ALPHA };
   const tickDays = days > 0 ? days : EMPTY_TICKS;
-  const roundedArc = (a: DialArc, r = R) => {
+  const span = (a: DialArc) => {
     const from = deg(a.from - 1) + CAP_DEG, to = deg(a.to) - CAP_DEG;
-    return to > from ? arcPath(C, C, r, from, to) : arcPath(C, C, r, (from + to) / 2 - 0.3, (from + to) / 2 + 0.3);
+    return to > from ? { from, to } : { from: (from + to) / 2 - 0.3, to: (from + to) / 2 + 0.3 };
   };
   const logged = arcs.filter((a) => a.kind === 'period');
   const estimates = arcs.filter((a) => a.kind === 'periodEstimate');
   const runs = fertileRuns(arcs);
   const sliceColour = (a: DialArc) => over(t.c.fertile, fertileAlpha(a.p ?? 0), track);
   const todayDeg = model.todayDay ? deg(model.todayDay - 0.5) : undefined;
-  const knobFont = knobFontFor(model.todayDay ?? 0);
   const ovDeg = model.ovulationDay ? deg(model.ovulationDay - 0.5) : undefined;
 
   // a one-day range is spoken as "on day 13", never "days 13 to 13"; each separate fertile run gets its own sentence
-  const span = (key: string, from: number, to: number) => (from === to ? tr(`${key}One`, { day: from }) : tr(key, { from, to }));
+  const spoken = (key: string, from: number, to: number) => (from === to ? tr(`${key}One`, { day: from }) : tr(key, { from, to }));
   const nextArc = estimates.reduce<DialArc | undefined>((m, a) => (!m || a.from > m.from ? a : m), undefined);
   const label = days === 0
     // the empty dial's big value is a dash placeholder, which a screen reader would speak as "dash"
     ? [centre.kicker, /\d/.test(centre.big) ? centre.big : '', centre.pill, centre.sub].filter(Boolean).join('. ')
     : [
       model.todayDay ? tr('today.dial.day', { day: model.todayDay }) : '',
-      ...logged.map((a) => span('today.dial.periodLogged', a.from, a.to)),
-      ...estimates.filter((a) => a !== nextArc).map((a) => span('today.dial.periodEnding', a.from, a.to)),
+      ...logged.map((a) => spoken('today.dial.periodLogged', a.from, a.to)),
+      ...estimates.filter((a) => a !== nextArc).map((a) => spoken('today.dial.periodEnding', a.from, a.to)),
       ...runs.map((r) => tr('today.dial.fertile', { from: r[0]!.from, to: r[r.length - 1]!.to })), // never one day: dialModel draws two or more
       model.ovulationDay ? tr('today.dial.ovulation', { day: model.ovulationDay }) : '',
-      nextArc ? span('today.dial.next', nextArc.from, nextArc.to) : '',
+      nextArc ? spoken('today.dial.next', nextArc.from, nextArc.to) : '',
       centre.pill ? `${centre.pill}.` : '',
       centre.sub ? `${centre.sub}.` : '',
     ].filter(Boolean).join(' ');
 
-  // the knob is named first: without it people could not tell what the marker on the ring was for (owner feedback, D-159)
+  // the knob is named first: without it people could not tell what the marker on the ring was for (owner feedback, D-182)
   const legend = [
     model.todayDay ? { key: 'today', swatch: { width: 14, height: 14, borderRadius: 7, backgroundColor: t.c.accentFill, borderWidth: 2, borderColor: t.c.surface, boxShadow: `0 1px 2px ${SHADOW}33` } } : null,
     logged.length ? { key: 'period', swatch: { backgroundColor: t.c.period } } : null,
@@ -91,7 +154,7 @@ export function CycleDial({ model, centre }: { model: DialModel; centre: DialCen
   ].filter((x): x is NonNullable<typeof x> => x !== null);
 
   const kicker = <Text variant="caption" color="textOnGlass" style={{ fontWeight: '600', letterSpacing: 0.8 }}>{centre.kicker}</Text>;
-  const bigNumber = <Text tabular maxFontSizeMultiplier={1} style={{ fontSize: 64, lineHeight: 66, fontWeight: '700', letterSpacing: -1.5 }}>{centre.big}</Text>;
+  const bigNumber = <Roll id={centre.big}><Text tabular maxFontSizeMultiplier={1} style={{ fontSize: 64, lineHeight: 66, fontWeight: '700', letterSpacing: -1.5 }}>{centre.big}</Text></Roll>;
   const pillAndSub = (
     <>
       {centre.pill ? <View testID="dial-pill" style={{ marginTop: 4, paddingVertical: 4, paddingHorizontal: 10, borderRadius: 12, backgroundColor: centre.pillTone === 'period' ? t.c.accentSoft : centre.pillTone === 'fertile' ? `${t.c.fertile}33` : t.chipBg }}><Text variant="bodySmall" style={{ color: centre.pillTone === 'period' ? t.c.onAccentSoft : t.c.textPrimary, fontWeight: '600', fontSize: 13, lineHeight: 17 }}>{centre.pill}</Text></View> : null}
@@ -122,46 +185,34 @@ export function CycleDial({ model, centre }: { model: DialModel; centre: DialCen
             {runs.map((run) => {
               const first = run[0]!, last = run[run.length - 1]!;
               const start = deg(first.from - 1) + CAP_DEG, end = deg(last.to) - CAP_DEG;
-              const s = pt(start, R), e = pt(end, R);
               return (
                 <G key={`fertile-${first.from}`}>
                   {run.map((a, i) => {
                     const from = i === 0 ? start : deg(a.from - 1) - OVERLAP_DEG, to = i === run.length - 1 ? end : deg(a.to);
-                    return <Path key={a.from} d={arcPath(C, C, R, from, to)} stroke={sliceColour(a)} strokeWidth={STROKE} fill="none" />;
+                    return <ArcPath key={a.from} from={from} to={to} r={R} sweep={sweep} reduce={reduce} stroke={sliceColour(a)} strokeWidth={STROKE} fill="none" />;
                   })}
-                  <Path d={arcPath(C, C, RIM_R, start, end)} stroke={t.c.fertile} strokeWidth={RIM} fill="none" />
-                  <Circle cx={s.x} cy={s.y} r={STROKE / 2} fill={sliceColour(first)} />
-                  <Circle cx={e.x} cy={e.y} r={STROKE / 2} fill={sliceColour(last)} />
+                  <ArcPath from={start} to={end} r={RIM_R} sweep={sweep} reduce={reduce} stroke={t.c.fertile} strokeWidth={RIM} fill="none" />
+                  <DialDot deg={start} sweep={sweep} radius={STROKE / 2} fill={sliceColour(first)} />
+                  <DialDot deg={end} sweep={sweep} radius={STROKE / 2} fill={sliceColour(last)} />
                 </G>
               );
             })}
-            {estimates.map((a) => (
-              <G key={`e${a.from}`}>
-                <Path d={roundedArc(a)} {...estimateStroke} strokeWidth={STROKE} strokeLinecap="round" fill="none" />
-                <Path d={roundedArc(a, RIM_R)} stroke={t.c.period} strokeWidth={RIM} strokeDasharray="3 3" fill="none" />
+            {/* the arc's slot among the logged or the estimated arcs is its identity, so a changed prediction moves the same arc instead of drawing a new one */}
+            {estimates.map((a, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: see above
+              <G key={`e${i}`}>
+                <ArcPath {...span(a)} r={R} sweep={sweep} reduce={reduce} {...estimateStroke} strokeWidth={STROKE} strokeLinecap="round" fill="none" />
+                <ArcPath {...span(a)} r={RIM_R} sweep={sweep} reduce={reduce} stroke={t.c.period} strokeWidth={RIM} strokeDasharray="3 3" fill="none" />
               </G>
             ))}
-            {logged.map((a) => <Path key={`p${a.from}`} d={roundedArc(a)} stroke={t.c.period} strokeWidth={STROKE} strokeLinecap="round" fill="none" />)}
-            {ovDeg !== undefined ? (() => {
-              const o = pt(ovDeg, R);
-              return (<>
-                <Circle cx={o.x} cy={o.y} r={12} fill={t.c.ovulation} fillOpacity={0.2} />
-                <Circle cx={o.x} cy={o.y} r={7} fill={t.c.surface} stroke={t.c.ovulation} strokeWidth={2.2} />
-              </>);
-            })() : null}
-            {todayDeg !== undefined ? (() => {
-              const k = pt(todayDeg, R);
-              return (<>
-                {/* soft shadow from stacked translucent discs; an SVG filter is not reliable across Expo Go versions */}
-                <Circle cx={k.x} cy={k.y + 2.5} r={KNOB_R + 2.5} fill={SHADOW} fillOpacity={0.06} />
-                <Circle cx={k.x} cy={k.y + 2} r={KNOB_R + 1} fill={SHADOW} fillOpacity={0.1} />
-                <Circle cx={k.x} cy={k.y} r={KNOB_R} fill={t.c.surface} />
-                <Circle testID="dial-today-knob" cx={k.x} cy={k.y} r={KNOB_R - 2.5} fill={t.c.accentFill} />
-                {/* the same number as the centre's big one, so the knob says which day it marks (onAccent on accentFill >= 4.5:1, tokens.test) */}
-                <SvgText x={k.x} y={k.y + knobFont * 0.36} textAnchor="middle" fontSize={knobFont} fontWeight="700" fill={t.c.onAccent}>{model.todayDay}</SvgText>
-              </>);
-            })() : null}
+            {/* biome-ignore lint/suspicious/noArrayIndexKey: see above */}
+            {logged.map((a, i) => <ArcPath key={`p${i}`} {...span(a)} r={R} sweep={sweep} reduce={reduce} stroke={t.c.period} strokeWidth={STROKE} strokeLinecap="round" fill="none" />)}
+            {ovDeg !== undefined ? (<>
+              <DialDot deg={ovDeg} sweep={sweep} radius={12} fill={t.c.ovulation} fillOpacity={0.2} />
+              <DialDot deg={ovDeg} sweep={sweep} radius={7} fill={t.c.surface} stroke={t.c.ovulation} strokeWidth={2.2} />
+            </>) : null}
           </Svg>
+          {todayDeg !== undefined ? <Knob deg={todayDeg} day={model.todayDay!} sweep={sweep} reduce={reduce} /> : null}
           <View pointerEvents="none" style={{ position: 'absolute', left: 50, top: 50, width: 180, height: 180, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
             {stacked ? bigNumber : (<>{kicker}{bigNumber}{pillAndSub}</>)}
           </View>

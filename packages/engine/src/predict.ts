@@ -22,7 +22,10 @@ const DEFAULT_BLEED_DAYS = 5;
 const OVULATORY_HALF_WINDOW_DAYS = 1;
 const RANK: Record<Confidence, number> = { none: 0, low: 1, medium: 2, high: 3 };
 // next-period confidence (D-020)
-const NEXT_HIGH_MIN_CYCLES = 6;
+/** Valid cycles needed before the next-period confidence can rise above low (D-020); the UI's "learning" stage reads it (P8-50). */
+export const NEXT_MEDIUM_MIN_CYCLES = 2;
+/** Valid cycles needed before it can reach high; the UI's "getting sharper" stage ends here (P8-50). */
+export const NEXT_HIGH_MIN_CYCLES = 6;
 const NEXT_HIGH_MAX_HALFWIDTH = 3;
 const NEXT_MEDIUM_MAX_HALFWIDTH = 5;
 
@@ -109,7 +112,7 @@ export function predict(history: History, settings: EngineSettings, today: ISODa
   const on = (d: number): ISODate => addDays(start, d);
   const halfWidth = (hi80 - lo80) / 2;
   const nextConfidence: Confidence =
-    n < 2 || halfWidth > NEXT_MEDIUM_MAX_HALFWIDTH ? 'low'
+    n < NEXT_MEDIUM_MIN_CYCLES || halfWidth > NEXT_MEDIUM_MAX_HALFWIDTH ? 'low'
       : n >= NEXT_HIGH_MIN_CYCLES && halfWidth <= NEXT_HIGH_MAX_HALFWIDTH ? 'high' : 'medium';
   const nextPeriod: NonNullable<Prediction['nextPeriod']> = {
     point: on(post.m), i80: { lo: on(lo80), hi: on(hi80) }, i95: { lo: on(lo95), hi: on(hi95) },
@@ -118,9 +121,9 @@ export function predict(history: History, settings: EngineSettings, today: ISODa
   };
 
   // ovulation for the current cycle: biomarkers first, calendar otherwise (§4.5, §4.6)
-  const bio = gate.bleedingOnly ? null : cycleBiomarkerOvulation(history, start, addDays(today, 1));
+  const bio = cycleBiomarkerOvulation(history, start, addDays(today, 1));
   let ov: OvulationEstimate | null = bio;
-  if (!ov && gate.calendarEstimate && !gate.bleedingOnly) ov = calendarOvulation(post, fitLuteal(lutealLengths(cycles)), start);
+  if (!ov && gate.calendarEstimate) ov = calendarOvulation(post, fitLuteal(lutealLengths(cycles)), start);
   const ovulation: Prediction['ovulation'] = ov
     ? {
         point: ov.point, i80: ovulationInterval(ov, start), sd: ov.sd,
@@ -162,7 +165,7 @@ export function predict(history: History, settings: EngineSettings, today: ISODa
           : Math.abs(offset - ovOffset) <= OVULATORY_HALF_WINDOW_DAYS ? 'ovulatory'
             : offset < ovOffset ? 'follicular' : 'luteal';
 
-  const flags = gate.bleedingOnly ? [] : evaluateFlags(cycles, history.logs, settings, today, {
+  const flags = gate.cycleFlagsOff ? [] : evaluateFlags(cycles, history.logs, settings, today, {
     ...(history.muted ? { muted: history.muted } : {}), ...(history.lastFlagRaised ? { lastRaised: history.lastFlagRaised } : {}),
     upper95: modelHi95, ...(gate.missedGapDays !== undefined ? { gapDays: gate.missedGapDays } : {}),
   });

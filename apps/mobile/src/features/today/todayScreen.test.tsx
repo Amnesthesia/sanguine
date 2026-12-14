@@ -16,13 +16,13 @@ const app = vi.hoisted(() => ({ state: {} as Record<string, unknown> }));
 const env = vi.hoisted(() => ({ platform: 'ios' as 'ios' | 'android', scheme: 'light' as 'light' | 'dark', insetTop: 0 }));
 vi.mock('@/state/app', () => ({ useApp: (sel?: (s: unknown) => unknown) => (sel ? sel(app.state) : app.state) }));
 const push = vi.hoisted(() => vi.fn());
-vi.mock('expo-router', () => ({ useRouter: () => ({ push, back: vi.fn() }) }));
+vi.mock('expo-router', () => ({ useRouter: () => ({ push, back: vi.fn() }), useLocalSearchParams: () => ({}) }));
 vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: env.insetTop, bottom: 0 }), SafeAreaView: ({ children }: { children: ReactNode }) => children }));
 // react-native-svg ships Flow sources vitest cannot load; drawing is checked on the simulator, these tests cover words, structure and accessibility
 vi.mock('react-native-svg', () => { const n = () => null; return { default: n, Circle: n, Defs: n, Ellipse: n, G: n, Line: n, Path: n, RadialGradient: n, Stop: n, Rect: n, Text: n }; });
 vi.mock('expo-glass-effect', () => ({ GlassView: ({ children }: { children: ReactNode }) => <div data-testid="glass-view">{children}</div>, isLiquidGlassAvailable: () => true, isGlassEffectAPIAvailable: () => true }));
 vi.mock('expo-blur', () => ({ BlurView: ({ children }: { children: ReactNode }) => <div>{children}</div> }));
-vi.mock('expo-haptics', () => ({ impactAsync: vi.fn(), ImpactFeedbackStyle: { Light: 'light' } }));
+vi.mock('@/ui/haptics', () => ({ haptic: vi.fn(), setHapticsEnabled: vi.fn() }));
 vi.mock('@/theme', async (orig) => { const m = await orig<typeof import('@/theme')>(); return { ...m, useTheme: () => m.buildTheme(env.scheme, env.platform) }; });
 import TodayScreen from '@/app/(tabs)/today';
 import { ToastHost } from '@/ui/Toast';
@@ -59,12 +59,41 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
+describe('Today, symptom patterns (D-164)', () => {
+  // five 28-day cycles, then the open one from 1 Oct: cramps the 2 days before every past period, headache on cycle day 12 of each
+  const base = hist([28, 28, 28, 28, 28]);
+  const starts = base.cycles.map((c) => c.start);
+  const logs = [
+    ...starts.slice(1).flatMap((s) => [addDays(s, -2), addDays(s, -1)].map((date) => ({ date, symptoms: [{ code: 'cramps' }] }))),
+    ...starts.slice(0, -1).map((s) => ({ date: addDays(s, 11), symptoms: [{ code: 'headache' }] })),
+  ];
+  const h = { ...base, logs } as History;
+
+  it('names what is coming up within a week, from her own logs', async () => {
+    await setup({ today: '2026-10-09', history: h });
+    view();
+    expect(screen.getByTestId('symptom-note-upcoming').textContent).toMatch(/^Coming up from 1[0-3] Oct: around then in past cycles you often logged headache\.$/);
+  });
+  it('in the week before the period, matches by days before it', async () => {
+    const p = predict(h, S, '2026-10-26');
+    expect(p.nextPeriod?.point).toBe('2026-10-29');
+    await setup({ today: '2026-10-27', history: h });
+    view();
+    expect(screen.getByTestId('symptom-note-cramps').textContent).toBe('In 5 of your last 5 cycles you logged cramps about 2 days before your period.');
+  });
+  it('the switch in Tracking options turns both off', async () => {
+    await setup({ today: '2026-10-27', history: h, prefs: { symptomNote: false } });
+    view();
+    expect(screen.queryByTestId('symptom-note')).toBeNull();
+  });
+});
+
 describe('Today, typical day', () => {
   it('shows the dial, glass estimate cards with a tag and meter, and the legend caption', async () => {
     await setup({ today: '2026-10-13' });
     view();
     expect(screen.getByTestId('cycle-dial')).toBeTruthy();
-    expect(screen.getByTestId('next-period-card').textContent).toMatch(/Period likely in/);
+    expect(screen.getByTestId('next-period-card').textContent).toMatch(/Period expected in \d+ days.*most likely/);
     expect(screen.getByTestId('estimate-card')).toBeTruthy();
     expect(screen.getAllByText('ESTIMATE').length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByTestId('meter-bar').length).toBeGreaterThanOrEqual(6);
@@ -234,5 +263,87 @@ describe('Today, estimates paused (frames Today-Pregnant, Today-Suspended)', () 
     await setup({ today: '2026-11-02', settings: { ...S, lifeStates: [{ kind: 'hormonal_contraception', method: 'combined_pill', since: '2026-09-20' }] } });
     view();
     expect(screen.getByTestId('quick-log-text').textContent).toBe('Mon 2 Nov' + 'Hormonal contraception');
+  });
+});
+
+describe('Today, the period check-ins (P8-46 b, P8-48)', () => {
+  /** Three 28-day cycles of 5 logged days (medium on day 3 each), then the open one with only its first day logged. */
+  const base = hist([28, 28, 28], '2026-10-01', 4);
+  const logs = base.cycles.slice(0, -1).flatMap((c) => Array.from({ length: 5 }, (_, k) => ({ date: addDays(c.start, k), flow: k === 2 ? 'heavy' : 'medium', flowKind: 'period' }))) as History['logs'];
+  const dayOne: History = { ...base, logs, cycles: base.cycles.map((c, i) => (i === base.cycles.length - 1 ? { ...c, end: c.start } : c)) };
+
+  it('"Still bleeding?" with her usual flow captioned, nothing pre-selected, one tap to log and the toast Undo', async () => {
+    const { db } = await setup({ today: '2026-10-03', history: dayOne });
+    view();
+    expect(screen.getByTestId('check-in-card').textContent).toContain('Day 3 of your period. Still bleeding?');
+    expect(screen.getByTestId('check-in-usual')).toBeTruthy();
+    expect(screen.getByTestId('check-in-heavy').getAttribute('aria-label')).toBe('Heavy, your usual flow on this day');
+    expect(await dayState(db, '2026-10-03')).toMatchObject({ flow: null }); // nothing was written for her
+    fireEvent.click(screen.getByTestId('check-in-light'));
+    await waitFor(async () => expect((await dayState(db, '2026-10-03')).flow).toBe('light'));
+    await waitFor(() => expect(screen.getByTestId('toast').textContent).toContain('Logged light flow for today'));
+    fireEvent.click(screen.getByLabelText('Undo'));
+    await waitFor(async () => expect((await dayState(db, '2026-10-03')).flow).toBeNull());
+  });
+  it('Stopped writes a no-flow day; yesterday open adds "And yesterday?", which opens the catch-up sheet', async () => {
+    const { db } = await setup({ today: '2026-10-03', history: dayOne });
+    view();
+    fireEvent.click(screen.getByTestId('check-in-yesterday'));
+    expect(push).toHaveBeenCalledWith({ pathname: '/catch-up', params: { to: '2026-10-02' } });
+    fireEvent.click(screen.getByTestId('check-in-stopped'));
+    await waitFor(async () => expect((await dayState(db, '2026-10-03')).flow).toBe('none'));
+  });
+  it('no check-in without a prediction window: on the day after the range it is gone, and the catch-up card shows', async () => {
+    await setup({ today: '2026-10-09', history: dayOne });
+    view();
+    expect(screen.queryByTestId('check-in-card')).toBeNull();
+    expect(screen.getByTestId('catch-up-card').textContent).toContain('Fill in the rest of your period?');
+  });
+  it('"Has your period started?": Today shows the flow buttons with her usual day-1 flow, one more tap logs, Not yet hides it', async () => {
+    const started = hist([28, 28, 28], '2026-10-01', 4);
+    started.logs = started.cycles.flatMap((c) => Array.from({ length: 5 }, (_, k) => ({ date: addDays(c.start, k), flow: 'light', flowKind: 'period' }))) as History['logs'];
+    const point = predict(started, S, '2026-10-20').nextPeriod?.point as ISODate;
+    const { db } = await setup({ today: point, history: started });
+    view();
+    expect(screen.getByTestId('period-start-card').textContent).toContain('Has your period started?');
+    expect(screen.queryByTestId('start-flow-light')).toBeNull(); // no flow buttons until she says when
+    fireEvent.click(screen.getByTestId('start-today'));
+    expect(screen.getByTestId('start-flow-usual')).toBeTruthy();
+    expect(screen.getByTestId('start-flow-light').getAttribute('aria-label')).toBe('Light, your usual flow on this day');
+    expect(await dayState(db, point)).toMatchObject({ flow: null });
+    fireEvent.click(screen.getByTestId('start-flow-heavy'));
+    await waitFor(async () => expect((await dayState(db, point)).flow).toBe('heavy'));
+    cleanup();
+    await setup({ today: point, history: started });
+    view();
+    fireEvent.click(screen.getByTestId('start-not-yet'));
+    await waitFor(() => expect(screen.queryByTestId('period-start-card')).toBeNull());
+  });
+  it('shows no card while estimates are paused', async () => {
+    await setup({ today: '2026-10-03', history: dayOne, settings: { ...S, lifeStates: [{ kind: 'pregnant', since: '2026-09-01' }] } });
+    view();
+    expect(screen.queryByTestId('check-in-card')).toBeNull();
+    expect(screen.queryByTestId('catch-up-card')).toBeNull();
+  });
+});
+
+describe('"Did you know?" card (P8-55)', () => {
+  it('sits under the estimate card, hides with its cross, and is gone with the Appearance switch', async () => {
+    await setup({ today: '2026-10-12' });
+    view();
+    const card = await screen.findByTestId('tidbit-card');
+    expect(screen.getByTestId('next-period-card').compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.click(screen.getByTestId('tidbit-hide'));
+    expect(screen.queryByTestId('tidbit-card')).toBeNull();
+    cleanup();
+    await setup({ today: '2026-10-12', prefs: { didYouKnow: false } });
+    view();
+    await new Promise((r) => setTimeout(r, 30));
+    expect(screen.queryByTestId('tidbit-card')).toBeNull();
+  });
+  it('still shows with no data yet', async () => {
+    await setup({ today: '2026-10-12', history: EMPTY });
+    view();
+    expect(await screen.findByTestId('tidbit-card')).toBeTruthy();
   });
 });

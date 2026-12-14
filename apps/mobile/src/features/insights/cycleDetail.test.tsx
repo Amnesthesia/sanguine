@@ -9,6 +9,7 @@ import { DEFAULT_PREFS } from '@/data/prefs';
 const app = vi.hoisted(() => ({ state: {} as Record<string, unknown>, cycle: {} as Record<string, unknown>, pastOv: [] as Array<Record<string, unknown>> }));
 vi.mock('@/state/app', () => ({ useApp: () => app.state }));
 vi.mock('expo-router', () => ({ useLocalSearchParams: () => ({ id: 'c1' }) }));
+vi.mock('react-native-svg', () => ({ default: () => null, Circle: () => null, Line: () => null, Polyline: () => null }));
 vi.mock('@/ui/SubScreen', () => ({ SubScreen: ({ children }: { children: ReactNode }) => <div>{children}</div> }));
 vi.mock('@sanguine/engine', async (orig) => ({ ...(await orig<typeof import('@sanguine/engine')>()), analyzeCycles: () => [{ record: app.cycle }], pastOvulations: () => app.pastOv }));
 const setExcluded = vi.hoisted(() => vi.fn(async () => {}));
@@ -18,8 +19,10 @@ import CycleDetail from '@/app/cycle/[id]';
 afterEach(() => { cleanup(); setExcluded.mockClear(); });
 const temps = [{ date: '2026-10-25', valueC: 36.5, source: 'oral' }, { date: '2026-10-27', valueC: 36.42, source: 'oral' }, { date: '2026-10-28', valueC: 37.5, source: 'oral', disturbed: true }, { date: '2026-10-29', valueC: 35, source: 'wrist' }];
 
-function show(over: { fertility?: boolean; unit?: 'C' | 'F'; quality?: string; pastOv?: Array<Record<string, unknown>>; ovulation?: Record<string, unknown>; hideEstimate?: boolean } = {}) {
-  app.cycle = { id: 'c1', start: '2026-10-03', end: '2026-10-06', nextStart: '2026-10-31', length: 28, bleedDays: 4, quality: over.quality ?? 'valid', ...(over.ovulation ? { ovulation: over.ovulation } : {}) };
+function show(over: { fertility?: boolean; unit?: 'C' | 'F'; quality?: string; pastOv?: Array<Record<string, unknown>>; ovulation?: Record<string, unknown>; hideEstimate?: boolean; endUnknown?: boolean } = {}) {
+  app.cycle = over.endUnknown
+    ? { id: 'c1', start: '2026-10-03', end: '2026-10-03', endUnknown: true, nextStart: '2026-10-31', length: 28, quality: over.quality ?? 'valid' }
+    : { id: 'c1', start: '2026-10-03', end: '2026-10-06', nextStart: '2026-10-31', length: 28, bleedDays: 4, quality: over.quality ?? 'valid', ...(over.ovulation ? { ovulation: over.ovulation } : {}) };
   app.pastOv = over.pastOv ?? [];
   // under 18 the fertility rows are hidden: a profile born in 2012 is 14 on the test date
   const profile = over.fertility === false ? { birthYear: 2012 } : {};
@@ -28,6 +31,11 @@ function show(over: { fertility?: boolean; unit?: 'C' | 'F'; quality?: string; p
 }
 
 describe('cycle timeline', () => {
+  it('a period logged on its first day only says its end was not logged (D-167)', () => {
+    show({ endUnknown: true });
+    expect(screen.getByText('Bleeding: end not logged')).toBeTruthy();
+    expect(screen.queryByText(/Last bleeding day/)).toBeNull();
+  });
   it('shows the last bleeding day and the latest counted temperature, in the unit she chose', () => {
     show();
     const rows = within(screen.getByTestId('cycle-timeline'));

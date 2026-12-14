@@ -1,3 +1,5 @@
+import { ChangedLine } from '@/features/estimate/ChangedLine';
+import { LearningStage } from '@/features/estimate/LearningStage';
 import { dayEvents, type DayEvent, energyDays } from '@/features/logging/actions';
 import { LoggedEntries } from '@/features/logging/LoggedEntries';
 import { visibleEntries } from '@/features/logging/removeEntry';
@@ -9,7 +11,7 @@ import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { analyzeCycles } from '@sanguine/engine';
+import { addDays, analyzeCycles } from '@sanguine/engine';
 import { effectivePrefs } from '@/data/prefs';
 import { CycleDial, type DialCentre } from '@/features/today/CycleDial';
 import { dialModel } from '@/features/today/dialModel';
@@ -17,11 +19,15 @@ import { EstimateCard, FlagCard, HeadlineCard, HeroCard, HeroWash, PausedRing, R
 import { thisCycleHref } from '@/features/insights/ThisCycle';
 import { ovulationDrawable, shownFertileDays } from '@/features/today/fertileShown';
 import { useDevScroll } from '@/features/dev/devParams';
+import { TidbitCard } from '@/features/tidbits/TidbitCard';
+import { PeriodCheckCards } from '@/features/today/PeriodCards';
+import { TodayRecap } from '@/features/recap/TodayRecap';
+import { YearCard } from '@/features/year/YearCard';
 import { QuickLogRow } from '@/features/today/QuickLogRow';
 import { buildToday, SHOW_OVULATION_ESTIMATE } from '@/features/today/todayModel';
 import { dueRangeText, pregnancyModel } from '@/features/today/pregnancyModel';
 import { answeredShortCycles, keepAsPeriod, notAPeriod, shortCycleQuestion } from '@/features/today/shortCycle';
-import { noteDay, symptomNote } from '@/features/today/symptomNote';
+import { noteAlign, symptomNote, upcomingSymptomRuns } from '@/features/today/symptomNote';
 import { useApp } from '@/state/app';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
@@ -29,6 +35,9 @@ import { EstimateTag } from '@/ui/EstimateTag';
 import { formatDay, formatRange, formatWeekday } from '@/ui/format';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
+
+/** How far ahead Today names symptoms coming up (D-164). */
+const UPCOMING_DAYS = 7;
 
 export default function TodayScreen() {
   const { t, i18n } = useTranslation();
@@ -79,9 +88,19 @@ export default function TodayScreen() {
   }, [guide, energyPoints, today, prediction, records, showEstimate]);
   const note = useMemo(
     // analyzed records carry nextStart, length and the engine's quality; the raw history does not (same as Insights)
-    () => symptomNote(records, history?.logs ?? [], noteDay(prefs.symptomNote, model.state, model.dayOfCycle)),
-    [records, history, prefs.symptomNote, model.state, model.dayOfCycle],
+    () => symptomNote(records, history?.logs ?? [], noteAlign(prefs.symptomNote, model.state, today, model.dayOfCycle, prediction)),
+    [records, history, prefs.symptomNote, model.state, model.dayOfCycle, today, prediction],
   );
+  const noteAt = useMemo(() => noteAlign(prefs.symptomNote, model.state, today, model.dayOfCycle, prediction), [prefs.symptomNote, model.state, today, model.dayOfCycle, prediction]);
+  // D-164: the next run of days, within a week, on which her own logs show symptoms that today's lines do not already name
+  const upcoming = useMemo(() => {
+    if (!noteAt) return undefined;
+    const shown = new Set(note.map((l) => l.code));
+    const run = upcomingSymptomRuns(records, history?.logs ?? [], prediction, today)
+      .find((r) => r.lo > today && r.lo <= addDays(today, UPCOMING_DAYS) && r.codes.some((c) => !shown.has(c)));
+    return run ? { date: run.lo, codes: run.codes.filter((c) => !shown.has(c)) } : undefined;
+  }, [noteAt, note, records, history, prediction, today]);
+  const symptomName = (code: string) => (i18n.language.startsWith('en') ? t(`symptom.${code}`).toLocaleLowerCase(i18n.language) : t(`symptom.${code}`));
   // P8-13 item 5 (D-094): a cycle far shorter than hers is asked about once, never set aside on its own
   const [answered, setAnswered] = useState<string[] | undefined>();
   // biome-ignore lint/correctness/useExhaustiveDependencies: `version` re-reads after an answer
@@ -141,12 +160,16 @@ export default function TodayScreen() {
       <Text variant="caption" color="textOnGlass" style={{ marginTop: -16 }} testID="today-date" accessibilityElementsHidden importantForAccessibility="no">{shortDate}</Text>{/* hidden from screen readers: the quick-log pill carries the same date */}
       {paused ? <PausedRing /> : <CycleDial model={dial} centre={centre} />}
       {dial.arcs.some((a) => a.kind === 'fertile') ? <Text variant="caption" color="textOnGlass" style={{ textAlign: 'center', marginTop: -8 }} testID="today-legend">{t('today.legend')}</Text> : null}
+      {paused ? null : <LearningStage prediction={prediction} hasCycles={(history?.cycles.length ?? 0) > 0} />}
       {nextAsHero ? null : <HeadlineCard headline={msg(model.headline)} {...(model.subtitle ? { subtitle: msg(model.subtitle) } : {})} />}
+      <TodayRecap records={records} />
       {entries.length ? (
         <View testID="today-logs" accessibilityRole="list" accessibilityLabel={t('today.logsToday')}>
           <LoggedEntries entries={entries} onChanged={saved} />
         </View>
       ) : null}
+      <PeriodCheckCards prediction={prediction} history={history} settings={settings} records={records} today={today} todayFlow={todayFlow} onSaved={saved} />
+      <YearCard />
       {pregnantSince ? (
         <HeroCard testID="pregnancy-card">
           {pregnancy ? (<>
@@ -157,10 +180,14 @@ export default function TodayScreen() {
           </>) : <Text variant="bodySmall" color="textOnGlass" testID="pregnancy-none">{t('today.pregnancy.none')}</Text>}
         </HeroCard>
       ) : null}
-      {note.length ? (
+      {note.length || upcoming ? (
         <Card testID="symptom-note" accessibilityRole="summary">
           {/* labels are lower-cased mid-sentence in English only; other languages keep their own casing (German nouns, Turkish I) */}
-          {note.map((l) => <Text key={l.code} variant="bodySmall" testID={`symptom-note-${l.code}`}>{t('today.symptomNote.line', { hits: l.hits, cycles: l.cycles, name: i18n.language.startsWith('en') ? t(`symptom.${l.code}`).toLocaleLowerCase(i18n.language) : t(`symptom.${l.code}`) })}</Text>)}
+          {note.map((l) => {
+            const key = noteAt && 'before' in noteAt ? (noteAt.before <= 1 ? 'today.symptomNote.lineBefore1' : 'today.symptomNote.lineBefore') : 'today.symptomNote.line';
+            return <Text key={l.code} variant="bodySmall" testID={`symptom-note-${l.code}`}>{t(key, { hits: l.hits, cycles: l.cycles, name: symptomName(l.code), ...(noteAt && 'before' in noteAt ? { days: noteAt.before } : {}) })}</Text>;
+          })}
+          {upcoming ? <Text variant="bodySmall" testID="symptom-note-upcoming">{t('today.symptomNote.upcoming', { date: formatDay(upcoming.date), names: upcoming.codes.map(symptomName).join(', ') })}</Text> : null}
           <Text variant="caption" color="textSecondary">{t('today.symptomNote.caption')}</Text>
         </Card>
       ) : null}
@@ -180,7 +207,9 @@ export default function TodayScreen() {
           ? <RangeCard testID="next-period-card" title={msg(model.headline)} {...(model.subtitle ? { line: msg(model.subtitle) } : {})} confidence={next.confidence} />
           : <RangeCard testID="next-period-card" title={t('today.nextPeriodLikely')} line={formatRange(next.i80.lo, next.i80.hi)} confidence={next.confidence} />
       ) : null}
+      {!paused && next ? <ChangedLine showOvulation={showEstimate} /> : null}
       {model.estimate ? <View {...anchor('estimates')}><EstimateCard m={model.estimate} /></View> : null}
+      <TidbitCard phase={guide?.phase} teen={eff.teen} />
       {shownFlags.slice(0, 1).map((f) => <FlagCard key={f.code} f={f} onMute={(c) => void muteFlag(c)} />)}
       {guide ? (
         <View style={{ gap: 12 }} {...anchor('guidance')}>

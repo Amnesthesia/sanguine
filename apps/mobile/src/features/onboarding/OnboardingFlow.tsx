@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
+import { useImport } from '@/features/import/useImport';
 import { deviceClock, todayLocal } from '@/services/clock';
 import { deviceHasLock } from '@/services/lockAuth';
 import { consentRequirement, recordConsent } from '@/data/consent';
@@ -27,6 +28,7 @@ import { defaultBirthDate, isTeenOn, validateBirthDate } from '@/data/age';
 import {
   type Answers, buildOnboardingWrites, canContinue, LIFE_CHOICES, METHODS, TOTAL_STEPS, validateMenarcheYear, validateUsualLength,
 } from './model';
+import { ComingFromAnotherApp, type FromAppRow } from './ComingFromAnotherApp';
 import { useKeyboardHeight } from './useKeyboardHeight';
 
 type LastChoice = 'today' | 'yesterday' | 'weekAgo' | 'other';
@@ -88,18 +90,25 @@ export function OnboardingFlow() {
   const explicit = useMemo(() => consentRequirement(deviceRegion()) === 'explicit', []);
   const [explicitOk, setExplicitOk] = useState(false);
   const [backupIntent, setBackupIntent] = useState(false);
+  const [clueIntent, setClueIntent] = useState(false);
+  const imp = useImport();
   const [busy, setBusy] = useState(false);
   const [lockAvailable, setLockAvailable] = useState<boolean | undefined>();
   const [footerH, setFooterH] = useState(76);
   useEffect(() => { void deviceHasLock().then(setLockAvailable); }, []);
 
-  const lastPeriod = lastChoice === 'today' ? today : lastChoice === 'yesterday' ? addDays(today, -1) : lastChoice === 'weekAgo' ? addDays(today, -7) : lastChoice === 'other' ? other : undefined;
+  const history = useApp((s) => s.history);
+  // an import that brought in periods already holds her last period: do not add the answer from step 3 on top of it;
+  // one that brought in none (a file of temperatures, an empty export) keeps that answer
+  const imported = imp.outcome?.kind === 'done' && (history?.cycles.length ?? 0) > 0;
+  const lastPeriod = imported ? undefined : lastChoice === 'today' ? today : lastChoice === 'yesterday' ? addDays(today, -1) : lastChoice === 'weekAgo' ? addDays(today, -7) : lastChoice === 'other' ? other : undefined;
   const answers: Answers = { birthDate, menarcheYear: num(menarcheText, 4), lastPeriod, usualLength: num(usualText), ...a };
   const birthCheck = validateBirthDate(birthDate, today);
   const menarcheCheck = menarcheText.length === 4 ? validateMenarcheYear(answers.menarcheYear, birthDate, year) : { ok: true as const };
   const usualCheck = validateUsualLength(answers.usualLength);
   const teen = birthCheck.ok && isTeenOn({ birthDate }, today);
-  const ok = canContinue(step, answers, today) && (step !== TOTAL_STEPS - 1 || !explicit || explicitOk);
+  const ok = canContinue(step, answers, today) && !imp.busy && (step !== TOTAL_STEPS - 1 || !explicit || explicitOk);
+  const agreed = a.consent && (!explicit || explicitOk); // nothing is offered or read before the acknowledgement (P8-51)
   const healthLabel = Platform.OS === 'ios' ? tr('onboarding.s5.importIos') : tr('onboarding.s5.importAndroid');
 
   async function finish() {
@@ -114,13 +123,20 @@ export function OnboardingFlow() {
       await complete();
       await refresh();
       router.replace(backupIntent ? '/settings' : '/today');
-      if (healthNote) router.push('/settings/health' as never);
+      if (clueIntent) router.push('/settings/import-clue' as never);
+      else if (healthNote) router.push('/settings/health' as never);
     } finally {
       setBusy(false);
     }
   }
   // skipping "when was your last period" leaves it empty; skipping the life state keeps "none"
   const skip = () => { if (step === 2) setLastChoice(undefined); else setA({ ...a, lifeState: 'none' }); setStep(step + 1); };
+  const pickFrom = (row: FromAppRow) => {
+    if (!agreed || imp.busy) return;
+    if (row === 'health') { setHealthNote(true); setClueIntent(false); return; }
+    if (row === 'clue') { setClueIntent(true); setHealthNote(false); return; }
+    void imp.start(); // Natural Cycles, drip, a Sanguine file and a CSV share one picker that recognises the file
+  };
   const next = () => (step === TOTAL_STEPS - 1 ? void finish() : setStep(step + 1));
 
   const title = (key: string) => <Text variant="title" accessibilityRole="header" style={{ fontSize: 28, lineHeight: 34, fontWeight: '700' }}>{tr(key)}</Text>;
@@ -201,16 +217,15 @@ export function OnboardingFlow() {
                 <Text style={{ flex: 1, fontSize: 16, lineHeight: 22 }}>{tr('onboarding.s5.consentExplicit')}</Text>
               </Pressable>) : null}
           </View>
+          {agreed ? <ComingFromAnotherApp healthLabel={healthLabel} healthNote={healthNote} clueNote={clueIntent} busy={imp.busy} outcome={imp.outcome} hasPeriods={imported} onPick={pickFrom} /> : null}
           <View style={{ gap: 8, marginTop: 4 }}>
-            <Button testID="health-offer" kind="secondary" label={healthLabel} style={offer} onPress={() => setHealthNote(true)}
-              icon={<Svg width={20} height={20} viewBox="0 0 24 24">{stroke(t.c.accent, 'M12 20C12 20 4.5 15.4 4.5 9.9A4 4 0 0 1 12 7.6A4 4 0 0 1 19.5 9.9C19.5 15.4 12 20 12 20Z')}</Svg>} />
-            {healthNote ? <Text variant="bodySmall" color="textSecondary" testID="health-note">{tr('onboarding.s5.healthLater')}</Text> : null}
             <Button testID="backup-offer" kind="secondary" label={tr('onboarding.s5.backup')} style={offer} onPress={() => setBackupIntent(true)}
               icon={<Svg width={20} height={20} viewBox="0 0 24 24">{stroke(t.c.accent, 'M7.2 18.5H17A4 4 0 0 0 17.6 10.5A5.8 5.8 0 0 0 6.4 9.8A4.4 4.4 0 0 0 7.2 18.5Z')}{stroke(t.c.accent, 'M12 16V11.5M9.8 13.4L12 11.2L14.2 13.4')}</Svg>} />
             {backupIntent ? <Text variant="bodySmall" color="textSecondary" testID="backup-note">{tr('onboarding.s5.backupHint')}</Text> : null}
           </View>
         </>)}
       </ScrollView>
+      {imp.sheet}
 
       {/* floating glass header: Back on the left, the step platter in the middle, Skip on the right (optional steps only) */}
       <View pointerEvents="box-none" style={{ position: 'absolute', top: insets.top + t.glass.inset, left: t.glass.inset, right: t.glass.inset, height: BAR, flexDirection: 'row', alignItems: 'center' }}>

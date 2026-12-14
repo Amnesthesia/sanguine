@@ -5,7 +5,7 @@ import { AccessibilityInfo } from 'react-native';
 import '@/i18n';
 const env = vi.hoisted(() => ({ platform: 'ios' as 'ios' | 'android', scheme: 'light' as 'light' | 'dark', glassAvailable: true, push: vi.fn() }));
 vi.mock('expo-router', () => ({ useRouter: () => ({ push: env.push }) }));
-vi.mock('expo-haptics', () => ({ impactAsync: vi.fn(), ImpactFeedbackStyle: { Light: 'light' } }));
+vi.mock('@/ui/haptics', () => ({ haptic: vi.fn(), setHapticsEnabled: vi.fn() }));
 vi.mock('react-native-svg', () => ({ default: () => null, Path: () => null }));
 vi.mock('@/theme', async (orig) => { const m = await orig<typeof import('@/theme')>(); return { ...m, useTheme: () => m.buildTheme(env.scheme, env.platform) }; });
 vi.mock('expo-glass-effect', () => ({ GlassView: ({ children }: { children: ReactNode }) => <div data-testid="glass-view">{children}</div>, isLiquidGlassAvailable: () => env.glassAvailable, isGlassEffectAPIAvailable: () => env.glassAvailable }));

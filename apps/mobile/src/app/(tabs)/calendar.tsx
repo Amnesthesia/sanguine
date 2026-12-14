@@ -13,6 +13,9 @@ import { DayCellView, ovulationGlow } from '@/features/calendar/DayCellView';
 import { type Detent, DaySheet } from '@/features/calendar/DaySheet';
 import { useDevParams, useDevScroll } from '@/features/dev/devParams';
 import { MonthList } from '@/features/calendar/MonthList';
+import { PaintGrid } from '@/features/calendar/PaintGrid';
+import { EditPeriodBar, EditPeriodButton } from '@/features/calendar/PeriodEditControls';
+import { usePeriodEdit } from '@/features/calendar/usePeriodEdit';
 import { SheetDetail } from '@/features/calendar/SheetDetail';
 import { SwipeMonth } from '@/features/calendar/SwipeMonth';
 import { useCalendarData } from '@/features/calendar/useCalendarData';
@@ -32,6 +35,8 @@ function Swatch({ kind, southern }: { kind: LegendKind; southern: boolean }) {
   if (kind === 'cycleDay') return <Text variant="caption" tabular style={{ fontSize: 10, lineHeight: 14, fontWeight: '600', color: t.c.textSecondary }}>12</Text>;
   if (kind === 'moon') return <MoonGlyph phase="first" southern={southern} size={14} color={t.c.textSecondary} />;
   if (kind === 'period') return <View style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: t.c.period }} />;
+  // half the disc filled, the number's half empty: the unlogged rest of a period in progress (P8-46)
+  if (kind === 'periodRest') return <View style={{ width: 16, height: 16, borderRadius: 8, borderWidth: 1, borderColor: t.c.period, overflow: 'hidden', justifyContent: 'flex-end' }}><View style={{ height: 7, backgroundColor: t.c.period }} /></View>;
   if (kind === 'predicted') return <View style={{ width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderStyle: 'dashed', borderColor: t.c.period }} />;
   if (kind === 'predicted95') return <View style={{ width: 16, height: 16, borderRadius: 8, borderWidth: 1, borderStyle: 'dotted', borderColor: t.c.period }} />;
   // the band's solid lower edge is kept (the frame's swatch has none): it is the grid's 3:1 mark for the fertile window (D-093)
@@ -58,6 +63,7 @@ export default function CalendarScreen() {
     if (dev.sheet) setDetent(dev.sheet);
   }, [dev.day, dev.sheet]);
   const [sheetH, setSheetH] = useState(0);
+  const edit = usePeriodEdit(periodDays, today); // Edit period (P8-52): the grid shows her painted days, the sheet and the month swipe step aside
   const [events, setEvents] = useState<DayEvent[]>([]);
 
   // gated by teen mode and the ovulation-estimate switch: a stored "show uncertain estimates" never outranks them (D-115)
@@ -102,7 +108,7 @@ export default function CalendarScreen() {
   const goToday = () => { setMonth(monthOf(today)); setSelected(today); };
   const select = (d: ISODate) => { setSelected(d); setMonth(monthOf(d)); };
 
-  const cells = model.cells;
+  const cells = useMemo(() => (edit.painted ? model.cells.map((c) => ({ ...c, period: edit.painted?.has(c.date) ?? c.period })) : model.cells), [model.cells, edit.painted]);
   const selectedCell = cells.find((c) => c.date === selected);
   const sheet = (
     <DaySheet
@@ -110,6 +116,7 @@ export default function CalendarScreen() {
       detent={detent} onDetent={setDetent} onInset={setSheetH} isFuture={isFuture}
       entries={events} onChanged={refresh} estimates={estimateLines}
       onLog={() => router.push({ pathname: '/log', params: { day: selected } })}
+      onFillIn={selectedCell?.periodRest && selected <= today ? () => router.push({ pathname: '/catch-up', params: { to: selected } }) : undefined}
       onDetails={() => router.push({ pathname: '/day/[date]', params: { date: selected } })}
       detail={() => <SheetDetail day={selected} pastOv={pastOv} cycleStarts={cycleStarts} periodDays={periodDays} showEstimate={showEstimate} includeUncertain={includeUncertain} teen={eff.teen} records={records} />}
     />
@@ -143,6 +150,7 @@ export default function CalendarScreen() {
             <Pressable testID="cal-today" accessibilityRole="button" accessibilityLabel={tr('calendar.goToday')} onPress={goToday} style={{ minHeight: 44, paddingHorizontal: 14, borderRadius: 22, justifyContent: 'center', backgroundColor: t.cardBg, borderWidth: 1, borderColor: t.hairline }}>
               <Text variant="bodySmall" style={{ color: t.c.textOnGlass, fontWeight: '600' }}>{tr('calendar.today')}</Text>
             </Pressable>
+            {edit.editing ? null : <EditPeriodButton onPress={edit.start} />}
           </View>
           {circle('cal-next', tr('calendar.nextMonth'), '›', 1)}
         </View>
@@ -154,6 +162,7 @@ export default function CalendarScreen() {
             <Text key={k} variant="caption" style={{ width: `${100 / 7}%`, textAlign: 'center', color: t.c.textOnGlass, fontWeight: '500' }}>{w}</Text>
           ))}
         </View>
+        {edit.editing ? <EditPeriodBar onDone={() => void edit.done()} onCancel={edit.cancel} /> : null}
       </View>
     </GlassSurface>
   );
@@ -172,16 +181,19 @@ export default function CalendarScreen() {
       <View style={{ flex: 1 }} aria-hidden={large} accessibilityElementsHidden={large} importantForAccessibility={large ? 'no-hide-descendants' : 'auto'}>
         <Screen
           // the sheet floats above the tab bar (12 pt gap); the content is padded by its settled height so the last row scrolls clear of it
-          testID="screen-calendar" chrome={toolbar} scrollRef={scrollRef} bottomInset={24 + 12 + sheetH}>
-          <SwipeMonth month={month} onSwipe={(d) => setMonth((m) => shiftMonth(m, d))}>
+          testID="screen-calendar" chrome={toolbar} scrollRef={scrollRef} bottomInset={24 + 12 + (edit.editing ? 0 : sheetH)}>
+          <SwipeMonth month={month} disabled={edit.editing} onSwipe={(d) => setMonth((m) => shiftMonth(m, d))}>
+            <PaintGrid enabled={edit.editing} count={cells.length} rowGap={4} onStart={(i) => { const c = cells[i]; if (c) edit.dragStart(c.date); }} onMove={(i) => { const c = cells[i]; if (c) edit.dragTo(c.date); }} onEnd={edit.dragEnd}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: 4 }} testID="cal-grid">
               {cells.map((c, i) => (
                 <DayCellView
-                  key={c.date} cell={c} southern={southern} selected={c.date === selected} cycleDays={prefs.calendarCycleDay}
+                  key={c.date} cell={c} southern={southern} selected={!edit.editing && c.date === selected} cycleDays={prefs.calendarCycleDay}
+                  {...(edit.editing ? { edit: { future: c.date > today } } : {})}
                   bandStart={i % 7 === 0 || cells[i - 1]?.fertile === undefined} bandEnd={i % 7 === 6 || cells[i + 1]?.fertile === undefined}
-                  onPress={() => onDay(c)} />
+                  onPress={() => (edit.editing ? edit.toggle(c.date) : onDay(c))} />
               ))}
             </View>
+            </PaintGrid>
           </SwipeMonth>
           {flag ? <FlagCard f={flag} onMute={(c) => void muteFlag(c)} /> : null}
           <View style={{ gap: 8 }}>
@@ -201,7 +213,7 @@ export default function CalendarScreen() {
         </Screen>
       </View>
       {/* the sheet sits over the screen at every detent, so a drag moves one sheet from the bar to the full detail */}
-      {sheet}
+      {edit.editing ? null : sheet}
     </View>
   );
 }

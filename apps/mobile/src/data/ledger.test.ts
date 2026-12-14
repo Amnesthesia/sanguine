@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Database } from './database';
-import { ledgerRows, ledgerSummary } from './ledger';
+import { ledgerRows, ledgerSummary, RESCORE_PER_PASS } from './ledger';
 import type { Clock } from './ids';
 import { migrate } from './migrate';
 import { EventStore } from './store';
@@ -47,11 +47,72 @@ describe('prediction-score ledger (PLAN.md §4.15)', () => {
     expect(ids).not.toContain('cyc-2026-02-27'); // the 56-day cycle
     expect(ids).toContain('cyc-2026-01-01');
   });
-  it('is stable: rebuilding does not rewrite existing rows', async () => {
+  it('is stable: rebuilding with the same engine does not rewrite existing rows', async () => {
     for (const d of REGULAR) await start(d);
-    await db.run("UPDATE prediction_score SET engine_version = '0.0.1' WHERE cycle_id = 'cyc-2026-06-01'");
+    await db.run("UPDATE prediction_score SET abs_error = 99 WHERE cycle_id = 'cyc-2026-06-01'");
     await store.rebuild();
-    expect((await scores())[0]?.engine_version).toBe('0.0.1'); // what was shown then stays
+    expect((await scores())[0]?.abs_error).toBe(99);
+  });
+  it('a row scored by an older engine is re-scored by the running one, still from what was known when the cycle started (D-162)', async () => {
+    for (const d of REGULAR) await start(d);
+    const before = (await scores())[0];
+    await db.run("UPDATE prediction_score SET engine_version = '0.0.1', abs_error = 99 WHERE cycle_id = 'cyc-2026-06-01'");
+    await store.rebuild();
+    await store.ledgerSettled();
+    const row = (await scores())[0];
+    expect(row?.engine_version).toBe(ENGINE_VERSION);
+    expect(row?.abs_error).toBe(before?.abs_error);
+    expect(row?.predicted_day).toBe(before?.predicted_day);
+  });
+  it('re-scores old-engine rows a few per pass, newest first, so the first entry after an update stays quick (D-162)', async () => {
+    let d = '2025-01-01';
+    for (let i = 0; i < RESCORE_PER_PASS + 4; i++) { await start(d); const n = new Date(`${d}T00:00:00Z`); n.setUTCDate(n.getUTCDate() + 28 + (i % 3)); d = n.toISOString().slice(0, 10); }
+    await db.run("UPDATE prediction_score SET engine_version = '0.0.1'");
+    const total = (await scores()).length;
+    await store.rebuild();
+    await store.ledgerSettled();
+    const after = await db.all<{ engine_version: string }>('SELECT engine_version FROM prediction_score ORDER BY actual_day DESC');
+    expect(after.slice(0, RESCORE_PER_PASS).every((r) => r.engine_version === ENGINE_VERSION)).toBe(true);
+    expect(after.slice(RESCORE_PER_PASS).every((r) => r.engine_version === '0.0.1')).toBe(true);
+    expect(total).toBeGreaterThan(RESCORE_PER_PASS);
+    await store.rebuild();
+    await store.ledgerSettled();
+    expect((await scores()).every((r) => r.engine_version === ENGINE_VERSION)).toBe(true);
+  });
+  it('the write returns before the re-score runs, and the ledger is current after it (P8-56)', async () => {
+    for (const d of REGULAR) await start(d);
+    const queued: Array<() => void> = [];
+    const lazy = new EventStore(db, { ...clock(), nowMs: () => 1_800_000_000_000 + queued.length * 1000 + Math.floor(Math.random() * 1000) }, (fn) => { queued.push(fn); });
+    await db.run("UPDATE prediction_score SET engine_version = '0.0.1', abs_error = 99");
+    await lazy.append({ kind: 'flow', payload: { day: '2026-11-18', level: 'medium', flow_kind: 'period' } });
+    // the entry is written and its own cycle is scored, but the old rows wait: nothing re-scored inside the write
+    expect((await scores()).filter((r) => r.engine_version === '0.0.1')).toHaveLength(5);
+    expect(queued).toHaveLength(1);
+    await lazy.append({ kind: 'flow', payload: { day: '2026-11-19', level: 'light', flow_kind: 'period' } });
+    expect(queued).toHaveLength(1); // one pass waits at a time
+    queued[0]?.();
+    await lazy.ledgerSettled();
+    const after = await scores();
+    expect(after.filter((r) => r.engine_version === '0.0.1')).toHaveLength(0);
+    expect(after.every((r) => (r.abs_error as number) < 99)).toBe(true);
+  });
+  it('a write with nothing stale schedules no pass', async () => {
+    const queued: Array<() => void> = [];
+    const lazy = new EventStore(db, clock(), (fn) => { queued.push(fn); });
+    for (const d of REGULAR) await lazy.append({ kind: 'flow', payload: { day: d, level: 'medium', flow_kind: 'period' } });
+    expect(queued).toHaveLength(0);
+  });
+  it('measures one flow write on a 78-cycle history (P8-56; Node, not a phone)', async () => {
+    let d = '2019-01-01';
+    const events = [];
+    for (let i = 0; i < 78; i++) { events.push({ kind: 'flow' as const, payload: { day: d, level: 'medium' as const, flow_kind: 'period' as const } }); const n = new Date(`${d}T00:00:00Z`); n.setUTCDate(n.getUTCDate() + 27 + (i % 4)); d = n.toISOString().slice(0, 10); }
+    await store.appendMany(events);
+    await store.ledgerSettled();
+    const t0 = performance.now();
+    await store.append({ kind: 'flow', payload: { day: d, level: 'light', flow_kind: 'period' } });
+    const ms = performance.now() - t0;
+    console.log(`[P8-56] one flow write on 78 cycles: ${ms.toFixed(0)} ms`);
+    expect(ms).toBeLessThan(5000);
   });
   it('re-scores a cycle whose end moved and drops rows for cycles that no longer exist', async () => {
     const events = [];

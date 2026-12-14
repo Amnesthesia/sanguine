@@ -250,7 +250,7 @@ L_{\text{next}} \sim t_{2\alpha_n}\!\left(m_n,\; \sqrt{\tfrac{\beta_n(\kappa_n +
 | α₀ | 2.5 (5 pseudo-cycles of variance information) | Prototype: calibrated 80% coverage at 1–3 cycles |
 | β₀ | α₀ · 2.6² = 16.9 | Bull 2019 mean per-user SD 2.6 d |
 | λ (recency) | 1, no recency weighting (D-021). 0.92 was proposed; the §4.15 acceptance backtest measured a 4.9% gain against the 15% required, so the plan's own fallback ships. The perimenopause state uses 0.8 (§4.9) | Cycle length drifts about −0.18 d/yr (Bull) and transition onset is marked by abrupt change (STRAW+10); at 0.8 a step change is tracked 12% better, which is why only the perimenopause state uses it |
-| window | last 12 valid cycles | Median user has 11 cycles tracked (Li 2022); older cycles are near-weightless under λ |
+| window | last 36 valid cycles (D-161; was 12) | 12 assumed older cycles fade under λ < 1, but λ = 1 ships (D-021) and per-user recency (D-094) lowers λ when her history drifts. A long regular history then narrows her spread: 36 cycles matched all cycles in the backtest and keeps `predict` near 24 ms at 150 cycles. The period range itself still comes from her last 12 forecast errors (`CONFORMAL_WINDOW`) |
 | hard bounds | lengths 15–90 d accepted, else `suspect` | Bull 2019 acceptance range |
 
 **Cold start.**
@@ -280,13 +280,13 @@ The UI, not the engine, asks the user about a `suspect_skip` ("Did you have a pe
 
 ### 4.5 Phase model and ovulation without biomarkers
 
-Luteal length is modelled with its own NIG (m₀ 12.4, κ₀ 10, α₀ 5, β₀ 5·2.4²) updated by the person's own biomarker-dated luteal phases. Without biomarkers in the current cycle, ovulation day O = (predicted cycle length) − (luteal length), and because both are independent uncertainties:
+Luteal length is modelled with its own NIG (m₀ 12.4, κ₀ 10, α₀ 5, β₀ set so the prior's predictive SD is 2.6 d, D-161; it was 5·2.4², a predictive SD of 2.81 d) updated by the person's own biomarker-dated luteal phases. Without biomarkers in the current cycle, ovulation day O = (predicted cycle length) − (luteal length), and because both are independent uncertainties:
 
 ```latex
 \mathbb{E}[O] = m_n - \ell_n \ \text{(cycle day; offset } m_n - \ell_n - 1 \text{ from the start)}, \qquad \mathrm{SD}[O] = \sqrt{\mathrm{Var}[L_{\text{next}}] + \mathrm{Var}[\text{luteal}]}
 ```
 
-Here O is a cycle day (day 1 = first bleeding day), matching the luteal definition (day after ovulation to the day before the next period); the engine stores ovulation as an offset from the cycle start, m_n − ℓ_n − 1 (D-098: it had used m_n − ℓ_n, one day late). For a regular user with three cycles (fixture A) that gives cycle day 16.6 (offset 15.6) with SD 3.95 d: an 80% range of roughly offsets 11 to 21. That width is the honest answer and is what Wilcox 2000 found empirically, so the UI shows it as a band. Follicular length is never modelled directly; it is the remainder.
+Here O is a cycle day (day 1 = first bleeding day), matching the luteal definition (day after ovulation to the day before the next period); the engine stores ovulation as an offset from the cycle start, m_n − ℓ_n − 1 (D-098: it had used m_n − ℓ_n, one day late). For a regular user with three cycles (fixture A) that gives cycle day 16.6 (offset 15.6) with SD 3.80 d (3.95 before D-161): an 80% range of roughly offsets 11 to 21. That width is the honest answer and is what Wilcox 2000 found empirically, so the UI shows it as a band. Follicular length is never modelled directly; it is the remainder.
 
 ### 4.6 Biomarker integration
 
@@ -322,7 +322,7 @@ The biological window is the five days before ovulation and ovulation day (Wilco
 p(d) = P(d \le O \le d + 5) = \Phi\!\left(\tfrac{d + 5.5 - \mathbb{E}[O]}{\mathrm{SD}[O]}\right) - \Phi\!\left(\tfrac{d - 0.5 - \mathbb{E}[O]}{\mathrm{SD}[O]}\right)
 ```
 
-For fixture A this peaks at 0.55 on day 14 and stays above 0.2 from day 8 to day 20, which the calendar renders as a graded band, not a boxed six days. Confidence grade: `high` when SD\[O\] ≤ 1.5 (LH or mucus confirmed this cycle), `medium` when 1.5 < SD ≤ 3 (wearable or BBT shift, or a well-established user), `low` when SD > 3 (calendar only), `none` when suspended. The card always carries the 2.3 wording.
+For fixture A this peaks near 0.57 on day 14 and stays above 0.2 from day 9 to day 20 (D-161), which the calendar renders as a graded band, not a boxed six days. Confidence grade: `high` when SD\[O\] ≤ 1.5 (LH or mucus confirmed this cycle), `medium` when 1.5 < SD ≤ 3 (wearable or BBT shift, or a well-established user), `low` when SD > 3 (calendar only), `none` when suspended. The card always carries the 2.3 wording.
 
 ### 4.9 Life states
 
@@ -330,7 +330,7 @@ For fixture A this peaks at 0.55 on day 14 and stays above 0.2 from day 8 to day
 | --- | --- | --- |
 | Hormonal contraception (combined pill, ring, patch) | Suspended. Bleeds are logged as `withdrawal_bleed`, shown on the calendar, never used as cycle starts | Withdrawal bleeds are not menses; no ovulation estimate, no fertile band, no cycle flags |
 | Progestogen-only pill, implant, injection | Suspended; bleeding logged as `on_contraception` | Patterns are method effects |
-| Hormonal IUD | Period ranges continue from explicitly logged periods, confidence capped low; no ovulation, fertile band or cycle-pattern flags | Bleeding can change or stop; other bleeding stays `on_contraception`. D-110 |
+| Hormonal IUD | Estimates as for any cycle: period ranges, confidence and the ovulation estimate from her logs, unchanged by the IUD; no cycle-pattern flags | Owner, D-163 (was D-110: confidence capped low, no ovulation or fertile band). Bleeding can change or stop; other bleeding stays `on_contraception` |
 | Copper IUD | Ordinary period predictions; choose None in life-state settings | Non-hormonal; D-110 |
 | Post-contraception (first 3 cycles after stopping) | Predictions run with the population prior only (κ₀ = 0.5, no history), labelled `low`; cycles are kept but weighted 0.5 until three post-stop cycles exist | Return of ovulation varies by method (Girum 2018; progestin review) |
 | Pregnant | Suspended; cycle history frozen; optional pregnancy week shown | — |
@@ -377,17 +377,17 @@ Ovulation days in this table are offsets from the last period start (offset 0 = 
 
 | Fixture | Input lengths (oldest first) | Classification | Posterior mean | ν | scale | 80% PI (days) | Next period (point, 80%) | Ovulation (calendar) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A regular, 3 cycles | 28, 30, 29 | all valid | 29.04 | 8 | 2.40 | 25.7–32.4 | 30 Oct, 27 Oct–2 Nov | day 15.6, SD 3.95, 80% day 11–21 |
-| B one skipped log, 6 cycles | 27, 29, 56, 28, 30, 28 | 56 → `suspect_skip` (threshold 35.5) | 28.48 | 10 | 2.16 | 25.5–31.4 | 29 Oct, 27 Oct–1 Nov | day 15.1, SD 3.9 |
-| C cold start, age 37 | none | — | 28.2 | 5 | 4.50 | 21.6–34.8 | 29 Oct, 23 Oct–5 Nov | day 14.8, SD 5.4, `low` |
-| D irregular, 6 cycles | 24, 38, 31, 45, 27, 36 | all valid (threshold 58) | 33.18 | 11 | 5.97 | 25.0–41.3 | 3 Nov, 26 Oct–11 Nov; high-variability flag fires (range 21 d) | day 19.8, SD 7.0, `low` |
+| A regular, 3 cycles | 28, 30, 29 | all valid | 29.04 | 8 | 2.40 | 25.7–32.4 | 30 Oct, 27 Oct–2 Nov | day 15.6, SD 3.80, 80% day 11–21 |
+| B one skipped log, 6 cycles | 27, 29, 56, 28, 30, 28 | 56 → `suspect_skip` (threshold 35.5) | 28.48 | 10 | 2.16 | 25.5–31.4 | 29 Oct, 27 Oct–1 Nov | day 15.1, SD 3.55 |
+| C cold start, age 37 | none | — | 28.2 | 5 | 4.50 | 21.6–34.8 | 29 Oct, 23 Oct–5 Nov | day 14.8, SD 6.37, `low` |
+| D irregular, 6 cycles | 24, 38, 31, 45, 27, 36 | all valid (threshold 58) | 33.18 | 11 | 5.97 | 25.0–41.3 | 3 Nov, 26 Oct–11 Nov; high-variability flag fires (range 21 d) | day 19.8, SD 7.09, `low` |
 | E single cycle | 31 | valid | 30.43 | 6 | 3.11 | 26.0–34.9 | 1 Nov, 27 Oct–5 Nov | — |
-| F luteal update | fixture A plus biomarker-dated luteal phases 11, 12, 12 | — | luteal mean 12.23, ν 13, scale 2.22, 80% 9.2–15.2 |  |  |  |  | ovulation day 15.8, SD 3.6 |
+| F luteal update | fixture A plus biomarker-dated luteal phases 11, 12, 12 | — | luteal mean 12.23, ν 13, scale 2.06, 80% 9.5–15.0 |  |  |  |  | ovulation day 15.8, SD 3.56 |
 | G LH override | fixture A, negative LH day 13, positive day 14 | — | — | — | — | — | — | ovulation day 15, SD 1.0, `high`, basis `lh`; fertile band p ≥ 0.8 on days 10–15 |
 | H conflicting signals | fixture A, positive LH day 14, BBT shift first high day 23 | — | — | — | — | — | — | shift falls 8 d after LH: discarded; ovulation day 15 SD 1.0; `conflict: true` in cycleQuality |
 | I contraception | fixture A, then life state combined pill from 1 Oct | — | — | — | — | — | suspended | none; bleeds logged as withdrawal |
 
-Fertile probabilities for fixture A by offset (for the calendar band test, D-098): day 7 0.20, 9 0.35, 11 0.49, 13 0.55, 15 0.50, 17 0.37, 19 0.22, 21 0.11.
+Fertile probabilities for fixture A by offset (for the calendar band test, D-098, D-161): day 7 0.20, 9 0.35, 11 0.50, 13 0.57, 15 0.52, 17 0.38, 19 0.22, 21 0.10. The SDs in this table are from engine 0.4.0 (D-161: luteal prior predictive SD 2.6 d); B–D were the plan's rounded figures before, and the tests pin the formula values (D-015).
 
 ### 4.13 Prototype results
 
@@ -704,7 +704,7 @@ Sanguine has four tabs (Today, Calendar, Insights, Settings) and one logging she
 
 ### 8.1 Design principles
 
-1. Calm by default: one primary fact per screen, generous whitespace, no streaks, badges, articles or prompts to "engage".
+1. Calm by default: one primary fact per screen, generous whitespace, no streaks, badges, articles or prompts to "engage". One exception, for short sourced facts only (owner-approved plan, issue #11, D-177): a quiet "Did you know?" card on Today, at most once a day, and a line under waits and on empty screens; each is one fact of 140 characters or less with its evidence grade and source, can be hidden for the day, and is switched off in Settings > Appearance. Nothing else in this rule relaxes: no streaks, badges, article feed or engagement prompts.
 2. Ranges, not points: every predicted date is shown with its 80% range and a confidence word; the point date is secondary.
 3. Evidence-based, neutral tone: short sentences, no emoji in copy, no "your body is telling you"; the Clue register.
 4. Audience wording: the app addresses women (client decision, D-050), alongside "period" and "bleeding"; no "ladies", "girls", "feminine" or "womanhood" (§8.7); the brand (splash, icon, About band) is soft and feminine by the client's direction (blush splash field, the single-line uterus emblem) while the interface inside the app stays neutral (§9.2, D-051); sexual activity logging is optional and off by default.
@@ -736,7 +736,7 @@ Tabs
 | Screen | Contents | Rationale |
 | --- | --- | --- |
 | Onboarding (5 steps) | 1 purpose and non-medical statement; 2 age and (optional) year of menarche; 3 last period start and usual length (optional, "I don't know" is fine); 4 life state picker; 5 privacy statement with Health import offer and backup offer, both skippable | Collects only what the engine's prior needs; works with zero data (step 3 skippable → Today shows "log your next period to start") |
-| Today | Cycle dial with day of cycle (D-121, replaces the phase ring); one headline ("Period likely in 3–8 days", or "Day 2 of your period"); the fertility estimate card (collapsed by default outside days with p ≥ 0.2); one Log today button that opens the logging sheet (D-097); any active health flag as a quiet card; a look-back symptom note when the user's own past cycles show one (D-087) | One glance answers "where am I"; logging never more than two taps |
+| Today | Cycle dial with day of cycle (D-121, replaces the phase ring); one headline ("Period expected in 5 days" with the 80% range and most likely date under it, "You might get your period today", or "Day 2 of your period"; D-164); the fertility estimate card (collapsed by default outside days with p ≥ 0.2); one Log today button that opens the logging sheet (D-097); any active health flag as a quiet card; a look-back symptom note when the user's own past cycles show one, aligned by days before the period in the week before it, with a coming-up line (D-087, D-164) | One glance answers "where am I"; logging never more than two taps |
 | Logging sheet | Bottom sheet, opens on the current day: flow selector (spotting/light/medium/heavy) first as four circles, then the user's chosen symptoms (default 8) as two columns of pills with intensity dots (D-138), then temperature and tests under "More"; save is implicit on dismiss | Period start = tap Period, tap flow level; symptom = tap Symptoms, tap symptom |
 | Day detail | Everything logged that day, provenance chips, edit and delete, "not a period" and "mark as spotting" actions | Corrections live where the data is |
 | Calendar | Month grid of 36 pt circles; period days solid, the next period's 80% range a 2 pt dashed ring and its 95% edge a 1 pt dotted ring (D-136); fertile band graded by p(d), also for past cycles (D-145); ovulation estimate as a white disc with a blue glow, the rest of its range as dots; cycle day above each day, none while estimates are paused; a legend that lists only the marks drawn; a month list under the grid; tap a day for a compact bar above the tab bar that opens a small and a large detent by tap or drag (D-144); the large detent holds short estimate rows, a compact hormone curve and "More about this cycle ›" (D-134) | Uncertainty is visible in the drawing, not in a footnote |
@@ -774,7 +774,7 @@ A glossary file (`copy/glossary.en-AU.json`) fixes terms: period, bleeding, spot
 
 ### 8.8 Discretion
 
-- Notifications default to "Sanguine: a reminder"; a Settings toggle enables descriptive text ("Period likely in 3–8 days").
+- Notifications default to "Sanguine: a reminder"; a Settings toggle enables descriptive text ("Period expected in about 3 days"; D-164).
 - A reminder may carry its own text (up to 120 characters), shown exactly as written even with the Settings toggle off, because the user wrote it; the field says it also shows on the lock screen. Phase reminders use "How are you feeling today?" as their discreet default (D-152).
 - Widgets default to the ring and day count; health words appear only if the user opts in.
 - App lock: Face ID / fingerprint / device passcode, on by default after onboarding with an explanation; auto-lock after 1 minute in background; notes are double-encrypted (6.1).
@@ -786,7 +786,7 @@ A glossary file (`copy/glossary.en-AU.json`) fixes terms: period, bleeding, spot
 - Contrast ≥ 4.5:1 for text and 3:1 for the fertile band against the day cell in both themes; all tokens checked in CI.
 - Dynamic Type / font scaling up to 200% without clipping; the ring collapses to a text header above 150%.
 - Every interactive element has an accessibility label and role; the calendar announces "Wednesday 14 October, predicted period, 80% range" style strings; the fertile band is announced as a probability word, not an opacity.
-- Reduced motion: all transitions degrade to cross-fades; the ring does not animate.
+- Reduced motion: all transitions degrade to cross-fades when the system Reduce Motion setting (Android: animation scale 0) is on. Animation is otherwise welcome throughout the app (owner, D-166).
 - Target size ≥ 44×44 pt; focus order follows reading order; no colour-only meaning (period days also carry a solid-fill pattern).
 - Haptics are optional and never the only feedback.
 
@@ -804,7 +804,7 @@ Sanguine has one content language and two native chrome languages: on iOS the na
 
 **Android: Material 3 Expressive.** The app is wrapped in `MaterialExpressiveTheme` through `@expo/ui/jetpack-compose` with `MotionScheme.expressive()`, which means spring physics rather than tweens, shape morphing on press and selection, emphasised typography and a tonal colour scheme. Sanguine uses: the M3 navigation bar with pill indicators; one filled primary Log today button (D-097); the expressive loading indicator (morphing polygon) in place of a spinner; large-radius containers (28 dp for cards, 24 dp for the sheet); Roboto Flex with an emphasised Display for the cycle-day numeral; 8 dp spacing grid and 48 × 48 dp targets. Colour comes from a seed-derived tonal palette (seed `#BC4560`), with Material You dynamic colour available as a Settings toggle (off by default so period, fertile and ovulation colours stay stable and meaningful). Reduced motion follows the system animation scale: at 0 the springs become instant transitions.
 
-**Shared rule for both.** Spend the expressiveness in one place: the cycle dial (D-121, replaces the PhaseRing). On iOS the glass quick-log pill floats above the tab bar, within thumb reach (D-099); on Android the ring's phase change is a shape morph with a single expressive spring. Everything else is quiet.
+**Shared rule for both.** The cycle dial (D-121, replaces the PhaseRing) carries the most expressive motion; motion elsewhere (cards, presses, lists, sheets, toasts, progress) is welcome too and follows the system Reduce Motion setting (owner, D-166, which replaced "spend the expressiveness in one place; everything else is quiet").
 
 ### 9.2 Colour tokens
 
@@ -991,7 +991,7 @@ No external clinician or regulatory review is assumed. Every decision that would
 
 | Decision | Default applied | Alternative rejected and why | Where it lives |
 | --- | --- | --- | --- |
-| Luteal prior | 12.4 ± 2.4 d (Bull 2019, n = 612k) | 14 d textbook median: smaller, older cohorts; would bias ovulation early | `engine/params.ts: LUTEAL_PRIOR` |
+| Luteal prior | 12.4 d (Bull 2019, n = 612k), spread as a predictive SD of 2.6 d (D-161: the narrowest value that held every temperature-dated ovulation on the real export; population SD 2.4 d) | 14 d textbook median: smaller, older cohorts; would bias ovulation early. 2.4 d predictive SD: held 11 of 12 on the real export | `engine/params.ts: LUTEAL_PRIOR` |
 | Short luteal insight | Shown only as low-prominence insight at ≤ 9 d in 2 of 3 biomarker-dated cycles, with the uncertainty note | Flagging as a health flag: evidence contested (3.4) | `engine/flags.ts: SHORT_LUTEAL` |
 | LH to ovulation | Positive + 1 d, SD 1.0 | Positive = ovulation day: ignores the 28–48 h onset-to-rupture delay | `engine/params.ts: LH_OFFSET` |
 | Mucus peak | Peak day, SD 1.5 | Peak + 1: Ecochard found peak within ±1 d in \~70% | `engine/params.ts: MUCUS_SD` |
@@ -1001,7 +1001,7 @@ No external clinician or regulatory review is assumed. Every decision that would
 | Post-contraception | 3-cycle warm-up at prior-only, weight 0.5 | Immediate full weighting: early cycles unrepresentative (Girum 2018) | `engine/lifestate.ts` |
 | Post-pregnancy bleeding window | 42 d after a birth, 14 d after a loss: bleeding defaults to post-pregnancy, the user can choose "My period" | Treating every bleed as a period: counts lochia and loss bleeding as menses and starts false cycles | `features/logging/actions.ts: POST_PREGNANCY_BLEED_DAYS` |
 | Breastfeeding | Suspended until first period, then low confidence for 3 cycles, fertile band only with a biomarker | Any calendar-based band: no retrieved timing evidence | `engine/lifestate.ts` |
-| Symptom weight | Zero in predictions; per-user patterns in Insights, and one look-back note on Today (D-087) | Low-weight learned adjustment: no population evidence, and it would make predictions harder to explain | by construction |
+| Symptom weight | Zero in predictions; per-user patterns in Insights, one look-back note on Today with a coming-up line, and a usual-symptoms reminder (D-087, D-164) | Low-weight learned adjustment: no population evidence, and it would make predictions harder to explain | by construction |
 | Symptom list | 40 codes (24, plus 16 for imports, D-056), 8 visible by default (cramps, headache, bloating, breast tenderness, mood low, acne, fatigue, mid-cycle spotting) | — | `copy/symptoms.json` |
 | Food, movement and supplement notes | Every note graded with sources; several foods per phase with example meals, popular claims graded on their evidence; movement for mood; supplements named with grade, trial amounts and safety notes, hidden under 18; no calorie or restriction words; general set when the phase is uncertain; none while suspended | Calorie figures, phase-based training plans: disordered-eating harm, no phase effect | features/guidance/guidance.ts, copy guidance.* |
 | Recency weighting | λ = 1 (0.92 failed the §4.15 gate, D-021); λ = 0.8 inside the perimenopause state | Shipping 0.92 on the plan's say-so: a third of the required gain | `engine/params.ts: RECENCY_LAMBDA` |

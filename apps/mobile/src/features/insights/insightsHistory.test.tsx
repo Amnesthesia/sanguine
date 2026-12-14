@@ -16,6 +16,7 @@ vi.mock('@/ui/Screen', () => ({ Screen: ({ children, chrome }: { children: React
 vi.mock('@/ui/GlassBar', () => ({ GlassBar: ({ title, below }: { title: string; below?: ReactNode }) => <header data-testid="bar"><h1>{title}</h1>{below}</header> }));
 vi.mock('@/ui/Segmented', () => ({ Segmented: ({ inGlass, testIDPrefix }: { inGlass?: boolean; testIDPrefix?: string }) => <nav data-testid={testIDPrefix} data-inglass={String(!!inGlass)} /> }));
 vi.mock('@sanguine/engine', async (orig) => ({ ...(await orig<typeof import('@sanguine/engine')>()), analyzeCycles: () => app.cycles.map((record) => ({ record })), pastOvulations: () => app.pastOv }));
+vi.mock('@/features/insights/StackedHistory', () => ({ StackedHistory: () => <div data-testid="stacked" /> }));
 vi.mock('@/features/insights/charts', () => ({ EnergyChart: () => null, LengthChart: () => null, TempChart: () => null }));
 const setExcluded = vi.hoisted(() => vi.fn(async () => {}));
 vi.mock('@/features/insights/cycleExclude', () => ({ setCycleExcluded: setExcluded }));
@@ -35,6 +36,18 @@ async function show(confidence: 'low' | 'high', refresh = vi.fn(async () => {}),
 }
 
 describe('Insights history', () => {
+  it('shows a Did you know? line in the empty state, until the setting is off (P8-55)', async () => {
+    app.cycles = [];
+    app.pastOv = [];
+    app.state = { history: { logs: [], temperatures: [], lh: [] }, settings: { lifeStates: [] }, prediction: undefined, store: {}, refresh: vi.fn(), prefs: DEFAULT_PREFS, profile: {}, today: '2026-04-10', version: 0, db: undefined };
+    render(<InsightsScreen />);
+    expect(await screen.findByTestId('tidbit-insights')).toBeTruthy();
+    cleanup();
+    app.state = { ...app.state, prefs: { ...DEFAULT_PREFS, didYouKnow: false } };
+    render(<InsightsScreen />);
+    expect(screen.getByTestId('insights-empty')).toBeTruthy();
+    expect(screen.queryByTestId('tidbit-insights')).toBeNull();
+  });
   it('puts the segmented control in the glass toolbar (one glass surface), without its own surface', async () => {
     await show('high');
     const tabs = screen.getByTestId('insights-tab');
@@ -87,5 +100,14 @@ describe('Insights > This cycle link (D-134)', () => {
     render(<InsightsScreen />);
     expect(screen.queryByTestId('this-cycle')).toBeNull();
     expect(screen.queryByTestId('card-energy')).toBeNull(); // still on History: the Charts segment always has its energy card
+  });
+  it('shows the list by default and the stacked view beside it (P8-58)', async () => {
+    await show('high');
+    expect(screen.queryByTestId('stacked')).toBeNull();
+    fireEvent.click(screen.getByTestId('history-view-stacked'));
+    expect(screen.getByTestId('stacked')).toBeTruthy();
+    expect(screen.queryByTestId('history-c1')).toBeNull();
+    fireEvent.click(screen.getByTestId('history-view-list'));
+    expect(screen.getByTestId('history-c1')).toBeTruthy();
   });
 });

@@ -1,0 +1,60 @@
+appId: ${APP_ID}
+name: The rest of a period - half-filled calendar days, Still bleeding?, catch-up sheet (P8-46). Written on a machine without a simulator; not run yet.
+---
+# scenario dayOne: a period logged on its first day only, three days ago
+- runFlow:
+    file: _open.yaml
+    env:
+      LINK: ${LINKBASE}dev/seed?scenario=dayOne
+- extendedWaitUntil:
+    visible:
+      id: screen-today
+    timeout: 90000
+# the day before yesterday is unlogged and so is yesterday: the catch-up card shows instead of the check-in once past the likely range, else the check-in names "And yesterday?"
+- takeScreenshot: today-day-one-only
+- assertVisible:
+    id: check-in-card
+- assertVisible: "Day 4 of your period. Still bleeding?"
+# the calendar draws the unlogged days half-filled, with the legend entry
+- tapOn:
+    text: Calendar
+- extendedWaitUntil:
+    visible: "Probably still bleeding · estimate"
+    timeout: 10000
+- takeScreenshot: calendar-half-filled
+# Fill in to here: from a half-filled day, up to that day
+- evalScript: ${output.yesterday = (function(){var d=new Date();d.setDate(d.getDate()-1);var p=function(n){return (n<10?'0':'')+n};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());})()}
+- tapOn:
+    id: day-${output.yesterday}
+- tapOn:
+    id: day-${output.yesterday}
+- tapOn:
+    id: day-fill-in
+- extendedWaitUntil:
+    visible:
+      id: catch-up-save
+    timeout: 10000
+- takeScreenshot: catch-up-sheet
+# two taps in all: open (above), Save
+- tapOn:
+    id: catch-up-save
+- extendedWaitUntil:
+    visible: "Filled in .*"
+    timeout: 10000
+- takeScreenshot: calendar-filled
+# Undo takes the days back
+- tapOn: "Undo"
+# the check-in path: one tap logs today
+- tapOn:
+    text: Today
+- extendedWaitUntil:
+    visible:
+      id: check-in-card
+    timeout: 10000
+- tapOn:
+    id: check-in-medium
+- extendedWaitUntil:
+    visible: "Logged medium flow for today"
+    timeout: 10000
+- assertNotVisible:
+    id: check-in-card

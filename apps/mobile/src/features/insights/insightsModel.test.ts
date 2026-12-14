@@ -11,6 +11,10 @@ const past = (cycleId: string, lo: ISODate, hi: ISODate, basis: PastOvulation['b
 const cycles: CycleRecord[] = [cyc('a', '2026-08-04', 28), cyc('b', '2026-09-01', 29), cyc('c', '2026-09-30', undefined)];
 
 describe('historyRows (§8.3 Insights history)', () => {
+  it('marks a period whose end is unknown (D-167)', () => {
+    const rows = historyRows([cyc('u', '2026-08-01', 28, { end: '2026-08-01', endUnknown: true, bleedDays: undefined })], '2026-10-10');
+    expect(rows[0]).toMatchObject({ bleedDays: undefined, bleedEndUnknown: true });
+  });
   it('newest first, with length, bleed days, the ovulation estimate and a current marker', () => {
     const rows = historyRows(cycles, '2026-10-10', { pastOv: [past('b', '2026-09-13', '2026-09-17', 'lh')], prediction: { ovulation: { i80: { lo: '2026-10-12', hi: '2026-10-16' }, basis: 'calendar' } } as Prediction });
     expect(rows.map((r) => r.id)).toEqual(['c', 'b', 'a']);

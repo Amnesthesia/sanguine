@@ -7,12 +7,13 @@ import { Host, Picker, Text } from '@expo/ui/swift-ui';
 import { font, pickerStyle, tag } from '@expo/ui/swift-ui/modifiers';
 import { GlassSurface } from './GlassBar';
 import { useTheme } from '@/theme';
+import { haptic } from './haptics';
 
 export function Segmented<T extends string>({ options, value, onChange, testIDPrefix, inGlass }: { inGlass?: boolean; options: Array<{ value: T; label: string }>; value: T; onChange: (v: T) => void; testIDPrefix?: string }) {
   const t = useTheme();
   const control = (
     <Host matchContents={{ vertical: true }} colorScheme={t.scheme} style={{ alignSelf: 'stretch' }}>
-      <Picker testID={testIDPrefix} selection={value} onSelectionChange={(v) => onChange(v as T)} modifiers={[pickerStyle('segmented')]}>
+      <Picker testID={testIDPrefix} selection={value} onSelectionChange={(v) => { haptic('select'); onChange(v as T); }} modifiers={[pickerStyle('segmented')]}>
         {options.map((o) => <Text key={o.value} modifiers={[tag(o.value), font({ textStyle: 'subheadline' })]}>{o.label}</Text>)}
       </Picker>
     </Host>

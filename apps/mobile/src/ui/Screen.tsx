@@ -12,7 +12,7 @@ export const TAB_BAR_INSET = 21;
 /** Gap between a floating action and the tab bar: taps at the bar's edge land on a tab (D-093). */
 const FLOAT_GAP = 12;
 
-/** The safe-area edges a control floating above the tab bar pads by (D-159). iOS: the bottom, because the view's own safe area inside the
+/** The safe-area edges a control floating above the tab bar pads by (D-182). iOS: the bottom, because the view's own safe area inside the
  *  native tab controller includes the floating tab bar. Android: none. The tab screen already ends at the top of the Material navigation
  *  bar (react-native-screens pads it), and react-native-safe-area-context measures from the root window, so `bottom` there added the system
  *  navigation bar's inset (24 to 48 dp) a second time and lifted the control well clear of the bar. */

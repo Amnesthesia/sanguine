@@ -1,0 +1,44 @@
+appId: ${APP_ID}
+name: Has your period started? - Today card, two taps (P8-48). Written on a machine without a simulator; not run yet. The reminder's action buttons need a physical phone.
+---
+# scenario typical is day 11 of a 28-day cycle: the card is not due yet
+- runFlow:
+    file: _open.yaml
+    env:
+      LINK: ${LINKBASE}dev/seed?scenario=typical
+- extendedWaitUntil:
+    visible:
+      id: screen-today
+    timeout: 90000
+- assertNotVisible:
+    id: period-start-card
+# the card shows on the period-late scenario (skippedLog: the period is past its range)
+- runFlow:
+    file: _open.yaml
+    env:
+      LINK: ${LINKBASE}dev/seed?scenario=skippedLog
+- extendedWaitUntil:
+    visible:
+      id: screen-today
+    timeout: 90000
+- assertVisible: "Has your period started?"
+- takeScreenshot: period-start-card
+# Not yet hides it for the day
+- tapOn:
+    id: start-not-yet
+- assertNotVisible:
+    id: period-start-card
+# a deep link from the reminder's "Started today" shows the card again, on the flow buttons, and logs nothing
+- openLink: ${LINKBASE}today?start=today
+- extendedWaitUntil:
+    visible:
+      id: start-flow-medium
+    timeout: 10000
+- takeScreenshot: period-start-flow
+# tap 2 logs
+- tapOn:
+    id: start-flow-medium
+- extendedWaitUntil:
+    visible: "Period start logged for .*"
+    timeout: 10000
+- assertVisible: "Day 1 of your period"

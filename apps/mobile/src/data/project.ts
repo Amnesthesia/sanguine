@@ -1,6 +1,6 @@
 // Pure projection of the event log (PLAN.md §5.3-5.4). Same events in, same rows out, in any input order.
 import {
-  addDays, analyzeCycles, MIN_VALID_LENGTH, RECENCY_LAMBDA, diffDays,
+  addDays, analyzeCycles, MIN_VALID_LENGTH, RECENCY_LAMBDA, WINDOW_CYCLES, diffDays,
   type CervixObs, type CycleRecord, type DailyLog, type EngineSettings, type History, type ISODate, type LhTest, type LifeState,
   type MucusObs, type TemperatureReading,
 } from '@sanguine/engine';
@@ -31,6 +31,8 @@ export const PERIOD_JOIN_DAYS = 7;
 const PERIOD_GAP_DAYS = 2; // one missing day: always the same run
 /** Explicit "no flow" days inside the gap: one is tolerated (a mistaken day cleared), two or more mean the user said the bleeding stopped. */
 export const PERIOD_JOIN_NONE_MAX = 1;
+/** D-167: a period logged on one day only has a known end when any flow (no flow and spotting included) is logged within this many days after it. */
+export const PERIOD_END_CONFIRM_DAYS = 7;
 
 /** Events that have not been retracted, in log order. A retract can itself be retracted, which restores its target. */
 export function activeEvents(events: EventRow[]): EventRow[] {
@@ -157,7 +159,17 @@ export function project(events: EventRow[], profile: Profile = {}): Projection {
     else runs.push({ start: d, end: d });
   }
 
-  const records: CycleRecord[] = runs.map((r) => ({ id: `cyc-${r.start}`, start: r.start, end: r.end, quality: 'valid' }));
+  // D-167: one logged day with nothing after it is a period whose end she did not log, not a 1-day period; it must not shorten her usual
+  // period length. A same-day period end, or any flow logged in the following week (no flow and spotting included), confirms the one day.
+  const flowDays = new Set(dailyLog.filter((r) => r.flow !== null).map((r) => r.day));
+  const endConfirmed = (day: ISODate): boolean => {
+    if (periodEnds.includes(day)) return true;
+    for (let i = 1; i <= PERIOD_END_CONFIRM_DAYS; i++) if (flowDays.has(addDays(day, i))) return true;
+    return false;
+  };
+  const records: CycleRecord[] = runs.map((r) => ({
+    id: `cyc-${r.start}`, start: r.start, end: r.end, quality: 'valid', ...(r.start === r.end && !endConfirmed(r.start) ? { endUnknown: true } : {}),
+  }));
 
   // ---- engine history ----
   const temperatures: TemperatureReading[] = [];
@@ -185,7 +197,7 @@ export function project(events: EventRow[], profile: Profile = {}): Projection {
   }));
   const history: History = { cycles: records, temperatures, lh, mucus, cervix, logs, excluded, confirmedLong };
   const settings: EngineSettings = {
-    lifeStates: lifeStates.map(lifeStateOf), recencyLambda: profile.recencyLambda ?? RECENCY_LAMBDA, window: profile.window ?? 12,
+    lifeStates: lifeStates.map(lifeStateOf), recencyLambda: profile.recencyLambda ?? RECENCY_LAMBDA, window: profile.window ?? WINDOW_CYCLES,
     ...(profile.birthYear !== undefined ? { birthYear: profile.birthYear } : {}),
     ...(profile.menarcheYear !== undefined ? { menarcheYear: profile.menarcheYear } : {}),
     ...(profile.usualCycleLength !== undefined ? { usualCycleLength: profile.usualCycleLength } : {}),

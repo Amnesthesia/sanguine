@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View, type ViewProps } from 'react-native';
+import { View, type ViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, Ellipse, G, RadialGradient, Stop } from 'react-native-svg';
 import type { Confidence, FlagCode } from '@sanguine/engine';
@@ -10,6 +10,7 @@ import { Card } from '@/ui/Card';
 import { EstimateTag } from '@/ui/EstimateTag';
 import { GlassSurface } from '@/ui/GlassBar';
 import { Meter, confidenceLevel } from '@/ui/Meter';
+import { AnimatedView, crossFade, exitCard, PressScale, useEnterCard, useListLayout } from '@/ui/motion';
 import { GUTTER } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import type { EstimateModel, FlagCardModel, Msg } from './todayModel';
@@ -64,18 +65,23 @@ export function HeroWash() {
 }
 
 /** A card of the hero: glass where there is a wash behind it, otherwise the opaque Card (ring and two shadows, no border: the same as every other card on the screen). Content on it uses textOnGlass for secondary text. */
-export function HeroCard({ children, ...rest }: ViewProps & { children: ReactNode }) {
+export function HeroCard({ children, enter, ...rest }: ViewProps & { children: ReactNode; enter?: number }) {
   const glass = useHeroGlass();
-  if (glass) return <GlassSurface flat {...rest}><View style={{ padding: 16, gap: 10 }}>{children}</View></GlassSurface>;
-  return <Card {...rest} style={{ gap: 10 }}>{children}</Card>;
+  const entering = useEnterCard(enter ?? 0);
+  const layout = useListLayout();
+  if (glass) {
+    const surface = <GlassSurface flat {...rest}><View style={{ padding: 16, gap: 10 }}>{children}</View></GlassSurface>;
+    return enter === undefined ? surface : <AnimatedView entering={entering} layout={layout}>{surface}</AnimatedView>;
+  }
+  return <Card {...rest} {...(enter === undefined ? {} : { enter })} style={{ gap: 10 }}>{children}</Card>;
 }
 
 /** A pill-shaped quiet button for use on glass: label in textOnGlass (accent text fails contrast on glass). */
 function GlassLink({ label, accessibilityLabel, expanded, onPress, testID }: { label: string; accessibilityLabel: string; expanded: boolean; onPress: () => void; testID?: string }) {
   return (
-    <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={accessibilityLabel} aria-expanded={expanded} onPress={onPress} style={{ minHeight: 44, alignSelf: 'flex-start', justifyContent: 'center', paddingRight: 12 }}>
+    <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={accessibilityLabel} aria-expanded={expanded} onPress={onPress} style={{ minHeight: 44, alignSelf: 'flex-start', justifyContent: 'center', paddingRight: 12 }}>
       <Text variant="bodySmall" color="textOnGlass" style={{ fontWeight: '600', textDecorationLine: 'underline' }}>{label}{expanded ? ' ⌃' : ' ⌄'}</Text>
-    </Pressable>
+    </PressScale>
   );
 }
 
@@ -87,7 +93,7 @@ function ConfidenceMeter({ confidence }: { confidence: Confidence }) {
 
 export function HeadlineCard({ headline, subtitle }: { headline: string; subtitle?: string }) {
   return (
-    <Card testID="headline-card" accessibilityRole="summary">
+    <Card testID="headline-card" accessibilityRole="summary" enter={0}>
       <Text variant="heading" accessibilityRole="header">{headline}</Text>
       {subtitle ? <Text variant="bodySmall" color="textSecondary">{subtitle}</Text> : null}
     </Card>
@@ -98,7 +104,7 @@ export function HeadlineCard({ headline, subtitle }: { headline: string; subtitl
 export function RangeCard({ testID, title, line, confidence }: { testID: string; title: string; line?: string; confidence: Confidence }) {
   const glass = useHeroGlass();
   return (
-    <HeroCard testID={testID} accessibilityRole="summary">
+    <HeroCard testID={testID} accessibilityRole="summary" enter={1}>
       <EstimateTag onGlass={glass} />
       <Text variant="heading" accessibilityRole="header">{title}</Text>
       {line ? <Text variant="bodySmall" color="textOnGlass">{line}</Text> : null}
@@ -115,12 +121,12 @@ export function EstimateCard({ m }: { m: EstimateModel }) {
   const [open, setOpen] = useState(m.expanded);
   const title = msg(m.title);
   return (
-    <HeroCard testID="estimate-card">
+    <HeroCard testID="estimate-card" enter={2}>
       <EstimateTag onGlass={glass} />
       <Text variant="heading" accessibilityRole="header">{title}</Text>
       <ConfidenceMeter confidence={m.confidence} />
       <Text variant="bodySmall" color="textOnGlass" testID="estimate-legal">{msg(m.legal)}</Text>
-      {open ? <Text variant="bodySmall" color="textOnGlass">{t(m.basisKey)}</Text> : null}
+      {open ? <AnimatedView entering={crossFade()} exiting={exitCard()}><Text variant="bodySmall" color="textOnGlass">{t(m.basisKey)}</Text></AnimatedView> : null}
       <GlassLink testID="estimate-details" label={t(open ? 'today.collapseEstimate' : 'today.expandEstimate')} accessibilityLabel={`${title}. ${t(open ? 'today.collapseEstimate' : 'today.expandEstimate')}`} expanded={open} onPress={() => setOpen(!open)} />
     </HeroCard>
   );
@@ -142,11 +148,11 @@ export function FlagCard({ f, onMute }: { f: FlagCardModel; onMute: (code: FlagC
   const msg = useMsg();
   const [more, setMore] = useState(false);
   return (
-    <Card testID={`flag-${f.code}`} edge={t.c.flag}>
+    <Card testID={`flag-${f.code}`} edge={t.c.flag} enter={3}>
       <Text variant="heading">{tr(f.titleKey)}</Text>
       <Text variant="bodySmall">{msg(f.body)}</Text>
       {f.extraKey ? <Text variant="bodySmall">{tr(f.extraKey)}</Text> : null}
-      {more ? <Text variant="bodySmall" color="textSecondary">{`${tr('legal.aboutDisclaimer')} ${tr('flags.doctorLine')}`}</Text> : null}
+      {more ? <AnimatedView entering={crossFade()} exiting={exitCard()}><Text variant="bodySmall" color="textSecondary">{`${tr('legal.aboutDisclaimer')} ${tr('flags.doctorLine')}`}</Text></AnimatedView> : null}
       <View style={{ flexDirection: 'row', gap: 4, marginTop: 4 }}>
         <Button kind="text" label={tr('flags.actions.learnMore')} onPress={() => setMore(!more)} testID={`flag-${f.code}-learn`} />
         {f.insightOnly ? null : <Button kind="text" label={tr('flags.actions.mute')} onPress={() => onMute(f.code as FlagCode)} testID={`flag-${f.code}-mute`} />}
