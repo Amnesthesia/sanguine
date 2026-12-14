@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cellIndexAt } from './paintGrid';
+import { cellIndexAt } from './cellIndex';
 
 const o = { width: 700, height: 5 * 56 + 4 * 4, count: 35, rowGap: 4 };
 describe('cellIndexAt', () => {

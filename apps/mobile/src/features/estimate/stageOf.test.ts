@@ -1,6 +1,6 @@
 import { NEXT_HIGH_MIN_CYCLES, NEXT_MEDIUM_MIN_CYCLES, type Prediction } from '@sanguine/engine';
 import { describe, expect, it } from 'vitest';
-import { learningStage } from './learningStage';
+import { learningStage } from './stageOf';
 
 const p = (n: number, extra: Partial<Prediction> = {}): Prediction => ({
   engineVersion: 'x', asOf: '2026-12-13', cycleLength: { mean: 28, sd: 2, nu: 5, scale: 2, nCyclesUsed: n }, flags: [], cycleQuality: [],
